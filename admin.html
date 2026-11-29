@@ -1877,6 +1877,71 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 .hmv .stats{border-radius:16px}.hmv .band{border-radius:20px}
 </style>
 
+<style id="evcss">
+/* ===== Events and live ===== */
+.evbar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#c62828;color:#fff;text-decoration:none;font-weight:600;font-size:.92rem}
+.evbar s{width:10px;height:10px;border-radius:50%;background:#fff;flex:none;animation:evblink 1.2s infinite}
+.evbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evbar em{font-style:normal;background:#fff;color:#c62828;border-radius:999px;padding:4px 12px;font-size:.82rem;flex:none}
+@keyframes evblink{50%{opacity:.25}}
+.evcard{display:grid;grid-template-columns:1fr;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+@media(min-width:760px){.evsec .evcard{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.evcard .im{display:block;position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#3b2a1a,#8a5a2b) center/cover no-repeat}
+.evcard .im em{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.66);color:#fff;font-style:normal;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px}
+.evcard .im em.l{background:#c62828}
+.evcard .tx{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px}
+.evcard .tx a{color:inherit;text-decoration:none}.evcard .tx b{font-size:1.15rem;line-height:1.3}
+.evcard .tx small{color:var(--muted)}
+.evcd{display:flex;gap:8px;margin:8px 0 4px}
+.evcd div{flex:1;max-width:84px;text-align:center;background:var(--bg2,var(--bg));border:1px solid var(--line);border-radius:12px;padding:8px 4px;font-size:.74rem;color:var(--muted)}
+.evcd b{display:block;font-size:1.35rem;color:var(--ink);line-height:1.1}
+.evbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.evgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.evpage section{padding-block:28px 8px}
+.evlive{background:#0d0d0f}
+.evlive.on{display:grid;grid-template-columns:1fr}
+@media(min-width:1000px){.evlive.on{grid-template-columns:minmax(0,1fr) 360px;height:min(calc(100vh - 70px),720px)}}
+.evmain{display:flex;flex-direction:column;min-width:0}
+.evstage{position:relative;aspect-ratio:16/9;background:#000;width:100%;overflow:hidden}
+@media(min-width:1000px){.evstage{aspect-ratio:auto;flex:1}}
+.evmedia{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.evph{position:absolute;inset:0;display:grid;place-items:center}
+.evlv{position:absolute;left:12px;top:12px;z-index:3;background:#c62828;color:#fff;font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:6px;letter-spacing:.04em}
+.evhead{padding:12px 16px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.evhead b{font-size:1.05rem}.evhead small{color:#b9b9c0}
+.evov{position:absolute;inset:0;z-index:4;background:#000;display:grid;place-items:center}
+.evadv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.evadl{position:absolute;left:12px;bottom:12px;background:#f5c542;color:#222;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:6px}
+.evskip,.evsound{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:8px 14px;font:inherit;font-size:.86rem;cursor:pointer}
+.evsound{bottom:auto;top:12px;z-index:5}.evsnd{left:auto;right:12px}
+.evbrb{position:absolute;inset:0;display:grid;place-items:center;background:#111 center/cover no-repeat}
+.evbrb:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.evbrb span{position:relative;color:#fff;font-weight:700;font-size:clamp(1.1rem,3.5vw,1.6rem);text-align:center;padding:0 20px}
+.evchat{display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line);min-height:0;height:420px}
+@media(min-width:1000px){.evchat{height:auto}}
+.evch{padding:12px 16px;font-weight:700;border-bottom:1px solid var(--line)}
+.evmsgs{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.evm{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;line-height:1.4;color:var(--ink)}
+.evm i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:700;color:var(--ink)}
+.evm div{flex:1;min-width:0;overflow-wrap:anywhere}.evm b{margin-right:6px;color:var(--muted);font-weight:600}
+.evm.team i{background:var(--accent);color:#fff}.evm.team b{color:var(--accent)}
+.evm.pin{background:var(--bg2,var(--bg));border:1px solid var(--line);border-radius:10px;padding:8px}
+.evdel{background:none;border:0;color:var(--muted);cursor:pointer;padding:2px;width:22px;height:22px}
+.evin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.evin input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+.evin #evNm{flex-basis:100%}
+.evin button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer}
+.evin button svg{width:18px;height:18px}
+.evhero{aspect-ratio:16/7;max-height:460px;width:100%;background:linear-gradient(135deg,#3b2a1a,#8a5a2b) center/cover no-repeat;position:relative}
+.evhero em{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.66);color:#fff;font-style:normal;font-weight:600;padding:6px 12px;border-radius:999px}
+.evinfo{padding-block:22px 40px}.evinfo h1{margin:0 0 10px;font-size:clamp(1.4rem,4vw,2rem)}
+.evmeta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem;margin-bottom:12px}
+.evmeta span{display:inline-flex;align-items:center;gap:6px}.evmeta svg{width:16px;height:16px}
+.evbody{white-space:pre-line;line-height:1.7;max-width:760px}
+.evend{font-weight:600;color:var(--muted)}
+@media(max-width:999px){body.evlive-on .tc-fab{display:none}}
+.evrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.evctl .evprev{margin-top:10px}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -2051,11 +2116,110 @@ function showMaint(){var el=document.getElementById('maint'),on=!!(MAINT&&MAINT.
 function maintContacts(L){var R=[['phone','ទូរស័ព្ទ · Phone'],['telegram','Telegram'],['messenger','Messenger'],['email','អ៊ីមែល · Email']].filter(function(r){return L[r[0]]});
   if(!R.length)return '';
   return '<div class="mcon"><b>ទាក់ទងយើង · Contact us</b>'+R.map(function(r){var v=String(L[r[0]]);return '<a target="_blank" rel="noopener" href="'+esc(linkOf(r[0],v))+'">'+I(r[0])+'<span>'+esc(r[1])+'<small>'+esc(v.replace(/^https?:\/\/(www\.)?/,''))+'</small></span></a>'}).join('')+'</div>'}
+
+/* =================== EVENTS AND LIVE =================== */
+var EVD={},EVP={el:null,id:'',mode:'',pc:null,url:'',ad:null,offChat:null,chat:[],chatId:'',joined:''};
+function evList(){var L=(EVD&&EVD.list)||{};return Object.keys(L).map(function(k){var x=L[k]||{};x.id=k;return x}).filter(function(x){return x&&x.start}).sort(function(a,b){return a.start-b.start})}
+function evSt(id){return ((EVD&&EVD.state)||{})[id]||{}}
+function evOn(){return !(EVD&&EVD.off)}
+function evIsLive(x){var s=evSt(x.id);if(x.mode==='video'){var n=Date.now();return n>=x.start&&n<x.start+((+x.dur||0)*1000||3*3600e3)&&!s.ended}return !!s.live&&!s.ended}
+function evEnded(x){var s=evSt(x.id);if(s.ended)return true;if(x.mode==='video')return Date.now()>=x.start+((+x.dur||0)*1000||3*3600e3);return !s.live&&Date.now()>(x.end||x.start+3*3600e3)}
+function evPublic(){return evList().filter(function(x){return !x.hidden})}
+function evLiveNow(){return evPublic().filter(evIsLive)[0]}
+function evNext(){return evPublic().filter(function(x){return !evIsLive(x)&&!evEnded(x)})[0]}
+function evWhen(t){var d=new Date(+t);if(isNaN(d))return '';var km=lang==='km';var s=d.toLocaleDateString(km?'km-KH':'en-GB',{weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString(km?'km-KH':'en-US',{hour:'numeric',minute:'2-digit'});return km?s.replace(/\d/g,function(x){return KMDIG[x]}):s}
+function evNum(n){return lang==='km'?String(n).replace(/\d/g,function(x){return KMDIG[x]}):String(n)}
+function evCd(x){var ms=Math.max(0,x.start-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),km=lang==='km';
+  return '<div class="evcd" data-evcd="'+esc(x.id)+'"><div><b>'+evNum(('0'+d).slice(-2))+'</b>'+(km?'ថ្ងៃ':'days')+'</div><div><b>'+evNum(('0'+h).slice(-2))+'</b>'+(km?'ម៉ោង':'hours')+'</div><div><b>'+evNum(('0'+m).slice(-2))+'</b>'+(km?'នាទី':'min')+'</div></div>'}
+function evIntr(id){try{return localStorage.getItem('thean-ev-'+id)==='1'}catch(e){return false}}
+function evT(k){var km=lang==='km',W={live:km?'កំពុងផ្សាយផ្ទាល់':'LIVE NOW',watch:km?'មើល':'Watch',upcoming:km?'ព្រឹត្តិការណ៍ខាងមុខ':'Upcoming event',remind:km?'រំលឹកខ្ញុំ':'Remind me',reminded:km?'នឹងរំលឹកអ្នក':'We will remind you',details:km?'ព័ត៌មានលម្អិត':'Details',free:km?'ឥតគិតថ្លៃ':'Free',online:km?'ផ្សាយផ្ទាល់នៅលើ kongthean.com':'Live on kongthean.com',join:km?'ចូលមើលផ្ទាល់':'Join live',comments:km?'មតិផ្ទាល់':'Live comments',write:km?'សរសេរមតិ…':'Write a comment…',yourName:km?'ឈ្មោះរបស់អ្នក':'Your name',brb:km?'យើងនឹងត្រឡប់មកវិញក្នុងពេលឆាប់ៗ':'We will be right back',ad:km?'ពាណិជ្ជកម្ម':'Ad',skip:km?'រំលង':'Skip',ended:km?'ការផ្សាយបានបញ្ចប់':'This live has ended',replay:km?'មើលឡើងវិញ':'Watch the replay',soon:km?'ការផ្សាយនឹងចាប់ផ្តើមនៅ':'The live starts',events:km?'ព្រឹត្តិការណ៍':'Events',none:km?'មិនទាន់មានព្រឹត្តិការណ៍ទេ។':'No events right now.',tapSound:km?'ចុចដើម្បីបើកសំឡេង':'Tap for sound',started:km?'បានចាប់ផ្តើម':'Started',noCom:km?'មិនទាន់មានមតិ។ សរសេរមតិដំបូង!':'No comments yet. Be the first!',past:km?'ព្រឹត្តិការណ៍មុនៗ':'Past events',sending:km?'កំពុងផ្ញើ…':'Sending…'};return W[k]||k}
+function evLiveBar(){if(!evOn())return '';var x=evLiveNow();if(!x)return '';return '<a class="evbar" href="'+'#/events/'+esc(x.id)+'"><s></s><span>'+esc(evT('live'))+': '+esc(tr(x.title))+'</span><em>'+esc(evT('watch'))+'</em></a>'}
+function evHomeCard(){if(!evOn())return '';var x=evNext();if(!x)return '';var url='#/events/'+esc(x.id);
+  return '<section class="evsec"><div class="sh"><div><h2 class="emb">'+esc(evT('upcoming'))+'</h2></div></div><div class="evcard"><a class="im" href="'+url+'"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'><em>'+esc(evWhen(x.start))+'</em></a><span class="tx"><a href="'+url+'"><b>'+esc(tr(x.title))+'</b></a><small>'+esc(tr(x.place)||evT('online'))+' · '+esc(evT('free'))+'</small>'+evCd(x)+'<span class="evbtns"><button type="button" class="btn sm" data-evremind="'+esc(x.id)+'">'+I('bell')+esc(evT(evIntr(x.id)?'reminded':'remind'))+'</button><a class="btn sm ghost" href="'+url+'">'+esc(evT('details'))+'</a></span></span></div></section>'}
+function renderEvents(){var L=evPublic(),up=L.filter(function(x){return !evEnded(x)}),past=L.filter(evEnded).reverse();
+  var card=function(x){var lv=evIsLive(x);return '<a class="evcard" href="'+'#/events/'+esc(x.id)+'"><span class="im"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'><em'+(lv?' class="l"':'')+'>'+esc(lv?evT('live'):evWhen(x.start))+'</em></span><span class="tx"><b>'+esc(tr(x.title))+'</b><small>'+esc(tr(x.place)||evT('online'))+'</small></span></a>'};
+  return '<div class="wrap evpage"><section><div class="sh"><h2 class="emb">'+esc(evT('events'))+'</h2></div>'+(up.length?'<div class="evgrid">'+up.map(card).join('')+'</div>':'<p class="note">'+esc(evT('none'))+'</p>')+'</section>'+(past.length?'<section><div class="sh"><h2 class="emb">'+esc(evT('past'))+'</h2></div><div class="evgrid">'+past.slice(0,12).map(card).join('')+'</div></section>':'')+'</div>'}
+function renderEvent(id){var x=evList().filter(function(e){return e.id===id})[0];if(!x||x.hidden&&!admin)return renderEvents();
+  var lv=evIsLive(x),en=evEnded(x),s=evSt(id),rp=en&&x.replay;
+  var h='<div class="evlive'+(lv||rp?' on':'')+'">';
+  if(lv||rp){h+='<div class="evmain"><div class="evstage" id="evStage" data-ev="'+esc(id)+'"><div class="evph"></div>'+(lv?'<span class="evlv">● LIVE</span>':'')+'</div><div class="evhead"><b>'+esc(tr(x.title))+'</b><small>'+(lv&&s.startedAt?esc(evT('started'))+' '+esc(evWhen(s.startedAt)):esc(evWhen(x.start)))+(tr(x.place)?' · '+esc(tr(x.place)):'')+'</small></div></div>';
+    h+='<aside class="evchat"><div class="evch">'+esc(evT('comments'))+'</div><div class="evmsgs" id="evMsgs"><p class="note">…</p></div><form class="evin" id="evForm">'+(evName()||admin?'':'<input id="evNm" maxlength="40" autocomplete="name" placeholder="'+esc(evT('yourName'))+'">')+'<input id="evText" maxlength="300" autocomplete="off" placeholder="'+esc(evT('write'))+'"><button type="submit" aria-label="Send">'+I('send')+'</button></form></aside>'}
+  else{h+='<div class="evhero"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'><em>'+esc(evWhen(x.start))+'</em></div>'}
+  h+='</div><div class="wrap evinfo"><h1>'+esc(tr(x.title))+'</h1><div class="evmeta"><span>'+I('clock')+esc(evWhen(x.start))+(x.end?' – '+esc(new Date(+x.end).toLocaleTimeString(lang==='km'?'km-KH':'en-US',{hour:'numeric',minute:'2-digit'})):'')+'</span>'+(tr(x.place)?'<span>'+I('pin')+esc(tr(x.place))+'</span>':'')+'<span>'+I('broadcast')+esc(evT('online'))+' · '+esc(evT('free'))+'</span></div>';
+  if(!lv&&!rp)h+=(en?'<p class="evend">'+esc(evT('ended'))+'</p>':evCd(x)+'<div class="evbtns"><button type="button" class="btn" data-evremind="'+esc(id)+'">'+I('bell')+esc(evT(evIntr(id)?'reminded':'remind'))+'</button></div>');
+  if(tr(x.body))h+='<p class="evbody">'+esc(tr(x.body))+'</p>';
+  return h+'</div>'}
+function evName(){try{return localStorage.getItem('thean-ev-name')||''}catch(e){return ''}}
+function evChatDraw(){var b=document.getElementById('evMsgs');if(!b)return;var st=evSt(EVP.chatId),pin=st.pin;var nearEnd=b.scrollHeight-b.scrollTop-b.clientHeight<80;
+  b.innerHTML=(pin?'<div class="evm pin"><i>'+esc((pin.name||'T').charAt(0).toUpperCase())+'</i><div><b>'+esc(pin.name||'Thean')+'</b>'+esc(pin.text||'')+'</div></div>':'')+(EVP.chat.length?EVP.chat.map(function(m){return '<div class="evm'+(m.team?' team':'')+'"><i>'+esc((m.name||'?').charAt(0).toUpperCase())+'</i><div><b>'+esc(m.name||'Guest')+'</b>'+esc(m.text||'')+'</div>'+(admin?'<button type="button" class="evdel" data-evdel="'+esc(m.id)+'" aria-label="Delete">'+I('close')+'</button>':'')+'</div>'}).join(''):'<p class="note">'+esc(evT('noCom'))+'</p>');
+  if(nearEnd||!b.dataset.s){b.scrollTop=b.scrollHeight;b.dataset.s='1'}}
+/* player: WebRTC (camera), Cloudflare player (app), or video at a set time (recorded) */
+function evWhep(url,video){var pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.cloudflare.com:3478'}],bundlePolicy:'max-bundle'});
+  pc.addTransceiver('video',{direction:'recvonly'});pc.addTransceiver('audio',{direction:'recvonly'});
+  var ms=new MediaStream();pc.ontrack=function(e){ms.addTrack(e.track);video.srcObject=ms;video.play().catch(function(){video.muted=true;video.play().catch(function(){});evSoundBtn(video)})};
+  pc.createOffer().then(function(o){return pc.setLocalDescription(o)}).then(function(){return new Promise(function(r){if(pc.iceGatheringState==='complete')return r();var t=setTimeout(r,2000);pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})})})
+  .then(function(){return fetch(url,{method:'POST',headers:{'content-type':'application/sdp'},body:pc.localDescription.sdp})}).then(function(r){if(!r.ok)throw new Error('play '+r.status);return r.text()})
+  .then(function(a){return pc.setRemoteDescription({type:'answer',sdp:a})}).catch(function(){setTimeout(function(){if(EVP.pc===pc&&EVP.el&&document.body.contains(EVP.el)){evStop();evMount()}},5000)});return pc}
+function evSoundBtn(v){var st=document.getElementById('evStage');if(!st||st.querySelector('.evsnd'))return;var b=document.createElement('button');b.type='button';b.className='evsound evsnd';b.textContent=evT('tapSound');b.onclick=function(){v.muted=false;EVP.mutedByAd=false;v.play().catch(function(){});b.remove()};st.appendChild(b)}
+function evStop(){try{EVP.pc&&EVP.pc.close()}catch(e){}EVP.pc=null;if(EVP.el){try{EVP.el.remove()}catch(e){}}EVP.el=null;EVP.id='';EVP.url=''}
+function evMount(){var st=document.getElementById('evStage');document.body.classList.toggle('evlive-on',!!st);
+  if(!st){if(EVP.id){var old=EVP.id;evStop();window.TheanEvents&&window.TheanEvents.leave(old)}if(EVP.offChat){EVP.offChat();EVP.offChat=null;EVP.chatId=''}return}
+  var id=st.getAttribute('data-ev'),x=evList().filter(function(e){return e.id===id})[0];if(!x)return;var lv=evIsLive(x),s=evSt(id);
+  var url=lv?(x.mode==='video'?x.video:x.mode==='app'?x.player:x.whep):x.replay||'';
+  if(EVP.id!==id||EVP.url!==url){evStop();EVP.id=id;EVP.url=url;
+    if(x.mode==='app'&&lv||(/\/iframe/.test(url))){var f=document.createElement('iframe');f.src=url+(url.indexOf('?')<0?'?':'&')+'autoplay=true';f.allow='autoplay;fullscreen;picture-in-picture';f.setAttribute('allowfullscreen','');f.className='evmedia';EVP.el=f}
+    else{var v=document.createElement('video');v.className='evmedia';v.playsInline=true;v.setAttribute('playsinline','');v.controls=!lv||x.mode!=='camera';v.autoplay=true;EVP.el=v;
+      if(lv&&x.mode==='camera')EVP.pc=evWhep(url,v);
+      else{v.src=url;if(lv&&x.mode==='video'){var sync=function(){var tg=Math.max(0,(Date.now()-x.start)/1000);if(Math.abs(v.currentTime-tg)>4&&tg<(v.duration||1e9)){try{v.currentTime=tg}catch(e){}}};v.addEventListener('loadedmetadata',sync);v.addEventListener('canplay',sync,{once:true});v.addEventListener('playing',sync,{once:true});v.controls=false}v.play().catch(function(){v.muted=true;v.play().catch(function(){});evSoundBtn(v)})}}
+    if(lv&&window.TheanEvents&&EVP.joined!==id){EVP.joined=id;window.TheanEvents.join(id).catch(function(){})}}
+  if(EVP.el&&EVP.el.parentNode!==st){st.insertBefore(EVP.el,st.firstChild);if(EVP.el.play)EVP.el.play().catch(function(){})}
+  evOverlay(st,x,s,lv);
+  if(EVP.chatId!==id&&window.TheanEvents){if(EVP.offChat)EVP.offChat();EVP.chatId=id;EVP.chat=[];EVP.offChat=window.TheanEvents.chat(id,function(L){EVP.chat=L.filter(function(m){return m&&m.text}).sort(function(a,b){return (+a.at||0)-(+b.at||0)}).slice(-200);evChatDraw()})}
+  evChatDraw()}
+function evOverlay(st,x,s,lv){var ov=st.querySelector('.evov');
+  var ad=lv&&s.ad&&s.ad.url&&(Date.now()-(+s.ad.at||0))<((+s.ad.dur||60)*1000+3000)?s.ad:null;
+  var want=ad?'ad:'+ad.at:(lv&&s.paused?'pause':'');
+  if((ov&&ov.getAttribute('data-k'))===want)return;if(ov)ov.remove();
+  var med=EVP.el&&EVP.el.tagName==='VIDEO'?EVP.el:null;
+  if(!want){if(med&&EVP.mutedByAd){med.muted=false;EVP.mutedByAd=false}if(EVP.el&&EVP.el.tagName==='IFRAME'&&EVP.hiddenByAd){EVP.el.style.visibility='';EVP.hiddenByAd=false}return}
+  ov=document.createElement('div');ov.className='evov';ov.setAttribute('data-k',want);
+  if(med&&!med.muted){med.muted=true;EVP.mutedByAd=true}if(EVP.el&&EVP.el.tagName==='IFRAME'){EVP.el.style.visibility='hidden';EVP.hiddenByAd=true}
+  if(want==='pause'){ov.innerHTML='<div class="evbrb"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'><span>'+esc(evT('brb'))+'</span></div>'}
+  else{ov.innerHTML='<video class="evadv" playsinline autoplay src="'+esc(ad.url)+'"></video><span class="evadl">'+esc(evT('ad'))+(ad.name?' · '+esc(ad.name):'')+'</span><button type="button" class="evsound" hidden>'+esc(evT('tapSound'))+'</button>'+(+ad.skip?'<button type="button" class="evskip" hidden>'+esc(evT('skip'))+' ›</button>':'');
+    var av=ov.querySelector('video');av.addEventListener('loadedmetadata',function(){var off=(Date.now()-(+ad.at||0))/1000;if(off>1&&off<av.duration)av.currentTime=off});
+    av.play().catch(function(){av.muted=true;av.play().catch(function(){});var sb=ov.querySelector('.evsound');sb.hidden=false;sb.onclick=function(){av.muted=false;sb.hidden=true}});
+    var done=function(){ov.setAttribute('data-k','done');ov.remove();EVP.adDone=ad.at;if(med&&EVP.mutedByAd){med.muted=false;EVP.mutedByAd=false}if(EVP.el&&EVP.hiddenByAd){EVP.el.style.visibility='';EVP.hiddenByAd=false}};
+    av.addEventListener('ended',done);if(+ad.skip){setTimeout(function(){var k=ov.querySelector('.evskip');if(k){k.hidden=false;k.onclick=done}},+ad.skip*1000)}
+    if(EVP.adDone===ad.at){done();return}}
+  st.appendChild(ov)}
+document.addEventListener('thean:render',function(){try{evMount()}catch(e){}});
+setInterval(function(){document.querySelectorAll('[data-evcd]').forEach(function(el){var x=evList().filter(function(e){return e.id===el.getAttribute('data-evcd')})[0];if(x)el.outerHTML=evCd(x)});
+  var st=document.getElementById('evStage');if(st){var x=evList().filter(function(e){return e.id===st.getAttribute('data-ev')})[0];if(x)evOverlay(st,x,evSt(x.id),evIsLive(x))}
+  var r=route();if(r.name==='events'&&r.id){var y=evList().filter(function(e){return e.id===r.id})[0];if(y&&!!document.getElementById('evStage')!==(evIsLive(y)||!!(evEnded(y)&&y.replay)))render()}},20000);
+document.addEventListener('click',function(e){var b=e.target.closest('[data-evremind]');if(b){e.preventDefault();e.stopPropagation();var id=b.getAttribute('data-evremind'),on=!evIntr(id);try{localStorage.setItem('thean-ev-'+id,on?'1':'0')}catch(x){}
+    if(on&&typeof pushToggle==='function'&&typeof pushState==='function'&&pushState()!=='on')pushToggle();window.TheanEvents&&window.TheanEvents.interested(id,on).catch(function(){});render();return}
+  b=e.target.closest('[data-evdel]');if(b&&admin&&window.TheanAdmin){window.TheanAdmin.evChatDel(EVP.chatId,b.getAttribute('data-evdel'));return}});
+document.addEventListener('submit',function(e){if(e.target.id!=='evForm')return;e.preventDefault();var t=document.getElementById('evText'),v=t.value.trim();if(!v||!EVP.chatId)return;
+  var nm=(admin&&adminUser&&adminUser.agent&&adminUser.agent.name)||evName();if(!nm){var ni=document.getElementById('evNm');nm=ni?ni.value.trim().slice(0,40):'';if(!nm){if(ni)ni.focus();return}try{localStorage.setItem('thean-ev-name',nm)}catch(x){}if(ni)ni.remove()}
+  t.value='';window.TheanEvents.send(EVP.chatId,nm,v).catch(function(){t.value=v;toast('Not sent')})});
+P.event='<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M12 12l1.1 2.2 2.4.3-1.75 1.7.4 2.4L12 17.5l-2.15 1.1.4-2.4-1.75-1.7 2.4-.3z"/>';
+P.broadcast='<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>';
+P.send='<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>';
+function evHomeSig(){return evOn()+'|'+((evLiveNow()||{}).id||'')+'|'+((evNext()||{}).id||'')}
+window.TheanSite.setEvents=function(v){var before=JSON.stringify((EVD&&EVD.list)||{}),bs=JSON.stringify(((EVD&&EVD.state)||{}));EVD=v&&typeof v==='object'?v:{};
+  var listCh=before!==JSON.stringify(EVD.list||{}),stCh=bs!==JSON.stringify(EVD.state||{});
+  if(ADMIN_PAGE&&admin&&adminView==='dash'){if(dashSec==='events'&&typeof evDashRefresh==='function')evDashRefresh(listCh);return}
+  var R=route();
+  if(R.name==='home'){if(listCh||evHomeSig()!==EVP.hs)render();return}
+  if(R.name==='events'){if(!R.id){if(listCh||stCh)render();return}
+    var x=evList().filter(function(e){return e.id===R.id})[0],has=!!document.getElementById('evStage'),want=!!(x&&(evIsLive(x)||evEnded(x)&&x.replay));
+    if(listCh||has!==want)render();else if(stCh)evMount()}};
+
 window.TheanSite.setMaint=function(v){MAINT=v||null;showMaint();if(admin&&adminView==='dash')render()};
 
 /* ---------- routing ---------- */
 /* clean addresses: kongthean.com/donate instead of /#/p/donate (the admin page keeps # addresses) */
-var RNAMES=['p','place','k','n','v','legal'];
+var RNAMES=['p','place','k','n','v','legal','events'];
 function toPath(h){h=String(h||'').replace(/^#?\/?/,'');if(h.indexOf('p/')===0)h=h.slice(2);return '/'+h}
 function fromPath(pn){var p='';try{p=decodeURIComponent(String(pn||'/'))}catch(e){p=String(pn||'/')}p=p.replace(/^\/+/,'').replace(/\/+$/,'');if(p==='index.html'||p==='index')p='';
   if(p&&RNAMES.indexOf(p.split('/')[0])<0)p='p/'+p;return '#/'+p}
@@ -2088,6 +2252,7 @@ function render(){
   else if(R.name==='k'&&kObj(R.id,R.sub))h+=renderK(R.id,R.sub);
   else if(R.name==='n'&&getObj(R.id,R.sub))h+=renderNews(R.id,R.sub);
   else if(R.name==='legal'&&LEGALW[R.id])h+=renderLegal(R.id);
+  else if(R.name==='events')h+=R.id?renderEvent(R.id):renderEvents();
   else h+=renderHome();
   h+=footer();
   if(drawer)h+=drawerHtml();
@@ -2265,7 +2430,7 @@ function storiesHome(){var A=[];['news','social'].forEach(function(k){(S[k]||[])
   return h+'<div class="hst">'+A.map(function(o){var x=o.x,th=nThumb(x),pl=!!playable(x),pg=page(listPage(o.k));
     return '<a class="hstc" href="#/n/'+o.k+'/'+esc(x.id)+'"><span class="im">'+(th?'<img alt="" loading="lazy" src="'+esc(th)+'">':art('river',x.id))+(pl?'<i>'+I('play')+'</i>':'')+'</span><span class="tx"><small>'+esc(tr(pg&&pg.label)||'')+(x.date?' · '+esc(nDate(x.date)):'')+'</small><b>'+esc(tr(x.title)||nCap(x))+'</b>'+(tr(x.title)?'<p>'+esc(nCap(x))+'</p>':'')+'</span></a>'}).join('')+'</div></section>'}
 function renderHome(){
-  var h='<div class="hmv">';
+  var h='<div class="hmv">'+evLiveBar();EVP.hs=evHomeSig();
   /* hero */
   h+='<div class="hero">'+lantHtml();
   S.slides.forEach(function(s,i){h+='<div class="slide'+(s.fit&&!s.video?' fit':'')+(i===cur?' on':'')+'">'+(s.fit&&!s.video?'<div class="bg" style="background-image:url('+s.img+')"></div>':'')+(s.video?'<video src="'+esc(s.video)+'"'+(s.img?' poster="'+s.img+'"':'')+' autoplay muted loop playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>':s.img?'<img alt="" src="'+s.img+'"'+(i?' loading="lazy"':'')+'>':'<div class="sart">'+art('temple','sl'+i)+'</div>')+'</div>'});
@@ -2276,7 +2441,7 @@ function renderHome(){
   /* notice */
   var L=S.links;
   if(!S.noticeOff)h+='<div class="notice"><div class="wrap">'+I('bell')+'<span'+E('notice')+'>'+esc(tr(S.notice))+'</span>'+'<span class="nl">'+noticeKeys().filter(function(k){return L[k]}).map(function(k){return '<a target="_blank" rel="noopener" href="'+esc(linkOf(k,L[k]))+'">'+NOTICE_PL[k]+'</a>'}).join('')+'</span></div></div>';
-  h+='<div class="wrap">';
+  h+='<div class="wrap">'+evHomeCard();
   if(skinNow()==='water'){var kmW=lang==='km',fw=(S.festivals||[]).filter(function(f){return /water|អុំទូក/i.test((f.title&&f.title.en||'')+(f.title&&f.title.km||''))})[0];h+='<section class="wvsec"><a class="wvhero" href="'+(fw?'#/k/festivals/'+esc(fw.id):'#/p/culture/festivals')+'"><div class="wvtxt"><div class="kick">'+(kmW?'ព្រះរាជពិធីបុណ្យអុំទូក':'Water & Moon Festival')+'</div><h2 class="emb wvt-day">'+(kmW?'បុណ្យអុំទូក':'Racing on the river')+'</h2><h2 class="emb wvt-night">'+(kmW?'បណ្ដែតប្រទីប អកអំបុក និងសំពះព្រះខែ':'Lights on the water')+'</h2><p class="wvt-day">'+(kmW?'ទូកងរាប់រយគ្រឿងមកពីគ្រប់ខេត្ត ប្រកួតប្រជែងគ្នានៅលើទន្លេ មុខព្រះបរមរាជវាំង។':'Hundreds of long boats from every province race on the river in front of the Royal Palace.')+'</p><p class="wvt-night">'+(kmW?'ពេលយប់ ទូកភ្លើងបណ្ដែតលើទន្លេ កាំជ្រួចបាញ់ពេញមេឃ ហើយគ្រួសារសំពះព្រះខែ និងញ៉ាំអំបុក។':'At night, illuminated floats glide on the river, fireworks fill the sky, and families salute the moon and share ambok.')+'</p><span class="btn sm">'+(kmW?'អានបន្ថែម':'Read about the festival')+I('arrow')+'</span></div><div class="wvart">'+wvScene('day')+wvScene('night')+'</div></a></section>'}
   if(skinNow()==='pchum'){var kmP=lang==='km';h+='<section class="pbsec"><a class="pbhero" href="#/k/festivals/f3"><div class="pbtxt"><div class="kick">'+(kmP?'ពិធីបុណ្យភ្ជុំបិណ្ឌ':'Pchum Ben Festival')+'</div><h2 class="emb pbt-day">'+(kmP?'ឧទ្ទិសកុសលដល់ដូនតា':'Honouring our ancestors')+'</h2><h2 class="emb pbt-night">'+(kmP?'មុនថ្ងៃរះនៅវត្ត':'Before dawn at the pagoda')+'</h2><p class="pbt-day">'+(kmP?'គ្រួសារខ្មែរធ្វើនំអន្សម ទៅលេងឪពុកម្ដាយ និងនាំចង្ហាន់ទៅប្រគេនព្រះសង្ឃនៅវត្ត។':'Families make num ansom, visit their parents and bring food to the monks at the pagoda.')+'</p><p class="pbt-night">'+(kmP?'មុនថ្ងៃរះ អ្នកស្រុកដើរជុំវិញវិហារជាមួយទៀន ហើយបោះបាយបិណ្ឌ ឧទ្ទិសដល់វិញ្ញាណក្ខន្ធដូនតា។':'Before sunrise, people walk around the vihara with candles and scatter rice balls (bay ben) for the spirits of their ancestors.')+'</p><span class="btn sm">'+(kmP?'អានបន្ថែម':'Read about Pchum Ben')+I('arrow')+'</span></div><div class="pbart">'+pbScene('day')+pbScene('night')+'</div></a></section>'}
   /* tiles */
@@ -3511,6 +3676,13 @@ app.addEventListener('click',function(e){
     case 'pushform':pushForm();return;
     case 'snews':snewsEdit();return;
     case 'wnews':snewsEdit(true);return;
+    case 'evnew':evEdit('');return;
+    case 'evedit':evEdit(d.id);return;
+    case 'evctl':evCtl(d.id);return;
+    case 'evdel':if(!confirmBox(t,'Tap again to delete'))return;window.TheanAdmin.evDel(d.id).then(function(){toast('Deleted')}).catch(function(e){toast('Not deleted: '+(e&&(e.code||e.message)))});return;
+    case 'evonoff':var evWas=evOn();window.TheanAdmin.evOn(!evWas).then(function(){toast(evWas?'Events are hidden from the website':'Events are shown on the website')}).catch(function(e){toast('Did not work: '+(e&&(e.code||e.message)))});return;
+    case 'evads':evAdsEdit();return;
+    case 'evhelp':evHelp();return;
     case 'postapp':postAppForm();return;
     case 'pa_pay':postAppForm('pay');return;
     case 'pa_cust':postAppForm('cust');return;
@@ -3637,7 +3809,7 @@ function storeCanvas(c,cb){
 }
 function pickImage(maxW,cb){var i=document.createElement('input');i.type='file';i.accept='image/*';
   i.onchange=function(){var f=i.files[0];if(!f)return;toast('Uploading photo…');resizeFile(f,Math.max(maxW,1600),function(c){if(!c){toast('That file is not a photo this browser can read');return}storeCanvas(c,function(u,w,h){toast('Photo added');cb(u,w,h)})})};i.click()}
-var ICNAME={users:'Team / people',money:'Money',home:'Home',pin:'Place / map pin',temple:'Temple',lotus:'Lotus / arts',bed:'Hotel / stay',compass:'Explore',play:'Play',video:'Video',social:'Social',donate:'Donate',bell:'Notifications',mail:'Mail',thumb:'Like',user:'Person / about',info:'Info',facebook:'Facebook',messenger:'Messenger',telegram:'Telegram',tiktok:'TikTok',youtube:'YouTube',search:'Search',instagram:'Instagram',phone:'Phone',address:'Address',website:'Website',email:'Email',chat:'Chat',upload:'Upload',sound:'Sound',trash:'Delete',dots:'More',ext:'Open link',mic:'Microphone',grid:'Grid',phoneoff:'Hang up',close:'Close',menu:'Menu',left:'Back / left',right:'Next / right',arrow:'Arrow',edit:'Edit',plus:'Add',image:'Photo',up:'Up',down:'Down',link:'Link',sun:'Sun / weather',car:'Transport',clock:'Time / dates',bulb:'Tips',check:'Check',star:'Star / holidays',calendar:'Calendar / festivals',download:'Download',globe:'Language / world',wave:'Water / beach',hills:'Mountains / nature',gear:'Settings',palette:'Theme',share:'Share',bowl:'Food / restaurants',studio:'Thean Studio'};
+var ICNAME={users:'Team / people',money:'Money',home:'Home',pin:'Place / map pin',temple:'Temple',lotus:'Lotus / arts',bed:'Hotel / stay',compass:'Explore',play:'Play',video:'Video',social:'Social',donate:'Donate',bell:'Notifications',mail:'Mail',thumb:'Like',user:'Person / about',info:'Info',facebook:'Facebook',messenger:'Messenger',telegram:'Telegram',tiktok:'TikTok',youtube:'YouTube',search:'Search',instagram:'Instagram',phone:'Phone',address:'Address',website:'Website',email:'Email',chat:'Chat',upload:'Upload',sound:'Sound',trash:'Delete',dots:'More',ext:'Open link',mic:'Microphone',grid:'Grid',phoneoff:'Hang up',close:'Close',menu:'Menu',left:'Back / left',right:'Next / right',arrow:'Arrow',edit:'Edit',plus:'Add',image:'Photo',up:'Up',down:'Down',link:'Link',sun:'Sun / weather',car:'Transport',clock:'Time / dates',bulb:'Tips',check:'Check',star:'Star / holidays',calendar:'Calendar / festivals',download:'Download',globe:'Language / world',wave:'Water / beach',hills:'Mountains / nature',gear:'Settings',palette:'Theme',share:'Share',bowl:'Food / restaurants',studio:'Thean Studio',event:'Events',broadcast:'Live video',send:'Send'};
 function iconMakePng(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file),im=new Image();
   im.onload=function(){try{var Z=512,c=document.createElement('canvas');c.width=c.height=Z;var x=c.getContext('2d'),w=im.naturalWidth||Z,h=im.naturalHeight||Z,k=Math.min(Z/w,Z/h);
     x.drawImage(im,(Z-w*k)/2,(Z-h*k)/2,w*k,h*k);var d=x.getImageData(0,0,Z,Z),p=d.data,N=Z*Z,tr=0,i;
@@ -3836,7 +4008,7 @@ function mediaForm(){var M=S.media||{};
   m.querySelector('[data-ok]').onclick=function(){S.media={cloud:m.querySelector('[data-k="cloud"]').value.trim(),preset:m.querySelector('[data-k="preset"]').value.trim()};m.remove();changed();toast('Saved. You can upload videos now.')};
 }
 /* =================== ADMIN DASHBOARD =================== */
-var DSECS=[['overview','home','Overview'],['home','star','Home page'],['posts','calendar','Posts & news'],['videos','image','Media'],['places','pin','Places & temples'],['pages','menu','Menu pages'],['stays','bed','Hotels & stays'],['festivals','lotus','Festivals'],['tips','bulb','Travel tips'],['about','user','About & donation'],['texts','edit','Words & headings'],['settings','link','Contact & settings']];
+var DSECS=[['overview','home','Overview'],['home','star','Home page'],['posts','calendar','Posts & news'],['videos','image','Media'],['places','pin','Places & temples'],['pages','menu','Menu pages'],['stays','bed','Hotels & stays'],['festivals','lotus','Festivals'],['tips','bulb','Travel tips'],['about','user','About & donation'],['events','event','Events & live'],['texts','edit','Words & headings'],['settings','link','Contact & settings']];
 function setText(path,l,val){var k=path.split('.'),o=S;if(k[0]==='ui'){S.ui=S.ui||{};if(!S.ui[k[1]])S.ui[k[1]]={en:UI.en[k[1]]||'',km:UI.km[k[1]]||''}}for(var i=0;i<k.length-1;i++){o[k[i]]=o[k[i]]||{};o=o[k[i]]}var last=k[k.length-1];if(l){if(!o[last]||typeof o[last]!=='object')o[last]={en:'',km:''};o[last][l]=val}else o[last]=val}
 function moveItem(list,id,dir){var a=S[list];if(!a)return;var i=a.findIndex(function(x){return x.id===id}),j=i+dir;if(i<0||j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;changed()}
 function rmItem(list,id){var a=S[list]||[],o=a.find(function(x){return x.id===id});S[list]=a.filter(function(x){return x.id!==id});if(list==='pages'&&o&&o.list)delete S[o.list];changed();toast('Deleted')}
@@ -3857,6 +4029,110 @@ function dField(path,label,area){var v=path.split('.').reduce(function(o,k){retu
 function u2(k,l){var o=S.ui&&S.ui[k];if(o&&o[l])return o[l];return (UI[l]&&UI[l][k])||''}
 function dCard(icon,title,desc,attr){return '<button class="dcard" '+attr+'><span class="dci">'+I(icon)+'</span><span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span></button>'}
 function postLists(){var L=[['news',tr(page('news')&&page('news').label)||'News'],['social',tr(page('social')&&page('social').label)||'Social activity']];S.pages.forEach(function(p){if(p.custom&&p.list)L.push([p.list,tr(p.label)])});return L}
+
+/* ---------- Website: Events & live (admin) ---------- */
+var EVA={pub:null,watch:{},offW:{},pc:null,stream:null,id:'',loc:'',ads:null,facing:'user'};
+function evStatus(x){if(x.hidden)return ['Hidden','#777'];if(evIsLive(x))return [evSt(x.id).paused?'Live · paused':'Live now','#c62828'];if(evEnded(x))return ['Ended','#777'];return ['Upcoming','#2e7d32']}
+function evModeName(m){return m==='video'?'Recorded video as live':m==='app'?'Streaming app':'Phone camera'}
+function evDash(){var L=evList(),on=evOn();
+  var h=dHead('Events & live','Plan events and go live on kongthean.com only. When nothing is planned, visitors see nothing about events.','data-act="evnew"','New event');
+  h+='<div class="dcards">'+dCard(on?'event':'info',on?'Events are shown on the website':'Events are hidden from the website',on?'Tap to hide every event, the live bar and the home card':'Tap to show events again','data-act="evonoff"')+dCard('video','Ads for live','Short videos you can play during a live','data-act="evads"')+dCard('info','How to set up live','Cloudflare account and live links, step by step','data-act="evhelp"')+'</div>';
+  h+='<h3 class="dsub">Your events</h3><div data-evlist>'+evDashList()+'</div>';
+  return h}
+function evDashList(){var L=evList().slice().reverse();if(!L.length)return '<div class="dempty">No events yet. Tap <b>New event</b> to plan the first one.</div>';
+  return '<div class="dlist">'+L.map(function(x){var s=evStatus(x),lv=evIsLive(x);return '<div class="ditem"><span class="dth">'+(x.img?'<img alt="" loading="lazy" src="'+esc(x.img)+'">':I('event'))+'</span><div class="dtx"><b>'+esc(tr(x.title)||'(no title)')+'</b><small>'+esc(evWhen(x.start))+' · '+esc(evModeName(x.mode))+'</small><div class="dbadges"><em style="background:'+s[1]+';color:#fff">'+esc(s[0])+'</em>'+(lv?'<em data-evw="'+esc(x.id)+'">'+(EVA.watch[x.id]==null?'…':EVA.watch[x.id])+' watching</em>':'')+'</div></div><div class="dact"><button class="btn sm" data-act="evctl" data-id="'+esc(x.id)+'">'+I('broadcast')+' Control room</button><button class="btn sm soft" data-act="evedit" data-id="'+esc(x.id)+'">'+I('edit')+' Edit</button><a class="btn sm soft" target="_blank" href="./#/events/'+esc(x.id)+'">View</a><button class="btn sm del" data-act="evdel" data-id="'+esc(x.id)+'">Delete</button></div></div>'}).join('')+'</div>'}
+function evDashRefresh(){var b=document.querySelector('[data-evlist]');if(b)b.innerHTML=evDashList();evWatchAll();var c=document.querySelector('[data-evctlbox]');if(c&&c._draw)c._draw()}
+function evWatchAll(){if(!window.TheanAdmin)return;evList().forEach(function(x){var lv=evIsLive(x);if(lv&&!EVA.offW[x.id]){EVA.offW[x.id]=window.TheanAdmin.evWatch(x.id,function(n){EVA.watch[x.id]=n;document.querySelectorAll('[data-evw="'+x.id+'"]').forEach(function(e){e.textContent=n+' watching'})})}else if(!lv&&EVA.offW[x.id]){EVA.offW[x.id]();delete EVA.offW[x.id]}})}
+function evDT(t){if(!t)return '';var d=new Date(+t),p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function evEdit(id){var x=id?JSON.parse(JSON.stringify((EVD.list||{})[id]||{})):{mode:'camera',start:Date.now()+864e5},img=x.img||'',vid=x.video||'',dur=x.dur||0;
+  var t2=function(k,lab,area,ph){var v=x[k]||{};return '<div class="two">'+['en','km'].map(function(l){return '<label class="f">'+esc(lab)+' ('+(l==='en'?'English':'Khmer')+')'+(area?'<textarea data-ev="'+k+'.'+l+'" rows="4">'+esc(v[l]||'')+'</textarea>':'<input data-ev="'+k+'.'+l+'" value="'+esc(v[l]||'')+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>')+'</label>'}).join('')+'</div>'};
+  var m=modal(id?'Edit event':'New event',t2('title','Name')+t2('body','About the event',true)+t2('place','Place','',' e.g. Online, or Phnom Penh')+
+    '<div class="imgpick"><div class="pv" data-evpv>'+(img?'<img alt="" src="'+esc(img)+'">':'')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm soft" type="button" data-evimg>'+I('image')+' Cover photo</button></div></div>'+
+    '<div class="two"><label class="f">Starts<input type="datetime-local" data-ev="start" value="'+evDT(x.start)+'"></label><label class="f">Ends (about)<input type="datetime-local" data-ev="end" value="'+evDT(x.end)+'"></label></div>'+
+    '<label class="f">How you go live<select data-ev="mode"><option value="camera">Phone camera (from this Admin page)</option><option value="app">Streaming app or other camera (OBS, Larix, a hired team)</option><option value="video">Recorded video, played as live at the start time</option></select></label>'+
+    '<div data-evm="camera"><label class="f">Watch link (WebRTC playback, ends with /webRTC/play)<input data-ev="whep" value="'+esc(x.whep||'')+'" placeholder="https://customer-….cloudflarestream.com/…/webRTC/play"></label><label class="f">Broadcast link (secret, ends with /webRTC/publish)<input data-evsec="whip" type="password" autocomplete="off" placeholder="'+(id?'Saved. Paste again only to change it':'https://customer-….cloudflarestream.com/…/webRTC/publish')+'"></label><small style="color:var(--muted)">The broadcast link is kept private. Only your team can read it. Never post it in a chat or a screenshot.</small></div>'+
+    '<div data-evm="app" hidden><label class="f">Player link (Cloudflare iframe link)<input data-ev="player" value="'+esc(x.player||'')+'" placeholder="https://customer-….cloudflarestream.com/…/iframe"></label><small style="color:var(--muted)">Put the RTMPS address and stream key only in your streaming app, never here or in a chat.</small></div>'+
+    '<div data-evm="video" hidden><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn sm soft" type="button" data-evvid>'+I('upload')+' Upload video</button><small data-evvn style="color:var(--muted)">'+(vid?'Video ready'+(dur?' · '+Math.round(dur/60)+' min':''):'No video yet')+'</small></div><label class="f">Or paste a video link (.mp4)<input data-ev="video" value="'+esc(vid)+'" placeholder="https://res.cloudinary.com/…mp4"></label></div>'+
+    '<label class="f">Replay video after the live (optional)<input data-ev="replay" value="'+esc(x.replay||'')+'" placeholder="Video link, or a Cloudflare iframe link"></label>'+
+    '<label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-ev="hidden"'+(x.hidden?' checked':'')+' style="width:auto"> Hide this event from visitors for now</label>'+
+    '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn soft" type="button" data-close>Cancel</button><button class="btn" type="button" data-evsave>Save</button></div>');
+  var q=function(k){return m.querySelector('[data-ev="'+k+'"]')};q('mode').value=x.mode||'camera';
+  var sh=function(){var md=q('mode').value;m.querySelectorAll('[data-evm]').forEach(function(e){e.hidden=e.getAttribute('data-evm')!==md})};sh();q('mode').addEventListener('change',sh);
+  var probe=function(u){var v=document.createElement('video');v.preload='metadata';v.src=u;v.onloadedmetadata=function(){dur=Math.round(v.duration||0);m.querySelector('[data-evvn]').textContent='Video ready · '+Math.max(1,Math.round(dur/60))+' min'}};
+  q('video').addEventListener('change',function(){vid=q('video').value.trim();if(vid)probe(vid)});
+  m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-evimg'))pickImage(1600,function(u){if(!/^https:\/\//.test(u)){toast('Connect photo storage (Cloudinary) first');return}img=u;m.querySelector('[data-evpv]').innerHTML='<img alt="" src="'+esc(u)+'">'});
+    if(b.hasAttribute('data-evvid')){var f=document.createElement('input');f.type='file';f.accept='video/*';f.onchange=function(){var fl=f.files[0];if(!fl)return;var n=m.querySelector('[data-evvn]');n.textContent='Uploading 0%';uploadVideo(fl,function(p){n.textContent='Uploading '+Math.round(p*100)+'%'}).then(function(r){vid=r.url;q('video').value=vid;if(!img){img=r.poster;m.querySelector('[data-evpv]').innerHTML='<img alt="" src="'+esc(img)+'">'}probe(vid)}).catch(function(er){n.textContent='Upload failed';toast('Upload failed: '+(er&&er.message||er))})};f.click()}
+    if(b.hasAttribute('data-evsave')){var v={};['title','body','place'].forEach(function(k){v[k]={en:q(k+'.en').value.trim(),km:q(k+'.km').value.trim()}});
+      if(!v.title.en&&!v.title.km){toast('Type a name first');return}v.start=+new Date(q('start').value)||0;if(!v.start){toast('Choose the start time');return}v.end=+new Date(q('end').value)||0;if(v.end&&v.end<=v.start)v.end=0;
+      v.mode=q('mode').value;v.img=img;v.hidden=q('hidden').checked;v.replay=q('replay').value.trim();
+      if(v.mode==='camera')v.whep=q('whep').value.trim();if(v.mode==='app')v.player=q('player').value.trim();if(v.mode==='video'){v.video=q('video').value.trim()||vid;v.dur=dur;if(!v.video){toast('Upload or paste the video first');return}}
+      var bad=[v.whep,v.player,v.video,v.replay].filter(function(u){return u&&!/^https:\/\//.test(u)});if(bad.length){toast('Links must start with https://');return}
+      if(v.mode==='camera'&&/\/publish/.test(v.whep||'')){toast('That is the broadcast link. Paste it in the secret box, and the watch link (ends with /play) above.');return}
+      var nid=id||('e'+Date.now().toString(36)),whip=m.querySelector('[data-evsec="whip"]').value.trim();
+      if(whip&&!/^https:\/\/.+\/publish/.test(whip)){toast('The broadcast link should end with /webRTC/publish');return}
+      b.disabled=true;window.TheanAdmin.evSave(nid,v).then(function(){return whip?window.TheanAdmin.evSecretSet(nid,{whip:whip}):null}).then(function(){toast('Saved');m.remove()}).catch(function(er){b.disabled=false;toast(/permission/i.test(String(er&&(er.code||er.message)))?'No permission: publish the new database rules first.':'Not saved: '+(er&&(er.code||er.message)))})}})}
+function evCtl(id){var m=modal('Control room','<div data-evctlbox></div>'),box=m.querySelector('[data-evctlbox]'),T=window.TheanAdmin,sec=null;
+  T.evSecretGet(id).then(function(s){sec=s||{};box._draw()}).catch(function(){sec={};box._draw()});
+  box._draw=function(){var x=(EVD.list||{})[id];if(!x){box.innerHTML='<p>This event was deleted.</p>';return}x.id=id;var s=evSt(id),lv=evIsLive(x),pub=EVA.id===id&&EVA.pc,ad=s.ad&&s.ad.url&&(Date.now()-(+s.ad.at||0))<((+s.ad.dur||60)*1000)?s.ad:null;
+    var h='<div class="evctl"><b style="font-size:1.05rem">'+esc(tr(x.title))+'</b><small style="display:block;color:var(--muted)">'+esc(evWhen(x.start))+' · '+esc(evModeName(x.mode))+'</small>';
+    h+='<p style="margin:10px 0"><em style="font-style:normal;background:'+evStatus(x)[1]+';color:#fff;border-radius:6px;padding:3px 9px;font-size:.84rem">'+esc(evStatus(x)[0])+'</em>'+(lv?' <span data-evw="'+esc(id)+'">'+(EVA.watch[id]==null?'…':EVA.watch[id])+' watching</span>':'')+(ad?' · Ad playing: '+esc(ad.name||'ad'):'')+'</p>';
+    if(x.mode==='camera'){h+=EVA.stream?'<div class="evprev"><video data-evprev playsinline muted autoplay style="width:100%;max-height:46vh;background:#000;border-radius:12px"></video></div>':'';
+      if(!EVA.stream)h+='<div class="evrow"><button class="btn soft" data-evc="cam">'+I('video')+' Turn on camera</button></div>';
+      else h+='<div class="evrow"><button class="btn sm soft" data-evc="flip">Switch camera</button><button class="btn sm soft" data-evc="camoff"'+(pub?' disabled':'')+'>Turn off camera</button></div>';
+      if(!sec)h+='<p style="color:var(--muted)">Loading…</p>';else if(!sec.whip)h+='<p style="color:#c62828">The broadcast link is missing. Open <b>Edit</b> and paste it in the secret box.</p>'}
+    if(x.mode==='video')h+='<p style="color:var(--muted)">This recorded video starts by itself at the start time, for everyone at the same moment. You can still pause, play ads and end it here.</p>';
+    if(x.mode==='app')h+='<p style="color:var(--muted)">Start streaming from your app first, then tap <b>Go live</b> so visitors see the player.</p>';
+    h+='<div class="evrow">';
+    if(!lv&&x.mode!=='video')h+='<button class="btn" data-evc="go" style="background:#c62828">'+I('broadcast')+' Go live</button><label style="display:flex;gap:6px;align-items:center;font-size:.9rem"><input type="checkbox" data-evnotify checked style="width:auto"> Notify phones</label>';
+    if(lv){h+=s.paused?'<button class="btn" data-evc="resume">Continue live</button>':'<button class="btn soft" data-evc="pause">Pause live</button>';
+      h+=ad?'<button class="btn soft" data-evc="adstop">Stop ad</button>':'<button class="btn soft" data-evc="ad">'+I('video')+' Play an ad</button>';
+      h+='<button class="btn del" data-evc="end">End live</button>'}
+    if(x.mode==='camera'&&lv&&!pub&&sec&&sec.whip)h+='<button class="btn soft" data-evc="resend">Send my camera again</button>';
+    h+='</div>';
+    if(lv)h+='<div class="evrow"><input data-evpin placeholder="Pin a message on top of the comments" maxlength="200" style="flex:1;min-width:180px" value="'+esc(s.pin&&s.pin.text||'')+'"><button class="btn sm soft" data-evc="pin">Pin</button>'+(s.pin?'<button class="btn sm soft" data-evc="unpin">Remove</button>':'')+'</div>';
+    h+='<div class="evrow"><a class="btn sm soft" target="_blank" href="./#/events/'+esc(id)+'">Open live page and comments</a><button class="btn sm soft" data-evc="edit">Edit event</button></div></div>';
+    box.innerHTML=h;var pv=box.querySelector('[data-evprev]');if(pv&&EVA.stream){pv.srcObject=EVA.stream;pv.play().catch(function(){})}};
+  m.addEventListener('click',function(e){var b=e.target.closest('[data-evc]');if(!b)return;var c=b.getAttribute('data-evc'),x=(EVD.list||{})[id];if(!x)return;x.id=id;
+    var fail=function(er){b.disabled=false;toast('Did not work: '+(er&&(er.code||er.message)||er))};
+    if(c==='cam'||c==='flip'){if(c==='flip')EVA.facing=EVA.facing==='user'?'environment':'user';evCam().then(function(){if(EVA.pc)evReplace();box._draw()}).catch(function(er){toast(/Permission|NotAllowed/i.test(String(er&&er.name||er))?'Allow the camera and microphone for this page in your browser settings.':'Camera did not start: '+(er&&er.message||er))});return}
+    if(c==='camoff'){evCamOff();box._draw();return}
+    if(c==='edit'){evEdit(id);return}
+    if(c==='go'){b.disabled=true;var notify=box.querySelector('[data-evnotify]'),nt=notify&&notify.checked;
+      var p=x.mode==='camera'?(sec&&sec.whip?(EVA.stream?Promise.resolve():evCam()).then(function(){return evWhipStart(id,sec.whip)}):Promise.reject(new Error('Add the broadcast link in Edit first'))):Promise.resolve();
+      p.then(function(){return T.evState(id,{live:true,ended:null,paused:null,ad:null,startedAt:TS})}).then(function(){if(nt)return T.pushQueue({title:{en:'Live now: '+(x.title.en||x.title.km),km:'កំពុងផ្សាយផ្ទាល់៖ '+(x.title.km||x.title.en)},body:{en:'Tap to watch on kongthean.com',km:'ចុចដើម្បីមើលនៅលើ kongthean.com'},url:'/events/'+id,img:x.img||''})}).then(function(){toast('You are live')}).catch(fail);return}
+    if(c==='resend'){b.disabled=true;(EVA.stream?Promise.resolve():evCam()).then(function(){return evWhipStart(id,sec.whip)}).then(function(){box._draw();toast('Camera is on air')}).catch(fail);return}
+    if(c==='pause'||c==='resume'){var pz=c==='pause';if(EVA.stream)EVA.stream.getTracks().forEach(function(t){t.enabled=!pz});T.evState(id,{paused:pz||null}).catch(fail);return}
+    if(c==='end'){if(!confirmBox(b,'Tap again to end the live'))return;evWhipStop();T.evState(id,{live:null,paused:null,ad:null,ended:true,endedAt:TS}).then(function(){toast('Live ended')}).catch(fail);return}
+    if(c==='adstop'){T.evState(id,{ad:null}).catch(fail);return}
+    if(c==='ad'){evAdPick(function(a){T.evState(id,{ad:{url:a.url,name:a.name||'',dur:a.dur||30,skip:+a.skip||0,at:Date.now()}}).then(function(){toast('Ad is playing. The live continues after it.')}).catch(fail)});return}
+    if(c==='pin'){var t=box.querySelector('[data-evpin]').value.trim();if(!t)return;T.evState(id,{pin:{name:(adminUser&&adminUser.agent&&adminUser.agent.name)||'Thean',text:t}}).then(function(){toast('Pinned')}).catch(fail);return}
+    if(c==='unpin'){T.evState(id,{pin:null}).catch(fail);return}});
+  var obs=new MutationObserver(function(){if(!document.body.contains(m)){obs.disconnect();if(!EVA.pc)evCamOff()}});obs.observe(document.body,{childList:true});evWatchAll()}
+function confirmBox(b,msg){if(b._ok)return true;b._ok=true;var t=b.textContent;b.textContent=msg;setTimeout(function(){b._ok=false;b.textContent=t},4000);return false}
+function evCam(){if(EVA.stream)EVA.stream.getTracks().forEach(function(t){t.stop()});EVA.stream=null;return navigator.mediaDevices.getUserMedia({video:{facingMode:EVA.facing,width:{ideal:1280},height:{ideal:720}},audio:{echoCancellation:true,noiseSuppression:true}}).then(function(s){EVA.stream=s;return s})}
+function evCamOff(keepPc){if(EVA.stream&&!(keepPc&&EVA.pc)){EVA.stream.getTracks().forEach(function(t){t.stop()})}if(!keepPc)EVA.stream=null}
+function evReplace(){if(!EVA.pc||!EVA.stream)return;EVA.pc.getSenders().forEach(function(s){var k=s.track&&s.track.kind,t=EVA.stream.getTracks().filter(function(x){return x.kind===k})[0];if(t)s.replaceTrack(t)})}
+function evWhipStart(id,url){evWhipStop(true);var pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.cloudflare.com:3478'}],bundlePolicy:'max-bundle'});
+  EVA.stream.getTracks().forEach(function(t){pc.addTransceiver(t,{direction:'sendonly'})});EVA.pc=pc;EVA.id=id;
+  pc.onconnectionstatechange=function(){if(pc.connectionState==='failed'&&EVA.pc===pc){toast('Connection lost. Tap "Send my camera again".');EVA.pc=null;var c=document.querySelector('[data-evctlbox]');if(c&&c._draw)c._draw()}};
+  return pc.createOffer().then(function(o){return pc.setLocalDescription(o)}).then(function(){return new Promise(function(r){if(pc.iceGatheringState==='complete')return r();var t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})})})
+  .then(function(){return fetch(url,{method:'POST',headers:{'content-type':'application/sdp'},body:pc.localDescription.sdp})}).then(function(r){if(!r.ok)throw new Error('the live service said '+r.status+'. Check the broadcast link.');var l=r.headers.get('location');if(l)EVA.loc=new URL(l,url).href;return r.text()})
+  .then(function(a){return pc.setRemoteDescription({type:'answer',sdp:a})}).catch(function(e){if(EVA.pc===pc){try{pc.close()}catch(x){}EVA.pc=null}throw e})}
+function evWhipStop(keep){if(EVA.loc){try{fetch(EVA.loc,{method:'DELETE'}).catch(function(){})}catch(e){}EVA.loc=''}try{EVA.pc&&EVA.pc.close()}catch(e){}EVA.pc=null;EVA.id='';if(!keep)evCamOff()}
+window.addEventListener('beforeunload',function(e){if(EVA.pc){e.preventDefault();e.returnValue=''}});
+function evAdsLoad(){return EVA.ads?Promise.resolve(EVA.ads):window.TheanAdmin.evAdsGet().then(function(v){EVA.ads=Array.isArray(v)?v:v?Object.keys(v).map(function(k){return v[k]}):[];return EVA.ads})}
+function evAdPick(cb){evAdsLoad().then(function(A){if(!A.length){toast('Add an ad video first');evAdsEdit();return}var m=modal('Play an ad','<p style="margin:0;color:var(--muted)">Visitors see the ad instead of the live. The live continues by itself when the ad ends.</p><div class="dlist">'+A.map(function(a,i){return '<div class="ditem"><span class="dth">'+(a.poster?'<img alt="" src="'+esc(a.poster)+'">':I('video'))+'</span><div class="dtx"><b>'+esc(a.name||'Ad '+(i+1))+'</b><small>'+(a.dur||'?')+' seconds'+(+a.skip?' · skip after '+a.skip+' s':' · no skip')+'</small></div><div class="dact"><button class="btn sm" data-adp="'+i+'">Play now</button></div></div>'}).join('')+'</div>');
+  m.addEventListener('click',function(e){var b=e.target.closest('[data-adp]');if(!b)return;cb(A[+b.getAttribute('data-adp')]);m.remove()})}).catch(function(e){toast('Could not load ads: '+(e&&(e.code||e.message)))})}
+function evAdsEdit(){evAdsLoad().then(function(A){A=A.slice();var m=modal('Ads for live','<p style="margin:0;color:var(--muted)">Short videos (15 to 60 seconds) that you can play during a live. Use only ads you own or have permission to show.</p><div data-adl></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn soft" type="button" data-adup>'+I('upload')+' Upload ad video</button><small data-adst style="color:var(--muted);align-self:center"></small></div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn soft" type="button" data-close>Close</button><button class="btn" type="button" data-adsave>Save</button></div>');
+  var draw=function(){m.querySelector('[data-adl]').innerHTML=A.length?'<div class="dlist">'+A.map(function(a,i){return '<div class="ditem"><span class="dth">'+(a.poster?'<img alt="" src="'+esc(a.poster)+'">':I('video'))+'</span><div class="dtx"><input data-adn="'+i+'" value="'+esc(a.name||'')+'" placeholder="Ad name"><small>'+(a.dur||'?')+' seconds · Skip after <select data-ads="'+i+'">'+[0,5,10,15].map(function(n){return '<option value="'+n+'"'+(+a.skip===n?' selected':'')+'>'+(n?n+' s':'no skip')+'</option>'}).join('')+'</select></small></div><div class="dact"><button class="btn sm del" data-adrm="'+i+'">Delete</button></div></div>'}).join('')+'</div>':'<div class="dempty">No ads yet.</div>'};draw();
+  m.addEventListener('input',function(e){var i=e.target.getAttribute('data-adn');if(i!=null)A[+i].name=e.target.value});
+  m.addEventListener('change',function(e){var i=e.target.getAttribute('data-ads');if(i!=null)A[+i].skip=+e.target.value});
+  m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-adrm')){A.splice(+b.getAttribute('data-adrm'),1);draw()}
+    if(b.hasAttribute('data-adup')){var f=document.createElement('input');f.type='file';f.accept='video/*';f.onchange=function(){var fl=f.files[0];if(!fl)return;var st=m.querySelector('[data-adst]');st.textContent='Uploading 0%';uploadVideo(fl,function(p){st.textContent='Uploading '+Math.round(p*100)+'%'}).then(function(r){var v=document.createElement('video');v.preload='metadata';v.src=r.url;v.onloadedmetadata=function(){A.push({name:fl.name.replace(/\.[^.]+$/,'').slice(0,40),url:r.url,poster:r.poster,dur:Math.round(v.duration||30),skip:5});draw();st.textContent='Added. Tap Save.'};v.onerror=function(){A.push({name:fl.name.slice(0,40),url:r.url,poster:r.poster,dur:30,skip:5});draw();st.textContent='Added. Tap Save.'}}).catch(function(er){st.textContent='Upload failed: '+(er&&er.message||er)})};f.click()}
+    if(b.hasAttribute('data-adsave')){window.TheanAdmin.evAdsSet(A).then(function(){EVA.ads=A;toast('Saved');m.remove()}).catch(function(er){toast(/permission/i.test(String(er&&(er.code||er.message)))?'No permission: publish the new database rules first.':'Not saved')})}})})}
+function evHelp(){modal('How to set up live','<ol style="margin:0;padding-left:20px;line-height:1.7"><li>On your phone, open <b>dash.cloudflare.com</b> and sign up (or sign in). Add a payment card under <b>Billing</b>. Live costs about US$1 for every 1,000 minutes people watch.</li><li>Open <b>Stream</b>, then <b>Live inputs</b>, then <b>Create live input</b>. Give it a name, for example <i>Thean live</i>.</li><li><b>Phone camera:</b> open the live input and find <b>WebRTC</b>. Copy the link that ends with <b>/webRTC/play</b> into <b>Watch link</b>. Copy the link that ends with <b>/webRTC/publish</b> into the secret <b>Broadcast link</b> box. Never paste these into a chat.</li><li><b>Streaming app:</b> copy the <b>RTMPS</b> address and key into your app (Larix, OBS, or your hired team). In Admin, paste only the <b>iframe</b> player link.</li><li><b>Recorded video:</b> no Cloudflare is needed. Upload the video in the event, and it plays as live at the start time.</li><li>Try it first with the event hidden, then show it when it works.</li></ol>')}
 
 /* ---------- Admin: one switch for the 3 services ---------- */
 var SVC=(function(){try{var v=localStorage.getItem('adm-svc');return v==='studio'||v==='card'?v:'web'}catch(e){return 'web'}})();
@@ -3892,6 +4168,7 @@ function cardTemplates(){var h='<div class="dhead"><div><h2>Card Studio template
 function dashSection(){
   var sec=dashSec,h='';
   if(SVC==='studio')return studioOverview();
+  if(SVC==='web'&&sec==='events'){setTimeout(evWatchAll,0);return evDash()}
   if(SVC==='card')return sec==='c_tpl'?cardTemplates():cardOverview();
   if(sec==='overview'){
     var mb=JSON.stringify(S).length/1048576;
@@ -4983,6 +5260,18 @@ function toggle(v){
   draw(true);
 }
 window.TheanChat={open:()=>toggle(true),toggle:()=>toggle(),close:()=>toggle(false)};
+
+/* ---------------- events and live (public data, comments, presence) ---------------- */
+async function evMe(){await loadFb();let u=fb.auth.currentUser||await authUser();if(!u){const c=await fb.A.signInAnonymously(fb.auth);u=c.user}return u}
+window.TheanEvents={
+  chat(id,cb){let off=null,dead=false;loadFb().then(()=>{if(!dead)off=fb.onMsgs('events/chat/'+id,cb)}).catch(()=>{});return()=>{dead=true;try{off&&off()}catch(e){}}},
+  async send(id,name,text){const u=await evMe();return fb.push('events/chat/'+id,{uid:u.uid,name:String(name||'').slice(0,40),text:String(text||'').slice(0,300),at:TS,team:!u.isAnonymous})},
+  async join(id){const u=await evMe();await fb.set('events/watch/'+id+'/'+u.uid,TS);try{fb.onDisconnect('events/watch/'+id,{[u.uid]:null})}catch(e){}},
+  async leave(id){try{const u=fb&&fb.auth.currentUser;if(u)await fb.remove('events/watch/'+id+'/'+u.uid)}catch(e){}},
+  async interested(id,on){const u=await evMe();return on?fb.set('events/rsvp/'+id+'/'+u.uid,TS):fb.remove('events/rsvp/'+id+'/'+u.uid)}
+};
+(function(){let started=false;function go(){if(started)return;started=true;loadFb().then(()=>{fb.on('events/pub',v=>{try{T.setEvents&&T.setEvents(v)}catch(e){}})}).catch(()=>{started=false})}setTimeout(go,ADMIN_PAGE?0:400)})();
+
 /* kongthean.com/?chat=1 opens the chat (used by Thean Card Studio) */
 if(/[?&]chat=1\b/.test(location.search)&&!ADMIN_PAGE)setTimeout(()=>toggle(true),600);
 document.addEventListener('thean:render',()=>{if(T.lang!==siteLangSeen){siteLangSeen=T.lang;sesLang=null;if(chat&&chat.lang!==L()&&fb&&user)fb.update(CP(),{lang:L()}).catch(()=>{})}const p=root.querySelector('.tc-panel');if(p){lastBody='';draw(false)}else draw()});
@@ -5023,6 +5312,17 @@ window.TheanPush={
 /* ---------------- admin page API ---------------- */
 if(ADMIN_PAGE){
   window.TheanAdmin={
+    evSave(id,v){return loadFb().then(()=>fb.set('events/pub/list/'+id,v))},
+    evDel(id){return loadFb().then(()=>Promise.all([fb.remove('events/pub/list/'+id),fb.remove('events/pub/state/'+id),fb.remove('events/secret/'+id)]))},
+    evState(id,v){return loadFb().then(()=>fb.update('events/pub/state/'+id,v))},
+    evOn(v){return loadFb().then(()=>fb.set('events/pub/off',v?null:true))},
+    evSecretGet(id){return loadFb().then(()=>fb.get('events/secret/'+id))},
+    evSecretSet(id,v){return loadFb().then(()=>fb.set('events/secret/'+id,v))},
+    evAdsGet(){return loadFb().then(()=>fb.get('events/ads'))},
+    evAdsSet(v){return loadFb().then(()=>fb.set('events/ads',v))},
+    evWatch(id,cb){let off=null,dead=false;loadFb().then(()=>{if(!dead)off=fb.on('events/watch/'+id,v=>cb(v?Object.keys(v).length:0))});return()=>{dead=true;try{off&&off()}catch(e){}}},
+    evRsvp(id){return loadFb().then(()=>fb.get('events/rsvp/'+id)).then(v=>v?Object.keys(v).length:0)},
+    evChatDel(id,k){return loadFb().then(()=>fb.remove('events/chat/'+id+'/'+k))},
     async current(){const u=await authUser();if(!u||u.isAnonymous)return null;const a=await fb.get('agents/'+u.uid);return a?{uid:u.uid,email:u.email,agent:a}:{uid:u.uid,email:u.email,agent:null}},
     async login(email,pw){await loadFb();await fb.A.signInWithEmailAndPassword(fb.auth,email,pw);return this.current()},
     async version(){await loadFb();return await fb.get('site/version')},
