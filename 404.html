@@ -14,7 +14,7 @@
   if(m){location.replace('/studio/card/?c='+encodeURIComponent(m[1])+(location.hash||''));return}
   var last=p.split('/').pop()||'';
   if(p&&last.indexOf('.')<0){
-    location.replace('/?go='+p.split('/').map(encodeURIComponent).join('/')+(location.hash||''));
+    location.replace('/?go='+p.split('/').map(encodeURIComponent).join('/')+(location.search?'&'+location.search.slice(1):'')+(location.hash||''));
   }else{
     document.addEventListener('DOMContentLoaded',function(){document.getElementById('nf').hidden=false});
   }
