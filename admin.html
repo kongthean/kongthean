@@ -1815,6 +1815,20 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 #tc .tc-fsend{background:var(--c-grad);color:#fff}
 #tc .tc-live{border-color:var(--c-accent);background:var(--c-bg);color:var(--c-ink)}
 #tc .tc-chips button{background:var(--c-surface);border-color:var(--c-line);color:var(--c-ink)}
+
+/* ---------- service switch ---------- */
+.dsvc{display:grid;gap:6px;margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dsvc button{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;text-align:left!important;border:1px solid var(--line)!important;background:var(--surface);border-radius:12px;padding:9px 11px!important;font-weight:700!important;min-height:0!important;white-space:normal}
+.dsvc button i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--soft,#eef2f7);flex:none;font-style:normal}
+.dsvc button small{display:block;font-weight:400;font-size:.74rem;color:var(--muted)}
+.dsvc button.on{border-color:transparent!important;color:#fff!important}.dsvc button.on small{color:rgba(255,255,255,.82)}.dsvc button.on i{background:rgba(255,255,255,.2);color:#fff}
+.dnav .dnb{margin-left:auto;font-style:normal;background:#e5484d;color:#fff;border-radius:99px;font-size:.7rem;font-weight:700;padding:1px 7px}
+.ovstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 18px}
+.ovs{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.ovs b{display:block;font-size:1.5rem}.ovs small{color:var(--muted)}
+.ovs.w{border-color:#f0c36b;background:#fffaf0;cursor:pointer}
+.ovtpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.ovt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:4px}.ovt img{width:100%;aspect-ratio:560/396;object-fit:cover;border-radius:8px;background:#eee}.ovt small{color:var(--muted)}
+@media(max-width:820px){.dsvc{grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface);border:1px solid var(--line)!important;border-radius:14px;padding:4px;margin-bottom:6px}
+ .dsvc button{justify-content:center;text-align:center!important;border:0!important;padding:9px 4px!important;font-size:.8rem}.dsvc button i,.dsvc button small{display:none}.dsvc button.on{background:var(--accent);color:#fff}}
 </style>
 </head>
 <body>
@@ -2859,7 +2873,7 @@ async function pushToggle(){var km=lang==='km',st=pushState();
 function pushRefresh(){if(pushState()!=='on')return;navigator.serviceWorker.getRegistration().then(function(r){return r&&r.pushManager.getSubscription()}).then(function(s){if(s)pushSave(s).catch(function(){})}).catch(function(){})}
 if(!ADMIN_PAGE)setTimeout(pushRefresh,4000);
 
-function pushForm(){
+function pushForm(aud0){
   var pages=[['/','Home page']].concat(S.pages.map(function(p){return [toPath('#/p/'+p.id),tr(p.label)||p.id]}));
   var img='',m=modal('Send notification','<label class="f">Send to<select data-pn="aud"><option value="site">Website visitors (kongthean.com)</option><option value="studio">Thean Studio users</option></select></label><p style="margin:0;color:var(--muted)" data-pcount>Counting phones…</p><p style="margin:0;color:var(--muted);font-size:.85rem" data-paudn hidden>It also shows under the bell in Thean Studio, for every signed-in user.</p>'+
     '<div class="two"><label class="f">Title (English)<input data-pn="te" maxlength="60" placeholder="e.g. Water Festival this weekend"></label><label class="f">Title (Khmer)<input data-pn="tk" maxlength="60" placeholder="ឧ. បុណ្យអុំទូកចុងសប្ដាហ៍នេះ"></label></div>'+
@@ -2872,7 +2886,7 @@ function pushForm(){
     '<h4 style="margin:6px 0 0">Recently sent</h4><div data-plist class="plist"><small style="color:var(--muted)">Loading…</small></div>'+
     '<p style="margin:0;color:var(--muted);font-size:.85rem">Notifications usually arrive within 5 to 15 minutes. To send one right away, open GitHub, then Actions, then <b>Send notifications</b>, then <b>Run workflow</b>.</p>');
   function q(k){return m.querySelector('[data-pn="'+k+'"]').value.trim()}
-  function pcount(){var aud=q('aud');window.TheanAdmin.pushCount(aud).then(function(n){var e=m.querySelector('[data-pcount]');if(e)e.innerHTML='<b>'+n+'</b> phone'+(n===1?'':'s')+' and computer'+(n===1?'':'s')+' have turned on notifications.'}).catch(function(e){var x=m.querySelector('[data-pcount]');if(x)x.textContent=/permission/i.test(String(e&&(e.code||e.message)))?'Not set up yet: the database rules for notifications are missing. Follow the setup steps.':'Could not count phones right now.'})}pcount();
+  function pcount(){var aud=q('aud');window.TheanAdmin.pushCount(aud).then(function(n){var e=m.querySelector('[data-pcount]');if(e)e.innerHTML='<b>'+n+'</b> phone'+(n===1?'':'s')+' and computer'+(n===1?'':'s')+' have turned on notifications.'}).catch(function(e){var x=m.querySelector('[data-pcount]');if(x)x.textContent=/permission/i.test(String(e&&(e.code||e.message)))?'Not set up yet: the database rules for notifications are missing. Follow the setup steps.':'Could not count phones right now.'})}if(aud0==='studio'){var as=m.querySelector('[data-pn="aud"]');as.value='studio';as.dispatchEvent(new Event('change',{bubbles:true}))}else pcount();
   m.addEventListener('change',function(e){if(!e.target.matches('[data-pn="aud"]'))return;var st=e.target.value==='studio',sel=m.querySelector('[data-pn="url"]');
     m.querySelector('[data-paudn]').hidden=!st;if(!sel._site)sel._site=sel.innerHTML;sel.innerHTML=st?'<option value="/publish">Thean Studio</option><option value="__custom">Another web address…</option>':sel._site;sel.value=st?'/publish':'/';m.querySelector('[data-pcu]').hidden=true;
     var c=m.querySelector('[data-pcount]');if(c)c.textContent='Counting phones…';pcount()});
@@ -2936,7 +2950,7 @@ function paDay(ms){var d=new Date(+ms);return ('0'+d.getDate()).slice(-2)+'/'+('
 function paTime(ms){var d=new Date(+ms);return paDay(ms)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function paMoney(v,c){return c==='KHR'?Math.round(+v).toLocaleString('en-US')+' ៛':'$'+(+v).toFixed(2).replace(/\.00$/,'')}
 function paAddMonths(ms,n){var d=new Date(ms);var day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d.getTime()}
-function paBadge(){document.querySelectorAll('[data-act="postapp"]').forEach(function(c){var b=c.querySelector('.pabadge');if(!PA_NEW){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='pabadge';c.appendChild(b)}b.textContent=PA_NEW+' new payment'+(PA_NEW>1?'s':'')})}
+function paBadge(){document.querySelectorAll('[data-pabn]').forEach(function(b){b.textContent=PA_NEW||'';b.hidden=!PA_NEW});document.querySelectorAll('[data-act="postapp"]').forEach(function(c){var b=c.querySelector('.pabadge');if(!PA_NEW){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='pabadge';c.appendChild(b)}b.textContent=PA_NEW+' new payment'+(PA_NEW>1?'s':'')})}
 var PA_W=false;function paWatch(){if(PA_W||!window.TheanAdmin)return;PA_W=true;try{window.TheanAdmin.onPays(function(v){var L=v?Object.keys(v).map(function(k){return v[k]}):[];PA_NEW=L.filter(function(x){return x&&!x.seen}).length;paBadge()},function(){PA_W=false})}catch(e){PA_W=false}}
 document.addEventListener('thean:admin-ready',paWatch);
 document.addEventListener('thean:render',function(){setTimeout(function(){paWatch();paBadge()},0)});
@@ -3007,8 +3021,8 @@ function cardEdit(id,C){var c=id?JSON.parse(JSON.stringify(C[id]||{})):{active:t
 }
 function ccShowLogin(id,u,pw,title){var msg=ccMsg(id,u,pw);var m=modal(title,'<p class="note" style="margin-top:0">Send these details to the client. The password is shown only now.</p><div class="cclogin"><div><small>Link</small><b>'+esc(ccLink(id))+'</b></div><div><small>Account ID</small><b>'+esc(ccId(id))+'</b></div><div><small>Username</small><b>'+esc(u)+'</b></div><div><small>Password</small><b>'+esc(pw)+'</b></div></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn soft" type="button" data-close>Done</button><button class="btn" type="button" data-cpm>Copy message for the client</button></div>');
   m.querySelector('[data-cpm]').onclick=function(){var b=this;copyText(msg,function(){b.textContent='Copied';toast('Message copied. Paste it in Telegram or Messenger.')})}}
-function postAppForm(){
-  var tab=PA_NEW?'pay':'cust',U={},PY={},CF={},HL={},offs=[],open={},SQ='',FL='all',PF='all',SIDE=null,HF='all';
+function postAppForm(t0){
+  var tab=t0||(PA_NEW?'pay':'cust'),U={},PY={},CF={},HL={},offs=[],open={},SQ='',FL='all',PF='all',SIDE=null,HF='all';
   var m=modal('Thean Studio','<div class="patop"><div class="pastats" data-pastats></div><div class="seg2" data-patabs><button type="button" data-pat="pay">Payments</button><button type="button" data-pat="cust">Customers</button><button type="button" data-pat="plans">Plans and prices</button></div>'+
     '<div class="pafind" data-pafind><input type="search" data-pasearch placeholder="Search customer ID, email, name or phone" autocomplete="off"><select data-pafilter></select></div></div><div data-pabody><small style="color:var(--muted)">Loading…</small></div>');
   m.classList.add('pawide');
@@ -3376,7 +3390,7 @@ app.addEventListener('click',function(e){
   if(d.slide){go(cur+(+d.slide));startAuto();return}
   if(d.dot!=null){go(+d.dot);startAuto();return}
   if(d.play!=null&&!(editing&&e.target.closest('.edbtn'))){e.preventDefault();var pp=PLAY[+d.play];if(pp)playVideo(pp);return}
-  if(d.dash){dashSec=d.dash;render();window.scrollTo(0,0);return}
+  if(d.dash){dashSec=d.dash;var ns=/^s_/.test(d.dash)?'studio':/^c_/.test(d.dash)?'card':'web';if(ns!==SVC){SVC=ns;try{localStorage.setItem('adm-svc',SVC)}catch(x){}}render();window.scrollTo(0,0);return}
   if(d.df){var q=d.df.split(':');dashFilter[q[0]]=q[1];render();return}
   if(d.pin){var pp=d.pin.split(':'),po=(S[pp[0]]||[]).filter(function(x){return x.id===pp[1]})[0];if(po){po.pin=!po.pin;changed();toast(po.pin?'Pinned: shows first':'Unpinned')}return}
   if(d.mv&&t.closest('.dash')){var mq=d.mv.split(':');moveItem(mq[0],mq[1],+mq[2]);return}
@@ -3414,6 +3428,11 @@ app.addEventListener('click',function(e){
     case 'pushform':pushForm();return;
     case 'snews':snewsEdit();return;
     case 'postapp':postAppForm();return;
+    case 'pa_pay':postAppForm('pay');return;
+    case 'pa_cust':postAppForm('cust');return;
+    case 'pa_plans':postAppForm('plans');return;
+    case 'pushstudio':pushForm('studio');return;
+    case 'ccnew':cardApp();setTimeout(function(){var b=document.querySelector('[data-ccnew]');if(b)b.click()},80);return;
     case 'cardapp':cardApp();return;
     case 'tstyle':tstyleForm();return;
     case 'skins':skinPicker();return;
@@ -3754,14 +3773,48 @@ function dField(path,label,area){var v=path.split('.').reduce(function(o,k){retu
 function u2(k,l){var o=S.ui&&S.ui[k];if(o&&o[l])return o[l];return (UI[l]&&UI[l][k])||''}
 function dCard(icon,title,desc,attr){return '<button class="dcard" '+attr+'><span class="dci">'+I(icon)+'</span><span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span></button>'}
 function postLists(){var L=[['news',tr(page('news')&&page('news').label)||'News'],['social',tr(page('social')&&page('social').label)||'Social activity']];S.pages.forEach(function(p){if(p.custom&&p.list)L.push([p.list,tr(p.label)])});return L}
+
+/* ---------- Admin: one switch for the 3 services ---------- */
+var SVC=(function(){try{var v=localStorage.getItem('adm-svc');return v==='studio'||v==='card'?v:'web'}catch(e){return 'web'}})();
+if(SVC!=='web')dashSec=SVC==='studio'?'s_over':'c_over';
+var SVCS=[['web','globe','Website','kongthean.com'],['studio','studio','Thean Studio','Posting app customers'],['card','image','Card Studio','Menu card clients']];
+var SNAV={studio:[['s_over','home','Overview','dash'],['pa_pay','money','Payments','act'],['pa_cust','users','Customers','act'],['pa_plans','grid','Plans and prices','act'],['snews','star','News & promotions','act'],['pushstudio','bell','Notifications','act'],['pmaint','gear','Maintenance','act'],['legal','info','Terms and privacy','act']],
+  card:[['c_over','home','Overview','dash'],['cardapp','users','Clients','act'],['ccnew','plus','New client','act'],['c_tpl','image','Templates','dash'],['legal','info','Terms and privacy','act']]};
+function svcNav(){var h='<div class="dsvc">'+SVCS.map(function(x){return '<button type="button" class="'+(SVC===x[0]?'on':'')+'" data-svc="'+x[0]+'"><i>'+I(x[1])+'</i><span>'+esc(x[2])+'<small>'+esc(x[3])+'</small></span></button>'}).join('')+'</div>';
+  if(SVC==='web')return h+DSECS.map(function(x){return '<button class="'+(dashSec===x[0]?'on':'')+'" data-dash="'+x[0]+'">'+I(x[1])+'<span>'+esc(x[2])+'</span></button>'}).join('');
+  return h+SNAV[SVC].map(function(x){return '<button class="'+(dashSec===x[0]?'on':'')+'" '+(x[3]==='dash'?'data-dash':'data-act')+'="'+x[0]+'">'+I(x[1])+'<span>'+esc(x[2])+'</span>'+(x[0]==='pa_pay'?'<em class="dnb" data-pabn'+(PA_NEW?'':' hidden')+'>'+(PA_NEW||'')+'</em>':'')+'</button>'}).join('')}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-svc]');if(!b)return;SVC=b.getAttribute('data-svc');try{localStorage.setItem('adm-svc',SVC)}catch(x){}dashSec=SVC==='studio'?'s_over':SVC==='card'?'c_over':'overview';render();window.scrollTo(0,0)});
+/* live numbers for the Thean Studio and Card Studio overviews */
+var OV={u:null,p:null,c:null,ph:null,on:false,tpl:null};
+function ovStart(){if(OV.on||!window.TheanAdmin)return;OV.on=true;var T=window.TheanAdmin,up=function(){var e=document.querySelector('[data-ovst]');if(e)e.innerHTML=ovStats()};
+  try{T.onPostUsers(function(v){OV.u=v||{};up()},function(){});T.onPays(function(v){OV.p=v||{};up()},function(){});T.onCards(function(v){OV.c=v||{};up()},function(){});T.pushCount('studio').then(function(n){OV.ph=n;up()}).catch(function(){})}catch(e){OV.on=false}}
+function ovStats(){var st=function(a){return a.map(function(x){return '<div class="ovs'+(x[2]?' w':'')+'"'+(x[3]?' '+x[3]:'')+'><b>'+(x[0]==null?'…':x[0])+'</b><small>'+esc(x[1])+'</small></div>'}).join('')};
+  if(SVC==='studio'){var U=OV.u,n=null,act=null,chk=null;if(U){n=0;act=0;Object.keys(U).forEach(function(k){var x=U[k]||{};if(x.deleted||!x.profile)return;n++;if(x.plan&&+x.plan.until>Date.now())act++})}
+    if(OV.p){chk=Object.keys(OV.p).filter(function(k){var x=OV.p[k];return x&&!x.seen}).length}
+    return st([[n,'Customers'],[act,'Active plans'],[chk,'New payments to check',chk>0,'role="button" data-act="pa_pay"'],[OV.ph,'Phones with notifications']])}
+  var C=OV.c,cnt=null;if(C){cnt={all:0,ok:0,warn:0,exp:0,off:0,soon:0};Object.keys(C).forEach(function(k){var c=C[k];if(!c||!c.id)return;cnt.all++;cnt[ccState(c)[0]]++})}
+  return st([[cnt&&cnt.all,'Clients'],[cnt&&cnt.ok+cnt.warn,'Active'],[cnt&&cnt.warn,'Ending in 7 days',cnt&&cnt.warn>0],[cnt&&cnt.exp,'Expired',cnt&&cnt.exp>0],[cnt&&cnt.off,'Offline']])}
+function studioOverview(){ovStart();
+  return '<div class="dhead"><div><h2>Thean Studio</h2><p>The posting app for your customers: payments, customers, plans, news and notifications.</p></div><button class="btn" data-act="pa_cust">'+I('search')+' Find a customer</button></div>'+
+   '<div class="ovstats" data-ovst>'+ovStats()+'</div>'+(PMAINT&&PMAINT.on?'':'')+
+   '<h3 class="dsub">Manage</h3><div class="dcards">'+dCard('money','Payments','Check and approve payments','data-act="pa_pay"')+dCard('users','Customers','Search, plans, devices and messages','data-act="pa_cust"')+dCard('grid','Plans and prices','Packages, months and prices','data-act="pa_plans"')+dCard('star','News & promotions','Banners on the Thean Studio home screen','data-act="snews"')+dCard('bell','Send notification','Bell and phone message to Thean Studio users','data-act="pushstudio"')+pmaintCard()+dCard('studio','About Thean Studio','The About page inside the app','data-act="stuabout"')+dCard('info','Terms and privacy','Thean Studio terms and privacy policy','data-act="legal"')+'</div>'}
+function cardOverview(){ovStart();
+  return '<div class="dhead"><div><h2>Card Studio</h2><p>Menu card clients, their logins, service periods and templates.</p></div><button class="btn" data-act="ccnew">'+I('plus')+' New client</button></div>'+
+   '<div class="ovstats" data-ovst>'+ovStats()+'</div>'+
+   '<h3 class="dsub">Manage</h3><div class="dcards">'+dCard('users','Clients','Search, service period, templates, logins','data-act="cardapp"')+dCard('plus','New client','Create an account and a personal link','data-act="ccnew"')+dCard('image','Templates','All card designs you can give to clients','data-dash="c_tpl"')+dCard('info','Terms and privacy','Card Studio terms and privacy policy','data-act="legal"')+'</div>'}
+function cardTemplates(){var h='<div class="dhead"><div><h2>Card Studio templates</h2><p>Every design you can give to a client. Tick them for a client in <b>Clients</b>, then open the client.</p></div><button class="btn" data-act="cardapp">'+I('users')+' Open clients</button></div>';
+  if(!OV.tpl){fetch('/studio/card/t/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(a){OV.tpl=a||[];if(dashSec==='c_tpl')render()}).catch(function(){OV.tpl=[];if(dashSec==='c_tpl')render()});return h+'<div class="dempty">Loading…</div>'}
+  return h+(OV.tpl.length?'<div class="ovtpl">'+OV.tpl.map(function(t){var ti=(t.title&&(t.title.en||t.title.km))||t.title||t.id;return '<div class="ovt"><img alt="" loading="lazy" src="/studio/card/t/'+esc(t.id)+'/'+esc(t.thumb||'thumb.jpg')+'"><b>'+esc(ti)+'</b><small>'+esc(t.client?'Made for '+t.client:'For any client')+'</small></div>'}).join('')+'</div>':'<div class="dempty">No templates yet.</div>')}
 function dashSection(){
   var sec=dashSec,h='';
+  if(SVC==='studio')return studioOverview();
+  if(SVC==='card')return sec==='c_tpl'?cardTemplates():cardOverview();
   if(sec==='overview'){
     var mb=JSON.stringify(S).length/1048576;
     h+='<div class="dwelcome"><h2>Hello'+(adminUser&&adminUser.agent&&adminUser.agent.name?', '+esc(adminUser.agent.name):'')+'</h2><p>Everything you change here <b>saves and goes live automatically</b> within a few seconds. Watch the status at the top: <b>Live on the website</b> means visitors can see it.</p></div>';
     var need=photoTargets().length;
     h+='<div class="autobox"><span style="font-size:1.8rem;color:var(--accent)">'+I('image')+'</span><div><b>HD photos & videos</b><small style="color:var(--muted)">'+(need?need+' places, slides or videos have no photo yet. Add free HD photos from Wikimedia Commons in one tap.':'Every place has a photo. You can change any photo with <b>Online photo</b>.')+'</small></div>'+(need?'<button class="btn" data-act="autophotos">'+I('image')+' Add HD photos</button>':'')+'</div>';
-    h+='<h3 class="dsub">Quick actions</h3><div class="dcards">'+maintCard()+awayCard()+dCard('bell','Send notification','A message that pops up on visitors\' phones','data-act="pushform"')+dCard('users','Thean Studio','Customers, payments, plans and prices','data-act="postapp"')+dCard('star','Thean Studio news','Banners and promotions on the Thean Studio home screen','data-act="snews"')+dCard('image','Thean Card Studio','Card clients, logins and service periods','data-act="cardapp"')+dCard('calendar','Add news','Title, photo, short caption, full story, photos & video','data-add="news:"')+dCard('video','Add a video','Upload from your phone or paste a link','data-add="videos:"')+dCard('pin','Add a place','Destination, temple or culture story','data-add="places:destination"')+dCard('star','Home page','Slideshow, announcement, message of gratitude','data-dash="home"')+dCard('bell','Edit announcement','The red/dark bar under the slideshow','data-dash="texts"')+dCard('image','Pop-up notice',popReady(true)?(S.popup.on===false?'Hidden. Tap to edit or show it.':'Showing once to each visitor. Tap to edit.'):'A picture and message that opens once on the home page','data-act="popedit"')+dCard('menu','Add a menu page','New icon in the menu with its own posts','data-add="pages:custom"')+'</div>';
+    h+='<h3 class="dsub">Quick actions</h3><div class="dcards">'+maintCardWeb()+awayCard()+dCard('bell','Send notification','A message that pops up on visitors\' phones','data-act="pushform"')+dCard('calendar','Add news','Title, photo, short caption, full story, photos & video','data-add="news:"')+dCard('video','Add a video','Upload from your phone or paste a link','data-add="videos:"')+dCard('pin','Add a place','Destination, temple or culture story','data-add="places:destination"')+dCard('star','Home page','Slideshow, announcement, message of gratitude','data-dash="home"')+dCard('bell','Edit announcement','The red/dark bar under the slideshow','data-dash="texts"')+dCard('image','Pop-up notice',popReady(true)?(S.popup.on===false?'Hidden. Tap to edit or show it.':'Showing once to each visitor. Tap to edit.'):'A picture and message that opens once on the home page','data-act="popedit"')+dCard('menu','Add a menu page','New icon in the menu with its own posts','data-add="pages:custom"')+'</div>';
     h+='<h3 class="dsub">Your website</h3><div class="dstats">'+[['Posts',(S.news||[]).length+(S.social||[]).length+S.pages.reduce(function(a,p){return a+(p.custom&&S[p.list]?S[p.list].length:0)},0),'posts'],['Videos',(S.videos||[]).length,'videos'],['Places',S.places.length,'places'],['Menu pages',S.pages.length,'pages'],['Slides',S.slides.length,'home']].map(function(r){return '<button class="dstat" data-dash="'+r[2]+'"><b>'+r[1]+'</b><span>'+r[0]+'</span></button>'}).join('')+'</div>';
     h+='<div class="dnote">'+(mediaOK()?'Photo & video storage is connected (Cloudinary).':'⚠️ Photo & video storage is not connected yet. <button class="btn sm" data-act="media">Set up now</button>')+'<br>Website data size: <b>'+mb.toFixed(1)+' MB</b>'+(mb>8?' — large. New photos go to Cloudinary once it is connected, which keeps the site fast.':' — good.')+'</div>';
   }
@@ -3831,7 +3884,7 @@ function renderDash(){
     '<div class="dtools"><a class="btn sm soft" target="_blank" href="./'+(MAINT&&MAINT.on?'?preview=1':'')+'">'+I('globe')+(MAINT&&MAINT.on?' Preview website':' View website')+'</a><a class="btn sm soft" target="_blank" href="./#check">'+I('info')+' Check website</a><button class="btn sm soft" data-act="pagemode">'+I('edit')+' Edit on page</button><a class="btn sm soft" href="agent">'+I('chat')+' Inbox</a><button class="btn sm soft" data-act="exit">Sign out</button></div></header>'+
     '<div class="derr" data-puberr hidden></div>'+(MAINT&&MAINT.on?'<div class="dmaint">'+I('gear')+'<span><b>Website maintenance is ON.</b> Visitors see the maintenance screen'+(MAINT.chat===false?' and cannot chat.':' and can only use the chat.')+'</span><button class="btn sm soft" data-act="maintedit">Edit message</button><button class="btn sm" data-act="maint">Turn off</button></div>':'')+
     (PMAINT&&PMAINT.on?'<div class="dmaint">'+I('gear')+'<span><b>Thean Studio maintenance is ON.</b> Customers see the maintenance screen and cannot post'+(PMAINT.chat===false?'.':', but can still chat with us.')+'</span><button class="btn sm soft" data-act="pmlink">Team link</button><button class="btn sm soft" data-act="pmaint">Edit message</button><button class="btn sm" data-act="pmoff">Turn off</button></div>':'')+
-    '<div class="dbody"><nav class="dnav">'+DSECS.map(function(x){return '<button class="'+(dashSec===x[0]?'on':'')+'" data-dash="'+x[0]+'">'+I(x[1])+'<span>'+esc(x[2])+'</span></button>'}).join('')+'</nav><main class="dmain">'+dashSection()+'</main></div></div>';
+    '<div class="dbody"><nav class="dnav">'+svcNav()+'</nav><main class="dmain">'+dashSection()+'</main></div></div>';
 }
 app.addEventListener('input',function(e){if(e.target.id==='dsq'){dashFilter.q=e.target.value;var r=document.getElementById('dsr');if(r)r.innerHTML=textRows(e.target.value)}});
 function quickVideo(done){
@@ -4062,6 +4115,7 @@ function awayCard(){var a=CALLAWAY||{},now=awayIsNow(a);return dCard('phone','Ph
 function awaySet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setCallAway){toast('Not connected yet, try again in a moment');return}
   window.TheanAdmin.setCallAway(v).then(function(){CALLAWAY=v;if(msg)toast(msg);render()}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change the phone line':'Not saved: '+(e&&(e.code||e.message)))})}
 function awayToggle(){var a=Object.assign({},CALLAWAY||{});a.on=!a.on;a.at=Date.now();awaySet(a,a.on?'Away is ON. Callers hear the closed message.':'Away is OFF. Calls ring normally'+(a.sched?' during your opening hours.':'.'))}
+function maintCardWeb(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')}
 function maintCard(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')+pmaintCard()}
 function maintSet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setMaint){toast('Not connected yet, try again in a moment');return}
   window.TheanAdmin.setMaint(v).then(function(){toast(msg)}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change maintenance mode':'Not saved: '+(e&&(e.code||e.message)))})}
