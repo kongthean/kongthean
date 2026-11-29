@@ -4194,10 +4194,10 @@ function evCtl(id){var m=modal('Control room','<div data-evctlbox></div>'),box=m
     if(c==='tix'){evTickets(id);return}
     if(c==='go'){b.disabled=true;var notify=box.querySelector('[data-evnotify]'),nt=notify&&notify.checked;
       var p=x.mode==='camera'?(sec&&sec.whip?(EVA.stream?Promise.resolve():evCam()).then(function(){return evWhipStart(id,sec.whip)}):Promise.reject(new Error('Add the broadcast link in Edit first'))):Promise.resolve();
-      p.then(function(){return T.evState(id,{live:true,ended:null,paused:null,ad:null,startedAt:TS})}).then(function(){if(nt)return T.pushQueue({title:{en:'Live now: '+(x.title.en||x.title.km),km:'កំពុងផ្សាយផ្ទាល់៖ '+(x.title.km||x.title.en)},body:{en:'Tap to watch on kongthean.com',km:'ចុចដើម្បីមើលនៅលើ kongthean.com'},url:'/events/'+id,img:x.img||''})}).then(function(){toast('You are live')}).catch(fail);return}
+      p.then(function(){return T.evState(id,{live:true,ended:null,paused:null,ad:null,startedAt:'__now'})}).then(function(){if(nt)return T.pushQueue({title:{en:'Live now: '+(x.title.en||x.title.km),km:'កំពុងផ្សាយផ្ទាល់៖ '+(x.title.km||x.title.en)},body:{en:'Tap to watch on kongthean.com',km:'ចុចដើម្បីមើលនៅលើ kongthean.com'},url:'/events/'+id,img:x.img||''})}).then(function(){toast('You are live')}).catch(fail);return}
     if(c==='resend'){b.disabled=true;(EVA.stream?Promise.resolve():evCam()).then(function(){return evWhipStart(id,sec.whip)}).then(function(){box._draw();toast('Camera is on air')}).catch(fail);return}
     if(c==='pause'||c==='resume'){var pz=c==='pause';if(EVA.stream)EVA.stream.getTracks().forEach(function(t){t.enabled=!pz});T.evState(id,{paused:pz||null}).catch(fail);return}
-    if(c==='end'){if(!confirmBox(b,'Tap again to end the live'))return;evWhipStop();T.evState(id,{live:null,paused:null,ad:null,ended:true,endedAt:TS}).then(function(){toast('Live ended')}).catch(fail);return}
+    if(c==='end'){if(!confirmBox(b,'Tap again to end the live'))return;evWhipStop();T.evState(id,{live:null,paused:null,ad:null,ended:true,endedAt:'__now'}).then(function(){toast('Live ended')}).catch(fail);return}
     if(c==='adstop'){T.evState(id,{ad:null}).catch(fail);return}
     if(c==='ad'){evAdPick(function(a){T.evState(id,{ad:{url:a.url,name:a.name||'',dur:a.dur||30,skip:+a.skip||0,at:Date.now()}}).then(function(){toast('Ad is playing. The live continues after it.')}).catch(fail)});return}
     if(c==='pin'){var t=box.querySelector('[data-evpin]').value.trim();if(!t)return;T.evState(id,{pin:{name:(adminUser&&adminUser.agent&&adminUser.agent.name)||'Thean',text:t}}).then(function(){toast('Pinned')}).catch(fail);return}
@@ -5418,7 +5418,7 @@ if(ADMIN_PAGE){
   window.TheanAdmin={
     evSave(id,v){return loadFb().then(()=>fb.set('events/pub/list/'+id,v))},
     evDel(id){return loadFb().then(()=>Promise.all([fb.remove('events/pub/list/'+id),fb.remove('events/pub/state/'+id),fb.remove('events/secret/'+id)]))},
-    evState(id,v){return loadFb().then(()=>fb.update('events/pub/state/'+id,v))},
+    evState(id,v){const o={};for(const k in v)o[k]=v[k]==='__now'?TS:v[k];return loadFb().then(()=>fb.update('events/pub/state/'+id,o))},
     evOn(v){return loadFb().then(()=>fb.set('events/pub/off',v?null:true))},
     evSecretGet(id){return loadFb().then(()=>fb.get('events/secret/'+id))},
     evSecretSet(id,v){return loadFb().then(()=>fb.set('events/secret/'+id,v))},
