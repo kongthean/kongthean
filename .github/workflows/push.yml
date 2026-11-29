@@ -1,5 +1,5 @@
 name: Send notifications
-# Every 5 minutes: sends the notifications you queued in admin to visitors, and alerts our team's phones about new live chats, customer messages and payments.
+# Every 5 minutes: sends the notifications you queued in admin to visitors or Thean Studio users, and alerts our team's phones about new live chats, customer messages and payments.
 on:
   schedule:
     - cron: '*/5 * * * *'
@@ -143,17 +143,27 @@ jobs:
               if not todo:
                   print('Nothing to send to visitors.')
                   return
-              subs = db('push/subs') or {}
+              site_subs = db('push/subs') or {}
+              studio = db('push/studio') or {}
+              studio_subs = {}
+              for uid, d in (studio.items() if isinstance(studio, dict) else []):
+                  if isinstance(d, dict):
+                      for k, v in d.items():
+                          if isinstance(v, dict):
+                              studio_subs[uid + '/' + k] = v
               priv, pub = vapid_keys()
               gone = set()
+              gone_studio = set()
               for qid, n in todo:
+                  is_studio = n.get('aud') == 'studio'
+                  subs = studio_subs if is_studio else site_subs
                   db('push/queue/' + qid, 'PATCH', {'status': 'sending'})
                   url = n.get('url') or '/'
                   if url.startswith('/'):
                       url = SITE + url
                   sent = failed = 0
                   for sid, s in subs.items():
-                      if sid in gone or not isinstance(s, dict):
+                      if sid in gone or sid in gone_studio or not isinstance(s, dict):
                           continue
                       lang = 'km' if s.get('lang') == 'km' else 'en'
                       data = {'title': pick(n.get('title'), lang)[:80] or 'Thean', 'body': pick(n.get('body'), lang)[:300],
@@ -170,11 +180,13 @@ jobs:
                       else:
                           failed += 1
                           if st in (404, 410):
-                              gone.add(sid)
+                              (gone_studio if is_studio else gone).add(sid)
                   db('push/queue/' + qid, 'PATCH', {'status': 'sent', 'sent': sent, 'failed': failed, 'sentAt': int(time.time() * 1000)})
                   print('Sent "%s" to %d phones (%d failed)' % (pick(n.get('title'), 'en'), sent, failed))
               for sid in gone:
                   db('push/subs/' + sid, 'DELETE')
+              for sid in gone_studio:
+                  db('push/studio/' + sid, 'DELETE')
               if gone:
                   print('Removed %d phones that turned notifications off.' % len(gone))
 

@@ -2861,7 +2861,7 @@ if(!ADMIN_PAGE)setTimeout(pushRefresh,4000);
 
 function pushForm(){
   var pages=[['/','Home page']].concat(S.pages.map(function(p){return [toPath('#/p/'+p.id),tr(p.label)||p.id]}));
-  var img='',m=modal('Send notification','<p style="margin:0;color:var(--muted)" data-pcount>Counting phones…</p>'+
+  var img='',m=modal('Send notification','<label class="f">Send to<select data-pn="aud"><option value="site">Website visitors (kongthean.com)</option><option value="studio">Thean Studio users</option></select></label><p style="margin:0;color:var(--muted)" data-pcount>Counting phones…</p><p style="margin:0;color:var(--muted);font-size:.85rem" data-paudn hidden>It also shows under the bell in Thean Studio, for every signed-in user.</p>'+
     '<div class="two"><label class="f">Title (English)<input data-pn="te" maxlength="60" placeholder="e.g. Water Festival this weekend"></label><label class="f">Title (Khmer)<input data-pn="tk" maxlength="60" placeholder="ឧ. បុណ្យអុំទូកចុងសប្ដាហ៍នេះ"></label></div>'+
     '<div class="two"><label class="f">Message (English)<textarea data-pn="be" maxlength="240" rows="3"></textarea></label><label class="f">Message (Khmer)<textarea data-pn="bk" maxlength="240" rows="3"></textarea></label></div>'+
     '<label class="f">When people tap it, open<select data-pn="url">'+pages.map(function(p){return '<option value="'+esc(p[0])+'">'+esc(p[1])+'</option>'}).join('')+'<option value="__custom">Another web address…</option></select></label>'+
@@ -2872,10 +2872,13 @@ function pushForm(){
     '<h4 style="margin:6px 0 0">Recently sent</h4><div data-plist class="plist"><small style="color:var(--muted)">Loading…</small></div>'+
     '<p style="margin:0;color:var(--muted);font-size:.85rem">Notifications usually arrive within 5 to 15 minutes. To send one right away, open GitHub, then Actions, then <b>Send notifications</b>, then <b>Run workflow</b>.</p>');
   function q(k){return m.querySelector('[data-pn="'+k+'"]').value.trim()}
-  window.TheanAdmin.pushCount().then(function(n){var e=m.querySelector('[data-pcount]');if(e)e.innerHTML='<b>'+n+'</b> phone'+(n===1?'':'s')+' and computer'+(n===1?'':'s')+' have turned on notifications.'}).catch(function(e){var x=m.querySelector('[data-pcount]');if(x)x.textContent=/permission/i.test(String(e&&(e.code||e.message)))?'Not set up yet: the database rules for notifications are missing. Follow the setup steps.':'Could not count phones right now.'});
+  function pcount(){var aud=q('aud');window.TheanAdmin.pushCount(aud).then(function(n){var e=m.querySelector('[data-pcount]');if(e)e.innerHTML='<b>'+n+'</b> phone'+(n===1?'':'s')+' and computer'+(n===1?'':'s')+' have turned on notifications.'}).catch(function(e){var x=m.querySelector('[data-pcount]');if(x)x.textContent=/permission/i.test(String(e&&(e.code||e.message)))?'Not set up yet: the database rules for notifications are missing. Follow the setup steps.':'Could not count phones right now.'})}pcount();
+  m.addEventListener('change',function(e){if(!e.target.matches('[data-pn="aud"]'))return;var st=e.target.value==='studio',sel=m.querySelector('[data-pn="url"]');
+    m.querySelector('[data-paudn]').hidden=!st;if(!sel._site)sel._site=sel.innerHTML;sel.innerHTML=st?'<option value="/publish">Thean Studio</option><option value="__custom">Another web address…</option>':sel._site;sel.value=st?'/publish':'/';m.querySelector('[data-pcu]').hidden=true;
+    var c=m.querySelector('[data-pcount]');if(c)c.textContent='Counting phones…';pcount()});
   var off=window.TheanAdmin.onPushQueue(function(L){var box=m.querySelector('[data-plist]');if(!box)return;
     box.innerHTML=L.length?L.map(function(x){var st=x.status==='sent'?'Sent to '+(x.sent||0)+(x.failed?' · '+x.failed+' failed':''):x.status==='sending'?'Sending…':'Waiting to send';
-      return '<div class="pitem"><span><b>'+esc((x.title&&(x.title.en||x.title.km))||'')+'</b><small>'+esc(new Date(x.at||0).toLocaleString())+' · '+esc(st)+'</small></span>'+(x.status==='queued'?'<button class="btn sm del" type="button" data-pdel="'+esc(x.id)+'">Cancel</button>':'')+'</div>'}).join(''):'<small style="color:var(--muted)">Nothing sent yet.</small>'});
+      return '<div class="pitem"><span><b>'+esc((x.title&&(x.title.en||x.title.km))||'')+'</b><small>'+esc(x.aud==='studio'?'Thean Studio · ':'Website · ')+esc(new Date(x.at||0).toLocaleString())+' · '+esc(st)+'</small></span>'+(x.status==='queued'?'<button class="btn sm del" type="button" data-pdel="'+esc(x.id)+'">Cancel</button>':'')+'</div>'}).join(''):'<small style="color:var(--muted)">Nothing sent yet.</small>'});
   var obs=new MutationObserver(function(){if(!document.body.contains(m)){try{off&&off()}catch(e){}obs.disconnect()}});obs.observe(document.body,{childList:true});
   m.addEventListener('change',function(e){if(e.target.matches('[data-pn="url"]'))m.querySelector('[data-pcu]').hidden=e.target.value!=='__custom'});
   m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
@@ -2884,7 +2887,8 @@ function pushForm(){
     if(b.dataset.pdel){window.TheanAdmin.pushDel(b.dataset.pdel).then(function(){toast('Cancelled')})}
     if(b.hasAttribute('data-psend')){var te=q('te'),tk=q('tk'),be=q('be'),bk=q('bk'),url=q('url');if(url==='__custom')url=q('cu');
       if(!te&&!tk){toast('Type a title first');return}if(url&&!/^(\/|https:\/\/)/.test(url)){toast('The web address must start with https://');return}
-      b.disabled=true;window.TheanAdmin.pushQueue({title:{en:te||tk,km:tk||te},body:{en:be||bk,km:bk||be},url:url||'/',img:img}).then(function(){toast('Queued. It will be sent within a few minutes.');['te','tk','be','bk'].forEach(function(k){m.querySelector('[data-pn="'+k+'"]').value=''});img='';m.querySelector('[data-ppv]').innerHTML='';b.disabled=false})
+      b.disabled=true;var aud=q('aud'),pv={title:{en:te||tk,km:tk||te},body:{en:be||bk,km:bk||be},url:url||(aud==='studio'?'/publish':'/'),img:img};if(aud==='studio')pv.aud='studio';
+      window.TheanAdmin.pushQueue(pv).then(function(){if(aud==='studio')return window.TheanAdmin.studioNote({title:pv.title,body:pv.body,url:pv.url,img:img||''})}).then(function(){toast('Queued. It will be sent within a few minutes.');['te','tk','be','bk'].forEach(function(k){m.querySelector('[data-pn="'+k+'"]').value=''});img='';m.querySelector('[data-ppv]').innerHTML='';b.disabled=false})
       .catch(function(e){b.disabled=false;toast(/permission/i.test(String(e&&(e.code||e.message)))?'No permission: add the notification rules in Firebase (setup step).':'Not sent: '+(e&&(e.code||e.message)))})}})}
 /* ---------- Thean Studio: payments, customers, plans and prices ---------- */
 var PA_PK=[['fb','Facebook','Facebook post and Story'],['fbig','Facebook + Instagram','Facebook and Instagram, posts and Stories'],['all','All','Facebook, Instagram and Telegram']],PA_M=[1,2,3,6,12];
@@ -4855,7 +4859,8 @@ if(ADMIN_PAGE){
     async setCallAway(v){await loadFb();await fb.set('settings/public/callAway',v)},
     async pushQueue(v){await loadFb();const u=await authUser();v.at=TS;v.status='queued';v.by=(u&&u.email)||'';return fb.push('push/queue',v)},
     onPushQueue(cb){let off=null,dead=false;loadFb().then(()=>{if(!dead)off=fb.onRecent('push/queue','at',15,cb)}).catch(()=>{});return()=>{dead=true;try{off&&off()}catch(e){}}},
-    async pushCount(){await loadFb();const v=await fb.get('push/subs');return v?Object.keys(v).length:0},
+    async pushCount(aud){await loadFb();if(aud==='studio'){const v=await fb.get('push/studio')||{};let n=0;Object.keys(v).forEach(k=>{n+=Object.keys(v[k]||{}).length});return n}const v=await fb.get('push/subs');return v?Object.keys(v).length:0},
+    async studioNote(v){await loadFb();v.at=TS;return fb.push('site/content/studioNotes',v)},
     async pushDel(id){await loadFb();await fb.set('push/queue/'+id,null)},
     onPostUsers(cb,err){let off=null,dead=false;loadFb().then(()=>{if(!dead)off=fb.on('postusers',cb,err)}).catch(e=>err&&err(e));return()=>{dead=true;try{off&&off()}catch(e){}}},
     async teamIds(){await loadFb();const v=await fb.get('agents');return v||{}},
