@@ -242,6 +242,21 @@ body.out .bellb{display:none}
 .nti b{font-size:.95rem}.nti p{margin:0;font-size:.88rem;white-space:pre-line;color:var(--ink)}.nti small{color:var(--muted);font-size:.75rem}
 .nti img{width:100%;border-radius:12px;margin-top:4px}.nti.new b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:7px;vertical-align:middle}
 .nti a{font-size:.85rem;font-weight:600;color:var(--accent)}
+
+/* ---------- news & promotions ---------- */
+.nwwrap{position:relative}
+.nwtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:18px}.nwtrack::-webkit-scrollbar{display:none}
+.nwc{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/7;border:0;border-radius:18px;overflow:hidden;position:relative;color:#fff;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;font:inherit;cursor:pointer;background-size:cover;background-position:center}
+@media(min-width:700px){.nwc{flex:0 0 calc(50% - 7px)}}
+.nwc b{font-size:1.15rem;line-height:1.3;position:relative;max-width:75%}.nwc span{font-size:.8rem;opacity:.92;margin-top:4px;position:relative;max-width:75%;line-height:1.45}
+.nwc em{font-style:normal;position:absolute;right:14px;bottom:12px;background:rgba(255,255,255,.95);color:#102d4d;border-radius:99px;padding:5px 12px;font-size:.75rem;font-weight:700}
+.nwc i{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14)}.nwc i+i{right:40px;top:auto;bottom:-30px;width:90px;height:90px}
+.nwc.im b,.nwc.im span{text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.b1{background-color:#e8632a;background-image:linear-gradient(120deg,#f08a24,#e2462f)}.b2{background-image:linear-gradient(120deg,#1a6fbd,#36a8dc)}.b3{background-image:linear-gradient(120deg,#1f7a4d,#53b47a)}.b4{background-image:linear-gradient(120deg,#6b3fa0,#a27cd1)}.b5{background-image:linear-gradient(120deg,#a8341f,#e5484d)}.b6{background-image:linear-gradient(120deg,#102d4d,#1a6fbd)}
+.nwarw{display:none;position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);color:#102d4d;font-size:1.4rem;line-height:1;cursor:pointer;z-index:2}
+.nwarw.l{left:-14px}.nwarw.r{right:-14px}@media(min-width:700px){.nwarw{display:grid;place-items:center}}
+.nwdots{display:flex;gap:6px;justify-content:center;margin-top:10px}.nwdots s{width:7px;height:7px;border-radius:9px;background:#b7c5d3;transition:width .2s}.nwdots s.on{width:20px;background:var(--accent)}
+.nwlist{display:grid;gap:12px}.nwlist .nwc{flex:none;width:100%}
 </style>
 </head>
 <body>
@@ -350,6 +365,12 @@ body.out .bellb{display:none}
   </footer>
 </main>
 
+<div class="modal" id="newsAll" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="nwAllT">
+    <div class="hd"><h3 id="nwAllT" data-t="nwT"></h3><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="nwList" class="nwlist"></div>
+  </div>
+</div>
 <div class="modal" id="notes" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
     <div class="hd"><h3 id="notesTitle" data-t="ntT"></h3><button class="ib" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -470,7 +491,7 @@ body.out .bellb{display:none}
 (function(){
 'use strict';
 var T={
- en:{chPhoto:'Change photo',addPhoto:'Add a profile photo',phUp:'Uploading photo…',phDone:'Profile photo updated.',phFail:'Could not upload the photo. Please try again.',phBad:'Please choose a photo.',ntSetLink:'Turn on phone notifications in Settings',ntT:'Notifications',ntNone:'No notifications yet. News and updates from our team will show here.',ntOn:'Phone notifications are on',ntOnS:'You will get news from Thean on this phone.',ntOff:'Get notifications on this phone',ntOffS:'Turn on to receive news and updates from our team, even when the app is closed.',ntTurnOn:'Turn on',ntTurnOff:'Turn off',ntIos:'On iPhone: first add Thean Studio to your Home Screen. In Safari tap Share, then Add to Home Screen. Open it from the Home Screen and tap Turn on here.',ntBlocked:'Notifications are blocked. Please allow them for this app in your phone settings.',ntNo:'This browser cannot receive notifications.',ntDone:'Done. You will get notifications from Thean.',ntOffDone:'Notifications turned off.',ntDeny:'Notifications were not allowed.',ntOpen:'Open',hmHi:'Hello, {n}',hmSub:'What would you like to post today?',hmLink:'From a TikTok link',hmLinkS:'Paste a link and post',hmPhone:'From my phone',hmPhoneS:'Your photos or videos',hmAcc:'{n} accounts connected',hmAcc1:'1 account connected',hmAcc0:'No accounts connected yet',hmManage:'Manage',hmSetup:'Connect now',hmMenu:'Menu',hmSched:'Schedule',hmHist:'History',hmAccts:'Accounts',hmCap:'Caption settings',hmPlans:'Plans',hmHelp:'Help',hmRecent:'Recent posts',hmNone:'No posts yet. Your posts will show here.',hmAll:'See all',hmLess:'Show less',hmPosted:'Posted',hmWait:'Scheduled',hmPlaces:'{n} places',hmOwner:'Team account',hmBack:'Home',appSub:'Post to Facebook',helpT:'Need help?',helpS:'Our team is happy to help.',helpChat:'Chat with us',helpMail:'Email us',allRights:'All rights reserved.',linkPh:'Paste a TikTok link',needSetup:'First, connect your Facebook Page (one time on this phone).',openSettings:'Open settings',
+ en:{nwT:'News & Promotions',nwMore:'See more',chPhoto:'Change photo',addPhoto:'Add a profile photo',phUp:'Uploading photo…',phDone:'Profile photo updated.',phFail:'Could not upload the photo. Please try again.',phBad:'Please choose a photo.',ntSetLink:'Turn on phone notifications in Settings',ntT:'Notifications',ntNone:'No notifications yet. News and updates from our team will show here.',ntOn:'Phone notifications are on',ntOnS:'You will get news from Thean on this phone.',ntOff:'Get notifications on this phone',ntOffS:'Turn on to receive news and updates from our team, even when the app is closed.',ntTurnOn:'Turn on',ntTurnOff:'Turn off',ntIos:'On iPhone: first add Thean Studio to your Home Screen. In Safari tap Share, then Add to Home Screen. Open it from the Home Screen and tap Turn on here.',ntBlocked:'Notifications are blocked. Please allow them for this app in your phone settings.',ntNo:'This browser cannot receive notifications.',ntDone:'Done. You will get notifications from Thean.',ntOffDone:'Notifications turned off.',ntDeny:'Notifications were not allowed.',ntOpen:'Open',hmHi:'Hello, {n}',hmSub:'What would you like to post today?',hmLink:'From a TikTok link',hmLinkS:'Paste a link and post',hmPhone:'From my phone',hmPhoneS:'Your photos or videos',hmAcc:'{n} accounts connected',hmAcc1:'1 account connected',hmAcc0:'No accounts connected yet',hmManage:'Manage',hmSetup:'Connect now',hmMenu:'Menu',hmSched:'Schedule',hmHist:'History',hmAccts:'Accounts',hmCap:'Caption settings',hmPlans:'Plans',hmHelp:'Help',hmRecent:'Recent posts',hmNone:'No posts yet. Your posts will show here.',hmAll:'See all',hmLess:'Show less',hmPosted:'Posted',hmWait:'Scheduled',hmPlaces:'{n} places',hmOwner:'Team account',hmBack:'Home',appSub:'Post to Facebook',helpT:'Need help?',helpS:'Our team is happy to help.',helpChat:'Chat with us',helpMail:'Email us',allRights:'All rights reserved.',linkPh:'Paste a TikTok link',needSetup:'First, connect your Facebook Page (one time on this phone).',openSettings:'Open settings',
   step1:'1. Paste a TikTok link',step1Sub:'In TikTok tap Share, then Copy link. Videos and photo posts (many photos) both work.',paste:'Paste',get:'Get video or photos',
   orFiles:'Or choose a video or photos from this phone',loading:'Getting the post…',gotVideo:'Video ready.',gotPhotos:'{n} photos ready. Tap a photo to leave it out.',
   badLink:'Paste a TikTok link first.',fetchFail:'Could not get this post. Check the link is public, then try again in a minute.',captionOnly:'Could not get the video file, but the caption was copied. You can choose the video from this phone.',
@@ -491,7 +512,7 @@ var T={
    'Tap the small i next to the token, then Open in Access Token Tool, then Extend Access Token. Copy the new token.',
    'Back in the Explorer, paste it in the token box, type <code>me/accounts</code> and tap Submit.',
    'Under Thean, copy the <code>access_token</code> value (starts with EAA). Paste it above and tap Check and save. This key does not expire.']},
- km:{chPhoto:'ប្ដូររូបភាព',addPhoto:'បន្ថែមរូបប្រូហ្វាល',phUp:'កំពុងបញ្ចូលរូបភាព…',phDone:'បានប្ដូររូបប្រូហ្វាល។',phFail:'មិនអាចបញ្ចូលរូបភាពបានទេ។ សូមព្យាយាមម្ដងទៀត។',phBad:'សូមជ្រើសរើសរូបភាព។',ntSetLink:'បើកការជូនដំណឹងលើទូរស័ព្ទ នៅក្នុងការកំណត់',ntT:'ការជូនដំណឹង',ntNone:'មិនទាន់មានការជូនដំណឹងនៅឡើយ។ ព័ត៌មានថ្មីៗពីក្រុមការងាររបស់យើងនឹងបង្ហាញនៅទីនេះ។',ntOn:'ការជូនដំណឹងលើទូរស័ព្ទបានបើក',ntOnS:'អ្នកនឹងទទួលបានព័ត៌មានពីធាននៅលើទូរស័ព្ទនេះ។',ntOff:'ទទួលការជូនដំណឹងលើទូរស័ព្ទនេះ',ntOffS:'បើកដើម្បីទទួលបានព័ត៌មាន និងការអាប់ដេតពីក្រុមការងារ ទោះបីកម្មវិធីបិទក៏ដោយ។',ntTurnOn:'បើក',ntTurnOff:'បិទ',ntIos:'លើ iPhone៖ ជាដំបូងសូមដាក់ Thean Studio លើអេក្រង់ដើម។ ក្នុង Safari ចុច Share រួច Add to Home Screen។ បើកវាពីអេក្រង់ដើម ហើយចុច បើក នៅទីនេះ។',ntBlocked:'ការជូនដំណឹងត្រូវបានបិទ។ សូមអនុញ្ញាតក្នុងការកំណត់ទូរស័ព្ទ។',ntNo:'កម្មវិធីរុករកនេះមិនអាចទទួលការជូនដំណឹងបានទេ។',ntDone:'រួចរាល់! អ្នកនឹងទទួលបានការជូនដំណឹងពីធាន។',ntOffDone:'បានបិទការជូនដំណឹង។',ntDeny:'មិនបានអនុញ្ញាតទេ។',ntOpen:'បើក',hmHi:'សួស្តី {n}',hmSub:'ថ្ងៃនេះចង់បង្ហោះអ្វី?',hmLink:'ពីតំណ TikTok',hmLinkS:'បិទភ្ជាប់តំណ ហើយបង្ហោះ',hmPhone:'ពីទូរស័ព្ទ',hmPhoneS:'រូបភាព ឬវីដេអូរបស់អ្នក',hmAcc:'បានភ្ជាប់ {n} គណនី',hmAcc1:'បានភ្ជាប់ ១ គណនី',hmAcc0:'មិនទាន់ភ្ជាប់គណនីនៅឡើយ',hmManage:'គ្រប់គ្រង',hmSetup:'ភ្ជាប់ឥឡូវ',hmMenu:'ម៉ឺនុយ',hmSched:'កាលវិភាគ',hmHist:'ប្រវត្តិ',hmAccts:'គណនី',hmCap:'ការកំណត់ Caption',hmPlans:'កញ្ចប់សេវា',hmHelp:'ជំនួយ',hmRecent:'ការបង្ហោះថ្មីៗ',hmNone:'មិនទាន់មានការបង្ហោះ។ ការបង្ហោះរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។',hmAll:'មើលទាំងអស់',hmLess:'បង្ហាញតិច',hmPosted:'បានបង្ហោះ',hmWait:'កំណត់ពេល',hmPlaces:'{n} កន្លែង',hmOwner:'គណនីក្រុមការងារ',hmBack:'ទំព័រដើម',appSub:'បង្ហោះទៅ Facebook',helpT:'ត្រូវការជំនួយ?',helpS:'ក្រុមការងាររបស់យើងរីករាយជួយអ្នក។',helpChat:'ជជែកជាមួយយើង',helpMail:'ផ្ញើអ៊ីមែល',allRights:'រក្សាសិទ្ធិគ្រប់យ៉ាង។',linkPh:'បិទភ្ជាប់តំណ TikTok',needSetup:'ជាដំបូង សូមភ្ជាប់ទំព័រ Facebook របស់អ្នក (ម្តងគត់នៅលើទូរស័ព្ទនេះ)។',openSettings:'បើកការកំណត់',
+ km:{nwT:'ព័ត៌មាន និងប្រូម៉ូសិន',nwMore:'មើលបន្ថែម',chPhoto:'ប្ដូររូបភាព',addPhoto:'បន្ថែមរូបប្រូហ្វាល',phUp:'កំពុងបញ្ចូលរូបភាព…',phDone:'បានប្ដូររូបប្រូហ្វាល។',phFail:'មិនអាចបញ្ចូលរូបភាពបានទេ។ សូមព្យាយាមម្ដងទៀត។',phBad:'សូមជ្រើសរើសរូបភាព។',ntSetLink:'បើកការជូនដំណឹងលើទូរស័ព្ទ នៅក្នុងការកំណត់',ntT:'ការជូនដំណឹង',ntNone:'មិនទាន់មានការជូនដំណឹងនៅឡើយ។ ព័ត៌មានថ្មីៗពីក្រុមការងាររបស់យើងនឹងបង្ហាញនៅទីនេះ។',ntOn:'ការជូនដំណឹងលើទូរស័ព្ទបានបើក',ntOnS:'អ្នកនឹងទទួលបានព័ត៌មានពីធាននៅលើទូរស័ព្ទនេះ។',ntOff:'ទទួលការជូនដំណឹងលើទូរស័ព្ទនេះ',ntOffS:'បើកដើម្បីទទួលបានព័ត៌មាន និងការអាប់ដេតពីក្រុមការងារ ទោះបីកម្មវិធីបិទក៏ដោយ។',ntTurnOn:'បើក',ntTurnOff:'បិទ',ntIos:'លើ iPhone៖ ជាដំបូងសូមដាក់ Thean Studio លើអេក្រង់ដើម។ ក្នុង Safari ចុច Share រួច Add to Home Screen។ បើកវាពីអេក្រង់ដើម ហើយចុច បើក នៅទីនេះ។',ntBlocked:'ការជូនដំណឹងត្រូវបានបិទ។ សូមអនុញ្ញាតក្នុងការកំណត់ទូរស័ព្ទ។',ntNo:'កម្មវិធីរុករកនេះមិនអាចទទួលការជូនដំណឹងបានទេ។',ntDone:'រួចរាល់! អ្នកនឹងទទួលបានការជូនដំណឹងពីធាន។',ntOffDone:'បានបិទការជូនដំណឹង។',ntDeny:'មិនបានអនុញ្ញាតទេ។',ntOpen:'បើក',hmHi:'សួស្តី {n}',hmSub:'ថ្ងៃនេះចង់បង្ហោះអ្វី?',hmLink:'ពីតំណ TikTok',hmLinkS:'បិទភ្ជាប់តំណ ហើយបង្ហោះ',hmPhone:'ពីទូរស័ព្ទ',hmPhoneS:'រូបភាព ឬវីដេអូរបស់អ្នក',hmAcc:'បានភ្ជាប់ {n} គណនី',hmAcc1:'បានភ្ជាប់ ១ គណនី',hmAcc0:'មិនទាន់ភ្ជាប់គណនីនៅឡើយ',hmManage:'គ្រប់គ្រង',hmSetup:'ភ្ជាប់ឥឡូវ',hmMenu:'ម៉ឺនុយ',hmSched:'កាលវិភាគ',hmHist:'ប្រវត្តិ',hmAccts:'គណនី',hmCap:'ការកំណត់ Caption',hmPlans:'កញ្ចប់សេវា',hmHelp:'ជំនួយ',hmRecent:'ការបង្ហោះថ្មីៗ',hmNone:'មិនទាន់មានការបង្ហោះ។ ការបង្ហោះរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។',hmAll:'មើលទាំងអស់',hmLess:'បង្ហាញតិច',hmPosted:'បានបង្ហោះ',hmWait:'កំណត់ពេល',hmPlaces:'{n} កន្លែង',hmOwner:'គណនីក្រុមការងារ',hmBack:'ទំព័រដើម',appSub:'បង្ហោះទៅ Facebook',helpT:'ត្រូវការជំនួយ?',helpS:'ក្រុមការងាររបស់យើងរីករាយជួយអ្នក។',helpChat:'ជជែកជាមួយយើង',helpMail:'ផ្ញើអ៊ីមែល',allRights:'រក្សាសិទ្ធិគ្រប់យ៉ាង។',linkPh:'បិទភ្ជាប់តំណ TikTok',needSetup:'ជាដំបូង សូមភ្ជាប់ទំព័រ Facebook របស់អ្នក (ម្តងគត់នៅលើទូរស័ព្ទនេះ)។',openSettings:'បើកការកំណត់',
   step1:'១. បិទភ្ជាប់តំណ TikTok',step1Sub:'ក្នុង TikTok ចុច Share រួច Copy link។ អាចប្រើបានទាំងវីដេអូ និងប៉ុស្តិ៍រូបភាព (រូបច្រើន)។',paste:'បិទភ្ជាប់',get:'យកវីដេអូ ឬរូបភាព',
   orFiles:'ឬជ្រើសវីដេអូ ឬរូបភាពពីទូរស័ព្ទនេះ',loading:'កំពុងយកប៉ុស្តិ៍…',gotVideo:'វីដេអូរួចរាល់។',gotPhotos:'រូបភាព {n} រួចរាល់។ ចុចលើរូបដើម្បីដកចេញ។',
   badLink:'សូមបិទភ្ជាប់តំណ TikTok ជាមុនសិន។',fetchFail:'មិនអាចយកប៉ុស្តិ៍នេះបានទេ។ សូមពិនិត្យថាតំណជាសាធារណៈ រួចព្យាយាមម្តងទៀតក្នុងមួយនាទី។',captionOnly:'មិនអាចយកឯកសារវីដេអូបាន ប៉ុន្តែបានចម្លងចំណងជើងហើយ។ អ្នកអាចជ្រើសវីដេអូពីទូរស័ព្ទនេះ។',
@@ -817,6 +838,29 @@ function ntRefresh(){var u=ACC&&ACC.user;if(!u||!C.ntPush||ntState()!=='on')retu
 $('bellBtn').onclick=function(){C.ntPrev=+C.ntSeen||0;C.ntSeen=NT.list.length?NT.list[0].at:Date.now();save();$('notes').hidden=false;ntDraw()};
 $('notes').addEventListener('click',function(e){if(e.target===$('notes')||e.target.closest('[data-close]')){$('notes').hidden=true;ntDraw();return}if(e.target.closest('[data-ntset]')){$('notes').hidden=true;$('meBtn').click()}});
 document.addEventListener('click',function(e){if(e.target.closest('[data-ntp]'))ntToggle()});
+
+/* ---------- news & promotions slider (set in Admin) ---------- */
+var NEWS={list:[],off:null,page:0,timer:0,hold:0};
+function newsWatch(){if(NEWS.off||!FBX)return;try{NEWS.off=FBX.d.onValue(R('site/content/studioNews'),function(sn){var v=sn.val()||[];v=Array.isArray(v)?v:Object.keys(v).map(function(k){return v[k]});NEWS.list=v.filter(function(x){return x&&x.on!==false&&(ntPick(x.title)||/^https:\/\//.test(x.img||''))});newsDraw()},function(){})}catch(e){}}
+function newsPer(){return window.matchMedia('(min-width:700px)').matches?2:1}
+function newsCard(x,i){var img=/^https:\/\//.test(x.img||'')?x.img:'',tt=ntPick(x.title),bd=ntPick(x.body),ct=ntPick(x.cta)||(x.url?t('nwMore'):'');
+  return '<button type="button" class="nwc '+(/^b[1-6]$/.test(x.col)?x.col:'b2')+(img?' im':'')+'" data-nw="'+i+'"'+(img?' style="background-image:url(\''+esc(img)+'\')"':'')+'>'+(img?'':'<i></i><i></i>')+(tt?'<b>'+esc(tt)+'</b>':'')+(bd?'<span>'+esc(bd)+'</span>':'')+(ct&&x.url?'<em>'+esc(ct)+'</em>':'')+'</button>'}
+function newsDraw(){var el=$('hmNews');if(!el)return;var L=NEWS.list;if(!L.length){el.innerHTML='';return}
+  var per=newsPer(),pages=Math.ceil(L.length/per);if(NEWS.page>=pages)NEWS.page=0;
+  el.innerHTML='<div class="hh3">'+esc(t('nwT'))+(L.length>per?'<button type="button" class="link" data-nwall>'+esc(t('hmAll'))+'</button>':'')+'</div>'+
+   '<div class="nwwrap"><div class="nwtrack" id="nwTrack">'+L.map(newsCard).join('')+'</div>'+(pages>1?'<button type="button" class="nwarw l" data-nwgo="-1" aria-label="Previous">&lsaquo;</button><button type="button" class="nwarw r" data-nwgo="1" aria-label="Next">&rsaquo;</button>':'')+'</div>'+
+   (pages>1?'<div class="nwdots">'+Array.from({length:pages},function(_,i){return '<s class="'+(i===NEWS.page?'on':'')+'"></s>'}).join('')+'</div>':'');
+  var tr=$('nwTrack');tr.scrollLeft=NEWS.page*tr.clientWidth;
+  tr.addEventListener('scroll',function(){clearTimeout(tr._t);tr._t=setTimeout(function(){var p=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(p!==NEWS.page){NEWS.page=p;el.querySelectorAll('.nwdots s').forEach(function(d,i){d.classList.toggle('on',i===p)})}},90)},{passive:true});
+  ['touchstart','mouseenter'].forEach(function(ev){tr.addEventListener(ev,function(){NEWS.hold=Date.now()},{passive:true})})}
+function newsGo(d){var tr=$('nwTrack');if(!tr)return;var pages=Math.ceil(NEWS.list.length/newsPer());if(pages<2)return;NEWS.page=(NEWS.page+d+pages)%pages;tr.scrollTo({left:NEWS.page*tr.clientWidth,behavior:'smooth'})}
+setInterval(function(){if(VIEW!=='home'||document.hidden||Date.now()-NEWS.hold<8000)return;if(!$('me').hidden||!$('notes').hidden)return;newsGo(1)},5500);
+window.addEventListener('resize',function(){clearTimeout(NEWS.rt);NEWS.rt=setTimeout(newsDraw,200)});
+function newsOpen(x){if(!x||!x.url)return;var u=String(x.url);if(u==='#plans'){openPlans();return}if(/^(https:\/\/|\/)/.test(u))window.open(u,'_blank','noopener')}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-nw]');if(b){NEWS.hold=Date.now();newsOpen(NEWS.list[+b.getAttribute('data-nw')]);if(!$('newsAll').hidden&&NEWS.list[+b.getAttribute('data-nw')]&&NEWS.list[+b.getAttribute('data-nw')].url==='#plans')$('newsAll').hidden=true;return}
+  b=e.target.closest('[data-nwgo]');if(b){NEWS.hold=Date.now()-6000;newsGo(+b.getAttribute('data-nwgo'));return}
+  if(e.target.closest('[data-nwall]')){$('nwList').innerHTML=NEWS.list.map(newsCard).join('');$('newsAll').hidden=false;return}
+  if(e.target===$('newsAll')||(e.target.closest('#newsAll [data-close]'))){$('newsAll').hidden=true}});
 /* ---------- home screen ---------- */
 var VIEW='home',HALL=false;
 try{if(/https?:\/\//.test(new URLSearchParams(location.search).get('url')||new URLSearchParams(location.search).get('text')||''))VIEW='post'}catch(e){}
@@ -830,13 +874,14 @@ function drawHome(){var el=$('homeCard');if(!el)return;document.body.classList.t
   var x='<div class="hhero">'+(typeof myPhoto==='function'&&myPhoto()?'<img class="hph" alt="" src="'+esc(myPhoto())+'">':'')+'<h2>'+esc(t('hmHi',{n:nm}).replace(/\s+$/,''))+'</h2><p>'+esc(t('hmSub'))+'</p>'+
    '<div class="hacts"><button type="button" class="hact" data-hm="link"><i>'+hic('link')+'</i>'+esc(t('hmLink'))+'<small>'+esc(t('hmLinkS'))+'</small></button>'+
    '<button type="button" class="hact" data-hm="phone"><i>'+hic('phone')+'</i>'+esc(t('hmPhone'))+'<small>'+esc(t('hmPhoneS'))+'</small></button></div>'+
-   '<div class="hstat"><span><i class="dot'+(n?'':' no')+'"></i>'+esc(n>1?t('hmAcc',{n:C.lang==='km'?String(n).replace(/\d/g,function(d){return '០១២៣៤៥៦៧៨៩'[d]}):n}):n?t('hmAcc1'):t('hmAcc0'))+'</span><button type="button" data-hm="acct">'+esc(t(n?'hmManage':'hmSetup'))+'</button>'+(st?'<span>'+esc(st)+'</span>':'')+'</div></div>';
+   '</div>';
   x+='<div class="hh3">'+esc(t('hmMenu'))+'</div><div class="hgrid">'+[['sched','cal','hmSched'],['hist','hist','hmHist'],['acct','acct','hmAccts'],['cap','cap','hmCap'],['plans','plan','hmPlans'],['help','help','hmHelp']].map(function(a){return '<button type="button" class="htile" data-hm="'+a[0]+'"><i>'+hic(a[1])+'</i>'+esc(t(a[2]))+'</button>'}).join('')+'</div>';
+  x+='<div id="hmNews"></div>';
   var list=HALL?h:h.slice(0,3);
   x+='<div class="hh3" id="hmRecent">'+esc(t('hmRecent'))+(h.length>3?'<button type="button" class="link" data-hm="all">'+esc(t(HALL?'hmLess':'hmAll'))+'</button>':'')+'</div><div class="hlist">'+
    (list.length?list.map(function(r){var d=new Date(r.s?r.s*1000:r.at),wait=r.s&&r.s*1000>Date.now();
      return '<a class="hit" target="_blank" rel="noopener" href="'+esc(r.u||'#')+'"><i>'+hic(wait?'clock':'post',20)+'</i><span class="tx"><b>'+esc(r.c||'Post')+'</b><small>'+esc((r.d&&r.d.length>1?t('hmPlaces',{n:r.d.length})+' · ':'')+d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))+'</small></span><span class="hbadge'+(wait?' w':'')+'">'+esc(t(wait?'hmWait':'hmPosted'))+'</span></a>'}).join(''):'<div class="hnone">'+esc(t('hmNone'))+'</div>')+'</div>';
-  el.innerHTML=x}
+  el.innerHTML=x;newsDraw()}
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-home]')){setView('home');return}
   var b=e.target.closest('[data-hm]');if(!b)return;var k=b.getAttribute('data-hm');
@@ -1043,7 +1088,7 @@ function pmDraw(){var m=PM,inn=ACC.st==='in',team=inn&&ACC.team,on=!!(m&&m.on)&&
   var b=el.querySelector('[data-pmchat]');if(b)b.onclick=function(){openChat()};
   b=el.querySelector('[data-pmout]');if(b)b.onclick=function(){signOut()};
 }
-function drawAll(){var inn=ACC.st==='in',lk=inn&&isLocked();try{drawHome()}catch(e){}try{if(inn&&!NT.off){ntWatch();setTimeout(ntRefresh,3000)}if(!inn&&NT.off){NT.off();NT.off=null;NT.list=[];ntDraw()}}catch(e){}try{pmDraw()}catch(e){}
+function drawAll(){var inn=ACC.st==='in',lk=inn&&isLocked();try{drawHome()}catch(e){}try{if(inn&&!NEWS.off)newsWatch();if(inn&&!NT.off){ntWatch();setTimeout(ntRefresh,3000)}if(!inn&&NT.off){NT.off();NT.off=null;NT.list=[];ntDraw()}}catch(e){}try{pmDraw()}catch(e){}
   document.body.classList.toggle('out',!inn);document.body.classList.toggle('cust',inn&&!ACC.team);document.body.classList.toggle('team',inn&&ACC.team);document.body.classList.toggle('locked',lk);
   $('authCard').hidden=inn;$('authLoad').hidden=ACC.st!=='load';$('authForm').hidden=ACC.st==='load'||ACC.st==='err';$('authErr').hidden=ACC.st!=='err';
   document.querySelectorAll('[data-am]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-am')===AM)});

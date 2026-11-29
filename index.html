@@ -4456,6 +4456,8 @@ if(ADMIN_PAGE){
     async pushQueue(v){await loadFb();const u=await authUser();v.at=TS;v.status='queued';v.by=(u&&u.email)||'';return fb.push('push/queue',v)},
     onPushQueue(cb){let off=null,dead=false;loadFb().then(()=>{if(!dead)off=fb.onRecent('push/queue','at',15,cb)}).catch(()=>{});return()=>{dead=true;try{off&&off()}catch(e){}}},
     async pushCount(aud){await loadFb();if(aud==='studio'){const v=await fb.get('push/studio')||{};let n=0;Object.keys(v).forEach(k=>{n+=Object.keys(v[k]||{}).length});return n}const v=await fb.get('push/subs');return v?Object.keys(v).length:0},
+    async studioNewsGet(){await loadFb();return fb.get('site/content/studioNews')},
+    async studioNewsSet(a){await loadFb();return fb.set('site/content/studioNews',a.length?a:null)},
     async studioNote(v){await loadFb();v.at=TS;return fb.push('site/content/studioNotes',v)},
     async pushDel(id){await loadFb();await fb.set('push/queue/'+id,null)},
     onCallAway(cb){loadFb().then(()=>fb.on('settings/public/callAway',cb)).catch(()=>{})},

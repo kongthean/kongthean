@@ -2890,6 +2890,45 @@ function pushForm(){
       b.disabled=true;var aud=q('aud'),pv={title:{en:te||tk,km:tk||te},body:{en:be||bk,km:bk||be},url:url||(aud==='studio'?'/publish':'/'),img:img};if(aud==='studio')pv.aud='studio';
       window.TheanAdmin.pushQueue(pv).then(function(){if(aud==='studio')return window.TheanAdmin.studioNote({title:pv.title,body:pv.body,url:pv.url,img:img||''})}).then(function(){toast('Queued. It will be sent within a few minutes.');['te','tk','be','bk'].forEach(function(k){m.querySelector('[data-pn="'+k+'"]').value=''});img='';m.querySelector('[data-ppv]').innerHTML='';b.disabled=false})
       .catch(function(e){b.disabled=false;toast(/permission/i.test(String(e&&(e.code||e.message)))?'No permission: add the notification rules in Firebase (setup step).':'Not sent: '+(e&&(e.code||e.message)))})}})}
+
+/* ---------- Thean Studio: news & promotions banners ---------- */
+var SN_COL=[['b1','Orange'],['b2','Blue'],['b3','Green'],['b4','Purple'],['b5','Red'],['b6','Dark blue']];
+var SN_LINK=[['#plans','Plans and prices (inside Thean Studio)'],['/studio/card/','Thean Card Studio'],['/','kongthean.com home page'],['','No link'],['__custom','Another web address…']];
+function snewsEdit(){var L=[],ed=-1,img='',m=modal('Thean Studio news & promotions','<p style="margin:0;color:var(--muted)">Banners on the Thean Studio home screen, under the menu. Phones show one at a time; computers show two side by side. They slide by themselves.</p><div data-sl><small style="color:var(--muted)">Loading…</small></div>');
+  function v(k){var e=m.querySelector('[data-sn="'+k+'"]');return e?(e.type==='checkbox'?e.checked:e.value.trim()):''}
+  function save(msg){return window.TheanAdmin.studioNewsSet(L).then(function(){toast(msg||'Saved')}).catch(function(e){toast('Not saved: '+(e&&(e.code||e.message)))})}
+  function draw(){var box=m.querySelector('[data-sl]');
+    if(ed>=0){var x=L[ed]||{},lk=x.url==null?'#plans':x.url,known=SN_LINK.some(function(a){return a[0]===lk});img=x.img||'';
+      box.innerHTML='<div style="display:grid;gap:10px;margin-top:10px">'+
+       '<div class="two"><label class="f">Title (English)<input data-sn="te" maxlength="50" value="'+esc((x.title||{}).en||'')+'" placeholder="e.g. Get 1 month free"></label><label class="f">Title (Khmer)<input data-sn="tk" maxlength="50" value="'+esc((x.title||{}).km||'')+'"></label></div>'+
+       '<div class="two"><label class="f">Short text (English)<input data-sn="be" maxlength="90" value="'+esc((x.body||{}).en||'')+'"></label><label class="f">Short text (Khmer)<input data-sn="bk" maxlength="90" value="'+esc((x.body||{}).km||'')+'"></label></div>'+
+       '<div class="two"><label class="f">Button (English)<input data-sn="ce" maxlength="20" value="'+esc((x.cta||{}).en||'')+'" placeholder="See more"></label><label class="f">Button (Khmer)<input data-sn="ck" maxlength="20" value="'+esc((x.cta||{}).km||'')+'" placeholder="មើលបន្ថែម"></label></div>'+
+       '<label class="f">Color (used when there is no picture)<select data-sn="col">'+SN_COL.map(function(c){return '<option value="'+c[0]+'"'+((x.col||'b2')===c[0]?' selected':'')+'>'+c[1]+'</option>'}).join('')+'</select></label>'+
+       '<div class="imgpick"><div class="pv" data-snpv>'+(img?'<img alt="" src="'+esc(img)+'">':'')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm soft" type="button" data-snpick>'+I('image')+' Picture (optional)</button><button class="btn sm del" type="button" data-snclr'+(img?'':' hidden')+'>Remove picture</button></div></div>'+
+       '<small style="color:var(--muted)">Best picture size: 1600 × 700 pixels. If the picture already has words on it, leave the titles empty.</small>'+
+       '<label class="f">When people tap it, open<select data-sn="url">'+SN_LINK.map(function(a){return '<option value="'+esc(a[0])+'"'+((known?lk:'__custom')===a[0]?' selected':'')+'>'+esc(a[1])+'</option>'}).join('')+'</select></label>'+
+       '<label class="f" data-sncu'+(known?' hidden':'')+'>Web address<input data-sn="cu" value="'+esc(known?'':lk)+'" placeholder="https://…"></label>'+
+       '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-sn="on"'+(x.on===false?'':' checked')+'> Show this banner</label>'+
+       '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn soft" type="button" data-sncancel>Cancel</button><button class="btn" type="button" data-snsave>Save banner</button></div></div>';return}
+    box.innerHTML='<div class="plist" style="margin-top:10px">'+(L.length?L.map(function(x,i){var t=(x.title&&(x.title.en||x.title.km))||(x.img?'(picture banner)':'(no title)');
+      return '<div class="pitem"><span style="display:flex;gap:10px;align-items:center"><span style="width:64px;height:28px;border-radius:6px;flex:none;background:'+(x.img?'#ddd url('+esc(x.img)+') center/cover':({b1:'#e8632a',b2:'#1a6fbd',b3:'#1f7a4d',b4:'#6b3fa0',b5:'#c0392b',b6:'#102d4d'}[x.col]||'#1a6fbd'))+'"></span><span><b>'+esc(t)+'</b><small>'+(x.on===false?'Hidden':'Showing')+' · '+esc((SN_LINK.find(function(a){return a[0]===x.url})||[0,x.url||'No link'])[1])+'</small></span></span><span style="display:flex;gap:6px;flex-wrap:wrap">'+
+       (i?'<button class="btn sm soft" type="button" data-snup="'+i+'" aria-label="Move up">↑</button>':'')+(i<L.length-1?'<button class="btn sm soft" type="button" data-sndn="'+i+'" aria-label="Move down">↓</button>':'')+
+       '<button class="btn sm soft" type="button" data-sned="'+i+'">Edit</button><button class="btn sm del" type="button" data-sndel="'+i+'">Delete</button></span></div>'}).join(''):'<small style="color:var(--muted)">No banners yet.</small>')+'</div>'+
+      '<div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" type="button" data-snadd>'+I('plus')+' Add banner</button></div>'}
+  window.TheanAdmin.studioNewsGet().then(function(a){L=Array.isArray(a)?a.filter(Boolean):a&&typeof a==='object'?Object.keys(a).map(function(k){return a[k]}):[];draw()}).catch(function(e){m.querySelector('[data-sl]').innerHTML='<small style="color:var(--muted)">Could not load: '+esc(e&&(e.code||e.message))+'</small>'});
+  m.addEventListener('change',function(e){if(e.target.matches('[data-sn="url"]'))m.querySelector('[data-sncu]').hidden=e.target.value!=='__custom'});
+  m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-snadd')){L.push({on:true,col:'b2',url:'#plans'});ed=L.length-1;L[ed]._new=1;draw();return}
+    if(b.dataset.sned){ed=+b.dataset.sned;draw();return}
+    if(b.hasAttribute('data-sncancel')){if(L[ed]&&L[ed]._new)L.splice(ed,1);ed=-1;draw();return}
+    if(b.dataset.snup||b.dataset.sndn){var i=+(b.dataset.snup||b.dataset.sndn),j=b.dataset.snup?i-1:i+1,t=L[i];L[i]=L[j];L[j]=t;draw();save('Order saved');return}
+    if(b.dataset.sndel){if(!confirm('Delete this banner?'))return;L.splice(+b.dataset.sndel,1);draw();save('Deleted');return}
+    if(b.hasAttribute('data-snpick')){pickImage(1600,function(u){if(!/^https:\/\//.test(u)){toast('Connect photo storage (Cloudinary) first to add a picture');return}img=u;m.querySelector('[data-snpv]').innerHTML='<img alt="" src="'+esc(u)+'">';m.querySelector('[data-snclr]').hidden=false});return}
+    if(b.hasAttribute('data-snclr')){img='';m.querySelector('[data-snpv]').innerHTML='';b.hidden=true;return}
+    if(b.hasAttribute('data-snsave')){var url=v('url');if(url==='__custom'){url=v('cu');if(!/^https:\/\//.test(url)){toast('The web address must start with https://');return}}
+      var te=v('te'),tk=v('tk');if(!te&&!tk&&!img){toast('Add a title or a picture');return}
+      L[ed]={title:{en:te||tk,km:tk||te},body:{en:v('be')||v('bk'),km:v('bk')||v('be')},cta:{en:v('ce')||v('ck'),km:v('ck')||v('ce')},col:v('col')||'b2',img:img||'',url:url,on:!!v('on')};
+      ed=-1;draw();save('Banner saved');return}})}
 /* ---------- Thean Studio: payments, customers, plans and prices ---------- */
 var PA_PK=[['fb','Facebook','Facebook post and Story'],['fbig','Facebook + Instagram','Facebook and Instagram, posts and Stories'],['all','All','Facebook, Instagram and Telegram']],PA_M=[1,2,3,6,12];
 var PA_NEW=0;
@@ -3373,6 +3412,7 @@ app.addEventListener('click',function(e){
     case 'skinform':skinForm();return;
     case 'push':pushToggle();return;
     case 'pushform':pushForm();return;
+    case 'snews':snewsEdit();return;
     case 'postapp':postAppForm();return;
     case 'cardapp':cardApp();return;
     case 'tstyle':tstyleForm();return;
@@ -3721,7 +3761,7 @@ function dashSection(){
     h+='<div class="dwelcome"><h2>Hello'+(adminUser&&adminUser.agent&&adminUser.agent.name?', '+esc(adminUser.agent.name):'')+'</h2><p>Everything you change here <b>saves and goes live automatically</b> within a few seconds. Watch the status at the top: <b>Live on the website</b> means visitors can see it.</p></div>';
     var need=photoTargets().length;
     h+='<div class="autobox"><span style="font-size:1.8rem;color:var(--accent)">'+I('image')+'</span><div><b>HD photos & videos</b><small style="color:var(--muted)">'+(need?need+' places, slides or videos have no photo yet. Add free HD photos from Wikimedia Commons in one tap.':'Every place has a photo. You can change any photo with <b>Online photo</b>.')+'</small></div>'+(need?'<button class="btn" data-act="autophotos">'+I('image')+' Add HD photos</button>':'')+'</div>';
-    h+='<h3 class="dsub">Quick actions</h3><div class="dcards">'+maintCard()+awayCard()+dCard('bell','Send notification','A message that pops up on visitors\' phones','data-act="pushform"')+dCard('users','Thean Studio','Customers, payments, plans and prices','data-act="postapp"')+dCard('image','Thean Card Studio','Card clients, logins and service periods','data-act="cardapp"')+dCard('calendar','Add news','Title, photo, short caption, full story, photos & video','data-add="news:"')+dCard('video','Add a video','Upload from your phone or paste a link','data-add="videos:"')+dCard('pin','Add a place','Destination, temple or culture story','data-add="places:destination"')+dCard('star','Home page','Slideshow, announcement, message of gratitude','data-dash="home"')+dCard('bell','Edit announcement','The red/dark bar under the slideshow','data-dash="texts"')+dCard('image','Pop-up notice',popReady(true)?(S.popup.on===false?'Hidden. Tap to edit or show it.':'Showing once to each visitor. Tap to edit.'):'A picture and message that opens once on the home page','data-act="popedit"')+dCard('menu','Add a menu page','New icon in the menu with its own posts','data-add="pages:custom"')+'</div>';
+    h+='<h3 class="dsub">Quick actions</h3><div class="dcards">'+maintCard()+awayCard()+dCard('bell','Send notification','A message that pops up on visitors\' phones','data-act="pushform"')+dCard('users','Thean Studio','Customers, payments, plans and prices','data-act="postapp"')+dCard('star','Thean Studio news','Banners and promotions on the Thean Studio home screen','data-act="snews"')+dCard('image','Thean Card Studio','Card clients, logins and service periods','data-act="cardapp"')+dCard('calendar','Add news','Title, photo, short caption, full story, photos & video','data-add="news:"')+dCard('video','Add a video','Upload from your phone or paste a link','data-add="videos:"')+dCard('pin','Add a place','Destination, temple or culture story','data-add="places:destination"')+dCard('star','Home page','Slideshow, announcement, message of gratitude','data-dash="home"')+dCard('bell','Edit announcement','The red/dark bar under the slideshow','data-dash="texts"')+dCard('image','Pop-up notice',popReady(true)?(S.popup.on===false?'Hidden. Tap to edit or show it.':'Showing once to each visitor. Tap to edit.'):'A picture and message that opens once on the home page','data-act="popedit"')+dCard('menu','Add a menu page','New icon in the menu with its own posts','data-add="pages:custom"')+'</div>';
     h+='<h3 class="dsub">Your website</h3><div class="dstats">'+[['Posts',(S.news||[]).length+(S.social||[]).length+S.pages.reduce(function(a,p){return a+(p.custom&&S[p.list]?S[p.list].length:0)},0),'posts'],['Videos',(S.videos||[]).length,'videos'],['Places',S.places.length,'places'],['Menu pages',S.pages.length,'pages'],['Slides',S.slides.length,'home']].map(function(r){return '<button class="dstat" data-dash="'+r[2]+'"><b>'+r[1]+'</b><span>'+r[0]+'</span></button>'}).join('')+'</div>';
     h+='<div class="dnote">'+(mediaOK()?'Photo & video storage is connected (Cloudinary).':'⚠️ Photo & video storage is not connected yet. <button class="btn sm" data-act="media">Set up now</button>')+'<br>Website data size: <b>'+mb.toFixed(1)+' MB</b>'+(mb>8?' — large. New photos go to Cloudinary once it is connected, which keeps the site fast.':' — good.')+'</div>';
   }
@@ -4860,6 +4900,8 @@ if(ADMIN_PAGE){
     async pushQueue(v){await loadFb();const u=await authUser();v.at=TS;v.status='queued';v.by=(u&&u.email)||'';return fb.push('push/queue',v)},
     onPushQueue(cb){let off=null,dead=false;loadFb().then(()=>{if(!dead)off=fb.onRecent('push/queue','at',15,cb)}).catch(()=>{});return()=>{dead=true;try{off&&off()}catch(e){}}},
     async pushCount(aud){await loadFb();if(aud==='studio'){const v=await fb.get('push/studio')||{};let n=0;Object.keys(v).forEach(k=>{n+=Object.keys(v[k]||{}).length});return n}const v=await fb.get('push/subs');return v?Object.keys(v).length:0},
+    async studioNewsGet(){await loadFb();return fb.get('site/content/studioNews')},
+    async studioNewsSet(a){await loadFb();return fb.set('site/content/studioNews',a.length?a:null)},
     async studioNote(v){await loadFb();v.at=TS;return fb.push('site/content/studioNotes',v)},
     async pushDel(id){await loadFb();await fb.set('push/queue/'+id,null)},
     onPostUsers(cb,err){let off=null,dead=false;loadFb().then(()=>{if(!dead)off=fb.on('postusers',cb,err)}).catch(e=>err&&err(e));return()=>{dead=true;try{off&&off()}catch(e){}}},
