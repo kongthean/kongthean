@@ -1851,6 +1851,19 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 .evmeta span{display:inline-flex;align-items:center;gap:6px}.evmeta svg{width:16px;height:16px}
 .evbody{white-space:pre-line;line-height:1.7;max-width:760px}
 .evend{font-weight:600;color:var(--muted)}
+.evtix{margin:14px 0 6px;max-width:560px}
+.evtk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.evtk>b{display:flex;align-items:center;gap:8px;font-size:1.08rem}.evtk>b svg{width:20px;height:20px}
+.evtk p{margin:0}.evtk small{color:var(--muted)}
+.evtk.ok{border-color:#2e7d32}.evtk.ok>b{color:#2e7d32}.evtk.no{border-color:#c62828}.evtk.no>b{color:#c62828}
+.evcode{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.08em;background:var(--bg2,var(--bg));border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.evtf{display:flex;gap:8px;flex-wrap:wrap}.evtf input{flex:1;min-width:150px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.evqr canvas{width:100%;max-width:280px;height:auto;display:block;margin:6px auto;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.evsteps{margin:4px 0;padding-left:20px;line-height:1.6;font-size:.92rem}
+.evrc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.evrc img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.evtmsg{color:#c62828;min-height:1em}
+.evspin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:evspin 1s linear infinite;flex:none}@keyframes evspin{to{transform:rotate(360deg)}}
+.evhero em.l{background:#c62828}.evlock{position:absolute;inset:auto 16px 16px auto;background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;display:inline-flex;gap:8px;align-items:center}.evlock svg{width:18px;height:18px}
 @media(max-width:999px){body.evlive-on .tc-fab{display:none}}
 .evrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.evctl .evprev{margin-top:10px}
 </style>
@@ -2043,23 +2056,72 @@ function evNum(n){return lang==='km'?String(n).replace(/\d/g,function(x){return 
 function evCd(x){var ms=Math.max(0,x.start-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),km=lang==='km';
   return '<div class="evcd" data-evcd="'+esc(x.id)+'"><div><b>'+evNum(('0'+d).slice(-2))+'</b>'+(km?'ថ្ងៃ':'days')+'</div><div><b>'+evNum(('0'+h).slice(-2))+'</b>'+(km?'ម៉ោង':'hours')+'</div><div><b>'+evNum(('0'+m).slice(-2))+'</b>'+(km?'នាទី':'min')+'</div></div>'}
 function evIntr(id){try{return localStorage.getItem('thean-ev-'+id)==='1'}catch(e){return false}}
-function evT(k){var km=lang==='km',W={live:km?'កំពុងផ្សាយផ្ទាល់':'LIVE NOW',watch:km?'មើល':'Watch',upcoming:km?'ព្រឹត្តិការណ៍ខាងមុខ':'Upcoming event',remind:km?'រំលឹកខ្ញុំ':'Remind me',reminded:km?'នឹងរំលឹកអ្នក':'We will remind you',details:km?'ព័ត៌មានលម្អិត':'Details',free:km?'ឥតគិតថ្លៃ':'Free',online:km?'ផ្សាយផ្ទាល់នៅលើ kongthean.com':'Live on kongthean.com',join:km?'ចូលមើលផ្ទាល់':'Join live',comments:km?'មតិផ្ទាល់':'Live comments',write:km?'សរសេរមតិ…':'Write a comment…',yourName:km?'ឈ្មោះរបស់អ្នក':'Your name',brb:km?'យើងនឹងត្រឡប់មកវិញក្នុងពេលឆាប់ៗ':'We will be right back',ad:km?'ពាណិជ្ជកម្ម':'Ad',skip:km?'រំលង':'Skip',ended:km?'ការផ្សាយបានបញ្ចប់':'This live has ended',replay:km?'មើលឡើងវិញ':'Watch the replay',soon:km?'ការផ្សាយនឹងចាប់ផ្តើមនៅ':'The live starts',events:km?'ព្រឹត្តិការណ៍':'Events',none:km?'មិនទាន់មានព្រឹត្តិការណ៍ទេ។':'No events right now.',tapSound:km?'ចុចដើម្បីបើកសំឡេង':'Tap for sound',started:km?'បានចាប់ផ្តើម':'Started',noCom:km?'មិនទាន់មានមតិ។ សរសេរមតិដំបូង!':'No comments yet. Be the first!',past:km?'ព្រឹត្តិការណ៍មុនៗ':'Past events',sending:km?'កំពុងផ្ញើ…':'Sending…'};return W[k]||k}
+function evT(k){var km=lang==='km',W={live:km?'កំពុងផ្សាយផ្ទាល់':'LIVE NOW',watch:km?'មើល':'Watch',upcoming:km?'ព្រឹត្តិការណ៍ខាងមុខ':'Upcoming event',remind:km?'រំលឹកខ្ញុំ':'Remind me',reminded:km?'នឹងរំលឹកអ្នក':'We will remind you',details:km?'ព័ត៌មានលម្អិត':'Details',free:km?'ឥតគិតថ្លៃ':'Free',online:km?'ផ្សាយផ្ទាល់នៅលើ kongthean.com':'Live on kongthean.com',join:km?'ចូលមើលផ្ទាល់':'Join live',comments:km?'មតិផ្ទាល់':'Live comments',write:km?'សរសេរមតិ…':'Write a comment…',yourName:km?'ឈ្មោះរបស់អ្នក':'Your name',brb:km?'យើងនឹងត្រឡប់មកវិញក្នុងពេលឆាប់ៗ':'We will be right back',ad:km?'ពាណិជ្ជកម្ម':'Ad',skip:km?'រំលង':'Skip',ended:km?'ការផ្សាយបានបញ្ចប់':'This live has ended',replay:km?'មើលឡើងវិញ':'Watch the replay',soon:km?'ការផ្សាយនឹងចាប់ផ្តើមនៅ':'The live starts',events:km?'ព្រឹត្តិការណ៍':'Events',none:km?'មិនទាន់មានព្រឹត្តិការណ៍ទេ។':'No events right now.',tapSound:km?'ចុចដើម្បីបើកសំឡេង':'Tap for sound',started:km?'បានចាប់ផ្តើម':'Started',noCom:km?'មិនទាន់មានមតិ។ សរសេរមតិដំបូង!':'No comments yet. Be the first!',past:km?'ព្រឹត្តិការណ៍មុនៗ':'Past events',sending:km?'កំពុងផ្ញើ…':'Sending…',needTicket:km?'ត្រូវការសំបុត្រ ដើម្បីមើល':'A ticket is needed to watch'};return W[k]||k}
 function evLiveBar(){if(!evOn())return '';var x=evLiveNow();if(!x)return '';return '<a class="evbar" href="'+'#/events/'+esc(x.id)+'"><s></s><span>'+esc(evT('live'))+': '+esc(tr(x.title))+'</span><em>'+esc(evT('watch'))+'</em></a>'}
 function evHomeCard(){if(!evOn())return '';var x=evNext();if(!x)return '';var url='#/events/'+esc(x.id);
-  return '<section class="evsec"><div class="sh"><div><h2 class="emb">'+esc(evT('upcoming'))+'</h2></div></div><div class="evcard"><a class="im" href="'+url+'"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'><em>'+esc(evWhen(x.start))+'</em></a><span class="tx"><a href="'+url+'"><b>'+esc(tr(x.title))+'</b></a><small>'+esc(tr(x.place)||evT('online'))+' · '+esc(evT('free'))+'</small>'+evCd(x)+'<span class="evbtns"><button type="button" class="btn sm" data-evremind="'+esc(x.id)+'">'+I('bell')+esc(evT(evIntr(x.id)?'reminded':'remind'))+'</button><a class="btn sm ghost" href="'+url+'">'+esc(evT('details'))+'</a></span></span></div></section>'}
+  return '<section class="evsec"><div class="sh"><div><h2 class="emb">'+esc(evT('upcoming'))+'</h2></div></div><div class="evcard"><a class="im" href="'+url+'"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'><em>'+esc(evWhen(x.start))+'</em></a><span class="tx"><a href="'+url+'"><b>'+esc(tr(x.title))+'</b></a><small>'+esc(tr(x.place)||evT('online'))+' · '+esc(evPaidOf(x)?evPrice(x):evT('free'))+'</small>'+evCd(x)+'<span class="evbtns">'+(evPaidOf(x)?'<a class="btn sm" href="'+url+'">'+I('ticket')+esc(evTT('buy'))+'</a>':'<button type="button" class="btn sm" data-evremind="'+esc(x.id)+'">'+I('bell')+esc(evT(evIntr(x.id)?'reminded':'remind'))+'</button>')+'<a class="btn sm ghost" href="'+url+'">'+esc(evT('details'))+'</a></span></span></div></section>'}
 function renderEvents(){var L=evPublic(),up=L.filter(function(x){return !evEnded(x)}),past=L.filter(evEnded).reverse();
   var card=function(x){var lv=evIsLive(x);return '<a class="evcard" href="'+'#/events/'+esc(x.id)+'"><span class="im"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'><em'+(lv?' class="l"':'')+'>'+esc(lv?evT('live'):evWhen(x.start))+'</em></span><span class="tx"><b>'+esc(tr(x.title))+'</b><small>'+esc(tr(x.place)||evT('online'))+'</small></span></a>'};
   return '<div class="wrap evpage"><section><div class="sh"><h2 class="emb">'+esc(evT('events'))+'</h2></div>'+(up.length?'<div class="evgrid">'+up.map(card).join('')+'</div>':'<p class="note">'+esc(evT('none'))+'</p>')+'</section>'+(past.length?'<section><div class="sh"><h2 class="emb">'+esc(evT('past'))+'</h2></div><div class="evgrid">'+past.slice(0,12).map(card).join('')+'</div></section>':'')+'</div>'}
+function evPaidOf(x){return +x.price>0}
+function evPrice(x){var c=x.cur==='KHR'?'KHR':'USD',a=+x.price||0,s=c==='KHR'?Math.round(a).toLocaleString('en-US')+' ៛':'$'+(a%1?a.toFixed(2):a);return lang==='km'?s.replace(/\d/g,function(d){return KMDIG[d]}):s}
+function evAcc(x){return !evPaidOf(x)||!!(EVT.acc[x.id])||admin}
 function renderEvent(id){var x=evList().filter(function(e){return e.id===id})[0];if(!x||x.hidden&&!admin)return renderEvents();
-  var lv=evIsLive(x),en=evEnded(x),s=evSt(id),rp=en&&x.replay;
-  var h='<div class="evlive'+(lv||rp?' on':'')+'">';
-  if(lv||rp){h+='<div class="evmain"><div class="evstage" id="evStage" data-ev="'+esc(id)+'"><div class="evph"></div>'+(lv?'<span class="evlv">● LIVE</span>':'')+'</div><div class="evhead"><b>'+esc(tr(x.title))+'</b><small>'+(lv&&s.startedAt?esc(evT('started'))+' '+esc(evWhen(s.startedAt)):esc(evWhen(x.start)))+(tr(x.place)?' · '+esc(tr(x.place)):'')+'</small></div></div>';
+  var lv=evIsLive(x),en=evEnded(x),s=evSt(id),paid=evPaidOf(x),acc=evAcc(x),rp=en&&(paid?acc&&EVT.pd[id]&&EVT.pd[id].replay:x.replay),show=(lv||rp)&&acc;
+  var h='<div class="evlive'+(show?' on':'')+'">';
+  if(show){h+='<div class="evmain"><div class="evstage" id="evStage" data-ev="'+esc(id)+'"><div class="evph"></div>'+(lv?'<span class="evlv">● LIVE</span>':'')+'</div><div class="evhead"><b>'+esc(tr(x.title))+'</b><small>'+(lv&&s.startedAt?esc(evT('started'))+' '+esc(evWhen(s.startedAt)):esc(evWhen(x.start)))+(tr(x.place)?' · '+esc(tr(x.place)):'')+'</small></div></div>';
     h+='<aside class="evchat"><div class="evch">'+esc(evT('comments'))+'</div><div class="evmsgs" id="evMsgs"><p class="note">…</p></div><form class="evin" id="evForm">'+(evName()||admin?'':'<input id="evNm" maxlength="40" autocomplete="name" placeholder="'+esc(evT('yourName'))+'">')+'<input id="evText" maxlength="300" autocomplete="off" placeholder="'+esc(evT('write'))+'"><button type="submit" aria-label="Send">'+I('send')+'</button></form></aside>'}
-  else{h+='<div class="evhero"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'><em>'+esc(evWhen(x.start))+'</em></div>'}
-  h+='</div><div class="wrap evinfo"><h1>'+esc(tr(x.title))+'</h1><div class="evmeta"><span>'+I('clock')+esc(evWhen(x.start))+(x.end?' – '+esc(new Date(+x.end).toLocaleTimeString(lang==='km'?'km-KH':'en-US',{hour:'numeric',minute:'2-digit'})):'')+'</span>'+(tr(x.place)?'<span>'+I('pin')+esc(tr(x.place))+'</span>':'')+'<span>'+I('broadcast')+esc(evT('online'))+' · '+esc(evT('free'))+'</span></div>';
-  if(!lv&&!rp)h+=(en?'<p class="evend">'+esc(evT('ended'))+'</p>':evCd(x)+'<div class="evbtns"><button type="button" class="btn" data-evremind="'+esc(id)+'">'+I('bell')+esc(evT(evIntr(id)?'reminded':'remind'))+'</button></div>');
+  else{h+='<div class="evhero"'+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'>'+(lv?'<em class="l">● '+esc(evT('live'))+'</em>':'<em>'+esc(evWhen(x.start))+'</em>')+(lv&&paid?'<span class="evlock">'+I('ticket')+esc(evT('needTicket'))+'</span>':'')+'</div>'}
+  h+='</div><div class="wrap evinfo"><h1>'+esc(tr(x.title))+'</h1><div class="evmeta"><span>'+I('clock')+esc(evWhen(x.start))+(x.end?' – '+esc(new Date(+x.end).toLocaleTimeString(lang==='km'?'km-KH':'en-US',{hour:'numeric',minute:'2-digit'})):'')+'</span>'+(tr(x.place)?'<span>'+I('pin')+esc(tr(x.place))+'</span>':'')+'<span>'+I('broadcast')+esc(evT('online'))+' · '+esc(paid?evPrice(x):evT('free'))+'</span></div>';
+  if(paid&&!(en&&!rp&&acc))h+='<div class="evtix" id="evTix" data-ev="'+esc(id)+'"></div>';
+  if(!lv&&!rp){if(en)h+='<p class="evend">'+esc(evT('ended'))+'</p>';else{h+=evCd(x);if(!paid)h+='<div class="evbtns"><button type="button" class="btn" data-evremind="'+esc(id)+'">'+I('bell')+esc(evT(evIntr(id)?'reminded':'remind'))+'</button></div>'}}
   if(tr(x.body))h+='<p class="evbody">'+esc(tr(x.body))+'</p>';
   return h+'</div>'}
+/* tickets: buy with KHQR, wait for our team, then watch on up to 2 devices */
+var EVT={acc:{},pd:{},ord:{},tix:{},sub:'',offs:[],mode:'',rc:null,rcUrl:'',busy:false,pay:null,code:''};
+function evTixWatch(id){if(EVT.sub===id||!window.TheanEvents)return;EVT.offs.forEach(function(f){try{f()}catch(e){}});EVT.offs=[];EVT.sub=id;EVT.mode='';EVT.rc=null;EVT.rcUrl='';
+  var E=window.TheanEvents;EVT.offs.push(E.order(id,function(v){EVT.ord[id]=v;evTixDraw()}));
+  EVT.offs.push(E.tix(id,function(code){EVT.tix[id]=code;if(!code&&!admin){if(EVT.acc[id]){EVT.acc[id]=false;EVT.pd[id]=null;render()}else evTixDraw();return}E.paid(id).then(function(pd){var was=EVT.acc[id];EVT.acc[id]=true;EVT.pd[id]=pd||{};if(!was)render();else evTixDraw()}).catch(function(){EVT.acc[id]=false;evTixDraw()})}));
+  if(admin)E.paid(id).then(function(pd){EVT.pd[id]=pd||{};EVT.acc[id]=true;render()}).catch(function(){})}
+function evTT(k){var km=lang==='km',W={ticket:km?'សំបុត្រ':'Ticket',per:km?'សំបុត្រមួយ មើលបាននៅលើទូរស័ព្ទ ឬកុំព្យូទ័រ ២ គ្រឿង។':'One ticket works on 2 phones or computers.',buy:km?'ទិញសំបុត្រ':'Buy ticket',have:km?'ខ្ញុំមានលេខកូដសំបុត្រ':'I have a ticket code',name:km?'ឈ្មោះរបស់អ្នក':'Your name',phone:km?'លេខទូរស័ព្ទ':'Phone number',
+  steps:km?['រក្សាទុក QR ឬស្កេនវាដោយទូរស័ព្ទមួយទៀត។','បើកកម្មវិធីធនាគាររបស់អ្នក (ABA, ACLEDA, Wing ឬកម្មវិធី KHQR ណាមួយ) ចុច Scan ហើយជ្រើសរូប QR។','បង់ប្រាក់ ហើយថតអេក្រង់បង្កាន់ដៃ។','ចុច «បញ្ចូលបង្កាន់ដៃ» ហើយជ្រើសរូបថតអេក្រង់ រួចចុច «ផ្ញើ»។']:['Save the QR, or scan it with another phone.','Open your bank app (ABA, ACLEDA, Wing or any KHQR app), tap Scan, then choose the QR picture.','Pay, then take a screenshot of the receipt.','Tap "Upload receipt", choose the screenshot, then tap "Send".'],
+  saveQr:km?'រក្សាទុក QR':'Save QR',receipt:km?'បញ្ចូលបង្កាន់ដៃ':'Upload receipt',send:km?'ផ្ញើ':'Send',cancel:km?'បោះបង់':'Cancel',uploading:km?'កំពុងបញ្ចូល…':'Uploading…',
+  wait:km?'យើងកំពុងពិនិត្យការបង់ប្រាក់របស់អ្នក':'We are checking your payment',waitP:km?'ជាធម្មតាចំណាយពេលពីរបីនាទី ក្នុងម៉ោងធ្វើការ។ ទំព័រនេះនឹងបើកការផ្សាយដោយខ្លួនឯង នៅពេលយើងអនុម័ត។ អ្នកអាចបិទ ហើយត្រឡប់មកវិញពេលក្រោយបាន។':'This usually takes a few minutes during working hours. This page opens the live by itself once we approve it. You can close it and come back later.',
+  no:km?'យើងមិនអាចបញ្ជាក់ការបង់ប្រាក់របស់អ្នកបានទេ':'We could not confirm your payment',noP:km?'សូមជជែកជាមួយក្រុមការងាររបស់យើង ឬផ្ញើបង្កាន់ដៃម្ដងទៀត។':'Please chat with our team, or send the receipt again.',again:km?'ផ្ញើម្ដងទៀត':'Send again',chat:km?'ជជែកជាមួយយើង':'Chat with us',
+  ok:km?'អ្នកមានសំបុត្រហើយ':'You have a ticket',code:km?'លេខកូដសំបុត្ររបស់អ្នក':'Your ticket code',codeP:km?'ប្រើលេខកូដនេះ ដើម្បីមើលនៅលើទូរស័ព្ទ ឬកុំព្យូទ័រមួយទៀត។ កុំចែករំលែកវាជាសាធារណៈ។':'Use this code to watch on one more phone or computer. Do not share it publicly.',soon:km?'ការផ្សាយនឹងបើកនៅទីនេះ នៅម៉ោងចាប់ផ្ដើម។':'The live opens here at the start time.',
+  enter:km?'វាយលេខកូដសំបុត្រ':'Type your ticket code',open:km?'បើក':'Open',bad:km?'លេខកូដនេះមិនត្រឹមត្រូវទេ។':'This code is not right.',full:km?'លេខកូដនេះត្រូវបានប្រើនៅលើ ២ គ្រឿងរួចហើយ។ សូមជជែកជាមួយក្រុមការងាររបស់យើង។':'This code is already used on 2 devices. Please chat with our team.',
+  needNm:km?'សូមវាយឈ្មោះ និងលេខទូរស័ព្ទ។':'Please type your name and phone number.',needRc:km?'សូមបញ្ចូលរូបបង្កាន់ដៃជាមុនសិន។':'Please upload the receipt first.',noPay:km?'ការបង់ប្រាក់មិនទាន់រៀបចំនៅឡើយទេ។ សូមជជែកជាមួយក្រុមការងាររបស់យើង។':'Payment is not set up yet. Please chat with our team.',fail:km?'មិនបានផ្ញើទេ។ សូមព្យាយាមម្ដងទៀត។':'Not sent. Please try again.'};return W[k]||k}
+function evTixDraw(){var box=document.getElementById('evTix');if(!box)return;var id=box.getAttribute('data-ev'),x=evList().filter(function(e){return e.id===id})[0];if(!x)return;evTixWatch(id);
+  var o=EVT.ord[id],code=EVT.tix[id],h='',fc=function(c){c=String(c||'');return c.slice(0,4)+'-'+c.slice(4)};
+  if(EVT.acc[id]&&!admin){h='<div class="evtk ok"><b>'+I('check')+esc(evTT('ok'))+'</b>'+(code?'<p>'+esc(evTT('code'))+': <span class="evcode">'+esc(fc(code))+'</span></p><small>'+esc(evTT('codeP'))+'</small>':'')+(!evIsLive(x)&&!evEnded(x)?'<small>'+esc(evTT('soon'))+'</small>':'')+'</div>'}
+  else if(admin){h='<div class="evtk"><small>Team view: you can always watch. Visitors see the ticket box here.</small></div>'}
+  else if(o&&o.st==='wait'&&EVT.mode!=='buy'){h='<div class="evtk wait"><b><i class="evspin"></i>'+esc(evTT('wait'))+'</b><p>'+esc(evTT('waitP'))+'</p></div>'}
+  else if(o&&o.st==='no'&&EVT.mode!=='buy'){h='<div class="evtk no"><b>'+esc(evTT('no'))+'</b><p>'+esc(evTT('noP'))+'</p><div class="evbtns"><button type="button" class="btn sm" data-evt="buy">'+esc(evTT('again'))+'</button><button type="button" class="btn sm ghost" data-evt="chat">'+esc(evTT('chat'))+'</button></div></div>'}
+  else if(EVT.mode==='buy'){h='<div class="evtk buy"><b>'+esc(evTT('ticket'))+' · '+esc(evPrice(x))+'</b><div class="evtf"><input data-evf="nm" maxlength="40" autocomplete="name" placeholder="'+esc(evTT('name'))+'" value="'+esc(EVT.nm||evName())+'"><input data-evf="ph" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="'+esc(evTT('phone'))+'" value="'+esc(EVT.ph||'')+'"></div>'+
+    '<div class="evqr"><canvas id="evQr"></canvas><p class="note" id="evQrNo" hidden>'+esc(evTT('noPay'))+'</p></div><button type="button" class="btn sm ghost" data-evt="saveqr">'+I('download')+esc(evTT('saveQr'))+'</button>'+
+    '<ol class="evsteps">'+evTT('steps').map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>'+
+    '<div class="evrc">'+(EVT.rcUrl?'<img alt="" src="'+esc(EVT.rcUrl)+'">':'')+'<button type="button" class="btn sm ghost" data-evt="rc">'+I('upload')+esc(EVT.busy?evTT('uploading'):evTT('receipt'))+'</button></div>'+
+    '<div class="evbtns"><button type="button" class="btn" data-evt="send"'+(EVT.busy?' disabled':'')+'>'+esc(evTT('send'))+'</button><button type="button" class="btn ghost" data-evt="cancel">'+esc(evTT('cancel'))+'</button></div></div>'}
+  else if(EVT.mode==='code'){h='<div class="evtk"><b>'+esc(evTT('have'))+'</b><div class="evtf"><input data-evf="code" maxlength="9" autocapitalize="characters" autocomplete="off" placeholder="ABCD-1234" value="'+esc(EVT.code||'')+'"></div><p class="evtmsg" data-evtmsg></p><div class="evbtns"><button type="button" class="btn" data-evt="claim">'+esc(evTT('open'))+'</button><button type="button" class="btn ghost" data-evt="cancel">'+esc(evTT('cancel'))+'</button></div></div>'}
+  else{h='<div class="evtk"><b>'+I('ticket')+esc(evTT('ticket'))+' · '+esc(evPrice(x))+'</b><small>'+esc(evTT('per'))+'</small><div class="evbtns"><button type="button" class="btn" data-evt="buy">'+esc(evTT('buy'))+'</button><button type="button" class="btn ghost" data-evt="code">'+esc(evTT('have'))+'</button></div></div>'}
+  if(box.getAttribute('data-h')===h)return;box.setAttribute('data-h',h);box.innerHTML=h;
+  if(EVT.mode==='buy'&&!EVT.acc[id])evQrDraw(x)}
+function evQrDraw(x){var cv=document.getElementById('evQr');if(!cv||!window.TheanEvents)return;var go=function(pc){var D=Object.assign({},S.donate||{});['bakongId','khName','khCity'].forEach(function(k){if(String(pc[k]||'').trim())D[k]=String(pc[k]).trim()});
+    if(!D.bakongId){cv.hidden=true;document.getElementById('evQrNo').hidden=false;return}try{khDraw(cv,D,+x.price,x.cur==='KHR'?'KHR':'USD')}catch(e){}};
+  if(EVT.pay)go(EVT.pay);else window.TheanEvents.payCfg().then(function(pc){EVT.pay=pc||{};go(EVT.pay)}).catch(function(){EVT.pay={};go({})})}
+document.addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-evf');if(!k)return;if(k==='nm')EVT.nm=e.target.value;if(k==='ph')EVT.ph=e.target.value;if(k==='code')EVT.code=e.target.value});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-evt]');if(!b)return;e.preventDefault();var box=document.getElementById('evTix');if(!box)return;var id=box.getAttribute('data-ev'),x=evList().filter(function(z){return z.id===id})[0],a=b.getAttribute('data-evt');if(!x)return;
+  if(a==='buy'||a==='code'){EVT.mode=a;evTixDraw();return}
+  if(a==='cancel'){EVT.mode='';evTixDraw();return}
+  if(a==='chat'){if(window.TheanChat)window.TheanChat.open();return}
+  if(a==='saveqr'){var cv=document.getElementById('evQr');if(!cv)return;cv.toBlob(function(bl){var f;try{f=new File([bl],'thean-ticket-khqr.png',{type:'image/png'})}catch(x){}if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'KHQR'}).catch(function(){});else{var u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='thean-ticket-khqr.png';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(u);l.remove()},1500)}},'image/png');return}
+  if(a==='rc'){if(EVT.busy)return;var fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.onchange=function(){var f=fi.files[0];if(!f)return;EVT.busy=true;evTixDraw();
+      resizeFile(f,1400,function(c){var up=function(file){uploadFile(file,'image').then(function(j){EVT.rcUrl=j.secure_url;EVT.busy=false;evTixDraw()}).catch(function(){EVT.busy=false;evTixDraw();toast(evTT('fail'))})};if(c&&c.toBlob)c.toBlob(function(bl){up(bl?new File([bl],'receipt.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.85);else up(f)})};fi.click();return}
+  if(a==='send'){var nm=String(EVT.nm||evName()).trim(),ph=String(EVT.ph||'').trim();if(!nm||!ph){toast(evTT('needNm'));return}if(!EVT.rcUrl){toast(evTT('needRc'));return}
+    b.disabled=true;try{localStorage.setItem('thean-ev-name',nm.slice(0,40))}catch(z){}
+    window.TheanEvents.buy(id,{name:nm.slice(0,40),phone:ph.slice(0,20),amt:+x.price,cur:x.cur==='KHR'?'KHR':'USD',img:EVT.rcUrl}).then(function(){EVT.mode='';EVT.rcUrl='';evTixDraw()}).catch(function(){b.disabled=false;toast(evTT('fail'))});return}
+  if(a==='claim'){var c=String(EVT.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''),msg=box.querySelector('[data-evtmsg]');if(c.length!==8){msg.textContent=evTT('bad');return}b.disabled=true;
+    window.TheanEvents.claim(id,c).then(function(){EVT.mode='';EVT.code=''}).catch(function(er){b.disabled=false;msg.textContent=evTT(String(er&&er.message)==='full'?'full':'bad')});return}});
 function evName(){try{return localStorage.getItem('thean-ev-name')||''}catch(e){return ''}}
 function evChatDraw(){var b=document.getElementById('evMsgs');if(!b)return;var st=evSt(EVP.chatId),pin=st.pin;var nearEnd=b.scrollHeight-b.scrollTop-b.clientHeight<80;
   b.innerHTML=(pin?'<div class="evm pin"><i>'+esc((pin.name||'T').charAt(0).toUpperCase())+'</i><div><b>'+esc(pin.name||'Thean')+'</b>'+esc(pin.text||'')+'</div></div>':'')+(EVP.chat.length?EVP.chat.map(function(m){return '<div class="evm'+(m.team?' team':'')+'"><i>'+esc((m.name||'?').charAt(0).toUpperCase())+'</i><div><b>'+esc(m.name||'Guest')+'</b>'+esc(m.text||'')+'</div>'+(admin?'<button type="button" class="evdel" data-evdel="'+esc(m.id)+'" aria-label="Delete">'+I('close')+'</button>':'')+'</div>'}).join(''):'<p class="note">'+esc(evT('noCom'))+'</p>');
@@ -2074,10 +2136,10 @@ function evWhep(url,video){var pc=new RTCPeerConnection({iceServers:[{urls:'stun
 function evSoundBtn(v){var st=document.getElementById('evStage');if(!st||st.querySelector('.evsnd'))return;var b=document.createElement('button');b.type='button';b.className='evsound evsnd';b.textContent=evT('tapSound');b.onclick=function(){v.muted=false;EVP.mutedByAd=false;v.play().catch(function(){});b.remove()};st.appendChild(b)}
 function evStop(){try{EVP.pc&&EVP.pc.close()}catch(e){}EVP.pc=null;if(EVP.el){try{EVP.el.remove()}catch(e){}}EVP.el=null;EVP.id='';EVP.url=''}
 function evMount(){var st=document.getElementById('evStage');document.body.classList.toggle('evlive-on',!!st);
-  if(!st){if(EVP.id){var old=EVP.id;evStop();window.TheanEvents&&window.TheanEvents.leave(old)}if(EVP.offChat){EVP.offChat();EVP.offChat=null;EVP.chatId=''}return}
+  evTixDraw();if(!st){if(EVP.id){var old=EVP.id;evStop();window.TheanEvents&&window.TheanEvents.leave(old)}if(EVP.offChat){EVP.offChat();EVP.offChat=null;EVP.chatId=''}return}
   var id=st.getAttribute('data-ev'),x=evList().filter(function(e){return e.id===id})[0];if(!x)return;var lv=evIsLive(x),s=evSt(id);
-  var url=lv?(x.mode==='video'?x.video:x.mode==='app'?x.player:x.whep):x.replay||'';
-  if(EVP.id!==id||EVP.url!==url){evStop();EVP.id=id;EVP.url=url;
+  var src=evPaidOf(x)?(EVT.pd[id]||{}):x,url=lv?(x.mode==='video'?src.video:x.mode==='app'?src.player:src.whep):src.replay||'';
+  if(url&&(EVP.id!==id||EVP.url!==url)){evStop();EVP.id=id;EVP.url=url;
     if(x.mode==='app'&&lv||(/\/iframe/.test(url))){var f=document.createElement('iframe');f.src=url+(url.indexOf('?')<0?'?':'&')+'autoplay=true';f.allow='autoplay;fullscreen;picture-in-picture';f.setAttribute('allowfullscreen','');f.className='evmedia';EVP.el=f}
     else{var v=document.createElement('video');v.className='evmedia';v.playsInline=true;v.setAttribute('playsinline','');v.controls=!lv||x.mode!=='camera';v.autoplay=true;EVP.el=v;
       if(lv&&x.mode==='camera')EVP.pc=evWhep(url,v);
@@ -2106,7 +2168,7 @@ function evOverlay(st,x,s,lv){var ov=st.querySelector('.evov');
 document.addEventListener('thean:render',function(){try{evMount()}catch(e){}});
 setInterval(function(){document.querySelectorAll('[data-evcd]').forEach(function(el){var x=evList().filter(function(e){return e.id===el.getAttribute('data-evcd')})[0];if(x)el.outerHTML=evCd(x)});
   var st=document.getElementById('evStage');if(st){var x=evList().filter(function(e){return e.id===st.getAttribute('data-ev')})[0];if(x)evOverlay(st,x,evSt(x.id),evIsLive(x))}
-  var r=route();if(r.name==='events'&&r.id){var y=evList().filter(function(e){return e.id===r.id})[0];if(y&&!!document.getElementById('evStage')!==(evIsLive(y)||!!(evEnded(y)&&y.replay)))render()}},20000);
+  var r=route();if(r.name==='events'&&r.id){var y=evList().filter(function(e){return e.id===r.id})[0];if(y&&!!document.getElementById('evStage')!==evShow(y))render()}},20000);
 document.addEventListener('click',function(e){var b=e.target.closest('[data-evremind]');if(b){e.preventDefault();e.stopPropagation();var id=b.getAttribute('data-evremind'),on=!evIntr(id);try{localStorage.setItem('thean-ev-'+id,on?'1':'0')}catch(x){}
     if(on&&typeof pushToggle==='function'&&typeof pushState==='function'&&pushState()!=='on')pushToggle();window.TheanEvents&&window.TheanEvents.interested(id,on).catch(function(){});render();return}
   b=e.target.closest('[data-evdel]');if(b&&admin&&window.TheanAdmin){window.TheanAdmin.evChatDel(EVP.chatId,b.getAttribute('data-evdel'));return}});
@@ -2115,7 +2177,9 @@ document.addEventListener('submit',function(e){if(e.target.id!=='evForm')return;
   t.value='';window.TheanEvents.send(EVP.chatId,nm,v).catch(function(){t.value=v;toast('Not sent')})});
 P.event='<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M12 12l1.1 2.2 2.4.3-1.75 1.7.4 2.4L12 17.5l-2.15 1.1.4-2.4-1.75-1.7 2.4-.3z"/>';
 P.broadcast='<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>';
+P.ticket='<path d="M3.5 8.5V6.5a1.5 1.5 0 0 1 1.5-1.5h14a1.5 1.5 0 0 1 1.5 1.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 5.5v2M14.5 10.5v3M14.5 16.5v2"/>';
 P.send='<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>';
+function evShow(x){var en=evEnded(x),rp=en&&(evPaidOf(x)?EVT.pd[x.id]&&EVT.pd[x.id].replay:x.replay);return !!((evIsLive(x)||rp)&&evAcc(x))}
 function evHomeSig(){return evOn()+'|'+((evLiveNow()||{}).id||'')+'|'+((evNext()||{}).id||'')}
 window.TheanSite.setEvents=function(v){var before=JSON.stringify((EVD&&EVD.list)||{}),bs=JSON.stringify(((EVD&&EVD.state)||{}));EVD=v&&typeof v==='object'?v:{};
   var listCh=before!==JSON.stringify(EVD.list||{}),stCh=bs!==JSON.stringify(EVD.state||{});
@@ -2123,7 +2187,7 @@ window.TheanSite.setEvents=function(v){var before=JSON.stringify((EVD&&EVD.list)
   var R=route();
   if(R.name==='home'){if(listCh||evHomeSig()!==EVP.hs)render();return}
   if(R.name==='events'){if(!R.id){if(listCh||stCh)render();return}
-    var x=evList().filter(function(e){return e.id===R.id})[0],has=!!document.getElementById('evStage'),want=!!(x&&(evIsLive(x)||evEnded(x)&&x.replay));
+    var x=evList().filter(function(e){return e.id===R.id})[0],has=!!document.getElementById('evStage'),want=!!(x&&evShow(x));
     if(listCh||has!==want)render();else if(stCh)evMount()}};
 
 window.TheanSite.setMaint=function(v){MAINT=v||null;showMaint();if(admin&&adminView==='dash')render()};
@@ -3402,7 +3466,7 @@ function storeCanvas(c,cb){
 }
 function pickImage(maxW,cb){var i=document.createElement('input');i.type='file';i.accept='image/*';
   i.onchange=function(){var f=i.files[0];if(!f)return;toast('Uploading photo…');resizeFile(f,Math.max(maxW,1600),function(c){if(!c){toast('That file is not a photo this browser can read');return}storeCanvas(c,function(u,w,h){toast('Photo added');cb(u,w,h)})})};i.click()}
-var ICNAME={users:'Team / people',money:'Money',home:'Home',pin:'Place / map pin',temple:'Temple',lotus:'Lotus / arts',bed:'Hotel / stay',compass:'Explore',play:'Play',video:'Video',social:'Social',donate:'Donate',bell:'Notifications',mail:'Mail',thumb:'Like',user:'Person / about',info:'Info',facebook:'Facebook',messenger:'Messenger',telegram:'Telegram',tiktok:'TikTok',youtube:'YouTube',search:'Search',instagram:'Instagram',phone:'Phone',address:'Address',website:'Website',email:'Email',chat:'Chat',upload:'Upload',sound:'Sound',trash:'Delete',dots:'More',ext:'Open link',mic:'Microphone',grid:'Grid',phoneoff:'Hang up',close:'Close',menu:'Menu',left:'Back / left',right:'Next / right',arrow:'Arrow',edit:'Edit',plus:'Add',image:'Photo',up:'Up',down:'Down',link:'Link',sun:'Sun / weather',car:'Transport',clock:'Time / dates',bulb:'Tips',check:'Check',star:'Star / holidays',calendar:'Calendar / festivals',download:'Download',globe:'Language / world',wave:'Water / beach',hills:'Mountains / nature',gear:'Settings',palette:'Theme',share:'Share',bowl:'Food / restaurants',studio:'Thean Studio',event:'Events',broadcast:'Live video',send:'Send'};
+var ICNAME={users:'Team / people',money:'Money',home:'Home',pin:'Place / map pin',temple:'Temple',lotus:'Lotus / arts',bed:'Hotel / stay',compass:'Explore',play:'Play',video:'Video',social:'Social',donate:'Donate',bell:'Notifications',mail:'Mail',thumb:'Like',user:'Person / about',info:'Info',facebook:'Facebook',messenger:'Messenger',telegram:'Telegram',tiktok:'TikTok',youtube:'YouTube',search:'Search',instagram:'Instagram',phone:'Phone',address:'Address',website:'Website',email:'Email',chat:'Chat',upload:'Upload',sound:'Sound',trash:'Delete',dots:'More',ext:'Open link',mic:'Microphone',grid:'Grid',phoneoff:'Hang up',close:'Close',menu:'Menu',left:'Back / left',right:'Next / right',arrow:'Arrow',edit:'Edit',plus:'Add',image:'Photo',up:'Up',down:'Down',link:'Link',sun:'Sun / weather',car:'Transport',clock:'Time / dates',bulb:'Tips',check:'Check',star:'Star / holidays',calendar:'Calendar / festivals',download:'Download',globe:'Language / world',wave:'Water / beach',hills:'Mountains / nature',gear:'Settings',palette:'Theme',share:'Share',bowl:'Food / restaurants',studio:'Thean Studio',event:'Events',broadcast:'Live video',send:'Send',ticket:'Ticket'};
 function iconMakePng(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file),im=new Image();
   im.onload=function(){try{var Z=512,c=document.createElement('canvas');c.width=c.height=Z;var x=c.getContext('2d'),w=im.naturalWidth||Z,h=im.naturalHeight||Z,k=Math.min(Z/w,Z/h);
     x.drawImage(im,(Z-w*k)/2,(Z-h*k)/2,w*k,h*k);var d=x.getImageData(0,0,Z,Z),p=d.data,N=Z*Z,tr=0,i;
@@ -4658,6 +4722,16 @@ window.TheanEvents={
   async leave(id){try{const u=fb&&fb.auth.currentUser;if(u)await fb.remove('events/watch/'+id+'/'+u.uid)}catch(e){}},
   async interested(id,on){const u=await evMe();return on?fb.set('events/rsvp/'+id+'/'+u.uid,TS):fb.remove('events/rsvp/'+id+'/'+u.uid)}
 };
+Object.assign(window.TheanEvents,{
+  order(id,cb){let off=null,dead=false;evMe().then(u=>{if(!dead)off=fb.on('events/orders/'+id+'/'+u.uid,cb,()=>cb(null))}).catch(()=>cb(null));return()=>{dead=true;try{off&&off()}catch(e){}}},
+  tix(id,cb){let off=null,dead=false;evMe().then(u=>{if(!dead)off=fb.on('events/tix/'+id+'/'+u.uid,cb,()=>cb(null))}).catch(()=>cb(null));return()=>{dead=true;try{off&&off()}catch(e){}}},
+  async paid(id){await evMe();return fb.get('events/paid/'+id)},
+  async payCfg(){await loadFb();return fb.get('settings/public/postPlans/pay')},
+  async buy(id,v){const u=await evMe();return fb.set('events/orders/'+id+'/'+u.uid,{name:v.name,phone:v.phone,amt:v.amt,cur:v.cur,img:v.img,at:TS,st:'wait'})},
+  async claim(id,code){const u=await evMe();let c=null;try{c=await fb.get('events/codes/'+id+'/'+code)}catch(e){c=null}if(!c||!c.at)throw new Error('bad');
+    if(c.s1!==u.uid&&c.s2!==u.uid){if(!c.s1)await fb.set('events/codes/'+id+'/'+code+'/s1',u.uid);else if(!c.s2)await fb.set('events/codes/'+id+'/'+code+'/s2',u.uid);else throw new Error('full')}
+    await fb.set('events/tix/'+id+'/'+u.uid,code)}
+});
 (function(){let started=false;function go(){if(started)return;started=true;loadFb().then(()=>{fb.on('events/pub',v=>{try{T.setEvents&&T.setEvents(v)}catch(e){}})}).catch(()=>{started=false})}setTimeout(go,ADMIN_PAGE?0:400)})();
 
 /* kongthean.com/?chat=1 opens the chat (used by Thean Card Studio) */
