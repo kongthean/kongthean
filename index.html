@@ -1744,7 +1744,7 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 </style>
 <style id="hm2css">
 /* ===== Home page 2026: compact hero, banners, cards (works with every theme) ===== */
-.hmv.hmv .hero{width:calc(100% - 32px);max-width:1048px;margin:14px auto 0;border-radius:22px;height:clamp(280px,86vw,440px);box-shadow:0 14px 34px -18px rgba(0,0,0,.55)}
+.hmv.hmv .hero{width:100%;max-width:none;margin:0;border-radius:0;height:clamp(280px,86vw,440px)}
 @media(min-width:760px){.hmv.hmv .hero{height:clamp(340px,40vw,440px)}}
 .hmv.hmv .hcap{bottom:22px}.hmv.hmv .hcap .wrap{padding-inline:22px}
 @media(min-width:760px){.hmv.hmv .hcap{bottom:34px}.hmv.hmv .hcap .wrap{padding-inline:40px}}
@@ -1754,8 +1754,9 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 .hmv.hmv .notice{width:calc(100% - 32px);max-width:1048px;margin:12px auto 0;border-radius:14px}
 .hmv.hmv .notice .wrap{padding-inline:14px;padding-block:9px}
 .hmv>.wrap section{padding-block:0}.hmv>.wrap>section,.hmv>.wrap>.hm-two,.hmv>.wrap>#fbfeedbox>section{margin-top:44px}.hmv>.wrap>section:first-child{margin-top:34px}
-@media(min-width:1200px){.hmv.hmv .hero,.hmv.hmv .notice{width:calc(100% - 56px);max-width:1264px}}
-@media(min-width:1600px){.hmv.hmv .hero,.hmv.hmv .notice{width:calc(100% - 72px);max-width:1448px}}
+@media(min-width:1200px){.hmv.hmv .notice{width:calc(100% - 56px);max-width:1264px}}
+@media(min-width:1600px){.hmv.hmv .notice{width:calc(100% - 72px);max-width:1448px}}
+.hmv .sh .kick{display:none}
 .hmv.hmv .hero .dots{left:auto;right:18px;bottom:auto;top:16px}
 @media(max-width:759px){.hmv.hmv .hcap{bottom:18px}.hmv.hmv .hcap .cta .btn{padding:8px 13px;font-size:.84rem}.hmv.hmv .hcap .cta .btn svg{width:1em;height:1em}}
 @media(max-width:759px){.hmv>.wrap>section,.hmv>.wrap>.hm-two,.hmv>.wrap>#fbfeedbox>section{margin-top:34px}.hmv .sh{margin-bottom:14px}.hmv .sh h2{font-size:1.45rem}}
@@ -2195,7 +2196,6 @@ function renderHome(){
   /* featured */
   var feat=S.places.filter(function(p){return p.featured}).slice(0,10);
   h+='<section><div class="sh"><div><div class="kick">'+ut('featuredSub')+'</div><h2 class="emb">'+ut('featured')+'</h2></div><a class="more" href="#/p/destinations">'+ut('seeAll')+' '+I('arrow')+'</a></div><div class="rail">'+feat.map(placeCard).join('')+'</div></section>';
-  h+=storiesHome();
   h+='<div id="fbfeedbox">'+fbFeedHtml()+'</div>';
   h+=cultureHome();
   var sea='<section><div class="sh"><div><div class="kick">'+ut('seasonSub')+'</div><h2 class="emb">'+ut('season')+'</h2></div><a class="more" href="#/p/tips">'+ut('readMore')+' '+I('arrow')+'</a></div>'+seasonHtml()+'</section>';
