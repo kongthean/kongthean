@@ -1855,7 +1855,8 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 .prc b{position:relative;font-size:clamp(1.05rem,3.6vw,1.35rem);line-height:1.3;max-width:78%}.prc span{position:relative;font-size:.82rem;opacity:.92;margin-top:4px;max-width:78%}
 .prc em{font-style:normal;position:absolute;right:14px;bottom:12px;background:#fff;color:#14201a;border-radius:99px;padding:5px 13px;font-size:.76rem;font-weight:700}
 .prc>i{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.13)}.prc>i+i{right:40px;top:auto;bottom:-34px;width:90px;height:90px}
-.prc.ph{justify-content:flex-end}.prc.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.75))}.prc.ph b,.prc.ph span{max-width:calc(100% - 130px);text-shadow:0 1px 6px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
+.prc.ph{justify-content:flex-end}.prc.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.75))}.prc .prd{position:relative;font-size:.74rem;opacity:.8;margin-top:5px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.prc.ph b,.prc.ph span{max-width:calc(100% - 130px);text-shadow:0 1px 6px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
 .prc.ph b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prc.im:not(.ph) b,.prc.im:not(.ph) span{text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .pr-b1{background:linear-gradient(120deg,#f08a24,#e2462f)}.pr-b2{background:linear-gradient(120deg,#1a6fbd,#36a8dc)}.pr-b3{background:linear-gradient(120deg,#1f7a4d,#53b47a)}.pr-b4{background:linear-gradient(120deg,#6b3fa0,#a27cd1)}.pr-b5{background:linear-gradient(120deg,#a8341f,#e5484d)}.pr-b6{background:linear-gradient(120deg,#163023,#2f5a42)}
@@ -2471,12 +2472,12 @@ function promoItems(){var L=(S.promos||[]).filter(function(x){return x&&x.on!==f
   if(L.length)return L.map(function(x){return {t:tr(x.title),b:tr(x.body),c:tr(x.cta)||(x.url?(lang==='km'?'មើលបន្ថែម':'See more'):''),col:x.col||'b2',img:/^https:\/\//.test(x.img||'')?x.img:'',url:x.url||''}});
   var A=[];['news','social'].forEach(function(k){(S[k]||[]).forEach(function(x){if(x&&!x.hidden&&nThumb(x))A.push({k:k,x:x})})});
   A.sort(function(a,b){return (b.x.pin?1:0)-(a.x.pin?1:0)||String(b.x.date||'').localeCompare(String(a.x.date||''))});
-  return A.slice(0,4).map(function(o){var tt=tr(o.x.title),cp=tt?nCap(o.x):'';return {t:tt||nCap(o.x),b:cp&&cp!==tt?cp:'',c:lang==='km'?'អានបន្ថែម':'Read more',img:nThumb(o.x),url:'#/n/'+o.k+'/'+o.x.id,photo:1}})}
+  return A.slice(0,4).map(function(o){var tt=tr(o.x.title),cp=tt?nCap(o.x):'';return {t:tt||nCap(o.x),b:cp&&cp!==tt?cp:'',d:o.x.date?nDate(o.x.date):'',c:lang==='km'?'អានបន្ថែម':'Read more',img:nThumb(o.x),url:'#/n/'+o.k+'/'+o.x.id,photo:1}})}
 function promoSlider(){var L=promoItems();if(!L.length)return '';
   var h='<section class="prsec"><div class="sh"><div><div class="kick">'+ut('promosKick')+'</div><h2 class="emb">'+ut('promos')+'</h2></div></div>';
   h+='<div class="prwrap"><div class="prtrack" data-prtrack>'+L.map(function(x){var u=String(x.url||''),ext=/^https?:/.test(u),tag=u?'a':'div';
     return '<'+tag+' class="prc '+(x.img?'im':'pr-'+(/^b[1-6]$/.test(x.col)?x.col:'b2'))+(x.photo?' ph':'')+'"'+(u?' href="'+esc(u)+'"'+(ext?' target="_blank" rel="noopener"':''):'')+(x.img?' style="background-image:url(\''+esc(x.img)+'\')"':'')+'>'+(x.img?'':'<i></i><i></i>')+
-      (x.t?'<b>'+esc(x.t)+'</b>':'')+(x.b?'<span>'+esc(x.b)+'</span>':'')+(x.c&&u?'<em>'+esc(x.c)+'</em>':'')+'</'+tag+'>'}).join('')+'</div>'+
+      (x.t?'<b>'+esc(x.t)+'</b>':'')+(x.b?'<span>'+esc(x.b)+'</span>':'')+(x.d?'<small class="prd">'+esc(x.d)+'</small>':'')+(x.c&&u?'<em>'+esc(x.c)+'</em>':'')+'</'+tag+'>'}).join('')+'</div>'+
     (L.length>1?'<button class="prarw l" data-prgo="-1" aria-label="Previous">'+I('left')+'</button><button class="prarw r" data-prgo="1" aria-label="Next">'+I('right')+'</button>':'')+'</div>'+
     (L.length>1?'<div class="prdots" data-prdots></div>':'')+'</section>';
   return h}
