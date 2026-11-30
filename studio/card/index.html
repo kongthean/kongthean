@@ -443,7 +443,8 @@ async function start(){
     offCl=F.on('cards/clients/'+ID,async c=>{const first=!CL;CL=c;if(!c){loginView();return}
       if(first){F.set('cards/clients/'+ID+'/lastSeen',Date.now()).catch(()=>{});try{DATA=(await F.get('cards/data/'+ID+'/fields'))||{}}catch(e){DATA={}}
         let reg=[];try{reg=await (await fetch('t/index.json',{cache:'no-cache'})).json()}catch(e){}
-        TPLS=reg.filter(x=>c.templates&&c.templates[x.id]);const want=DATA.__tpl&&TPLS.some(x=>x.id===DATA.__tpl)?DATA.__tpl:(TPLS[0]&&TPLS[0].id);TPL=null;if(want){try{TPL=await getTpl(want)}catch(e){}}}
+        let off={};try{off=(await F.get('settings/public/cardTplOff'))||{}}catch(e){}
+        TPLS=reg.filter(x=>c.templates&&c.templates[x.id]&&!off[x.id]);const want=DATA.__tpl&&TPLS.some(x=>x.id===DATA.__tpl)?DATA.__tpl:(TPLS[0]&&TPLS[0].id);TPL=null;if(want){try{TPL=await getTpl(want)}catch(e){}}}
       if(!LINK_ID){try{history.replaceState(null,'','?c='+ID)}catch(e){}}
       if(first||VIEW!=='edit')home();else editor();if(c.mustChange&&state(c)==='ok'&&!$('[data-first]'))firstView()},()=>{loginView(t('eNet'))})})}
 window.CS_LANG=()=>LG;
