@@ -386,16 +386,16 @@ function wmDraw(cv,img,logo,o){let W=img.naturalWidth||img.width,H=img.naturalHe
   const lines=[o.l1,o.l2,o.l3].map(s=>String(s||'').trim()).filter(Boolean),ban=o.ban&&lines.length,S=Math.min(W,H),pad=Math.round(S*.035);
   const TH={dark:['rgba(15,15,18,.8)','#ffffff','#f3b11c','#15151a'],gold:['rgba(176,124,34,.93)','#ffffff','#fff3d1','#b07c22'],white:['rgba(255,255,255,.92)','#1b1b1b','#9a5a1f','#ffffff'],red:['rgba(160,20,28,.92)','#ffffff','#ffd98a','#a0141c']}[o.theme]||['rgba(15,15,18,.8)','#fff','#f3b11c','#15151a'];
   const bh=ban?Math.round(H*Math.max(.11,Math.min(.26,.06*lines.length+.05))*(+o.bsize||1)):0,under=ban&&o.place==='under';
-  cv.width=W;cv.height=H+(under?bh:0);const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.drawImage(img,0,0,W,H);
+  cv.width=W;cv.height=H+(under?bh:0);const c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.drawImage(img,0,0,W,H);
   const TOT=cv.height,by=TOT-bh,bottom=o.pos==='bl'||o.pos==='br',right=o.pos==='tr'||o.pos==='br';
   if(ban){c.fillStyle=under?TH[3]:TH[0];c.fillRect(0,by,W,bh);c.fillStyle=TH[2];c.fillRect(0,by,W,Math.max(2,Math.round(bh*.03)))}
   let lx=0,lw=0,lh=0;
   if(logo){const iw=logo.naturalWidth||logo.width,ih=logo.naturalHeight||logo.height;let sz=Math.round(S*(+o.size||.16));const inB=ban&&bottom;if(inB)sz=Math.min(sz*1.1,bh*(o.shape==='free'?.82:1.18));
     if(o.shape==='free'){const k=sz/Math.max(iw,ih);lw=iw*k;lh=ih*k}else{lw=lh=sz}
     lx=right?W-pad-lw:pad;const y=inB?by+bh/2-lh/2-(lh>bh*.95?lh*.16:0):bottom?TOT-pad-lh:pad;
-    c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=lw*.07;
-    if(o.shape==='free'){c.drawImage(logo,lx,y,lw,lh)}
-    else{const r=lw/2,inner=o.shape==='ring'?.92:1;if(o.shape==='ring'){c.beginPath();c.arc(lx+r,y+r,r,0,7);c.fillStyle='#fff';c.fill()}c.restore();c.save();c.beginPath();c.arc(lx+r,y+r,r*inner,0,7);c.clip();const k=Math.max(lw/iw,lh/ih)*inner;c.drawImage(logo,lx+r-iw*k/2,y+r-ih*k/2,iw*k,ih*k)}
+    const LS=wmFit(logo,Math.max(lw,lh)*1.15);c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=lw*.07;
+    if(o.shape==='free'){c.drawImage(LS,lx,y,lw,lh)}
+    else{const r=lw/2,inner=o.shape==='ring'?.92:1;if(o.shape==='ring'){c.beginPath();c.arc(lx+r,y+r,r,0,7);c.fillStyle='#fff';c.fill()}c.restore();c.save();c.beginPath();c.arc(lx+r,y+r,r*inner,0,7);c.clip();const k=Math.max(lw/iw,lh/ih)*inner;c.drawImage(LS,lx+r-iw*k/2,y+r-ih*k/2,iw*k,ih*k)}
     c.restore()}
   if(ban){const inB=logo&&bottom,tx0=inB&&!right?lx+lw+pad*.8:pad,tx1=inB&&right?lx-pad*.8:W-pad,tw=Math.max(40,tx1-tx0),al=inB&&right?'right':'left';
     const fam=o.font&&FL[o.font]?'"CSL-'+o.font+'-r"':'Battambang',famB=o.font&&FL[o.font]?(FL[o.font].b?'"CSL-'+o.font+'-b"':fam):'Battambang';
@@ -409,18 +409,23 @@ async function wmLoad(){if(WM)return;WM=Object.assign({},WDEF);WLOGOS=[];try{con
     const keys=Object.keys(L).sort((a,b)=>(L[a].at||0)-(L[b].at||0));for(const k of keys){const im=await wmImg(L[k].src);if(im)WLOGOS.push({k,img:im,team:!!L[k].team})}}}catch(e){}
   if(!WM.v){WM.shape='free';WM.rmbg=true;WM.v=2}
   wmPick(WM.logo);if(!WM.l1&&!WM.l2&&!WM.l3){WM.l1=DATA.name||CL.name||'';WM.l2=DATA.addr||'';WM.l3=DATA.tel||''}}
+/* shrink a big logo in halves so it stays sharp and smooth */
+function wmFit(img,side){let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,cur=img;while(Math.max(w,h)>side*2){w=Math.round(w/2);h=Math.round(h/2);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cur,0,0,w,h);cur=c}return cur}
 function wmImg(src){return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})}
 function wmPick(k){const x=WLOGOS.find(l=>l.k===k)||WLOGOS[WLOGOS.length-1];WLOGO=x?x.img:null;WM.logo=x?x.k:''}
 /* takes away a plain background (white or one colour) around the logo, from the edges inwards */
 function wmCut(img,key){if(WCUT[key])return WCUT[key];const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0);
   let d;try{d=x.getImageData(0,0,w,h)}catch(e){return img}const p=d.data,at=(i,j)=>(j*w+i)*4;
   const sm=[];for(let i=0;i<w;i+=Math.max(1,w>>5)){sm.push(at(i,0),at(i,h-1))}for(let j=0;j<h;j+=Math.max(1,h>>5)){sm.push(at(0,j),at(w-1,j))}
-  if(sm.filter(o=>p[o+3]<20).length>sm.length*.5){WCUT[key]=img;return img}
+  if(sm.filter(o=>p[o+3]<20).length>sm.length*.3){WCUT[key]=img;return img}
   let r=0,g=0,b=0,n=0;sm.forEach(o=>{if(p[o+3]>200){r+=p[o];g+=p[o+1];b+=p[o+2];n++}});if(!n){WCUT[key]=img;return img}r/=n;g/=n;b/=n;
-  const T=46,near=o=>p[o+3]>0&&Math.abs(p[o]-r)+Math.abs(p[o+1]-g)+Math.abs(p[o+2]-b)<T*1.6,seen=new Uint8Array(w*h),st=[];
-  const push=(i,j)=>{const q=j*w+i;if(!seen[q]&&near(q*4)){seen[q]=1;st.push(q)}};for(let i=0;i<w;i++){push(i,0);push(i,h-1)}for(let j=0;j<h;j++){push(0,j);push(w-1,j)}
-  while(st.length){const q=st.pop(),i=q%w,j=(q/w)|0;p[q*4+3]=0;if(i>0)push(i-1,j);if(i<w-1)push(i+1,j);if(j>0)push(i,j-1);if(j<h-1)push(i,j+1)}
-  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const q=j*w+i;if(seen[q])continue;if(seen[q-1]||seen[q+1]||seen[q-w]||seen[q+w])p[q*4+3]=Math.round(p[q*4+3]*.55)}
+  /* soft edges: colours very close to the background become clear, colours a little different become see-through, so the edge stays smooth */
+  const T1=38,T2=110,dist=o=>Math.abs(p[o]-r)+Math.abs(p[o+1]-g)+Math.abs(p[o+2]-b),seen=new Uint8Array(w*h),st=[];
+  const push=(i,j)=>{const q=j*w+i;if(!seen[q]&&dist(q*4)<T1){seen[q]=1;st.push(q)}};for(let i=0;i<w;i++){push(i,0);push(i,h-1)}for(let j=0;j<h;j++){push(0,j);push(w-1,j)}
+  while(st.length){const q=st.pop(),i=q%w,j=(q/w)|0;if(i>0)push(i-1,j);if(i<w-1)push(i+1,j);if(j>0)push(i,j-1);if(j<h-1)push(i,j+1)}
+  const edge=new Uint8Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=j*w+i;if(seen[q])continue;for(let dj=-2;dj<=2&&!edge[q];dj++)for(let di=-2;di<=2;di++){const ii=i+di,jj=j+dj;if(ii>=0&&jj>=0&&ii<w&&jj<h&&seen[jj*w+ii]){edge[q]=1;break}}}
+  for(let q=0;q<w*h;q++){const o=q*4;if(seen[q]){p[o+3]=0;continue}if(!edge[q])continue;const dd=dist(o);if(dd>=T2)continue;const a=Math.max(0,Math.min(1,(dd-T1*.5)/(T2-T1*.5)));if(a<=0){p[o+3]=0;continue}
+    p[o]=Math.max(0,Math.min(255,(p[o]-r*(1-a))/a));p[o+1]=Math.max(0,Math.min(255,(p[o+1]-g*(1-a))/a));p[o+2]=Math.max(0,Math.min(255,(p[o+2]-b*(1-a))/a));p[o+3]=Math.round(p[o+3]*a)}
   x.putImageData(d,0,0);WCUT[key]=c;return c}
 function wmLogo(){if(!WLOGO)return null;return WM.rmbg?wmCut(WLOGO,WM.logo||'x'):WLOGO}
 function wmLogosHtml(){return '<div class="wlogos">'+WLOGOS.map(l=>'<span class="wlo'+(l.k===WM.logo?' on':'')+'"><img alt="" src="'+esc(l.img.src)+'" data-wlpick="'+l.k+'">'+(l.team?'':'<button type="button" data-wldel="'+l.k+'" aria-label="Remove">'+I('x')+'</button>')+'</span>').join('')+'<button type="button" class="wlo add" data-wlogo>'+I('up')+'<small>'+esc(t('lgUp'))+'</small></button></div>'}
@@ -462,7 +467,7 @@ document.addEventListener('click',async e=>{if(VIEW!=='logo')return;const lp=e.t
   if(b.dataset.wk){WM[b.dataset.wk]=b.dataset.wv;b.parentNode.querySelectorAll('[data-wk="'+b.dataset.wk+'"]').forEach(x=>x.classList.toggle('on',x===b));wmPrev();wmQueue();return}
   if(b.hasAttribute('data-wadd')){const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.multiple=true;fi.onchange=async()=>{for(const f of fi.files){const p=await wmFile(f);if(p)WPH.push(p)}WSEL=Math.max(0,WPH.length-fi.files.length);wmThumbs();wmPrev()};fi.click();return}
   if(b.hasAttribute('data-wlogo')){const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const p=await wmFile(f);if(!p)return;
-      const k0=Math.min(1,500/Math.max(p.img.naturalWidth,p.img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(p.img.naturalWidth*k0);c.height=Math.round(p.img.naturalHeight*k0);c.getContext('2d').drawImage(p.img,0,0,c.width,c.height);
+      const k0=Math.min(1,1200/Math.max(p.img.naturalWidth,p.img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(p.img.naturalWidth*k0);c.height=Math.round(p.img.naturalHeight*k0);c.getContext('2d').drawImage(p.img,0,0,c.width,c.height);
       const src=c.toDataURL('image/png'),k='l'+Date.now().toString(36),im=await wmImg(src);if(!im)return;WLOGOS.push({k,img:im});WM.logo=k;WLOGO=im;wmLogosRedraw();wmPrev();wmQueue();
       try{const F=await fb();await F.set('cards/data/'+ID+'/wm/logos/'+k,{src,at:Date.now()});const sv=$('[data-wsaved]');if(sv)sv.textContent=t('lgSaved')}catch(e){toast('Error')}};fi.click();return}
   if(b.dataset.wsel!=null){WSEL=+b.dataset.wsel;wmThumbs();wmPrev();return}
