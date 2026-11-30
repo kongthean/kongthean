@@ -278,6 +278,12 @@ body.boot main>*:not(#splash),body.boot .top .in>*:not(.brand){display:none!impo
 .pflow{background:none!important;border:0!important;padding:0!important}
 .pblk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
 .pwhen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pwb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px}
+.pwb>.pst{margin:0}.pwb>.pwhen{flex:1;min-width:210px;gap:8px}
+.pwb>#laterBox,.pwb>#schedNote{flex-basis:100%}
+.pwb .pwhen button{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 10px;border-radius:12px}
+.pwb .pwhen button b{margin:0;font-size:.9rem}.pwb .pwhen button small{display:none}
+#cap{min-height:120px}
 .pwhen button{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;text-align:left;font:inherit;color:var(--ink);display:grid;gap:2px;cursor:pointer}
 .pwhen button b{font-size:.92rem;margin-top:4px}.pwhen button small{color:var(--muted);font-size:.74rem;font-weight:400}.pwhen button svg{color:var(--accent)}
 .pwhen button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
@@ -376,7 +382,7 @@ body.boot main>*:not(#splash),body.boot .top .in>*:not(.brand){display:none!impo
       <textarea id="cap" aria-label="Caption" data-tph="capPh"></textarea>
       <div class="row" style="margin-top:8px;justify-content:space-between"><button class="btn soft sm" id="copyCap" data-t="copyCap"></button><button class="link" data-capset data-t="spCapT"></button></div>
     </div>
-    <div class="pblk">
+    <div class="pblk pwb">
       <div class="pst"><i>3</i><span data-t="psWhen"></span></div>
       <div class="pwhen"><button type="button" data-when="now" class="on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10l7 3 3 7z"/></svg><b data-t="now"></b><small data-t="psNowS"></small></button><button type="button" data-when="later"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><b data-t="later"></b><small data-t="psLaterS"></small></button></div>
       <div id="laterBox" hidden>
