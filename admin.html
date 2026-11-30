@@ -1956,6 +1956,7 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 @media(max-width:999px){body.evlive-on .tc-fab{display:none}}
 .evrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.evctl .evprev{margin-top:10px}
 </style>
+<style>.pgr{display:flex;justify-content:center;gap:8px;margin:12px 0 4px;flex-wrap:wrap;grid-column:1/-1}.pgr button{min-width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.pgr button.on{background:var(--accent);border-color:var(--accent);color:#fff}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -3317,7 +3318,7 @@ function cardEdit(id,C){var c=id?JSON.parse(JSON.stringify(C[id]||{})):{active:t
   if(!isNew){m.querySelector('[data-ccinfo]').innerHTML='Account ID <b>'+esc(ccId(id))+'</b> · created '+ccFmt(c.createdAt)+(c.lastSeen?' · last used '+ccFmt(c.lastSeen):' · not used yet')+' · <span class="ccs '+ccState(c)[0]+'">'+esc(ccState(c)[1])+'</span>';
     window.TheanAdmin.cardLog(id).then(function(L){var n=Object.keys(L).length;var e=m.querySelector('[data-cclog]');if(e)e.textContent=n?n+' download'+(n===1?'':'s')+' so far.':'No downloads yet.'}).catch(function(){})}
   else m.querySelector('[data-ccinfo]').textContent='The account ID is created automatically when you save.';
-  ccTemplates().then(function(T){var box=m.querySelector('[data-cctpl]');if(!box)return;box.innerHTML=T.length?'<div class="cctpls">'+T.map(function(t){return '<label class="cctp"><input type="checkbox" data-tp="'+esc(t.id)+'"'+(c.templates&&c.templates[t.id]?' checked':'')+'>'+(t.thumb?'<img alt="" src="/studio/card/t/'+esc(t.id)+'/'+esc(t.thumb)+'">':'')+'<span><b>'+esc((t.title&&t.title.en)||t.title||t.id)+'</b><small>'+esc(t.client||'')+'</small></span></label>'}).join('')+'</div>':'<p class="note">No templates uploaded yet. Upload the template folders to /studio/card/t/ first.</p>'});
+  ccTemplates().then(function(T){var box=m.querySelector('[data-cctpl]');if(!box)return;box.innerHTML=T.length?'<div class="cctpls">'+T.map(function(t){return '<label class="cctp"><input type="checkbox" data-tp="'+esc(t.id)+'"'+(c.templates&&c.templates[t.id]?' checked':'')+'>'+(t.thumb?'<img alt="" src="/studio/card/t/'+esc(t.id)+'/'+esc(t.thumb)+'">':'')+'<span><b>'+esc((t.title&&t.title.en)||t.title||t.id)+'</b><small>'+esc(t.client||'')+'</small></span></label>'}).join('')+'</div>':'<p class="note">No templates uploaded yet. Upload the template folders to /studio/card/t/ first.</p>';pgApply(box,'.cctp',9)});
   function val(k){var e=m.querySelector('[data-k="'+k+'"]');return e?(e.type==='checkbox'?e.checked:e.value):null}
   m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     if(b.hasAttribute('data-gen')){m.querySelector('[data-k="pw"]').value=ccPw();return}
@@ -4260,9 +4261,15 @@ function cardOverview(){ovStart();
   return '<div class="dhead"><div><h2>Card Studio</h2><p>Menu card clients, their logins, service periods and templates.</p></div><button class="btn" data-act="ccnew">'+I('plus')+' New client</button></div>'+
    '<div class="ovstats" data-ovst>'+ovStats()+'</div>'+
    '<h3 class="dsub">Manage</h3><div class="dcards">'+dCard('users','Clients','Search, service period, templates, logins','data-act="cardapp"')+dCard('plus','New client','Create an account and a personal link','data-act="ccnew"')+dCard('image','Templates','All card designs you can give to clients','data-dash="c_tpl"')+dCard('info','Terms and privacy','Card Studio terms and privacy policy','data-act="legal"')+'</div>'}
+/* show long lists 9 at a time with page buttons 1 2 3 (items stay in the page, so ticks are kept) */
+function pgApply(box,sel,per){if(!box)return;var it=[].slice.call(box.querySelectorAll(sel)),n=Math.ceil(it.length/per),old=box.querySelector('.pgr');if(old)old.remove();if(n<2)return;
+  var pg=document.createElement('div');pg.className='pgr';box.appendChild(pg);
+  var go=function(p){it.forEach(function(e,i){e.style.display=Math.floor(i/per)===p?'':'none'});pg.innerHTML=Array.from({length:n},function(_,i){return '<button type="button" class="'+(i===p?'on':'')+'" data-pgi="'+i+'">'+(i+1)+'</button>'}).join('')};
+  pg.addEventListener('click',function(e){var b=e.target.closest('[data-pgi]');if(b){e.preventDefault();e.stopPropagation();go(+b.getAttribute('data-pgi'))}});
+  var first=it.findIndex(function(e){var c=e.querySelector('input[type=checkbox]');return c&&c.checked});go(first>0?Math.floor(first/per):0)}
 function cardTemplates(){var h='<div class="dhead"><div><h2>Card Studio templates</h2><p>Every design you can give to a client. Tick them for a client in <b>Clients</b>, then open the client.</p></div><button class="btn" data-act="cardapp">'+I('users')+' Open clients</button></div>';
   if(!OV.tpl){fetch('/studio/card/t/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(a){OV.tpl=a||[];if(dashSec==='c_tpl')render()}).catch(function(){OV.tpl=[];if(dashSec==='c_tpl')render()});return h+'<div class="dempty">Loading…</div>'}
-  return h+(OV.tpl.length?'<div class="ovtpl">'+OV.tpl.map(function(t){var ti=(t.title&&(t.title.en||t.title.km))||t.title||t.id;return '<div class="ovt"><img alt="" loading="lazy" src="/studio/card/t/'+esc(t.id)+'/'+esc(t.thumb||'thumb.jpg')+'"><b>'+esc(ti)+'</b><small>'+esc(t.client?'Made for '+t.client:'For any client')+'</small></div>'}).join('')+'</div>':'<div class="dempty">No templates yet.</div>')}
+  return h+(OV.tpl.length?'<div class="ovtpl">'+OV.tpl.map(function(t){var ti=(t.title&&(t.title.en||t.title.km))||t.title||t.id;return '<div class="ovt"><img alt="" loading="lazy" src="/studio/card/t/'+esc(t.id)+'/'+esc(t.thumb||'thumb.jpg')+'"><b>'+esc(ti)+'</b><small>'+esc(t.client?'Made for '+t.client:'For any client')+'</small></div>'}).join('')+'</div>':'<div class="dempty">No templates yet.</div>')+'<div data-ovtplpg></div>'+(setTimeout(function(){var g=document.querySelector('.ovtpl');if(g)pgApply(g.parentNode,'.ovt',9)},0),'')}
 function dashSection(){
   var sec=dashSec,h='';
   if(SVC==='studio')return studioOverview();

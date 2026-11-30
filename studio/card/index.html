@@ -63,7 +63,8 @@ label.f{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:#3a4540}labe
 .ed{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;padding:20px;max-width:1440px;margin:0 auto}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:14px;align-content:start}
 .step{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}.step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:13px;flex:none}
-.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.tpls button{border:2px solid var(--line);border-radius:12px;padding:4px;background:#fff;cursor:pointer;text-align:center;font-size:12px;font-weight:600}.tpls button.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,177,28,.25)}.tpls img{width:100%;display:block;border-radius:8px;aspect-ratio:841/595;object-fit:cover;margin-bottom:4px}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.pgr{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.pgr button{min-width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;color:inherit}.pgr button.on{background:var(--gold);border-color:var(--gold);color:#1b1405}.tpls button{border:2px solid var(--line);border-radius:12px;padding:4px;background:#fff;cursor:pointer;text-align:center;font-size:12px;font-weight:600}.tpls button.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,177,28,.25)}.tpls img{width:100%;display:block;border-radius:8px;aspect-ratio:841/595;object-fit:cover;margin-bottom:4px}
 textarea.menu{min-height:230px;line-height:1.8;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 details.biz{border:1px dashed var(--line);border-radius:14px;padding:10px 12px}details.biz summary{cursor:pointer;font-weight:700;font-size:14px}details.biz[open] summary{margin-bottom:10px}details.biz .in{display:grid;gap:10px}
@@ -353,7 +354,7 @@ function home(){VIEW='home';document.documentElement.lang=LG;const st=state(CL);
     '<div class="hper"><div class="hpt"><span>'+esc(t('period'))+'</span><b>'+esc(fmtD(CL.start))+' → '+esc(fmtD(CL.end))+'</b></div><div class="bar"><i style="width:'+pct+'%"></i></div><small>'+esc(t('daysLeft').replace('{n}',LG==='km'?KN(left):left))+'</small></div></section>'+
    (left<=7?'<p class="warn">'+esc(t('endsSoon').replace('{n}',LG==='km'?KN(left):left))+'</p>':'')+
    '<section class="hact"><button class="hbig" type="button" data-go="edit"><span class="ic">'+I('card')+'</span><span><b>'+esc(hasLast?t('cont'):t('create'))+'</b><small>'+esc(t('createT'))+'</small></span></button></section>'+
-   '<section class="hcard"><h3>'+esc(t('myDesigns'))+'</h3>'+(TPLS.length?'<div class="hdes">'+TPLS.map(x=>'<button type="button" data-go="tpl:'+esc(x.id)+'"><img alt="" src="t/'+esc(x.id)+'/'+esc(x.thumb||'thumb.jpg')+'"><b>'+esc(x.title&&x.title[LG]||x.title||x.id)+'</b></button>').join('')+'</div>':'<p class="note">'+esc(t('noTpl'))+'</p>')+'</section>'+
+   '<section class="hcard"><h3>'+esc(t('myDesigns'))+'</h3>'+(TPLS.length?pgBox('home','hdes',TPLS,x=>'<button type="button" data-go="tpl:'+esc(x.id)+'"><img alt="" src="t/'+esc(x.id)+'/'+esc(x.thumb||'thumb.jpg')+'"><b>'+esc(x.title&&x.title[LG]||x.title||x.id)+'</b></button>'):'<p class="note">'+esc(t('noTpl'))+'</p>')+'</section>'+
    '<div class="h2c"><section class="hcard"><h3>'+esc(t('recent'))+'</h3><div data-recent><p class="note">…</p></div></section>'+
    '<section class="hcard"><h3>'+esc(t('quick'))+'</h3><ol class="hq">'+t('q').map((q,i)=>'<li><i>'+(LG==='km'?KN(i+1):i+1)+'</i><span><b>'+esc(q[0])+'</b><small>'+esc(q[1])+'</small></span></li>').join('')+'</ol></section></div>'+
    '<section class="hcard"><h3>'+esc(t('help'))+'</h3><p class="note">'+esc(t('helpT'))+'</p><div class="cbtns" data-contacts="light" style="margin-top:10px">'+contactBtns('light')+'</div></section>'+
@@ -369,18 +370,24 @@ function editor(){VIEW='edit';document.documentElement.lang=LG;const st=state(CL
     if(f.t==='date')return '<label class="f">'+esc(lab(f))+'<input type="date" data-f="'+f.k+'" value="'+esc(v||'')+'"></label>';return '<label class="f">'+esc(lab(f))+'<input data-f="'+f.k+'" value="'+esc(v)+'"></label>'};
   const sm=ev.filter(f=>f.t!=='list');
   $('#app').innerHTML=topbar(true)+'<div class="edtop"><button class="btn s sm" type="button" data-go="home">← '+esc(t('back'))+'</button></div><div class="ed"><div class="panel">'+
-   '<div class="step"><i>'+(LG==='km'?'១':'1')+'</i>'+esc(t('s1'))+'</div><div class="tpls">'+TPLS.map(x=>'<button type="button" data-tpl="'+esc(x.id)+'" class="'+(TPL&&x.id===TPL.id?'on':'')+'"><img alt="" src="t/'+esc(x.id)+'/'+esc(x.thumb||'thumb.jpg')+'">'+esc(x.title&&x.title[LG]||x.title||x.id)+'</button>').join('')+'</div>'+
+   '<div class="step"><i>'+(LG==='km'?'១':'1')+'</i>'+esc(t('s1'))+'</div>'+pgBox('ed','tpls',TPLS,x=>'<button type="button" data-tpl="'+esc(x.id)+'" class="'+(TPL&&x.id===TPL.id?'on':'')+'"><img alt="" src="t/'+esc(x.id)+'/'+esc(x.thumb||'thumb.jpg')+'">'+esc(x.title&&x.title[LG]||x.title||x.id)+'</button>',TPL&&TPL.id)+
    (TPL?'<div class="step"><i>'+(LG==='km'?'២':'2')+'</i>'+esc(t('s2'))+'</div>'+ev.filter(f=>f.t==='list').map(field).join('')+mstyle()+fpick()+(sm.length?'<div class="row2">'+sm.map(field).join('')+'</div>':'')+
    '<div class="warn hide" data-warn></div>'+(bz.length?'<details class="biz"><summary>'+esc(t('biz'))+'</summary><div class="in">'+bz.map(field).join('')+'</div></details>':'')+'<p class="saved" data-saved></p>':'<p class="warn">'+esc(t('noTpl'))+'</p>')+
    '</div><div class="prev"><div class="prevbar"><b>'+esc(t('preview'))+'</b></div><div class="sheet"><canvas data-cv width="1400" height="990"></canvas></div>'+
    '<div class="step"><i>'+(LG==='km'?'៣':'3')+'</i>'+esc(t('s3'))+'</div><div class="dl"><button class="btn g" type="button" data-dl="pdf">'+I('dl')+esc(t('pdf'))+'</button><button class="btn y" type="button" data-dl="png">'+I('dl')+esc(t('png'))+'</button><button class="btn o" type="button" data-dl="jpg">'+I('dl')+esc(t('jpg'))+'</button><button class="btn s" type="button" data-dl="print">'+I('print')+esc(t('print'))+'</button></div><p class="note">'+esc(t('sheetInfo'))+'</p></div></div>';
   $$('[data-f]').forEach(el=>el.addEventListener('input',()=>{DATA[el.dataset.f]=el.value;preview();queueSave()}));
-  $$('[data-tpl]').forEach(b=>b.onclick=()=>pickTpl(b.dataset.tpl));
   $$('[data-dl]').forEach(b=>b.onclick=()=>download(b.dataset.dl,b));
   preview()}
 async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.width/TPL.sheet.w;cv.height=Math.round(TPL.sheet.h*s);const bg=await loadBg(TPL);await loadFonts(TPL);await loadChosen(DATA.__f,DATA.__mb!==false);const w=drawSheet(cv.getContext('2d'),TPL,vals(),s,bg);
   const box=$('[data-warn]');if(box){const m=w.many?t('wMany').replace('{n}',w.many).replace('{max}',w.max):w.long?t('wLong'):'';box.textContent=m;box.classList.toggle('hide',!m)}}
 function queueSave(){const e=$('[data-saved]');if(e)e.textContent=t('saving');clearTimeout(saveT);saveT=setTimeout(async()=>{try{const F=await fb();await F.set('cards/data/'+ID+'/fields',DATA);if(e)e.textContent=t('saved')}catch(x){if(e)e.textContent=''}},900)}
+/* designs are shown 9 per page, with page buttons 1 2 3 */
+const PGN=9,PG={},PGL={};
+function pgInner(k){const L=PGL[k];const n=Math.max(1,Math.ceil(L.list.length/PGN));PG[k]=Math.min(Math.max(0,PG[k]||0),n-1);const p=PG[k];
+  return '<div class="'+L.cls+'">'+L.list.slice(p*PGN,p*PGN+PGN).map(L.fn).join('')+'</div>'+(n>1?'<div class="pgr">'+Array.from({length:n},(_,i)=>'<button type="button" data-pgn="'+k+':'+i+'" class="'+(i===p?'on':'')+'" aria-label="Page '+(i+1)+'">'+(LG==='km'?KN(i+1):i+1)+'</button>').join('')+'</div>':'')}
+function pgBox(k,cls,list,fn,sel){PGL[k]={cls:cls,list:list,fn:fn};if(sel!=null&&PG[k]==null){const i=list.findIndex(x=>x.id===sel);if(i>=0)PG[k]=Math.floor(i/PGN)}return '<div data-pgbox="'+k+'">'+pgInner(k)+'</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pgn]');if(b){const [k,i]=b.dataset.pgn.split(':');PG[k]=+i;const box=document.querySelector('[data-pgbox="'+k+'"]');if(box){box.innerHTML=pgInner(k);const top=box.getBoundingClientRect().top;if(top<70)window.scrollBy({top:top-80,behavior:'smooth'})}return}
+  const tb=e.target.closest('[data-tpl]');if(tb)pickTpl(tb.dataset.tpl)});
 async function pickTpl(id){if(!TPL||TPL.id!==id){try{TPL=await getTpl(id);DATA.__tpl=id;queueSave()}catch(e){toast('Error')}}editor()}
 async function renderFull(){const s=TPL.sheet.dpi/72;const c=document.createElement('canvas');c.width=Math.round(TPL.sheet.w*s);c.height=Math.round(TPL.sheet.h*s);await loadFonts(TPL);drawSheet(c.getContext('2d'),TPL,vals(),s,await loadBg(TPL));return c}
 function fname(ext){const d=DATA.date||new Date().toISOString().slice(0,10);return 'menu-card-'+d+'.'+ext}

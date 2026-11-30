@@ -70,5 +70,41 @@
     },
     "client": "",
     "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-gold-scroll",
+    "title": {
+      "en": "Gold scroll frame",
+      "km": "ស៊ុមក្បាច់មាស"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-gold-corner",
+    "title": {
+      "en": "Gold corner frame",
+      "km": "ស៊ុមជ្រុងមាស"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-white-roses",
+    "title": {
+      "en": "White roses frame",
+      "km": "ស៊ុមផ្កាកុលាបស"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-red-couple",
+    "title": {
+      "en": "Red Chinese wedding",
+      "km": "ពណ៌ក្រហម អាពាហ៍ពិពាហ៍ចិន"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
   }
 ]
