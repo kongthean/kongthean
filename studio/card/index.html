@@ -657,7 +657,12 @@ function editor(){VIEW='edit';document.documentElement.lang=LG;const st=state(CL
   preview()}
 async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.width/TPL.sheet.w;cv.height=Math.round(TPL.sheet.h*s);const bg=await loadBg(TPL);await loadFonts(TPL);await loadChosen(DATA.__f,DATA.__mb!==false);const w=drawSheet(cv.getContext('2d'),TPL,vals(),s,bg);
   const box=$('[data-warn]');if(box){const m=w.many?t('wMany').replace('{n}',w.many).replace('{max}',w.max):w.long?t('wLong'):'';box.textContent=m;box.classList.toggle('hide',!m)}}
-function queueSave(){const e=$('[data-saved]');if(e)e.textContent=t('saving');clearTimeout(saveT);saveT=setTimeout(async()=>{try{const F=await fb();await F.set('cards/data/'+ID+'/fields',DATA);if(e)e.textContent=t('saved')}catch(x){if(e)e.textContent=''}},900)}
+/* the client's last work is always kept: only what changed is saved (so details our team edits in Admin are not overwritten), and anything waiting is saved at once when the page is closed or hidden */
+let SAVED=null;const jstr=v=>JSON.stringify(v==null?null:v);
+async function saveNow(){clearTimeout(saveT);saveT=null;if(!ID)return;const e=$('[data-saved]');try{const F=await fb();if(SAVED==null)SAVED=JSON.parse(JSON.stringify((await F.get('cards/data/'+ID+'/fields'))||{}));const up={};
+  Object.keys(DATA).forEach(k=>{if(jstr(DATA[k])!==jstr(SAVED[k]))up[k]=DATA[k]==null?null:DATA[k]});if(Object.keys(up).length){await F.update('cards/data/'+ID+'/fields',up);Object.keys(up).forEach(k=>{SAVED[k]=JSON.parse(jstr(up[k]))})}if(e)e.textContent=t('saved')}catch(x){if(e)e.textContent=''}}
+function queueSave(){const e=$('[data-saved]');if(e)e.textContent=t('saving');clearTimeout(saveT);saveT=setTimeout(saveNow,900)}
+addEventListener('pagehide',()=>{if(saveT)saveNow()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow()});
 /* designs are shown 9 per page, with page buttons 1 2 3 */
 const PGN=9,PG={},PGL={};
 function pgInner(k){const L=PGL[k];const n=Math.max(1,Math.ceil(L.list.length/PGN));PG[k]=Math.min(Math.max(0,PG[k]||0),n-1);const p=PG[k];
@@ -718,7 +723,7 @@ async function start(){
     try{ID=await F.get('cards/uids/'+u.uid)}catch(e){ID=null}
     if(!ID||(LINK_ID&&ID!==LINK_ID)){await F.A.signOut(F.auth);loginView(t('eOther'));return}
     offCl=F.on('cards/clients/'+ID,async c=>{const first=!CL;CL=c;if(!c){loginView();return}
-      if(first){F.set('cards/clients/'+ID+'/lastSeen',Date.now()).catch(()=>{});try{DATA=(await F.get('cards/data/'+ID+'/fields'))||{}}catch(e){DATA={}}
+      if(first){F.set('cards/clients/'+ID+'/lastSeen',Date.now()).catch(()=>{});try{DATA=(await F.get('cards/data/'+ID+'/fields'))||{}}catch(e){DATA={}}SAVED=JSON.parse(JSON.stringify(DATA));
         let reg=[];try{reg=await (await fetch('t/index.json',{cache:'no-cache'})).json()}catch(e){}
         let off={};try{off=(await F.get('settings/public/cardTplOff'))||{}}catch(e){}
         TPLS=reg.filter(x=>c.templates&&c.templates[x.id]&&!off[x.id]);const want=DATA.__tpl&&TPLS.some(x=>x.id===DATA.__tpl)?DATA.__tpl:(TPLS[0]&&TPLS[0].id);TPL=null;if(want){try{TPL=await getTpl(want)}catch(e){}}}
