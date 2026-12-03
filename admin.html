@@ -1826,6 +1826,31 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 .ovstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 18px}
 .ovs{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.ovs b{display:block;font-size:1.5rem}.ovs small{color:var(--muted)}
 .ovs.w{border-color:#f0c36b;background:#fffaf0;cursor:pointer}
+.ivsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.ivsc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:8px}.ivsc.off .ivth{filter:grayscale(.5);opacity:.8}
+.ivsi{display:grid;gap:3px}.ivsi small{color:var(--muted);font-size:12px}.ivsi .ivmiss{color:#b26a00}.ivsi .ivok{color:#2e7d32}.ivsb{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ivth{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#333 center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center}
+@font-face{font-family:IvMoul;src:url(/studio/card/fonts/Moul-Regular.ttf);font-display:swap}
+.ivth b{font-family:IvMoul,Moul,serif;font-weight:400;font-size:11px;line-height:1.6;position:relative}.ivth em{font-style:normal;font-family:IvMoul,Moul,serif;font-size:13px;position:relative}.ivth small{position:relative;font-size:9px;padding:4px 10px;border-radius:20px}
+.ivc{position:absolute;top:0;width:34%}.ivc.l{left:0}.ivc.r{right:0;transform:scaleX(-1)}
+.ivfr{position:relative;width:70%;aspect-ratio:4/5;display:block}.ivfr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ivtp{position:absolute;inset:0;background:#cbb89a center/cover no-repeat}.ivfr.nf .ivtp{border-radius:999px 999px 8px 8px;border:2px solid;border-color:inherit}
+.ivsamp{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}.ivsph{width:70px;height:88px;border-radius:10px;background:#ddd center/cover;flex:none}
+.ivmodal .sheet{max-width:1100px}
+.ived{display:grid;gap:16px}@media(min-width:900px){.ived{grid-template-columns:1fr 360px;align-items:start}.ivedp{position:sticky;top:0}}
+.ivop{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ivop button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px;text-align:left;cursor:pointer;font:inherit;color:inherit}.ivop button b{display:block}.ivop button small{color:var(--muted);font-size:12px}.ivop button.on{border-color:var(--accent,#1e88e5);box-shadow:0 0 0 2px var(--accent,#1e88e5) inset}
+.ivpic{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.ivpic>div{display:grid;gap:2px;min-width:0}.ivpic small{font-size:12px;color:var(--muted)}
+.ivpt{width:72px;height:72px;flex:none;border-radius:10px;border:1px solid var(--line);background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/14px 14px;display:grid;place-items:center;overflow:hidden}.ivpt img{max-width:100%;max-height:100%;object-fit:contain}.ivpt.empty{color:var(--muted)}
+.ivpb{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.ivfls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.ivfls span{position:relative;width:64px;height:64px;border-radius:10px;border:1px solid var(--line);background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/12px 12px;display:grid;place-items:center}.ivfls img{max-width:90%;max-height:90%}
+.ivfls span button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#333;color:#fff;cursor:pointer}
+.ivfladd{width:64px;height:64px;border-radius:10px;border:2px dashed var(--line);background:none;cursor:pointer;display:grid;place-items:center;align-content:center;color:var(--muted);font:inherit}
+.ivrg{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:13px;margin:6px 0}.ivrg input{width:100%}
+.ivcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.ivcl{display:flex;align-items:center;gap:8px;font-size:13px}.ivcl input{width:42px;height:34px;border:1px solid var(--line);border-radius:8px;padding:2px;background:none}
+.ivfont{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ivfont select{width:100%}
+@media(max-width:899px){.ivedp{order:-1}.ivphone{max-width:230px}}
+.ivpvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ivpvh span{display:flex;gap:6px}
+.ivphone{width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/18.5;border-radius:28px;border:8px solid #111;overflow:hidden;background:#000}.ivphone iframe{width:100%;height:100%;border:0;display:block}
 .ovtpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.ovt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:4px}.ovt img{width:100%;aspect-ratio:560/396;object-fit:cover;border-radius:8px;background:#eee}.ovt small{color:var(--muted)}
 .cclogos{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.cclg{position:relative;width:64px;height:64px;border-radius:12px;border:1px solid var(--line);background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/12px 12px;display:grid;place-items:center;overflow:hidden}.cclg img{width:88%;height:88%;object-fit:contain}.cclg button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:1;padding:0}
 .ovt .btn{justify-self:start;margin-top:4px}.ovt img{cursor:zoom-in}.tplbig{background:#eee;border-radius:12px;padding:6px}.tplbig img{width:100%;display:block;border-radius:8px}.modal.wide .sheet{max-width:min(1100px,96vw);width:min(1100px,96vw)}.ovt.off img{filter:grayscale(1);opacity:.6}
@@ -2057,6 +2082,7 @@ P.gear='<circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.4 2.8-.7.6 2.8 2.6
 P.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';
 P.trash='<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/><path d="M9 7V4.5h6V7"/>';
 P.studio='<path d="M12 3.5c3 1.6 5 4.8 5 8.6V16H7v-3.9c0-3.8 2-7 5-8.6z"/><circle cx="12" cy="10" r="1.8"/><path d="M7 13.5l-2.5 2.2V19L7 17.6M17 13.5l2.5 2.2V19L17 17.6M10 19.5h4"/>';
+P.invite='<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/><path d="M12 17.2s-2.6-1.6-2.6-3.3a1.3 1.3 0 0 1 2.6-.5 1.3 1.3 0 0 1 2.6.5c0 1.7-2.6 3.3-2.6 3.3z"/>';
 P.share='<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>';
 P.bowl='<path d="M3 11.5h18a9 9 0 0 1-18 0z"/><path d="M8 20.5h8M9 3.5c-.8 1 .8 2-.1 3.2M12.5 3.5c-.8 1 .8 2-.1 3.2M16 3.5c-.8 1 .8 2-.1 3.2"/>';
 var ICON_SKINS=['all','classic','thean','heritage','apsara','kbach','water','pchum','ocean'];
@@ -3892,7 +3918,7 @@ function storeCanvas(c,cb){
 }
 function pickImage(maxW,cb){var i=document.createElement('input');i.type='file';i.accept='image/*';
   i.onchange=function(){var f=i.files[0];if(!f)return;toast('Uploading photo…');resizeFile(f,Math.max(maxW,1600),function(c){if(!c){toast('That file is not a photo this browser can read');return}storeCanvas(c,function(u,w,h){toast('Photo added');cb(u,w,h)})})};i.click()}
-var ICNAME={users:'Team / people',money:'Money',home:'Home',pin:'Place / map pin',temple:'Temple',lotus:'Lotus / arts',bed:'Hotel / stay',compass:'Explore',play:'Play',video:'Video',social:'Social',donate:'Donate',bell:'Notifications',mail:'Mail',thumb:'Like',user:'Person / about',info:'Info',facebook:'Facebook',messenger:'Messenger',telegram:'Telegram',tiktok:'TikTok',youtube:'YouTube',search:'Search',instagram:'Instagram',phone:'Phone',address:'Address',website:'Website',email:'Email',chat:'Chat',upload:'Upload',sound:'Sound',trash:'Delete',dots:'More',ext:'Open link',mic:'Microphone',grid:'Grid',phoneoff:'Hang up',close:'Close',menu:'Menu',left:'Back / left',right:'Next / right',arrow:'Arrow',edit:'Edit',plus:'Add',image:'Photo',up:'Up',down:'Down',link:'Link',sun:'Sun / weather',car:'Transport',clock:'Time / dates',bulb:'Tips',check:'Check',star:'Star / holidays',calendar:'Calendar / festivals',download:'Download',globe:'Language / world',wave:'Water / beach',hills:'Mountains / nature',gear:'Settings',palette:'Theme',share:'Share',bowl:'Food / restaurants',studio:'Thean Studio',event:'Events',broadcast:'Live video',send:'Send',ticket:'Ticket'};
+var ICNAME={invite:'E-Invitation styles',users:'Team / people',money:'Money',home:'Home',pin:'Place / map pin',temple:'Temple',lotus:'Lotus / arts',bed:'Hotel / stay',compass:'Explore',play:'Play',video:'Video',social:'Social',donate:'Donate',bell:'Notifications',mail:'Mail',thumb:'Like',user:'Person / about',info:'Info',facebook:'Facebook',messenger:'Messenger',telegram:'Telegram',tiktok:'TikTok',youtube:'YouTube',search:'Search',instagram:'Instagram',phone:'Phone',address:'Address',website:'Website',email:'Email',chat:'Chat',upload:'Upload',sound:'Sound',trash:'Delete',dots:'More',ext:'Open link',mic:'Microphone',grid:'Grid',phoneoff:'Hang up',close:'Close',menu:'Menu',left:'Back / left',right:'Next / right',arrow:'Arrow',edit:'Edit',plus:'Add',image:'Photo',up:'Up',down:'Down',link:'Link',sun:'Sun / weather',car:'Transport',clock:'Time / dates',bulb:'Tips',check:'Check',star:'Star / holidays',calendar:'Calendar / festivals',download:'Download',globe:'Language / world',wave:'Water / beach',hills:'Mountains / nature',gear:'Settings',palette:'Theme',share:'Share',bowl:'Food / restaurants',studio:'Thean Studio',event:'Events',broadcast:'Live video',send:'Send',ticket:'Ticket'};
 function iconMakePng(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file),im=new Image();
   im.onload=function(){try{var Z=512,c=document.createElement('canvas');c.width=c.height=Z;var x=c.getContext('2d'),w=im.naturalWidth||Z,h=im.naturalHeight||Z,k=Math.min(Z/w,Z/h);
     x.drawImage(im,(Z-w*k)/2,(Z-h*k)/2,w*k,h*k);var d=x.getImageData(0,0,Z,Z),p=d.data,N=Z*Z,tr=0,i;
@@ -4249,7 +4275,7 @@ var SVC=(function(){try{var v=localStorage.getItem('adm-svc');return v==='studio
 if(SVC!=='web')dashSec=SVC==='studio'?'s_over':'c_over';
 var SVCS=[['web','globe','Website','kongthean.com'],['studio','studio','Thean Studio','Posting app customers'],['card','image','Card Studio','Menu card clients']];
 var SNAV={studio:[['s_over','home','Overview','dash'],['pa_pay','money','Payments','act'],['pa_cust','users','Customers','act'],['pa_plans','grid','Plans and prices','act'],['snews','star','News & promotions','act'],['pushstudio','bell','Notifications','act'],['pmaint','gear','Maintenance','act'],['legal','info','Terms and privacy','act']],
-  card:[['c_over','home','Overview','dash'],['cardapp','users','Clients','act'],['ccnew','plus','New client','act'],['c_tpl','image','Templates','dash'],['legal','info','Terms and privacy','act']]};
+  card:[['c_over','home','Overview','dash'],['cardapp','users','Clients','act'],['ccnew','plus','New client','act'],['c_tpl','image','Templates','dash'],['c_inv','invite','Invitation styles','dash'],['legal','info','Terms and privacy','act']]};
 function svcNav(){var h='<div class="dsvc">'+SVCS.map(function(x){return '<button type="button" class="'+(SVC===x[0]?'on':'')+'" data-svc="'+x[0]+'"><i>'+I(x[1])+'</i><span>'+esc(x[2])+'<small>'+esc(x[3])+'</small></span></button>'}).join('')+'</div>';
   if(SVC==='web')return h+DSECS.map(function(x){return '<button class="'+(dashSec===x[0]?'on':'')+'" data-dash="'+x[0]+'">'+I(x[1])+'<span>'+esc(x[2])+'</span></button>'}).join('');
   return h+SNAV[SVC].map(function(x){return '<button class="'+(dashSec===x[0]?'on':'')+'" '+(x[3]==='dash'?'data-dash':'data-act')+'="'+x[0]+'">'+I(x[1])+'<span>'+esc(x[2])+'</span>'+(x[0]==='pa_pay'?'<em class="dnb" data-pabn'+(PA_NEW?'':' hidden')+'>'+(PA_NEW||'')+'</em>':'')+'</button>'}).join('')}
@@ -4271,7 +4297,7 @@ function studioOverview(){ovStart();
 function cardOverview(){ovStart();
   return '<div class="dhead"><div><h2>Card Studio</h2><p>Menu card clients, their logins, service periods and templates.</p></div><button class="btn" data-act="ccnew">'+I('plus')+' New client</button></div>'+
    '<div class="ovstats" data-ovst>'+ovStats()+'</div>'+
-   '<h3 class="dsub">Manage</h3><div class="dcards">'+dCard('users','Clients','Search, service period, templates, logins','data-act="cardapp"')+dCard('plus','New client','Create an account and a personal link','data-act="ccnew"')+dCard('image','Templates','All card designs you can give to clients','data-dash="c_tpl"')+dCard('info','Terms and privacy','Card Studio terms and privacy policy','data-act="legal"')+'</div>'}
+   '<h3 class="dsub">Manage</h3><div class="dcards">'+dCard('users','Clients','Search, service period, templates, logins','data-act="cardapp"')+dCard('plus','New client','Create an account and a personal link','data-act="ccnew"')+dCard('image','Templates','All card designs you can give to clients','data-dash="c_tpl"')+dCard('invite','Invitation styles','Looks for E-Invitations, made from your Canva pictures','data-dash="c_inv"')+dCard('info','Terms and privacy','Card Studio terms and privacy policy','data-act="legal"')+'</div>'}
 /* show long lists 9 at a time with page buttons 1 2 3 (items stay in the page, so ticks are kept) */
 function pgApply(box,sel,per){if(!box)return;var it=[].slice.call(box.querySelectorAll(sel)),n=Math.ceil(it.length/per),old=box.querySelector('.pgr');if(old)old.remove();if(n<2)return;
   var pg=document.createElement('div');pg.className='pgr';box.appendChild(pg);
@@ -4290,11 +4316,120 @@ document.addEventListener('click',function(e){var v=e.target.closest('[data-tplv
 document.addEventListener('click',function(e){var b=e.target.closest('[data-tploff],[data-tplon]');if(!b||!window.TheanAdmin)return;var id=b.getAttribute('data-tploff')||b.getAttribute('data-tplon'),del=b.hasAttribute('data-tploff');
   if(del&&!confirmBox(b,'Tap again to delete'))return;b.disabled=true;
   window.TheanAdmin.cardTplOffSet(id,del).then(function(){OV.tplOff=OV.tplOff||{};if(del)OV.tplOff[id]=Date.now();else delete OV.tplOff[id];CC_TPL=null;toast(del?'Template deleted. Clients no longer see it.':'Template restored');if(dashSec==='c_tpl')render()}).catch(function(er){b.disabled=false;toast('Did not work: '+(er&&(er.code||er.message)||er))})});
+/* ---------- Card Studio → Invitation styles (E-Invitation looks made from pictures designed in Canva) ---------- */
+var IVS={list:null,sample:'',loading:false};
+var IV_OPEN=[['door','Doors','Two doors swing open'],['curtain','Curtains','Curtains slide to the sides'],['seal','Wax seal','Tap the seal, the screen splits'],['fade','Soft fade','The cover fades away']];
+var IV_FT=[['moul','Moul'],['moulpali','Moulpali'],['angkor','Angkor'],['bokor','Bokor'],['taprom','Taprom'],['koulen','Koulen'],['preahvihear','Preah Vihear'],['dangrek','Dangrek']];
+var IV_FB=[['bt','Battambang'],['hanuman','Hanuman'],['kantumruy','Kantumruy'],['nokora','Nokora'],['suwannaphum','Suwannaphum'],['siemreap','Siemreap'],['content','Content']];
+var IV_FE=[['playfair','Playfair'],['cinzel','Cinzel'],['bodoni','Bodoni'],['notoserif','Noto Serif']];
+/* every picture a style can use: key, label, Canva size, hint, which openings need it */
+var IV_PICS=[['bg','Background','1080 × 1920 · JPG','Full phone screen behind everything: texture, painting, damask or silk.',null],
+  ['L','Left door / curtain','540 × 1920 · PNG','Left half. For doors: the whole left door. For curtains: the left curtain.',['door','curtain']],
+  ['R','Right door / curtain','540 × 1920 · PNG','Right half, mirror of the left one.',['door','curtain']],
+  ['seal','Wax seal or monogram','600 × 600 · PNG, no background','Sits in the middle of the cover. Guests tap it to open.',['seal']],
+  ['frame','Photo frame','1080 × 1350 · PNG, empty middle','Arch or ornament frame. The couple photo shows through the empty middle.',null],
+  ['corner','Corner ornament','600 × 600 · PNG, no background','Top-left corner only. We mirror it to the other corners.',null],
+  ['divider','Divider ornament','1000 × 150 · PNG, no background','Small line ornament above each title.',null],
+  ['paper','Card paper (optional)','1080 × 1350 · JPG','Texture behind the text boxes. Leave empty to use the card colour.',null]];
+function ivHex2rgba(h,a){h=String(h||'#ffffff').replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');var n=parseInt(h,16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+(a==null?1:a)+')'}
+function ivCol(bg,cov,acc,btn,dark){return {bg:bg,cov:cov,ink:dark?'#2b2118':'#3a2c1d',soft:'#6c5a48',acc:acc,btn:btn,btnInk:dark?bg:'#ffffff',cardHex:'#fffcf6',cardA:.94,card:'rgba(255,252,246,.94)',line:ivHex2rgba(acc,.3)}}
+var IV_PRE=[['royal-red','រាជវាំងក្រហម','Royal Red Silk','door',ivCol('#4a0a10','#f3dfae','#8f0b16','#d9b25f',1)],
+  ['emerald-palace','វិមានមរកត','Emerald Palace','door',ivCol('#0b3a2d','#f0dca6','#0f4a39','#d4ad55',1)],
+  ['navy-gold','ខៀវ និងមាស','Navy & Gold','door',ivCol('#0f1d3a','#f1dca5','#1d2f5c','#d6b25e',1)],
+  ['golden-lattice','ក្បាច់មាស','Golden Lattice','door',ivCol('#3b2a12','#f6e2ad','#7a5414','#d8b261',1)],
+  ['black-gold','ខ្មៅ និងមាស','Black & Gold','door',ivCol('#121212','#e9cf8a','#8a6a22','#d4af37',1)],
+  ['vintage-mocha','ឈើឆ្លាក់បុរាណ','Vintage Mocha','door',ivCol('#5a4030','#f5e6cf','#6b4630','#c9a27a',1)],
+  ['velvet-burgundy','វាំងននក្រហម','Velvet Burgundy','curtain',ivCol('#3d0a14','#f1d8a8','#7d1426','#d6ae63',1)],
+  ['champagne-drape','វាំងននសំប៉ាញ','Champagne Drape','curtain',ivCol('#e9dcc4','#6b4e1f','#8a6a2c','#b8904a',0)],
+  ['ivory-pearl','គុជខ្យង','Ivory Pearl','seal',ivCol('#f1ebe0','#7a6240','#8a6e44','#b89a68',0)],
+  ['blush-rose','កុលាបផ្កាឈូក','Blush Rose','seal',ivCol('#f6e3e3','#8a4a55','#9a4f5e','#c98b96',0)],
+  ['sage-eucalyptus','បៃតងស្រាល','Sage Eucalyptus','seal',ivCol('#e7ebe0','#4f6146','#55684a','#8fa27e',0)],
+  ['lavender-garden','សួនឡាវេនដ័រ','Lavender Garden','seal',ivCol('#ece6f2','#5e4a7a','#6a5288','#a48cc4',0)],
+  ['misty-lake','បឹងអ័ព្ទ','Misty Lake','fade',ivCol('#e8ece9','#6b5a3a','#7a6440','#b39a6a',0)],
+  ['lotus-pond','ស្រះឈូក','Lotus Pond','fade',ivCol('#eef0e8','#7a4a5a','#8a4f62','#d08ea0',0)],
+  ['angkor-sunset','ថ្ងៃលិចអង្គរ','Angkor Sunset','fade',ivCol('#3a2414','#f6dca8','#8a4e1e','#e0a95a',1)],
+  ['rumdul','ផ្ការំដួល','Rumdul Flower','fade',ivCol('#f5efe2','#7a6230','#7d6530','#c4a660',0)],
+  ['white-orchid','អ័រគីដេស','White Orchid','fade',ivCol('#f4f4f1','#5d5a4e','#6a6450','#a89e80',0)],
+  ['peach-peony','ផ្កាពៀនីពណ៌ប៉ែស','Peach Peony','fade',ivCol('#f8e8dc','#8a5a40','#9a6046','#dca07e',0)],
+  ['jasmine','ផ្កាម្លិះ','Jasmine Garland','fade',ivCol('#f6f3ea','#6b6a3a','#6f6c3c','#b5b07a',0)],
+  ['champagne-gold','សំប៉ាញមាស','Champagne Gold','fade',ivCol('#efe2c8','#6f531c','#8a6620','#c9a04f',0)]];
+function ivBlank(p,i){return {name:{km:p[1],en:p[2]},open:p[3],on:false,order:i+1,col:p[4],font:{t:'moul',b:'bt',e:'playfair'},dim:0,fn:1,fs:1,win:{x:14,y:12,w:72,h:76,r:0},flowers:[]}}
+function ivImg(u,w){return u&&/res\.cloudinary\.com\/.+\/upload\//.test(u)?u.replace('/upload/','/upload/w_'+(w||600)+',q_auto,f_auto/'):(u||'')}
+/* small picture of a style (cover screen) with the sample couple photo; used in Admin and Card Studio */
+function ivThumb(s,photo){var c=s.col||{},w=s.win||{x:14,y:12,w:72,h:76},a=s.name||{};
+  var ph='<i class="ivtp" style="'+(photo?'background-image:url(\''+esc(ivImg(photo,400))+'\');':'')+(s.frame?'left:'+w.x+'%;top:'+w.y+'%;width:'+w.w+'%;height:'+w.h+'%;':'')+'"></i>';
+  return '<div class="ivth" style="background-color:'+esc(c.bg||'#333')+';'+(s.bg?'background-image:url(\''+esc(ivImg(s.bg,500))+'\');':'')+'color:'+esc(c.cov||'#fff')+'">'+
+   (s.corner?'<img class="ivc l" alt="" src="'+esc(ivImg(s.corner,200))+'"><img class="ivc r" alt="" src="'+esc(ivImg(s.corner,200))+'">':'')+
+   '<b>សិរីមង្គលអាពាហ៍ពិពាហ៍</b><span class="ivfr'+(s.frame?'':' nf')+'" style="border-color:'+esc(c.btn||'#c9a04f')+'">'+ph+(s.frame?'<img alt="" src="'+esc(ivImg(s.frame,500))+'">':'')+'</span><em>ដារ៉ា & សុភា</em>'+
+   '<small style="background:'+esc(c.btn||'#c9a04f')+';color:'+esc(c.btnInk||'#fff')+'">បើកសំបុត្រ</small></div>'}
+function ivReady(s){var need=['bg','frame','corner','divider'];if(s.open==='door'||s.open==='curtain')need.push('L','R');if(s.open==='seal')need.push('seal');var miss=need.filter(function(k){return !s[k]});if(!(s.flowers||[]).length)miss.push('flowers');return miss}
+function ivLoad(){if(IVS.loading)return;IVS.loading=true;Promise.all([window.TheanAdmin.invStyles(),window.TheanAdmin.invSample()]).then(function(a){IVS.list=a[0]||{};IVS.sample=a[1]||'';IVS.loading=false;if(dashSec==='c_inv')render()}).catch(function(er){IVS.loading=false;IVS.list={};toast('Could not load styles: '+(er&&(er.code||er.message)))})}
+function invStylesPage(){var h='<div class="dhead"><div><h2>Invitation styles</h2><p>The looks your E-Invitation clients can choose. Design the pictures in Canva, then upload them here. A style is shown to clients only when you switch it <b>On</b>.</p></div><button class="btn" data-ivsnew>'+I('plus')+' New style</button></div>';
+  if(!IVS.list){ivLoad();return h+'<div class="dempty">Loading…</div>'}
+  h+='<div class="ivsamp"><span class="ivsph"'+(IVS.sample?' style="background-image:url(\''+esc(ivImg(IVS.sample,300))+'\')"':'')+'></span><div><b>Sample couple photo</b><p class="note" style="margin:2px 0 8px">Shown in every style preview, so clients see how a real photo looks. Use a photo you have permission to show.</p><button class="btn sm soft" data-ivsamp>'+I('upload')+' '+(IVS.sample?'Change photo':'Upload photo')+'</button></div></div>';
+  var ks=Object.keys(IVS.list).sort(function(a,b){return (IVS.list[a].order||99)-(IVS.list[b].order||99)});
+  if(!ks.length)h+='<div class="dempty">No styles yet.<br><button class="btn" style="margin-top:12px" data-ivspre>'+I('plus')+' Add our 20 suggested styles</button><p class="note">They start Off, with names, openings and colours ready. You then upload the Canva pictures for each one.</p></div>';
+  else h+='<div class="ivsgrid">'+ks.map(function(k){var s=IVS.list[k],miss=ivReady(s);return '<div class="ivsc'+(s.on?'':' off')+'">'+ivThumb(s,s.sample||IVS.sample)+'<div class="ivsi"><b>'+esc((s.name&&s.name.en)||k)+'</b><small>'+esc((s.name&&s.name.km)||'')+' · '+esc((IV_OPEN.filter(function(o){return o[0]===s.open})[0]||['','Fade'])[1])+'</small>'+
+     (miss.length?'<small class="ivmiss">Still needs: '+esc(miss.map(function(m){return {L:'left door',R:'right door',bg:'background',frame:'photo frame',corner:'corner',divider:'divider',seal:'seal',flowers:'flowers'}[m]||m}).join(', '))+'</small>':'<small class="ivok">All pictures added</small>')+
+     '<div class="ivsb"><button class="btn sm" data-ivsedit="'+esc(k)+'">'+I('edit')+' Edit</button><button class="btn sm soft" data-ivson="'+esc(k)+'">'+(s.on?'On · tap to hide':'Off · tap to show')+'</button></div></div></div>'}).join('')+'</div>';
+  return h}
+function ivPick(accept,multi){return new Promise(function(r){var fi=document.createElement('input');fi.type='file';fi.accept=accept;fi.multiple=!!multi;fi.style.cssText='position:fixed;left:-999px;top:0;opacity:0';document.body.appendChild(fi);fi.onchange=function(){r([].slice.call(fi.files));fi.remove()};fi.click()})}
+function ivUp(f,name){return uploadFile(f,'image',null,name||f.name||'style.png').then(function(j){if(!j||!j.secure_url)throw new Error('Upload failed');return j.secure_url})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ivsnew],[data-ivspre],[data-ivsamp],[data-ivsedit],[data-ivson]');if(!b||!window.TheanAdmin)return;
+  if(b.hasAttribute('data-ivspre')){b.disabled=true;var all={};IV_PRE.forEach(function(p,i){all[p[0]]=ivBlank(p,i)});window.TheanAdmin.invStylesSetAll(all).then(function(){IVS.list=all;toast('20 styles added. Now upload the pictures for each one.');render()}).catch(function(er){b.disabled=false;toast('Not saved: '+(er&&(er.code||er.message)))});return}
+  if(b.hasAttribute('data-ivsnew')){var nm=prompt('Name of the new style (English):','');if(!nm)return;var id=nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||('style-'+Date.now().toString(36));if(IVS.list&&IVS.list[id])id+='-'+Date.now().toString(36).slice(-3);
+    var s=ivBlank([id,nm,nm,'fade',ivCol('#efe2c8','#6f531c','#8a6620','#c9a04f',0)],Object.keys(IVS.list||{}).length);ivEdit(id,s,true);return}
+  if(b.hasAttribute('data-ivsamp')){ivPick('image/*').then(function(fs){if(!fs[0])return;b.disabled=true;b.textContent='Uploading…';return ivUp(fs[0],'sample.jpg').then(function(u){return window.TheanAdmin.invSampleSet(u).then(function(){IVS.sample=u;toast('Sample photo saved');render()})})}).catch(function(er){b.disabled=false;toast('Upload failed: '+(er&&er.message||er))});return}
+  if(b.getAttribute('data-ivson')){var k=b.getAttribute('data-ivson'),st=IVS.list[k],miss=ivReady(st);if(!st.on&&miss.length&&!b._ok){b._ok=1;b.textContent='Pictures missing · tap again';return}b.disabled=true;
+    window.TheanAdmin.invStyleSet(k,Object.assign({},st,{on:!st.on})).then(function(){st.on=!st.on;toast(st.on?'Clients can now choose this style':'Hidden from clients');render()}).catch(function(er){b.disabled=false;toast('Not saved: '+(er&&(er.code||er.message)))});return}
+  if(b.getAttribute('data-ivsedit')){var k2=b.getAttribute('data-ivsedit');ivEdit(k2,JSON.parse(JSON.stringify(IVS.list[k2])),false)}});
+function ivEdit(id,s,isNew){s.col=s.col||{};s.font=s.font||{};s.win=s.win||{x:14,y:12,w:72,h:76,r:0};s.flowers=s.flowers||[];
+  var col=function(k,lab){return '<label class="ivcl"><input type="color" data-ivc="'+k+'" value="'+esc((k==='card'?s.col.cardHex:s.col[k])||'#ffffff')+'"><span>'+esc(lab)+'</span></label>'};
+  var sel=function(k,opts){return '<select data-ivf="'+k+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(s.font[k]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>'};
+  var rng=function(k,lab,min,max,step,v){return '<label class="ivrg"><span>'+esc(lab)+'</span><input type="range" data-ivr="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>'};
+  var m=modal((isNew?'New style':'Edit style')+' · '+((s.name&&s.name.en)||id),'<div class="ived"><div class="ivedf">'+
+    '<h4 class="ctg">Name</h4><div class="cf2"><label class="f">Khmer<input data-ivn="km" value="'+esc(s.name.km||'')+'"></label><label class="f">English<input data-ivn="en" value="'+esc(s.name.en||'')+'"></label></div>'+
+    '<h4 class="ctg">How it opens</h4><div class="ivop">'+IV_OPEN.map(function(o){return '<button type="button" data-ivo="'+o[0]+'" class="'+(s.open===o[0]?'on':'')+'"><b>'+esc(o[1])+'</b><small>'+esc(o[2])+'</small></button>'}).join('')+'</div>'+
+    '<h4 class="ctg">Pictures from Canva</h4><p class="note" style="margin:0 0 8px">Export from Canva: Share → Download → PNG, tick <b>Transparent background</b> for ornaments. Use free Canva elements or your own, because one style is used by many clients.</p><div data-ivpics></div>'+
+    '<h4 class="ctg">Falling flowers</h4><p class="note" style="margin:0 0 8px">3 to 6 single flowers or petals, 200 × 200 PNG, no background. Real flower photos look best.</p><div class="ivfls" data-ivfls></div>'+
+    rng('fn','How many flowers',0.3,2.5,0.1,s.fn||1)+rng('fs','Flower size',0.5,2.5,0.1,s.fs||1)+
+    '<h4 class="ctg">Photo window in the frame</h4><p class="note" style="margin:0 0 8px">Move the sliders until the photo fills the empty middle of your frame.</p>'+rng('wx','Left',0,40,0.5,s.win.x)+rng('wy','Top',0,40,0.5,s.win.y)+rng('ww','Width',30,100,0.5,s.win.w)+rng('wh','Height',30,100,0.5,s.win.h)+rng('wr','Round top',0,300,2,s.win.r||0)+
+    '<h4 class="ctg">Colours</h4><div class="ivcols">'+col('bg','Background')+col('cov','Text on background')+col('acc','Titles')+col('ink','Text in boxes')+col('soft','Small text')+col('btn','Button')+col('btnInk','Button text')+col('card','Text boxes')+'</div>'+
+    rng('ca','Text box see-through',0.5,1,0.01,s.col.cardA!=null?s.col.cardA:.94)+rng('dim','Darken background',0,0.7,0.01,s.dim||0)+
+    '<h4 class="ctg">Fonts</h4><div class="ivfont"><label class="f">Titles (Khmer)'+sel('t',IV_FT)+'</label><label class="f">Text (Khmer)'+sel('b',IV_FB)+'</label><label class="f">English'+sel('e',IV_FE)+'</label></div>'+
+    '</div><div class="ivedp"><div class="ivpvh"><b>Live preview</b><span><button type="button" class="btn sm soft" data-ivpv="0">Cover</button><button type="button" class="btn sm soft" data-ivpv="1">Inside</button></span></div><div class="ivphone"><iframe data-ivfr src="/i/?demo" title="Preview"></iframe></div></div></div>'+
+    '<div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px;flex-wrap:wrap">'+(isNew?'<span></span>':'<button class="btn sm del" type="button" data-ivdel>Delete style</button>')+'<span style="display:flex;gap:8px"><button class="btn soft" type="button" data-close>Cancel</button><button class="btn" type="button" data-ivsave>Save</button></span></div>');
+  m.classList.add('wide','ivmodal');
+  var fr=m.querySelector('[data-ivfr]'),opened=false,ready=false,tm=null;
+  var send=function(){clearTimeout(tm);tm=setTimeout(function(){if(ready&&fr.contentWindow)fr.contentWindow.postMessage({invStyle:JSON.parse(JSON.stringify(s)),sample:s.sample||IVS.sample||'',opened:opened},location.origin)},150)};
+  var onMsg=function(e){if(e.source===fr.contentWindow&&e.data&&e.data.invReady){ready=true;send()}};window.addEventListener('message',onMsg);
+  var mo=new MutationObserver(function(){if(!document.body.contains(m)){mo.disconnect();window.removeEventListener('message',onMsg)}});mo.observe(document.body,{childList:true});
+  var pics=function(){var box=m.querySelector('[data-ivpics]');box.innerHTML=IV_PICS.filter(function(p){return !p[4]||p[4].indexOf(s.open)>=0}).map(function(p){var u=s[p[0]];return '<div class="ivpic"><span class="ivpt'+(u?'':' empty')+'">'+(u?'<img alt="" src="'+esc(ivImg(u,240))+'">':I('image'))+'</span><div><b>'+esc(p[1])+'</b><small>'+esc(p[2])+'</small><small class="note">'+esc(p[3])+'</small><span class="ivpb"><button type="button" class="btn sm soft" data-ivup="'+p[0]+'">'+I('upload')+' '+(u?'Change':'Upload')+'</button>'+(u?'<button type="button" class="btn sm soft" data-ivrm="'+p[0]+'">Remove</button>':'')+'</span></div></div>'}).join('')+
+      '<div class="ivpic"><span class="ivpt'+(s.sample?'':' empty')+'">'+(s.sample?'<img alt="" src="'+esc(ivImg(s.sample,240))+'">':I('image'))+'</span><div><b>Own sample photo (optional)</b><small>Any size · JPG</small><small class="note">Only if this style needs a different sample photo from the one for all styles.</small><span class="ivpb"><button type="button" class="btn sm soft" data-ivup="sample">'+I('upload')+' '+(s.sample?'Change':'Upload')+'</button>'+(s.sample?'<button type="button" class="btn sm soft" data-ivrm="sample">Remove</button>':'')+'</span></div></div>';
+    var fl=m.querySelector('[data-ivfls]');fl.innerHTML=s.flowers.map(function(u,i){return '<span><img alt="" src="'+esc(ivImg(u,160))+'"><button type="button" data-ivflrm="'+i+'" aria-label="Remove">×</button></span>'}).join('')+(s.flowers.length<6?'<button type="button" class="ivfladd" data-ivfladd>'+I('plus')+'<small>Add</small></button>':'')};
+  pics();
+  m.addEventListener('input',function(e){var el=e.target;
+    if(el.dataset.ivn){s.name[el.dataset.ivn]=el.value;return}
+    if(el.dataset.ivc){var k=el.dataset.ivc;if(k==='card'){s.col.cardHex=el.value;s.col.card=ivHex2rgba(el.value,s.col.cardA!=null?s.col.cardA:.94)}else s.col[k]=el.value;if(k==='acc')s.col.line=ivHex2rgba(el.value,.3);send();return}
+    if(el.dataset.ivr){var r=el.dataset.ivr,v=+el.value;if(r==='fn'||r==='fs'||r==='dim')s[r]=v;else if(r==='ca'){s.col.cardA=v;s.col.card=ivHex2rgba(s.col.cardHex||'#fffcf6',v)}else{s.win[{wx:'x',wy:'y',ww:'w',wh:'h',wr:'r'}[r]]=v}send();return}});
+  m.addEventListener('change',function(e){var el=e.target;if(el.dataset.ivf){s.font[el.dataset.ivf]=el.value;send()}});
+  m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.ivo){s.open=b.dataset.ivo;m.querySelectorAll('[data-ivo]').forEach(function(x){x.classList.toggle('on',x===b)});pics();send();return}
+    if(b.dataset.ivpv!=null){opened=b.dataset.ivpv==='1';send();return}
+    if(b.dataset.ivrm){s[b.dataset.ivrm]='';pics();send();return}
+    if(b.dataset.ivflrm!=null){s.flowers.splice(+b.dataset.ivflrm,1);pics();send();return}
+    if(b.dataset.ivup||b.hasAttribute('data-ivfladd')){var k=b.dataset.ivup||'flowers',multi=k==='flowers';ivPick(k==='bg'||k==='paper'||k==='sample'?'image/*':'image/png,image/webp,image/*',multi).then(function(fs){if(!fs.length)return;var lbl=b.innerHTML;b.disabled=true;b.textContent='Uploading…';
+      var list=multi?fs.slice(0,6-s.flowers.length):[fs[0]];return list.reduce(function(p,f){return p.then(function(){return ivUp(f,id+'-'+k+'.'+(/png/.test(f.type)?'png':'jpg')).then(function(u){if(multi)s.flowers.push(u);else s[k]=u})})},Promise.resolve()).then(function(){pics();send();toast('Picture added. Tap Save to keep it.')}).catch(function(er){b.disabled=false;b.innerHTML=lbl;toast('Upload failed: '+(er&&er.message||er))})});return}
+    if(b.hasAttribute('data-ivdel')){if(!confirmBox(b,'Tap again to delete'))return;b.disabled=true;window.TheanAdmin.invStyleSet(id,null).then(function(){delete IVS.list[id];m.remove();toast('Style deleted');render()}).catch(function(er){b.disabled=false;toast('Not deleted: '+(er&&(er.code||er.message)))});return}
+    if(b.hasAttribute('data-ivsave')){if(!s.name.en&&!s.name.km){toast('Add a name');return}b.disabled=true;b.textContent='Saving…';s.updated=Date.now();
+      window.TheanAdmin.invStyleSet(id,s).then(function(){IVS.list[id]=s;m.remove();toast('Style saved');if(dashSec==='c_inv')render()}).catch(function(er){b.disabled=false;b.textContent='Save';toast('Not saved: '+(er&&(er.code||er.message)))})}});
+}
+
 function dashSection(){
   var sec=dashSec,h='';
   if(SVC==='studio')return studioOverview();
   if(SVC==='web'&&sec==='events'){setTimeout(evWatchAll,0);return evDash()}
-  if(SVC==='card')return sec==='c_tpl'?cardTemplates():cardOverview();
+  if(SVC==='card')return sec==='c_tpl'?cardTemplates():sec==='c_inv'?invStylesPage():cardOverview();
   if(sec==='overview'){
     var mb=JSON.stringify(S).length/1048576;
     h+='<div class="dwelcome"><h2>Hello'+(adminUser&&adminUser.agent&&adminUser.agent.name?', '+esc(adminUser.agent.name):'')+'</h2><p>Everything you change here <b>saves and goes live automatically</b> within a few seconds. Watch the status at the top: <b>Live on the website</b> means visitors can see it.</p></div>';
@@ -5477,6 +5612,11 @@ if(ADMIN_PAGE){
     onMaint(cb){loadFb().then(()=>fb.on('settings/public/maintenance',cb)).catch(()=>{})},
     cardTplOffGet(){return loadFb().then(()=>fb.get('settings/public/cardTplOff')).then(v=>v||{})},
     cardTplOffSet(id,on){return loadFb().then(()=>fb.set('settings/public/cardTplOff/'+id,on?Date.now():null))},
+    invStyles(){return loadFb().then(()=>fb.get('settings/public/invStyles'))},
+    invStyleSet(id,v){return loadFb().then(()=>fb.set('settings/public/invStyles/'+id,v))},
+    invStylesSetAll(v){return loadFb().then(()=>fb.update('settings/public/invStyles',v))},
+    invSample(){return loadFb().then(()=>fb.get('settings/public/invSample'))},
+    invSampleSet(u){return loadFb().then(()=>fb.set('settings/public/invSample',u))},
     async setPostMaint(v){await loadFb();await fb.set('settings/public/postMaint',v)},
     async setPMKey(k){await loadFb();await fb.set('settings/private/postMaintKey',k)},
     async getPMKey(){await loadFb();return await fb.get('settings/private/postMaintKey')},
