@@ -67,6 +67,7 @@ label.f{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:#3a4540}labe
 .pgr{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.pgr button{min-width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;color:inherit}.pgr button.on{background:var(--gold);border-color:var(--gold);color:#1b1405}.tpls button{border:2px solid var(--line);border-radius:12px;padding:4px;background:#fff;cursor:pointer;text-align:center;font-size:12px;font-weight:600}.tpls button.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,177,28,.25)}.tpls img{width:100%;display:block;border-radius:8px;aspect-ratio:841/595;object-fit:cover;margin-bottom:4px}
 textarea.menu{min-height:230px;line-height:1.8;resize:vertical}
 
+@keyframes hfl{0%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}.hflash{animation:hfl .9s}
 .step .hist{margin-left:auto;display:inline-flex;gap:6px}.hist button{width:38px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--green);display:grid;place-items:center;cursor:pointer;padding:0}.hist button:disabled{opacity:.35;cursor:default}.hist svg{width:18px;height:18px}
 textarea.grow{min-height:0;resize:none;overflow:hidden;line-height:1.7}.fl2{display:flex;align-items:center;justify-content:space-between;gap:8px}.als{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}.als button{border:0;background:#fff;width:36px;height:30px;display:grid;place-items:center;cursor:pointer;color:var(--muted)}.als button+button{border-left:1px solid var(--line)}.als button.on{background:var(--green);color:#fff}.als svg{width:16px;height:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -666,17 +667,42 @@ function editor(){VIEW='edit';document.documentElement.lang=LG;const st=state(CL
 async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.width/TPL.sheet.w;cv.height=Math.round(TPL.sheet.h*s);const bg=await loadBg(TPL);await loadFonts(TPL);await loadChosen(DATA.__f,DATA.__mb!==false);const w=drawSheet(cv.getContext('2d'),TPL,vals(),s,bg);
   const box=$('[data-warn]');if(box){const m=w.many?t('wMany').replace('{n}',w.many).replace('{max}',w.max):w.long?t('wLong'):'';box.textContent=m;box.classList.toggle('hide',!m)}}
 /* the client's last work is always kept: only what changed is saved (so details our team edits in Admin are not overwritten), and anything waiting is saved at once when the page is closed or hidden */
-/* undo / redo: every change is remembered (up to 80 steps) so the client can go back to earlier work */
-let HIST=[],HI=-1,HT=null,HID=null,HBUSY=false;
-function histHtml(){return '<span class="hist"><button type="button" data-undo aria-label="'+esc(t('undo'))+'" title="'+esc(t('undo'))+'"'+(HI>0?'':' disabled')+'>'+I('undo')+'</button><button type="button" data-redo aria-label="'+esc(t('redo'))+'" title="'+esc(t('redo'))+'"'+(HI<HIST.length-1?'':' disabled')+'>'+I('redo')+'</button></span>'}
-function histBtns(){const u=$('[data-undo]'),r=$('[data-redo]');if(u)u.disabled=!(HI>0||(HI>=0&&JSON.stringify(DATA)!==HIST[HI]));if(r)r.disabled=!(HI<HIST.length-1)}
+/* undo / redo, made to behave like Word and Excel:
+   - typing is undone a word at a time (a step ends at a space, a new line, a pause, or when you move to another box)
+   - switching between typing and deleting starts a new step
+   - every button choice (design, font, size, alignment, card mode) is one step
+   - Ctrl+Z / Cmd+Z undo, Ctrl+Y / Cmd+Shift+Z / Ctrl+Shift+Z redo, also inside the text boxes
+   - after undo the changed box is shown and the cursor is put where the change was
+   - up to 100 steps, kept until the page is closed (like closing a Word file) */
+let HIST=[],HI=-1,HT=null,HID=null,HBUSY=false,HTYPE=false,HKIND='',HFIELD='',HBOUND=false;
+function histHtml(){return '<span class="hist"><button type="button" data-undo aria-label="'+esc(t('undo'))+' (Ctrl+Z)" title="'+esc(t('undo'))+' (Ctrl+Z)"'+(HI>0?'':' disabled')+'>'+I('undo')+'</button><button type="button" data-redo aria-label="'+esc(t('redo'))+' (Ctrl+Y)" title="'+esc(t('redo'))+' (Ctrl+Y)"'+(HI<HIST.length-1?'':' disabled')+'>'+I('redo')+'</button></span>'}
+function histBtns(){const u=$('[data-undo]'),r=$('[data-redo]');if(u)u.disabled=!(HI>0||(HI>=0&&JSON.stringify(DATA)!==HIST[HI]));if(r)r.disabled=!(HI<HIST.length-1||false)}
 function histStart(){if(HID===ID&&HIST.length)return;HID=ID;HIST=[JSON.stringify(DATA)];HI=0}
-function histPush(){const x=JSON.stringify(DATA);if(x===HIST[HI])return;HIST=HIST.slice(0,HI+1);HIST.push(x);if(HIST.length>80)HIST.shift();HI=HIST.length-1}
-function histMark(){if(HBUSY)return;clearTimeout(HT);HT=setTimeout(()=>{histPush();histBtns()},450);setTimeout(histBtns,0)}
-async function histGo(d){clearTimeout(HT);histPush();const n=HI+d;if(n<0||n>=HIST.length)return;HI=n;HBUSY=true;DATA=JSON.parse(HIST[HI]);
+function histPush(){clearTimeout(HT);const x=JSON.stringify(DATA);if(x===HIST[HI])return;HIST=HIST.slice(0,HI+1);HIST.push(x);if(HIST.length>100)HIST.shift();HI=HIST.length-1;histBtns()}
+/* called by every save: typing waits for a word end or a pause, other changes are a step at once */
+function histMark(){if(HBUSY)return;if(HTYPE){HTYPE=false;clearTimeout(HT);HT=setTimeout(histPush,1000);setTimeout(histBtns,0)}else histPush()}
+document.addEventListener('beforeinput',e=>{if(VIEW!=='edit'||HBUSY)return;const el=e.target;if(!el.dataset||!el.dataset.f)return;
+  const it=e.inputType||'',kind=/^delete/.test(it)?'del':/^insert/.test(it)?'ins':'other';
+  if(it==='historyUndo'||it==='historyRedo'){e.preventDefault();histGo(it==='historyUndo'?-1:1);return}
+  if(HFIELD!==el.dataset.f||kind!==HKIND)histPush();HFIELD=el.dataset.f;HKIND=kind;HTYPE=true;
+  const ch=e.data||'';HBOUND=it==='insertLineBreak'||it==='insertParagraph'||/[\s\u200b.,;:!?។៕]$/.test(ch)},true);
+/* runs after the box has updated the card data, so the step includes the space or new line */
+document.addEventListener('input',e=>{if(HBOUND&&VIEW==='edit'&&e.target.dataset&&e.target.dataset.f){HBOUND=false;histPush()}});
+document.addEventListener('input',e=>{const el=e.target;if(VIEW==='edit'&&el.dataset&&el.dataset.f)HTYPE=true},true);
+document.addEventListener('focusin',e=>{const el=e.target;if(VIEW==='edit'&&el.dataset&&el.dataset.f&&HFIELD&&HFIELD!==el.dataset.f){histPush();HFIELD=el.dataset.f;HKIND=''}});
+function histDiff(a,b){let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;let ea=a.length,eb=b.length;while(ea>i&&eb>i&&a[ea-1]===b[eb-1]){ea--;eb--}return eb}
+async function histGo(d,kb){histPush();const n=HI+d;if(n<0||n>=HIST.length)return;const before=DATA,act=document.activeElement,wasIn=!!(act&&act.dataset&&act.dataset.f);HI=n;HBUSY=true;DATA=JSON.parse(HIST[HI]);HFIELD='';HKIND='';
   try{if(DATA.__tpl&&(!TPL||TPL.id!==DATA.__tpl)&&TPLS.some(x=>x.id===DATA.__tpl))TPL=await getTpl(DATA.__tpl)}catch(e){}
-  const y=scrollY;editor();scrollTo(0,y);queueSave();HBUSY=false;histBtns()}
+  const y=scrollY;editor();scrollTo(0,y);
+  /* show the box that changed and put the cursor where the change was */
+  const ks=Object.keys(Object.assign({},before,DATA)).filter(k=>!/^__/.test(k)&&JSON.stringify(before[k])!==JSON.stringify(DATA[k]));const k=ks[0];
+  if(k){const el=document.querySelector('[data-f="'+k+'"]');if(el){const bz=el.closest('details');if(bz&&!bz.open)bz.open=true;const r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-20)el.scrollIntoView({block:'center'});
+    if(kb||wasIn){const pos=histDiff(String(before[k]==null?'':before[k]),String(DATA[k]==null?el.value:DATA[k]));try{el.focus({preventScroll:true});el.setSelectionRange(pos,pos)}catch(x){}}
+    else{el.classList.add('hflash');setTimeout(()=>el.classList.remove('hflash'),900)}}}
+  queueSave();HBUSY=false;histBtns()}
 document.addEventListener('click',e=>{if(VIEW!=='edit')return;const b=e.target.closest('[data-undo],[data-redo]');if(!b)return;histGo(b.hasAttribute('data-undo')?-1:1)});
+document.addEventListener('keydown',e=>{if(VIEW!=='edit'||!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
+  if(k==='z'&&!e.shiftKey){e.preventDefault();histGo(-1,true)}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();histGo(1,true)}},true);
 let SAVED=null;const jstr=v=>JSON.stringify(v==null?null:v);
 async function saveNow(){clearTimeout(saveT);saveT=null;if(!ID)return;const e=$('[data-saved]');try{const F=await fb();if(SAVED==null)SAVED=JSON.parse(JSON.stringify((await F.get('cards/data/'+ID+'/fields'))||{}));const up={};
   Object.keys(DATA).forEach(k=>{if(jstr(DATA[k])!==jstr(SAVED[k]))up[k]=DATA[k]==null?null:DATA[k]});if(Object.keys(up).length){await F.update('cards/data/'+ID+'/fields',up);Object.keys(up).forEach(k=>{SAVED[k]=JSON.parse(jstr(up[k]))})}if(e)e.textContent=t('saved')}catch(x){if(e)e.textContent=''}}
