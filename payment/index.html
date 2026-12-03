@@ -13,8 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:KhB;src:url(/studio/card/fonts/Battambang-Regular.ttf);font-display:swap}@font-face{font-family:KhB;font-weight:600 800;src:url(/studio/card/fonts/Battambang-Bold.ttf);font-display:swap}
 :root{--navy:#0b3a57;--navy2:#0f4c70;--teal:#18a7b5;--teal2:#11909d;--bg:#eef3f6;--ink:#10202c;--mut:#6b7c88;--line:#dbe4ea}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:"Kantumruy Pro",-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:"Kantumruy Pro",KhB,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh}
 button,input{font:inherit}button{cursor:pointer}
 .wrap{max-width:480px;margin:0 auto;min-height:100svh;position:relative}
 .top{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 78px;border-radius:0 0 28px 28px;position:relative}
@@ -40,7 +41,7 @@ button,input{font:inherit}button{cursor:pointer}
 .bank{display:flex;align-items:center;gap:14px;width:100%;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff;text-align:left;color:inherit}
 .bank:active,.bank:focus-visible{border-color:var(--teal);box-shadow:0 0 0 3px rgba(24,167,181,.15);outline:none}
 .logo{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;text-align:center;line-height:1.1;flex:none;overflow:hidden;background:#fff;border:1px solid var(--line)}
-.logo img{width:100%;height:100%;object-fit:contain}.logo.ph1{background:#0b3a57;border:0}.logo.ph2{background:#1f4e9a;border:0}
+.logo img{width:100%;height:100%;object-fit:cover}.logo.im{border:0}.logo.ph1{background:#0b3a57;border:0}.logo.ph2{background:#1f4e9a;border:0}
 .bank b{display:block;font-size:15.5px;font-weight:700}.bank small{color:var(--mut);font-size:13px}.bank .go{margin-left:auto;color:var(--mut);font-size:24px}
 .cur{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}.cur button{border:1.5px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center;background:#fff;color:inherit}
 .cur b{display:block;font-size:26px;line-height:1.3}.cur small{color:var(--mut);font-size:13px}.cur button.on{border-color:var(--teal);background:#effafb}
@@ -70,7 +71,7 @@ button,input{font:inherit}button{cursor:pointer}
 /* payment links (ABA PayWay and ACLEDA KHQR). The customer types the amount in the bank app. */
 var LINKS={aba:{KHR:'https://link.payway.com.kh/ABAPAYqz594633h',USD:'https://link.payway.com.kh/ABAPAYr9594634i'},acleda:{ALL:'https://acledabank.com.kh/acleda?payment_data=dQWOt0FZ&key=khqr'}};
 /* official bank logo files go here when we have them, e.g. '/payment/aba.png' */
-var LOGO={aba:'',acleda:''};
+var LOGO={aba:'/payment/aba.jpg',acleda:'/payment/acleda.jpg'};
 var TG='https://t.me/tg_thean';
 var T={km:{title:'ប្រព័ន្ធទូទាត់ប្រាក់',sub:'ទូទាត់តាមធនាគារ ABA ឬ ACLEDA',payTo:'បង់ប្រាក់ទៅ Kong Thean',payWays:'ABA · ACLEDA · ៛ រៀល ឬ $ ដុល្លារ',start:'បង់ប្រាក់ឥឡូវនេះ',choose:'ជ្រើសរើសធនាគារ',tapBank:'ចុចលើធនាគាររបស់អ្នក',abaSub:'៛ រៀល ឬ $ ដុល្លារ',acSub:'៛ រៀល និង $ ដុល្លារ',back:'ត្រឡប់ក្រោយ',cur:'ជ្រើសរើសរូបិយប័ណ្ណ',curSub:'បង់ជាប្រាក់រៀល ឬដុល្លារ',khr:'ប្រាក់រៀល',usd:'ប្រាក់ដុល្លារ',amtPh:'ចំនួនទឹកប្រាក់ (បើចង់)',go:'បន្តទៅ',typeAgain:'វាយចំនួនទឹកប្រាក់ម្ដងទៀតក្នុងកម្មវិធីធនាគារ។',opening:'កំពុងបើក',payIn:'បង់ {a}ទៅ KONG THEAN ក្នុងកម្មវិធី {b}។',comeBack:'បង់រួច សូមត្រឡប់មកទីនេះវិញ។',paid:'ខ្ញុំបានបង់រួច',again:'បើក {b} ម្ដងទៀត',other:'ជ្រើសធនាគារផ្សេង',thanks:'សូមអរគុណ!',thanksT:'សូមផ្ញើរូបវិក្កយបត្រ (screenshot) មកយើងតាម Telegram ដើម្បីបញ្ជាក់។',tg:'ផ្ញើវិក្កយបត្រតាម Telegram',done:'រួចរាល់',close:'បិទ'},
        en:{title:'Payment system',sub:'Pay by ABA or ACLEDA bank',payTo:'Pay Kong Thean',payWays:'ABA · ACLEDA · KHR or USD',start:'Pay now',choose:'Choose bank',tapBank:'Tap your bank',abaSub:'KHR or USD',acSub:'KHR and USD',back:'Back',cur:'Choose currency',curSub:'Pay in riel or US dollars',khr:'Riel',usd:'US dollar',amtPh:'Amount (optional)',go:'Continue to',typeAgain:'Type the amount again in your bank app.',opening:'Opening',payIn:'Pay {a}to KONG THEAN in the {b} app.',comeBack:'When done, come back here.',paid:'I have paid',again:'Open {b} again',other:'Choose another bank',thanks:'Thank you!',thanksT:'Please send us a screenshot of the receipt on Telegram to confirm.',tg:'Send receipt on Telegram',done:'Done',close:'Close'}};
@@ -80,7 +81,7 @@ function t(k){return T[LG][k]}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function $(q){return document.querySelector(q)}
 function bankName(b){return b==='aba'?'ABA':'ACLEDA'}
-function logo(b){return LOGO[b]?'<span class="logo"><img alt="'+bankName(b)+'" src="'+esc(LOGO[b])+'"></span>':'<span class="logo '+(b==='aba'?'ph1':'ph2')+'">'+bankName(b)+'</span>'}
+function logo(b){return LOGO[b]?'<span class="logo im"><img alt="'+bankName(b)+'" src="'+esc(LOGO[b])+'"></span>':'<span class="logo '+(b==='aba'?'ph1':'ph2')+'">'+bankName(b)+'</span>'}
 function money(){var a=String(st.amt||'').replace(/[^\d.]/g,'');if(!a)return '';var n=+a;if(!n)return '';return (st.bank==='aba'&&st.cur==='USD'?'$ '+n.toLocaleString('en-US',{maximumFractionDigits:2}):(st.bank==='aba'?'៛ '+Math.round(n).toLocaleString('en-US'):''+n.toLocaleString('en-US')))+' '}
 function page(){document.documentElement.lang=LG;document.title=t('title')+' · Kong Thean';document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});$('[data-start]').textContent=t('start');
   document.querySelectorAll('[data-lg]').forEach(function(b){b.classList.toggle('on',b.dataset.lg===LG)});if(st.step)sheet()}
