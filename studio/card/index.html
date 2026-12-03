@@ -69,6 +69,19 @@ textarea.menu{min-height:230px;line-height:1.8;resize:vertical}
 
 @keyframes hfl{0%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}.hflash{animation:hfl .9s}
 .ftl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.ftl .seg{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:2px;background:#fbfaf7}.ftl .seg button{border:0;background:none;border-radius:99px;min-width:34px;height:30px;padding:0 9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:2px;color:var(--green)}.ftl .seg button:active{background:var(--soft)}.ftl .seg svg{width:15px;height:15px}.ftl .seg em{font-style:normal;font-size:12px;font-weight:700;min-width:40px;text-align:center;color:var(--muted)}.ftl.ml{margin-top:0}.ftl.ml .seg:nth-child(1),.ftl.ml .seg:nth-child(2){display:none}
+.cvw{position:relative;margin:0 auto}.selb{position:absolute;border:2px solid #7b4dff;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.8);touch-action:none;cursor:move;z-index:2}
+.selb .h{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #7b4dff;box-shadow:0 1px 4px rgba(0,0,0,.3);touch-action:none}.selb .h:after{content:"";position:absolute;inset:-8px}
+.selb .tl{left:-10px;top:-10px;cursor:nwse-resize}.selb .tr{right:-10px;top:-10px;cursor:nesw-resize}.selb .bl{left:-10px;bottom:-10px;cursor:nesw-resize}.selb .br{right:-10px;bottom:-10px;cursor:nwse-resize}
+.selb .ml,.selb .mr{width:10px;height:26px;border-radius:6px;top:50%;margin-top:-13px;cursor:ew-resize}.selb .ml{left:-6px}.selb .mr{right:-6px}
+.cvtb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}.cvtb .cvtn{width:100%;font-size:13px;color:var(--muted)}
+.cvtb .seg{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:2px;background:#fbfaf7}.cvtb .seg button{border:0;background:none;border-radius:99px;min-width:34px;height:32px;padding:0 9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:2px;color:var(--green)}.cvtb .seg button.on{background:var(--green);color:#fff}.cvtb .seg svg{width:16px;height:16px}.cvtb .seg em{font-style:normal;font-size:12px;font-weight:700;min-width:40px;text-align:center;color:var(--muted)}
+.cvb{border:1px solid var(--line);background:#fff;border-radius:99px;height:36px;padding:0 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--green)}.cvb svg{width:16px;height:16px}.cvb.y{background:var(--gold);border-color:var(--gold)}.cvb.g{background:var(--green);border-color:var(--green);color:#fff}
+.cvhint{margin:-6px 0 0;font-size:12.5px}
+.prev.full{position:fixed;inset:0;z-index:300;border-radius:0;border:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));grid-template-rows:auto 1fr auto;gap:8px;background:#f3f1ec;overflow:hidden;top:0}
+.prev.full>*:not(.prevbar):not(.sheet):not(.cvtb):not(.cvhint){display:none}.prev.full .sheet{overflow:auto;padding:10px;min-height:0;-webkit-overflow-scrolling:touch}.prev.full .cvhint{margin:0}
+body.cvlock{overflow:hidden}
+.cvtxt{position:fixed;left:0;right:0;bottom:0;z-index:400;background:rgba(0,0,0,.25);top:0;display:flex;align-items:flex-end}.cvtxti{width:100%;background:#fff;border-radius:18px 18px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.cvtxth{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.cvtxti textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.7;resize:none}
 .step .hist{margin-left:auto;display:inline-flex;gap:6px}.hist button{width:38px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--green);display:grid;place-items:center;cursor:pointer;padding:0}.hist button:disabled{opacity:.35;cursor:default}.hist svg{width:18px;height:18px}
 textarea.grow{min-height:0;resize:none;overflow:hidden;line-height:1.7}.fl2{display:flex;align-items:center;justify-content:space-between;gap:8px}.als{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}.als button{border:0;background:#fff;width:36px;height:30px;display:grid;place-items:center;cursor:pointer;color:var(--muted)}.als button+button{border-left:1px solid var(--line)}.als button.on{background:var(--green);color:#fff}.als svg{width:16px;height:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -208,7 +221,7 @@ const TX={
   firstT:'Welcome! Please set your own login',firstText:'For your safety, choose a new username and password before you start.',nUser:'New username',nUserH:'4 to 30 letters or numbers, - and _',nPw:'New password',nPwH:'6 numbers',nPw2:'Type the new password again',save:'Save and continue',
   eUser:'Username: use 4 to 30 letters, numbers, - or _.',eTaken:'This username is already used. Please choose another one.',ePw:'The password must be exactly 6 numbers.',ePw2:'The two passwords are not the same.',
   expT:'Subscription expired',exp:'Your subscription has been expired, please contact customer service for support. Thank you!',offT:'Service paused',soonT:'Your service starts soon',soon:'Your service starts on {d}. Please come back then, or contact us.',
-  s1:'Choose a design',s2:'Type the menu',s3:'Download for printing',undo:'Undo',redo:'Redo',tSize:'Text size',tSmall:'Smaller',tBig:'Bigger',tUp:'Move up',tDown:'Move down',tLine:'Line spacing',tLess:'Lines closer',tMore:'Lines further apart',tReset:'Reset',biz:'Business details',bizT:'Saved for all your designs. Type once, it stays until you change it. Press Enter for a new line.',alL:'Left',alC:'Centre',alR:'Right',preview:'Live preview',sheetInfo:'Original size: A4 landscape 297 × 210 mm, 300 dpi. Two cards per sheet.',
+  s1:'Choose a design',s2:'Type the menu',s3:'Download for printing',undo:'Undo',redo:'Redo',cvFull:'Edit on card',cvDone:'Done',cvType:'Type',cvHint:'Tap any text on the card: drag to move, pull a corner to resize, pull a side to change the width. Tap it again to type.',tSize:'Text size',tSmall:'Smaller',tBig:'Bigger',tUp:'Move up',tDown:'Move down',tLine:'Line spacing',tLess:'Lines closer',tMore:'Lines further apart',tReset:'Reset',biz:'Business details',bizT:'Saved for all your designs. Type once, it stays until you change it. Press Enter for a new line.',alL:'Left',alC:'Centre',alR:'Right',preview:'Live preview',sheetInfo:'Original size: A4 landscape 297 × 210 mm, 300 dpi. Two cards per sheet.',
   pdf:'PDF (print)',png:'PNG',jpg:'JPG',print:'Print',saving:'Saving…',saved:'Saved',making:'Preparing file…',done:'Downloaded',
   wMany:'Too many dishes for this card ({n}). The text was made smaller to fit. For the best result, use {max} dishes or fewer, or choose "Continue list" to share them between the two cards.',wLong:'Some lines are long, so they were made a little smaller to fit inside the frame.',
   noTpl:'No design is set for your account yet. Please contact us.',
@@ -226,7 +239,7 @@ const TX={
   firstT:'សូមស្វាគមន៍! សូមកំណត់ការចូលរបស់អ្នក',firstText:'ដើម្បីសុវត្ថិភាព សូមជ្រើសឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ថ្មី មុនពេលចាប់ផ្តើម។',nUser:'ឈ្មោះអ្នកប្រើថ្មី',nUserH:'អក្សរ ឬលេខ ៤ ទៅ ៣០ តួ, - និង _',nPw:'ពាក្យសម្ងាត់ថ្មី',nPwH:'លេខ ៦ ខ្ទង់',nPw2:'វាយពាក្យសម្ងាត់ថ្មីម្តងទៀត',save:'រក្សាទុក ហើយបន្ត',
   eUser:'ឈ្មោះអ្នកប្រើ៖ ប្រើអក្សរ លេខ - ឬ _ ពី ៤ ទៅ ៣០ តួ។',eTaken:'ឈ្មោះអ្នកប្រើនេះមានគេប្រើហើយ។ សូមជ្រើសឈ្មោះផ្សេង។',ePw:'ពាក្យសម្ងាត់ត្រូវជាលេខ ៦ ខ្ទង់។',ePw2:'ពាក្យសម្ងាត់ទាំងពីរមិនដូចគ្នា។',
   expT:'ការជាវបានផុតកំណត់',exp:'ការជាវរបស់អ្នកបានផុតកំណត់ហើយ សូមទាក់ទងផ្នែកសេវាអតិថិជន ដើម្បីទទួលបានជំនួយ។ សូមអរគុណ!',offT:'សេវាកម្មបានផ្អាក',soonT:'សេវាកម្មរបស់អ្នកនឹងចាប់ផ្តើមឆាប់ៗ',soon:'សេវាកម្មរបស់អ្នកចាប់ផ្តើមនៅថ្ងៃ {d}។ សូមត្រឡប់មកវិញនៅពេលនោះ ឬទាក់ទងមកយើង។',
-  s1:'ជ្រើសរើសម៉ូដ',s2:'វាយមុខម្ហូប',s3:'ទាញយកសម្រាប់បោះពុម្ព',undo:'ថយក្រោយ',redo:'ទៅមុខវិញ',tSize:'ទំហំអក្សរ',tSmall:'តូចជាងនេះ',tBig:'ធំជាងនេះ',tUp:'រំកិលឡើងលើ',tDown:'រំកិលចុះក្រោម',tLine:'គម្លាតបន្ទាត់',tLess:'បន្ទាត់ជិតគ្នា',tMore:'បន្ទាត់ឆ្ងាយគ្នា',tReset:'ដូចដើម',biz:'ព័ត៌មានអាជីវកម្ម',bizT:'រក្សាទុកសម្រាប់គ្រប់ម៉ូដ។ វាយតែម្ដង វានៅរហូតដល់អ្នកកែប្រែ។ ចុច Enter ដើម្បីចុះបន្ទាត់។',alL:'ឆ្វេង',alC:'កណ្ដាល',alR:'ស្ដាំ',preview:'មើលជាមុន',sheetInfo:'ទំហំដើម៖ A4 ផ្តេក ២៩៧ × ២១០ ម.ម, 300 dpi។ ពីរកាតក្នុងមួយសន្លឹក។',
+  s1:'ជ្រើសរើសម៉ូដ',s2:'វាយមុខម្ហូប',s3:'ទាញយកសម្រាប់បោះពុម្ព',undo:'ថយក្រោយ',redo:'ទៅមុខវិញ',cvFull:'កែលើកាត',cvDone:'រួចរាល់',cvType:'វាយអក្សរ',cvHint:'ចុចលើអក្សរណាមួយលើកាត៖ អូសដើម្បីរំកិល ទាញជ្រុងដើម្បីពង្រីក/បង្រួម ទាញចំហៀងដើម្បីប្ដូរទទឹង។ ចុចម្ដងទៀតដើម្បីវាយអក្សរ។',tSize:'ទំហំអក្សរ',tSmall:'តូចជាងនេះ',tBig:'ធំជាងនេះ',tUp:'រំកិលឡើងលើ',tDown:'រំកិលចុះក្រោម',tLine:'គម្លាតបន្ទាត់',tLess:'បន្ទាត់ជិតគ្នា',tMore:'បន្ទាត់ឆ្ងាយគ្នា',tReset:'ដូចដើម',biz:'ព័ត៌មានអាជីវកម្ម',bizT:'រក្សាទុកសម្រាប់គ្រប់ម៉ូដ។ វាយតែម្ដង វានៅរហូតដល់អ្នកកែប្រែ។ ចុច Enter ដើម្បីចុះបន្ទាត់។',alL:'ឆ្វេង',alC:'កណ្ដាល',alR:'ស្ដាំ',preview:'មើលជាមុន',sheetInfo:'ទំហំដើម៖ A4 ផ្តេក ២៩៧ × ២១០ ម.ម, 300 dpi។ ពីរកាតក្នុងមួយសន្លឹក។',
   pdf:'PDF (បោះពុម្ព)',png:'PNG',jpg:'JPG',print:'បោះពុម្ព',saving:'កំពុងរក្សាទុក…',saved:'បានរក្សាទុក',making:'កំពុងរៀបចំឯកសារ…',done:'បានទាញយក',
   wMany:'មុខម្ហូបច្រើនពេកសម្រាប់កាតនេះ ({n})។ អក្សរត្រូវបានបង្រួម ដើម្បីឱ្យសម។ ដើម្បីលទ្ធផលល្អបំផុត សូមប្រើ {max} មុខ ឬតិចជាងនេះ ឬជ្រើស «បន្តបញ្ជី» ដើម្បីចែកទៅកាតទាំងពីរ។',wLong:'បន្ទាត់ខ្លះវែង ដូច្នេះត្រូវបានបង្រួមបន្តិច ដើម្បីឱ្យនៅក្នុងស៊ុម។',
   noTpl:'គណនីរបស់អ្នកមិនទាន់មានម៉ូដនៅឡើយ។ សូមទាក់ទងមកយើង។',
@@ -334,35 +347,44 @@ function loadLib(id,bold){const e=FL[id];if(!e)return Promise.resolve();const v=
 function loadChosen(F,mb){const L=[];for(const k in F||{}){L.push(loadLib(F[k],k==='menu'?mb:false));if(k==='menu')L.push(loadLib(F[k],false))}return Promise.all(L)}
 function fam(T,k){if(CURF[k]){const x=libFace(CURF[k],k==='menu'?CURB:false);if(x)return x}const f=T.fonts[k]||T.fonts.text;const n=/,/.test(f.family)?f.family:'"'+f.family+'"';return {n:n,w:f.weight||''}}
 const FS=(px,f)=>(f.w?f.w+' ':'')+px+'px '+f.n;
-function vals(){const v={};(TPL.fields||[]).forEach(f=>{const x=DATA[f.k];v[f.k]=(x==null?f.def:x)});v.__mb=DATA.__mb!==false;v.__ms=+DATA.__ms||1;v.__f=DATA.__f||{};v.__mm=DATA.__mm||'same';v.__al=DATA.__al||{};v.__sz=DATA.__sz||{};v.__dy=DATA.__dy||{};v.__ls=DATA.__ls||{};(TPL.fields||[]).forEach(f=>{if(f.t==='list')v[f.k+'2']=DATA[f.k+'2']==null?'':DATA[f.k+'2']});return v}
+function vals(){const v={};(TPL.fields||[]).forEach(f=>{const x=DATA[f.k];v[f.k]=(x==null?f.def:x)});v.__mb=DATA.__mb!==false;v.__ms=+DATA.__ms||1;v.__f=DATA.__f||{};v.__mm=DATA.__mm||'same';v.__al=DATA.__al||{};v.__sz=DATA.__sz||{};v.__dy=DATA.__dy||{};v.__ls=DATA.__ls||{};v.__dx=DATA.__dx||{};v.__w=DATA.__w||{};(TPL.fields||[]).forEach(f=>{if(f.t==='list')v[f.k+'2']=DATA[f.k+'2']==null?'':DATA[f.k+'2']});return v}
 function fmtDate(v,f){if(!v)return '';const p=String(v).split('-');if(p.length!==3)return v;return p[2]+'-'+p[1]+'-'+p[0]}
-/* draws the full sheet; s = pixels per point. Returns warnings. */
-function drawSheet(ctx,T,V,s,bg){const W=T.sheet.w*s,H=T.sheet.h*s;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(bg)ctx.drawImage(bg,0,0,W,H);const warn={long:false,many:0,max:0};CURF=V.__f||{};CURB=V.__mb!==false;
-  ctx.textBaseline='alphabetic';
+/* draws the full sheet; s = pixels per point. Returns warnings. HITS keeps where each text was drawn (for editing on the card). */
+let HITS=[];
+function drawSheet(ctx,T,V,s,bg,rec){const W=T.sheet.w*s,H=T.sheet.h*s;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(bg)ctx.drawImage(bg,0,0,W,H);const warn={long:false,many:0,max:0};CURF=V.__f||{};CURB=V.__mb!==false;
+  ctx.textBaseline='alphabetic';if(rec)HITS=[];
   const fit=(txt,font,size,maxw)=>{ctx.font=FS(size*s,font);const w=ctx.measureText(txt).width;if(maxw&&w>maxw*s){const ns=size*maxw*s/w;if(ns<size*.8)warn.long=true;ctx.font=FS(ns*s,font);return ns}return size};
   /* business details: alignment chosen by the client, new lines with Enter, and long text wraps to the next line.
      When a detail takes more lines, the whole group is re-spaced inside its own area so nothing overlaps the menu. */
-  const SZ=k=>+((V.__sz||{})[k])||1,DY=k=>+((V.__dy||{})[k])||0,LS=k=>+((V.__ls||{})[k])||1;
+  const SZ=k=>+((V.__sz||{})[k])||1,DY=k=>+((V.__dy||{})[k])||0,DX=k=>+((V.__dx||{})[k])||0,LS=k=>+((V.__ls||{})[k])||1,MW=sl=>+((V.__w||{})[sl.k])||sl.maxw;
   const AL=V.__al||{},BIZ=new Set((T.fields||[]).filter(f=>f.g==='biz').map(f=>f.k)),LAY={};
-  const axX=(sl,al)=>{if(!sl.maxw||al===(sl.align||'left'))return sl.x;const L=sl.align==='center'?sl.x-sl.maxw/2:sl.align==='right'?sl.x-sl.maxw:sl.x;return al==='center'?L+sl.maxw/2:al==='right'?L+sl.maxw:L};
+  const axX=(sl,al)=>{const mw=MW(sl);if(!mw)return sl.x;const L=sl.align==='center'?sl.x-(sl.maxw||mw)/2:sl.align==='right'?sl.x-(sl.maxw||mw):sl.x,C=L+(sl.maxw||mw)/2;return al==='center'?C:al==='right'?C+mw/2:C-mw/2};
+  const box=(k,ci,x0,y0,x1,y1)=>{if(rec)HITS.push({k,ci,x0:x0/s,y0:y0/s,x1:x1/s,y1:y1/s})};
   const wrap=(txt,font,size,maxw,nowrap)=>{ctx.font=FS(size*s,font);const out=[];String(txt).split('\n').map(x=>x.trim()).filter(Boolean).forEach(par=>{if(nowrap||!maxw||ctx.measureText(par).width*.8<=maxw*s){out.push(par);return}
     let cur='';par.split(/\s+/).filter(Boolean).forEach(wd=>{const tr=cur?cur+' '+wd:wd;if(!cur||ctx.measureText(tr).width<=maxw*s)cur=tr;else{out.push(cur);cur=wd}});if(cur)out.push(cur)});return out};
-  {const bz=T.slots.filter(sl=>BIZ.has(sl.k)&&!sl.t).sort((a,b)=>a.y-b.y);const G=bz.map(sl=>({sl,lines:V[sl.k]==null?[]:wrap(V[sl.k],fam(T,sl.font),sl.size*SZ(sl.k),sl.maxw,sl.k==='tel'||/^[\s\d+().:|\/-]*(tel|phone)?[\s\d+().:|\/-]*$/i.test(String(V[sl.k])))}));
+  {const bz=T.slots.filter(sl=>BIZ.has(sl.k)&&!sl.t).sort((a,b)=>a.y-b.y);const G=bz.map(sl=>({sl,lines:V[sl.k]==null?[]:wrap(V[sl.k],fam(T,sl.font),sl.size*SZ(sl.k),MW(sl),sl.k==='tel'||/^[\s\d+().:|\/-]*(tel|phone)?[\s\d+().:|\/-]*$/i.test(String(V[sl.k])))}));
     /* the first and last detail stay where the design put them; the details between are spaced closer and the long ones get smaller, so nothing overlaps */
-    if(bz.length>1&&G.some(o=>o.lines.length>1)){const g=bz.slice(0,-1).map((sl,i)=>bz[i+1].y-sl.y),ex=G.map(o=>Math.max(0,o.lines.length-1)*o.sl.size*1.22),D=bz[bz.length-1].y-bz[0].y,last=G[G.length-1];
+    if(bz.length>1&&G.some(o=>o.lines.length>1)){const g=bz.slice(0,-1).map((sl,i)=>bz[i+1].y-sl.y),ex=G.map(o=>Math.max(0,o.lines.length-1)*o.sl.size*1.22),D=bz[bz.length-1].y-bz[0].y;
       const need=g.reduce((a,b)=>a+b,0)+ex.reduce((a,b)=>a+b,0)-ex[ex.length-1],k=Math.min(1,D/need);let y=bz[0].y;
       G.forEach((o,i)=>{const n=o.lines.length,sz=n>1?o.sl.size*k:o.sl.size,lh=o.sl.size*1.22*k;if(i===G.length-1){const yl=bz[i].y;LAY[o.sl.k]={lines:o.lines,size:sz,ys:o.lines.map((_,j)=>yl-(n-1-j)*lh)};return}
-        LAY[o.sl.k]={lines:o.lines.length?o.lines:[''],size:sz,ys:(o.lines.length?o.lines:['']).map((_,j)=>y+j*lh)};y+=Math.max(0,n-1)*lh+g[i]*k})}}
-  /* the client's own size, line spacing and up/down move for each detail, on top of the automatic layout */
+        LAY[o.sl.k]={lines:o.lines.length?o.lines:[''],size:sz,ys:(o.lines.length?o.lines:['']).map((_,j)=>y+j*lh)};y+=Math.max(0,n-1)*lh+g[i]*k})}
+    /* a detail the client moved or resized by hand keeps its own lines even when the others are single lines */
+    else G.forEach(o=>{if(o.lines.length>1)LAY[o.sl.k]={lines:o.lines,size:o.sl.size,ys:o.lines.map((_,j)=>o.sl.y+j*o.sl.size*1.22)}})}
+  /* the client's own size, line spacing and move for each detail, on top of the automatic layout */
   Object.keys(LAY).forEach(k=>{const o=LAY[k],sl=T.slots.find(x=>x.k===k),z=SZ(k),gap=o.ys.length>1?(o.ys[1]-o.ys[0]):sl.size*1.22,lh=gap*z*LS(k),n=o.ys.length,last=o.ys[n-1];
     o.size*=z;const anchorLast=k===(T.slots.filter(x=>BIZ.has(x.k)&&!x.t).sort((a,b)=>b.y-a.y)[0]||{}).k;o.ys=o.ys.map((_,j)=>(anchorLast?last-(n-1-j)*lh:o.ys[0]+j*lh)+DY(k))});
   const NC=(T.cards||[0]).length;(T.cards||[0]).forEach((ox,ci)=>{T.slots.forEach(sl=>{let txt=V[sl.k];if(txt==null)return;const font=fam(T,sl.font);
-    if(LAY[sl.k]){const o=LAY[sl.k],al=AL[sl.k]||sl.align||'left';ctx.fillStyle=sl.color==='rainbow'?(sl.colors||['#e8262b'])[0]:sl.color;o.lines.forEach((ln,j)=>{fit(ln,font,o.size,sl.maxw);ctx.textAlign=al;ctx.fillText(ln,(ox+axX(sl,al))*s,o.ys[j]*s)});return}
-    if(sl.t==='list'){const P=x=>String(x||'').split('\n').map(x=>x.trim()).filter(Boolean);let items=P(txt),n0=0;const mm=NC>1?V.__mm:'';if(mm==='split'){const h=Math.ceil(items.length/2);if(ci===0)items=items.slice(0,h);else{items=items.slice(h);n0=h}}else if(mm==='diff'&&ci>0)items=P(V[sl.k+'2']);const room=sl.maxy-sl.y,sc=Math.max(.7,Math.min(1.3,+V.__ms||1)),LF=V.__mb===false?(CURF.menu?libFace(CURF.menu,false):fam(T,'text')):font;let step=sl.step*sc*LS(sl.k),size=sl.size*sc;const max=Math.floor(room/sl.minstep)+1,ideal=Math.floor(room/step)+1;warn.max=ideal;
-      if(items.length>ideal){step=Math.max(sl.minstep,room/(items.length-1));size=sl.size*step/sl.step;if(items.length>max){warn.many=items.length;step=room/(items.length-1);size=sl.size*step/sl.step}}
-      ctx.fillStyle=sl.color;ctx.textAlign='left';const NUM=i=>(sl.num==='km'?KN(n0+i+1):String(n0+i+1))+'.';ctx.font=FS(size*s,LF);const nw=items.length?ctx.measureText(NUM(items.length-1)).width/s:0;const gp=Math.max(sl.gap*size/sl.size,nw+size*.35);items.forEach((it,i)=>{const y=(sl.y+i*step)*s;ctx.font=FS(size*s,LF);ctx.fillText(NUM(i),(ox+sl.x)*s,y);const sz=fit(it,LF,size,sl.maxw-gp);ctx.fillText(it,(ox+sl.x+gp)*s,y)});return}
+    if(LAY[sl.k]){const o=LAY[sl.k],al=AL[sl.k]||sl.align||'left',X=(ox+axX(sl,al)+DX(sl.k))*s;ctx.fillStyle=sl.color==='rainbow'?(sl.colors||['#e8262b'])[0]:sl.color;let a=1e9,b=-1e9;
+      o.lines.forEach((ln,j)=>{const z=fit(ln,font,o.size,MW(sl));ctx.textAlign=al;ctx.fillText(ln,X,o.ys[j]*s);const w=ctx.measureText(ln).width,l=al==='center'?X-w/2:al==='right'?X-w:X;a=Math.min(a,l);b=Math.max(b,l+w)});
+      box(sl.k,ci,a,(o.ys[0]-o.size*1.05)*s,b,(o.ys[o.ys.length-1]+o.size*.45)*s);return}
+    if(sl.t==='list'){const P=x=>String(x||'').split('\n').map(x=>x.trim()).filter(Boolean);let items=P(txt),n0=0;const mm=NC>1?V.__mm:'';if(mm==='split'){const h=Math.ceil(items.length/2);if(ci===0)items=items.slice(0,h);else{items=items.slice(h);n0=h}}else if(mm==='diff'&&ci>0)items=P(V[sl.k+'2']);const room=sl.maxy-sl.y,sc=Math.max(.5,Math.min(2,+V.__ms||1)),LF=V.__mb===false?(CURF.menu?libFace(CURF.menu,false):fam(T,'text')):font;let step=sl.step*sc*LS(sl.k),size=sl.size*sc;const max=Math.floor(room/sl.minstep)+1,ideal=Math.floor(room/step)+1;warn.max=ideal;
+      if(items.length>ideal&&!(V.__dy||{})[sl.k]&&!(V.__dx||{})[sl.k]){step=Math.max(sl.minstep,room/(items.length-1));size=sl.size*step/sl.step;if(items.length>max){warn.many=items.length;step=room/(items.length-1);size=sl.size*step/sl.step}}
+      const x0=ox+sl.x+DX(sl.k),y0=sl.y+DY(sl.k),mw=MW(sl);ctx.fillStyle=sl.color;ctx.textAlign='left';const NUM=i=>(sl.num==='km'?KN(n0+i+1):String(n0+i+1))+'.';ctx.font=FS(size*s,LF);const nw=items.length?ctx.measureText(NUM(items.length-1)).width/s:0;const gp=Math.max(sl.gap*size/sl.size,nw+size*.35);
+      items.forEach((it,i)=>{const y=(y0+i*step)*s;ctx.font=FS(size*s,LF);ctx.fillText(NUM(i),x0*s,y);fit(it,LF,size,mw-gp);ctx.fillText(it,(x0+gp)*s,y)});
+      box(sl.k,ci,x0*s,(y0-size*1.05)*s,(x0+mw)*s,(y0+Math.max(0,items.length-1)*step+size*.45)*s);return}
     if(sl.t==='date')txt=fmtDate(txt,sl.format);txt=String(txt).replace(/\n/g,' ');if(!txt)return;
-    const al=AL[sl.k]||sl.align||'left',size=fit(txt,font,sl.size*SZ(sl.k),sl.maxw);ctx.textAlign=al;const x=(ox+axX(sl,al))*s,y=(sl.y+DY(sl.k))*s;
+    const al=AL[sl.k]||sl.align||'left',size=fit(txt,font,sl.size*SZ(sl.k),MW(sl));ctx.textAlign=al;const x=(ox+axX(sl,al)+DX(sl.k))*s,y=(sl.y+DY(sl.k))*s;
+    {const w=ctx.measureText(txt).width,l=al==='center'?x-w/2:al==='right'?x-w:x;box(sl.k,ci,l,y-size*1.05*s,l+w,y+size*.45*s)}
     if(sl.color==='rainbow'){const C=sl.colors||['#e8262b','#1e9b45','#1d6fd1'];const chars=[...txt];const clusters=[];chars.forEach(ch=>{if(clusters.length&&/[឴-៓៝‌‍]/.test(ch))clusters[clusters.length-1]+=ch;else clusters.push(ch)});
       const total=ctx.measureText(txt).width;let cx=al==='center'?x-total/2:al==='right'?x-total:x;ctx.textAlign='left';let ci=0,acc='';
       clusters.forEach(cl=>{const before=ctx.measureText(acc).width;acc+=cl;ctx.fillStyle=cl.trim()?C[ci++%C.length]:'#000';if(cl.trim()){ctx.save();ctx.beginPath();const a=ctx.measureText(acc).width;ctx.rect(cx+before,y-size*s*1.6,a-before+1,size*s*2.4);ctx.clip();ctx.fillText(txt,cx,y);ctx.restore()}})}
@@ -396,7 +418,7 @@ function mstyle(){const b=DATA.__mb!==false,sc=+DATA.__ms||1,pct=Math.round(sc*1
    '<div class="seg"><button type="button" data-ms="-1" aria-label="Smaller">A−</button><em data-mspct>'+(LG==='km'?KN(pct):pct)+'%</em><button type="button" data-ms="1" aria-label="Bigger">A+</button></div>'+(sc!==1?'<button type="button" class="mrs" data-ms="0">'+esc(t('mReset'))+'</button>':'')+'</div>'+(TPL&&(TPL.slots||[]).some(x=>x.t==='list')?'<div class="mst"><span>'+esc(t('tLine'))+'</span>'+ftool((TPL.slots.find(x=>x.t==='list')||{}).k,true).replace('<div class="ftl"','<div class="ftl ml"')+'</div>':'')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mb],[data-ms]');if(!b||!TPL)return;
   if(b.hasAttribute('data-mb'))DATA.__mb=b.dataset.mb==='1';
-  else{const d=+b.dataset.ms;let sc=+DATA.__ms||1;sc=d===0?1:Math.round(Math.max(.7,Math.min(1.3,sc+d*.05))*100)/100;DATA.__ms=sc}
+  else{const d=+b.dataset.ms;let sc=+DATA.__ms||1;sc=d===0?1:Math.round(Math.max(.5,Math.min(2,sc+d*.05))*100)/100;DATA.__ms=sc}
   const box=$('.mst');if(box)box.outerHTML=mstyle();preview();queueSave()});
 /* font picker: one row per text group used by the template */
 const FGRP={title:['Name and closing words','ឈ្មោះ និងសារបញ្ចប់'],text:['Business details','ព័ត៌មានហាង'],menu:['Menu','មុខម្ហូប'],latin:['Phone and date','លេខទូរស័ព្ទ និងកាលបរិច្ឆេទ']};
@@ -435,7 +457,7 @@ function home(){VIEW='home';document.documentElement.lang=LG;const st=state(CL);
 Object.assign(TX.en,{lgMenu:'Logo on photo',lgMenuT:'Put your logo and a banner with your phone or address on photos',lgPhotos:'Choose photos',lgPhotosT:'Pick one or many photos. They stay only on your phone and are still here after a refresh. Tap × to remove one.',lgAdd:'Add photos',lgLogo:'Your logo',lgUp:'Upload logo',lgChg:'Change logo',lgNoLogo:'No logo yet',lgSize:'Logo size',lgShape:'Logo style',lgRing:'White circle',lgPlain:'Circle',lgFree:'As it is',lgPos:'Logo position',lgTL:'Top left',lgTR:'Top right',lgBL:'Bottom left',lgBR:'Bottom right',lgBan:'Banner',lgBanOn:'Show a banner',lgL1:'Line 1 (name)',lgL2:'Line 2 (address)',lgL3:'Line 3 (phone)',lgPlace:'Banner place',lgOver:'On the photo',lgUnder:'Under the photo',lgColor:'Banner colour',lgDark:'Dark',lgGold:'Gold',lgWhite:'White',lgRed:'Red',lgFont:'Font',lgBsize:'Banner size',lgDl:'Download',lgDlOne:'Download this photo',lgDlAll:'Download all ({n})',lgNone:'Choose a photo to see the preview.',lgSaved:'Your logo and settings are saved.',lgPickT:'Tap a logo to use it. Logos you add are kept for next time.',lgRm:'Remove the logo background',lgDelT:'Tap the × again to delete this logo',lgBig:'This photo is very large. It was made smaller to fit.',lgBack:'Back'});
 Object.assign(TX.km,{lgMenu:'ដាក់ឡូហ្គោលើរូបថត',lgMenuT:'ដាក់ឡូហ្គោ និងបដាមានលេខទូរស័ព្ទ ឬអាសយដ្ឋាន លើរូបថត',lgPhotos:'ជ្រើសរូបថត',lgPhotosT:'ជ្រើសរូបមួយ ឬច្រើន។ រូបថតនៅតែលើទូរស័ព្ទរបស់អ្នកប៉ុណ្ណោះ ហើយនៅដដែល ទោះបីបើកទំព័រឡើងវិញក៏ដោយ។ ចុច × ដើម្បីដកចេញ។',lgAdd:'បន្ថែមរូបថត',lgLogo:'ឡូហ្គោរបស់អ្នក',lgUp:'បញ្ចូលឡូហ្គោ',lgChg:'ប្ដូរឡូហ្គោ',lgNoLogo:'មិនទាន់មានឡូហ្គោ',lgSize:'ទំហំឡូហ្គោ',lgShape:'រាងឡូហ្គោ',lgRing:'រង្វង់ស',lgPlain:'រង្វង់',lgFree:'ដូចដើម',lgPos:'ទីតាំងឡូហ្គោ',lgTL:'លើ ឆ្វេង',lgTR:'លើ ស្តាំ',lgBL:'ក្រោម ឆ្វេង',lgBR:'ក្រោម ស្តាំ',lgBan:'បដា',lgBanOn:'បង្ហាញបដា',lgL1:'ជួរទី១ (ឈ្មោះ)',lgL2:'ជួរទី២ (អាសយដ្ឋាន)',lgL3:'ជួរទី៣ (ទូរស័ព្ទ)',lgPlace:'កន្លែងបដា',lgOver:'លើរូបថត',lgUnder:'ក្រោមរូបថត',lgColor:'ពណ៌បដា',lgDark:'ខ្មៅ',lgGold:'មាស',lgWhite:'ស',lgRed:'ក្រហម',lgFont:'ពុម្ពអក្សរ',lgBsize:'ទំហំបដា',lgDl:'ទាញយក',lgDlOne:'ទាញយករូបនេះ',lgDlAll:'ទាញយកទាំងអស់ ({n})',lgNone:'ជ្រើសរូបថត ដើម្បីមើលគំរូ។',lgSaved:'ឡូហ្គោ និងការកំណត់ត្រូវបានរក្សាទុក។',lgPickT:'ចុចលើឡូហ្គោ ដើម្បីប្រើ។ ឡូហ្គោដែលអ្នកបញ្ចូល នឹងរក្សាទុកសម្រាប់លើកក្រោយ។',lgRm:'ដកផ្ទៃខាងក្រោយឡូហ្គោចេញ',lgDelT:'ចុច × ម្ដងទៀត ដើម្បីលុបឡូហ្គោនេះ',lgBig:'រូបនេះធំពេក ហើយត្រូវបានបង្រួម។',lgBack:'ត្រឡប់'});
 IC.alL='<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>';IC.alC='<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>';IC.alR='<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>';
-IC.lsp='<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 8l2-3 2 3M4 16l2 3 2-3M6 5v14"/>';IC.mvu='<path d="M12 19V5M6 11l6-6 6 6"/>';IC.mvd='<path d="M12 5v14M6 13l6 6 6-6"/>';
+IC.edit='<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>';IC.lsp='<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 8l2-3 2 3M4 16l2 3 2-3M6 5v14"/>';IC.mvu='<path d="M12 19V5M6 11l6-6 6 6"/>';IC.mvd='<path d="M12 5v14M6 13l6 6 6-6"/>';
 IC.undo='<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>';IC.redo='<path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>';
 IC.logo='<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="17" cy="9" r="2"/><path d="M3 16l5-5 4 4 2-2 7 7"/>';IC.up='<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>';
 let WM=null,WLOGO=null,WLOGOS=[],WPH=[],WSEL=0,WSAVE=null;const WCUT={};
@@ -675,7 +697,7 @@ function editor(){VIEW='edit';document.documentElement.lang=LG;const st=state(CL
    '<div class="step"><i>'+(LG==='km'?'១':'1')+'</i>'+esc(t('s1'))+'</div>'+pgBox('ed','tpls',TPLS,x=>'<button type="button" data-tpl="'+esc(x.id)+'" class="'+(TPL&&x.id===TPL.id?'on':'')+'"><img alt="" src="t/'+esc(x.id)+'/'+esc(x.thumb||'thumb.jpg')+'">'+esc(x.title&&x.title[LG]||x.title||x.id)+'</button>',TPL&&TPL.id)+
    (TPL?'<div class="step"><i>'+(LG==='km'?'២':'2')+'</i>'+esc(t('s2'))+histHtml()+'</div>'+ev.filter(f=>f.t==='list').map(field).join('')+mstyle()+fpick()+(sm.length?'<div class="row2">'+sm.map(field).join('')+'</div>':'')+
    '<div class="warn hide" data-warn></div>'+(bz.length?'<details class="biz"><summary>'+esc(t('biz'))+'</summary><div class="in"><p class="note" style="margin:0">'+esc(t('bizT'))+'</p>'+bz.map(field).join('')+'</div></details>':'')+'<p class="saved" data-saved></p>':'<p class="warn">'+esc(t('noTpl'))+'</p>')+
-   '</div><div class="prev"><div class="prevbar"><b>'+esc(t('preview'))+'</b></div><div class="sheet"><canvas data-cv width="1400" height="990"></canvas></div>'+
+   '</div><div class="prev'+(FULL?' full':'')+'"><div class="prevbar"><b>'+esc(t('preview'))+'</b><button type="button" class="btn s sm" data-cvzoom="-1" aria-label="Zoom out"'+(FULL?'':' hidden')+'>−</button><button type="button" class="btn s sm" data-cvzoom="1" aria-label="Zoom in"'+(FULL?'':' hidden')+'>+</button><button type="button" class="btn y sm" data-cvfull>'+(FULL?esc(t('cvDone')):I('edit')+esc(t('cvFull')))+'</button></div><p class="note cvhint">'+esc(t('cvHint'))+'</p><div class="sheet"><div class="cvw" data-cvw'+(FULL?' style="width:'+(ZOOM*100)+'%"':'')+'><canvas data-cv width="1400" height="990"></canvas><div class="selb" data-selb hidden><i class="h tl" data-h="tl"></i><i class="h tr" data-h="tr"></i><i class="h bl" data-h="bl"></i><i class="h br" data-h="br"></i><i class="h ml" data-h="l"></i><i class="h mr" data-h="r"></i></div></div></div><div class="cvtb" data-cvtb hidden></div>'+
    '<div class="step"><i>'+(LG==='km'?'៣':'3')+'</i>'+esc(t('s3'))+'</div><div class="dl"><button class="btn g" type="button" data-dl="pdf">'+I('dl')+esc(t('pdf'))+'</button><button class="btn y" type="button" data-dl="png">'+I('dl')+esc(t('png'))+'</button><button class="btn o" type="button" data-dl="jpg">'+I('dl')+esc(t('jpg'))+'</button><button class="btn s" type="button" data-dl="print">'+I('print')+esc(t('print'))+'</button></div><p class="note">'+esc(t('sheetInfo'))+'</p></div></div>';
   const grow=el=>{el.style.height='auto';el.style.height=el.scrollHeight+2+'px'};
   $$('[data-f]').forEach(el=>{el.addEventListener('input',()=>{DATA[el.dataset.f]=el.value;if(el.classList.contains('grow'))grow(el);preview();queueSave()});if(el.classList.contains('grow'))requestAnimationFrame(()=>grow(el))});
@@ -683,7 +705,7 @@ function editor(){VIEW='edit';document.documentElement.lang=LG;const st=state(CL
   $$('[data-al]').forEach(b=>b.onclick=()=>{const [k,a]=b.dataset.al.split(':');DATA.__al=Object.assign({},DATA.__al,{[k]:a});b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));preview();queueSave()});
   $$('[data-dl]').forEach(b=>b.onclick=()=>download(b.dataset.dl,b));
   preview()}
-async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.width/TPL.sheet.w;cv.height=Math.round(TPL.sheet.h*s);const bg=await loadBg(TPL);await loadFonts(TPL);await loadChosen(DATA.__f,DATA.__mb!==false);const w=drawSheet(cv.getContext('2d'),TPL,vals(),s,bg);
+async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.width/TPL.sheet.w;cv.height=Math.round(TPL.sheet.h*s);const bg=await loadBg(TPL);await loadFonts(TPL);await loadChosen(DATA.__f,DATA.__mb!==false);const w=drawSheet(cv.getContext('2d'),TPL,vals(),s,bg,true);selDraw();
   const box=$('[data-warn]');if(box){const m=w.many?t('wMany').replace('{n}',w.many).replace('{max}',w.max):w.long?t('wLong'):'';box.textContent=m;box.classList.toggle('hide',!m)}}
 /* the client's last work is always kept: only what changed is saved (so details our team edits in Admin are not overwritten), and anything waiting is saved at once when the page is closed or hidden */
 /* undo / redo, made to behave like Word and Excel:
@@ -727,6 +749,71 @@ async function saveNow(){clearTimeout(saveT);saveT=null;if(!ID)return;const e=$(
   Object.keys(DATA).forEach(k=>{if(jstr(DATA[k])!==jstr(SAVED[k]))up[k]=DATA[k]==null?null:DATA[k]});if(Object.keys(up).length){await F.update('cards/data/'+ID+'/fields',up);Object.keys(up).forEach(k=>{SAVED[k]=JSON.parse(jstr(up[k]))})}if(e)e.textContent=t('saved')}catch(x){if(e)e.textContent=''}}
 function queueSave(){histMark();const e=$('[data-saved]');if(e)e.textContent=t('saving');clearTimeout(saveT);saveT=setTimeout(saveNow,900)}
 addEventListener('pagehide',()=>{if(saveT)saveNow()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow()});
+/* ---------- edit on the card, like Canva: tap a text to select it, drag to move, corners to resize, sides to change the width, tap again to type ---------- */
+let SEL=null,FULL=false,ZOOM=0,DRAG=null,PVBUSY=false,PVAGAIN=false,TXTED=null;
+window.CSHITS=()=>({h:HITS,w:TPL&&TPL.sheet.w,hh:TPL&&TPL.sheet.h});
+function cvFieldLabel(k){const f=(TPL&&TPL.fields||[]).find(x=>x.k===k);return f?(f[LG]||f.en):k}
+function cvSlot(k){return (TPL&&TPL.slots||[]).find(x=>x.k===k)}
+function cvIsList(k){const sl=cvSlot(k);return !!(sl&&sl.t==='list')}
+function cvHit(px,py){let best=null;HITS.forEach(h=>{const pad=4;if(px>=h.x0-pad&&px<=h.x1+pad&&py>=h.y0-pad&&py<=h.y1+pad){const a=(h.x1-h.x0)*(h.y1-h.y0);if(!best||a<best.a)best=Object.assign({a},h)}});return best}
+function cvPt(e){const cv=$('[data-cv]'),r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*TPL.sheet.w,y:(e.clientY-r.top)/r.height*TPL.sheet.h,r}}
+function selDraw(){const b=$('[data-selb]'),tb=$('[data-cvtb]');if(!b)return;const h=SEL&&HITS.find(x=>x.k===SEL.k&&x.ci===SEL.ci)||(SEL&&HITS.find(x=>x.k===SEL.k));
+  if(!h){b.hidden=true;if(tb)tb.hidden=true;return}const cv=$('[data-cv]'),CW=cv.clientWidth,CH=cv.clientHeight,kx=CW/TPL.sheet.w,ky=CH/TPL.sheet.h;b.hidden=false;
+  /* a small text still gets a box big enough to hold with a finger */
+  let x=h.x0*kx-4,y=h.y0*ky-4,w=(h.x1-h.x0)*kx+8,hh=(h.y1-h.y0)*ky+8;if(hh<50){y-=(50-hh)/2;hh=50}if(w<60){x-=(60-w)/2;w=60}
+  b.style.left=x+'px';b.style.top=y+'px';b.style.width=w+'px';b.style.height=hh+'px';
+  if(tb){tb.hidden=false;if(tb.dataset.k!==SEL.k)cvTools()}}
+function cvTools(){const tb=$('[data-cvtb]');if(!tb||!SEL)return;const k=SEL.k,list=cvIsList(k),sl=cvSlot(k)||{},al=(DATA.__al||{})[k]||sl.align||'left';tb.dataset.k=k;
+  const pz=Math.round((list?(+DATA.__ms||1):(+((DATA.__sz||{})[k])||1))*100),N=x=>LG==='km'?KN(x):x;
+  tb.innerHTML='<b class="cvtn">'+esc(cvFieldLabel(k))+'</b><button type="button" class="cvb y" data-cvedit>'+I('edit')+esc(t('cvType'))+'</button>'+
+   '<span class="seg"><button type="button" data-cvz="-1" aria-label="'+esc(t('tSmall'))+'">A−</button><em>'+N(pz)+'%</em><button type="button" data-cvz="1" aria-label="'+esc(t('tBig'))+'">A+</button></span>'+
+   (list?'':'<span class="seg">'+[['left','alL'],['center','alC'],['right','alR']].map(a=>'<button type="button" data-cval="'+a[0]+'" class="'+(al===a[0]?'on':'')+'" aria-label="'+esc(t(a[1]))+'">'+I(a[1])+'</button>').join('')+'</span>')+
+   '<span class="seg"><button type="button" data-cvl="-1" aria-label="'+esc(t('tLess'))+'">'+I('lsp')+'−</button><button type="button" data-cvl="1" aria-label="'+esc(t('tMore'))+'">'+I('lsp')+'+</button></span>'+
+   '<button type="button" class="cvb" data-cvreset>'+esc(t('tReset'))+'</button><button type="button" class="cvb g" data-cvdone>'+esc(t('cvDone'))+'</button>'}
+/* redraw quickly while dragging */
+async function cvRedraw(){if(PVBUSY){PVAGAIN=true;return}PVBUSY=true;try{await preview()}finally{PVBUSY=false;if(PVAGAIN){PVAGAIN=false;requestAnimationFrame(cvRedraw)}}}
+function cvSyncPanel(k){const box=document.querySelector('[data-ftl="'+k+'"]');if(box){let h=ftool(k,box.querySelector('[data-tl]')!=null);if(box.classList.contains('ml'))h=h.replace('<div class="ftl"','<div class="ftl ml"');box.outerHTML=h}
+  if(cvIsList(k)){const m=$('.mst');if(m)m.outerHTML=mstyle()}const el=document.querySelector('[data-f="'+k+'"]');if(el&&el.value!==String(DATA[k]==null?el.value:DATA[k]))el.value=DATA[k]}
+function cvFull(on){FULL=on;const pv=$('.prev');if(!pv)return;pv.classList.toggle('full',on);document.body.classList.toggle('cvlock',on);if(!ZOOM)ZOOM=(TPL&&(TPL.cards||[0]).length>1)?2:1;const w=$('[data-cvw]');if(w)w.style.width=on?(ZOOM*100)+'%':'';
+  const fb=$('[data-cvfull]');if(fb)fb.innerHTML=on?esc(t('cvDone')):I('edit')+esc(t('cvFull'));$$('[data-cvzoom]').forEach(x=>x.hidden=!on);requestAnimationFrame(selDraw)}
+document.addEventListener('click',e=>{if(VIEW!=='edit'||!TPL)return;
+  const b=e.target.closest('[data-cvfull],[data-cvzoom],[data-cvedit],[data-cvz],[data-cval],[data-cvl],[data-cvreset],[data-cvdone],[data-cvtxtdone]');
+  if(b){const k=SEL&&SEL.k;
+    if(b.hasAttribute('data-cvfull')){cvFull(!FULL);return}
+    if(b.dataset.cvzoom){ZOOM=Math.max(1,Math.min(4,ZOOM+(+b.dataset.cvzoom)));const w=$('[data-cvw]');if(w)w.style.width=(ZOOM*100)+'%';requestAnimationFrame(selDraw);return}
+    if(b.hasAttribute('data-cvtxtdone')){cvTextClose();return}
+    if(!k)return;
+    if(b.hasAttribute('data-cvedit')){cvTextOpen(k);return}
+    if(b.hasAttribute('data-cvdone')){SEL=null;selDraw();return}
+    const cl=(x,a,z)=>Math.round(Math.max(a,Math.min(z,x))*100)/100;
+    if(b.dataset.cvz){const d=+b.dataset.cvz;if(cvIsList(k))DATA.__ms=cl((+DATA.__ms||1)+d*.05,.5,2);else{DATA.__sz=Object.assign({},DATA.__sz);DATA.__sz[k]=cl((+DATA.__sz[k]||1)+d*.05,.3,4)}}
+    else if(b.dataset.cval){DATA.__al=Object.assign({},DATA.__al,{[k]:b.dataset.cval});const pa=document.querySelector('[data-al="'+k+':'+b.dataset.cval+'"]');if(pa)pa.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===pa))}
+    else if(b.dataset.cvl){DATA.__ls=Object.assign({},DATA.__ls);DATA.__ls[k]=cl((+DATA.__ls[k]||1)+(+b.dataset.cvl)*.1,.6,2.5)}
+    else if(b.hasAttribute('data-cvreset')){['__sz','__dy','__dx','__ls','__w'].forEach(x=>{if(DATA[x]){DATA[x]=Object.assign({},DATA[x]);delete DATA[x][k]}});if(cvIsList(k))DATA.__ms=1}
+    cvTools();cvSyncPanel(k);preview();queueSave();return}
+  const cv=e.target.closest('[data-cv]');if(cv){const p=cvPt(e),h=cvHit(p.x,p.y);SEL=h?{k:h.k,ci:h.ci}:null;const tb=$('[data-cvtb]');if(tb)tb.dataset.k='';selDraw()}});
+/* drag: move, resize (corners) or width (sides) */
+document.addEventListener('pointerdown',e=>{if(VIEW!=='edit'||!SEL||!TPL)return;const bx=e.target.closest('[data-selb]');if(!bx)return;e.preventDefault();
+  const hd=e.target.closest('[data-h]'),k=SEL.k,sl=cvSlot(k)||{},h=HITS.find(x=>x.k===k&&x.ci===SEL.ci)||HITS.find(x=>x.k===k);if(!h)return;
+  DRAG={k,mode:hd?hd.dataset.h:'move',sx:e.clientX,sy:e.clientY,moved:false,dx:+((DATA.__dx||{})[k])||0,dy:+((DATA.__dy||{})[k])||0,sz:cvIsList(k)?(+DATA.__ms||1):(+((DATA.__sz||{})[k])||1),w:+((DATA.__w||{})[k])||sl.maxw||(h.x1-h.x0),bw:h.x1-h.x0,bh:h.y1-h.y0,id:e.pointerId};
+  try{bx.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener('pointermove',e=>{if(!DRAG||e.pointerId!==DRAG.id)return;const cv=$('[data-cv]');if(!cv)return;const r=cv.getBoundingClientRect(),dX=(e.clientX-DRAG.sx)/r.width*TPL.sheet.w,dY=(e.clientY-DRAG.sy)/r.height*TPL.sheet.h;
+  if(!DRAG.moved&&Math.abs(e.clientX-DRAG.sx)+Math.abs(e.clientY-DRAG.sy)<4)return;DRAG.moved=true;const k=DRAG.k,m=DRAG.mode;
+  if(m==='move'){DATA.__dx=Object.assign({},DATA.__dx,{[k]:Math.round((DRAG.dx+dX)*10)/10});DATA.__dy=Object.assign({},DATA.__dy,{[k]:Math.round((DRAG.dy+dY)*10)/10})}
+  else if(m==='l'||m==='r'){const sl=cvSlot(k)||{},al=(DATA.__al||{})[k]||sl.align||'left',sg=m==='r'?1:-1,mul=al==='center'?2:1;DATA.__w=Object.assign({},DATA.__w,{[k]:Math.round(Math.max(20,DRAG.w+sg*dX*mul))})}
+  else{const sx=m.indexOf('l')>=0?-1:1,sy=m.indexOf('t')>=0?-1:1,diag=Math.hypot(DRAG.bw,DRAG.bh)||1,proj=(dX*sx*DRAG.bw+dY*sy*DRAG.bh)/diag,f=Math.max(.2,(diag+proj*2)/diag);
+    if(cvIsList(k))DATA.__ms=Math.round(Math.max(.5,Math.min(2,DRAG.sz*f))*100)/100;else DATA.__sz=Object.assign({},DATA.__sz,{[k]:Math.round(Math.max(.3,Math.min(4,DRAG.sz*f))*100)/100})}
+  cvRedraw()});
+const cvUp=e=>{if(!DRAG||e.pointerId!==DRAG.id)return;const d=DRAG;DRAG=null;if(d.moved){cvTools();cvSyncPanel(d.k);queueSave()}else if(d.mode==='move'){cvTextOpen(d.k)}};
+document.addEventListener('pointerup',cvUp);document.addEventListener('pointercancel',cvUp);
+/* type the text right on the card screen, without scrolling to the form */
+function cvTextOpen(k){cvTextClose();const v=DATA[k]==null?((TPL.fields||[]).find(f=>f.k===k)||{}).def||'':DATA[k];TXTED=k;const d=document.createElement('div');d.className='cvtxt';
+  d.innerHTML='<div class="cvtxti"><div class="cvtxth"><b>'+esc(cvFieldLabel(k))+'</b><button type="button" class="cvb g" data-cvtxtdone>'+esc(t('cvDone'))+'</button></div><textarea data-cvtxt rows="'+(cvIsList(k)?8:3)+'">'+esc(v)+'</textarea></div>';document.body.appendChild(d);
+  const ta=d.querySelector('textarea');ta.addEventListener('input',()=>{DATA[k]=ta.value;const el=document.querySelector('[data-f="'+k+'"]');if(el){el.value=ta.value;if(el.classList.contains('grow')){el.style.height='auto';el.style.height=el.scrollHeight+2+'px'}}HTYPE=true;cvRedraw();queueSave()});
+  setTimeout(()=>{ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(x){}},30)}
+function cvTextClose(){const d=$('.cvtxt');if(d)d.remove();if(TXTED){histPush();TXTED=null}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.cvtxt'))cvTextClose();else if(SEL){SEL=null;selDraw()}else if(FULL)cvFull(false)}});
+
 /* designs are shown 9 per page, with page buttons 1 2 3 */
 const PGN=9,PG={},PGL={};
 function pgInner(k){const L=PGL[k];const n=Math.max(1,Math.ceil(L.list.length/PGN));PG[k]=Math.min(Math.max(0,PG[k]||0),n-1);const p=PG[k];
