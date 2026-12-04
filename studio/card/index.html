@@ -864,9 +864,9 @@ function cvTextClose(){const d=$('.cvtxt');if(d)d.remove();if(TXTED){histPush();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.cvtxt'))cvTextClose();else if(SEL){SEL=null;selDraw()}else if(FULL)cvFull(false)}});
 
 /* ---------- logos and decorative lines on the card (saved with this design only) ---------- */
-Object.assign(TX.en,{oLogo:'Logo',oLogoT:'Upload your logo once. It is kept for next time.',oUp:'Upload',oAddL:'Left',oAddR:'Right',oAddB:'Both sides',oLogoH:'Tap the logo on the card to move it, make it bigger or smaller, or flip it.',oPickLogo:'Upload a logo first.',
+Object.assign(TX.en,{oLogo:'Logo',oLogoT:'Upload your logo once. It is kept for next time. Tap a logo to put it on the card.',oUp:'Upload',oAddL:'Left',oAddR:'Right',oAddB:'Both sides',oLogoH:'Tap the logo on the card to move it, make it bigger or smaller, or flip it.',oPickLogo:'Upload a logo first.',
   oLines:'Lines',oLinesT:'Tap a line to put it on the card. Then drag it, and pull the sides to make it longer or shorter.',oLine:'Line',oLen:'Length',oSize:'Size',oFlip:'Flip',oCut:'Remove background',oCenter:'Centre',oDel:'Delete',oColor:'Colour',oDelT:'Tap again to remove this logo from your saved logos'});
-Object.assign(TX.km,{oLogo:'ឡូហ្គោ',oLogoT:'បញ្ចូលឡូហ្គោម្ដង វានឹងរក្សាទុកសម្រាប់ប្រើលើកក្រោយ។',oUp:'បញ្ចូល',oAddL:'ខាងឆ្វេង',oAddR:'ខាងស្ដាំ',oAddB:'ទាំងសងខាង',oLogoH:'ចុចលើឡូហ្គោនៅលើកាត ដើម្បីរំកិល ពង្រីក បង្រួម ឬត្រឡប់។',oPickLogo:'សូមបញ្ចូលឡូហ្គោជាមុនសិន។',
+Object.assign(TX.km,{oLogo:'ឡូហ្គោ',oLogoT:'បញ្ចូលឡូហ្គោម្ដង វានឹងរក្សាទុកសម្រាប់ប្រើលើកក្រោយ។ ចុចលើឡូហ្គោ ដើម្បីដាក់វាលើកាត។',oUp:'បញ្ចូល',oAddL:'ខាងឆ្វេង',oAddR:'ខាងស្ដាំ',oAddB:'ទាំងសងខាង',oLogoH:'ចុចលើឡូហ្គោនៅលើកាត ដើម្បីរំកិល ពង្រីក បង្រួម ឬត្រឡប់។',oPickLogo:'សូមបញ្ចូលឡូហ្គោជាមុនសិន។',
   oLines:'បន្ទាត់លម្អ',oLinesT:'ចុចលើបន្ទាត់ ដើម្បីដាក់លើកាត។ បន្ទាប់មកអូសវា ហើយទាញចុងម្ខាងៗ ដើម្បីឱ្យវាវែង ឬខ្លី។',oLine:'បន្ទាត់',oLen:'ប្រវែង',oSize:'ទំហំ',oFlip:'ត្រឡប់',oCut:'លុបផ្ទៃខាងក្រោយ',oCenter:'កណ្ដាល',oDel:'លុប',oColor:'ពណ៌',oDelT:'ចុចម្ដងទៀត ដើម្បីលុបឡូហ្គោនេះចេញពីឡូហ្គោដែលបានរក្សាទុក'});
 IC.flip='<path d="M12 3v18"/><path d="M8 7L3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/>';IC.ctr='<path d="M12 3v18"/><rect x="6" y="8" width="12" height="8" rx="1"/>';IC.trash='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
 const OCOL=['gold','#a61c24','#5c0f14','#b5843f','#1f1f1f','#ffffff'];
@@ -934,7 +934,9 @@ function objAddLogo(side){const k=CLSEL;if(!k||!CLOGO[k]){toast(t('oPickLogo'));
 function objAddLine(st){const cw=objCW(TPL),col=(OST.find(x=>x[0]===st)||[])[1]||'gold';let yy=Math.round(TPL.sheet.h*.5);const O=Object.values(DATA.__obj||{});for(let i=0;i<20&&O.some(o=>Math.abs(o.y-yy)<14);i++)yy+=24;const id=objNew({t:'line',st,c:col,x:Math.round(cw/2),y:yy,L:Math.round(cw*(st==='swirl'?.6:.55)),s:st==='swirl'?6:7,fl:false});SEL={k:'o:'+id,ci:0};preview().then(objReveal);queueSave();
   if(matchMedia('(max-width:960px)').matches){const pv=$('.prev');if(pv)scrollTo({top:0,behavior:'smooth'})}}
 document.addEventListener('click',async e=>{if(VIEW!=='edit'||!TPL)return;const b=e.target.closest('[data-olpick],[data-oldel],[data-olup],[data-oladd],[data-oline]');if(!b)return;
-  if(b.dataset.olpick){CLSEL=b.dataset.olpick;objLibRedraw();return}
+  if(b.dataset.olpick){CLSEL=b.dataset.olpick;objLibRedraw();const O=DATA.__obj||{},have=Object.keys(O).find(id=>O[id].t==='logo'&&O[id].k===CLSEL);
+    /* tapping a logo puts it on the card; if it is already there, it is chosen so it can be moved */
+    if(have){SEL={k:'o:'+have,ci:0};selDraw();objReveal()}else objAddLogo('l');return}
   if(b.dataset.oldel){if(!b._ok){b._ok=1;b.classList.add('sure');setTimeout(()=>{b._ok=0;b.classList.remove('sure')},3000);toast(t('oDelT'));return}const k=b.dataset.oldel;delete CLOGO[k];CLOGOK=CLOGOK.filter(x=>x!==k);if(CLSEL===k)CLSEL=CLOGOK[CLOGOK.length-1]||null;
     if(typeof WLOGOS!=='undefined'&&WLOGOS)WLOGOS=WLOGOS.filter(l=>l.k!==k);const O=DATA.__obj||{};if(Object.keys(O).some(id=>O[id].k===k)){const N={};Object.keys(O).forEach(id=>{if(O[id].k!==k)N[id]=O[id]});DATA.__obj=N;if(SEL&&objIs(SEL.k)&&!objOf(SEL.k))SEL=null;preview();queueSave()}
     objLibRedraw();try{const F=await fb();await F.set('cards/data/'+ID+'/wm/logos/'+k,null)}catch(x){}return}
