@@ -141,8 +141,7 @@ function showQr(){var v=parseFloat(String(KHA).replace(/[^0-9.]/g,'')),er=$('[da
   if(!(v>0)){er.textContent=t('needAmt');out.innerHTML='';return}if(KHC==='USD'&&v>10000||KHC==='KHR'&&v>40000000){er.textContent=t('tooBig');return}
   var N=function(i){return LG==='km'?'០១២៣៤៥៦៧៨៩'.charAt(i+1):(i+1)};
   out.innerHTML='<div class="kqr"><canvas data-kcv></canvas></div><button type="button" class="pay" data-ksave>'+esc(t('saveQr'))+'</button>'+
-   '<ol class="steps">'+[t('k1'),t('k2'),t('k3'),t('s4')].map(function(z,i){return '<li><i>'+N(i)+'</i><span>'+esc(z)+'</span></li>'}).join('')+'</ol>'+
-   '<button type="button" class="btn2" data-copy>'+esc(t('copy'))+'</button>';
+   '<ol class="steps">'+[t('k1'),t('k2'),t('k3'),t('s4')].map(function(z,i){return '<li><i>'+N(i)+'</i><span>'+esc(z)+'</span></li>'}).join('')+'</ol>';
   try{khDraw($('[data-kcv]'),KHD,v,KHC)}catch(e){er.textContent=e.message}setTimeout(function(){var c=$('[data-kcv]');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},50)}
 function saveQr(){var cv=$('[data-kcv]');if(!cv)return;cv.toBlob(function(bl){var f;try{f=new File([bl],'KONG-THEAN-KHQR.png',{type:'image/png'})}catch(e){}
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'KHQR'}).catch(function(){})}
