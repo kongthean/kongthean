@@ -185,6 +185,8 @@ body.cvlock .mtabs{display:none}
 .mtabs button{border:0;background:none;font:inherit;font-weight:700;font-size:14px;color:var(--muted);padding:12px 4px;border-radius:12px;cursor:pointer}
 .ed[data-tab=design]~.mtabs [data-mtab=design],.ed[data-tab=text]~.mtabs [data-mtab=text],.ed[data-tab=dl]~.mtabs [data-mtab=dl]{color:var(--green);background:var(--soft)}}
 [data-cvzoom][hidden]{display:none!important}@media(max-width:480px){.top .brand{min-width:0;flex:1}.top .brand b{font-size:14px;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lgrid button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px;cursor:pointer;display:grid;place-items:center}.lgrid button:hover{border-color:var(--gold)}.lgrid canvas{width:100%;height:auto;display:block}
+.oadd{display:grid;grid-template-columns:repeat(3,1fr)}.ocol button{padding:5px 4px}.ocol i{display:block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}.ocol button.on i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green)}.cvtb .cvb.on{background:var(--green);color:#fff}.cvtb .cvb svg{width:15px;height:15px}.cvtb.obj{gap:5px}.cvtb.obj .cvb{padding:7px 10px;font-size:13px}.cvtb.obj .seg em{font-size:12px;padding:0 2px}.cvtb.obj .seg button{padding:6px 8px}
 </style>
 </head>
 <body>
@@ -369,7 +371,7 @@ function loadLib(id,bold){const e=FL[id];if(!e)return Promise.resolve();const v=
 function loadChosen(F,mb){const L=[];for(const k in F||{}){L.push(loadLib(F[k],k==='menu'?mb:false));if(k==='menu')L.push(loadLib(F[k],false))}return Promise.all(L)}
 function fam(T,k){if(CURF[k]){const x=libFace(CURF[k],k==='menu'?CURB:false);if(x)return x}const f=T.fonts[k]||T.fonts.text;const n=/,/.test(f.family)?f.family:'"'+f.family+'"';return {n:n,w:f.weight||''}}
 const FS=(px,f)=>(f.w?f.w+' ':'')+px+'px '+f.n;
-function vals(){const v={};(TPL.fields||[]).forEach(f=>{const x=DATA[f.k];v[f.k]=(x==null?f.def:x)});v.__mb=DATA.__mb!==false;v.__ms=+DATA.__ms||1;v.__f=DATA.__f||{};v.__mm=DATA.__mm||'same';v.__al=DATA.__al||{};v.__sz=DATA.__sz||{};v.__dy=DATA.__dy||{};v.__ls=DATA.__ls||{};v.__dx=DATA.__dx||{};v.__w=DATA.__w||{};(TPL.fields||[]).forEach(f=>{if(f.t==='list')v[f.k+'2']=DATA[f.k+'2']==null?'':DATA[f.k+'2']});return v}
+function vals(){const v={};(TPL.fields||[]).forEach(f=>{const x=DATA[f.k];v[f.k]=(x==null?f.def:x)});v.__mb=DATA.__mb!==false;v.__ms=+DATA.__ms||1;v.__f=DATA.__f||{};v.__mm=DATA.__mm||'same';v.__al=DATA.__al||{};v.__sz=DATA.__sz||{};v.__dy=DATA.__dy||{};v.__ls=DATA.__ls||{};v.__dx=DATA.__dx||{};v.__w=DATA.__w||{};v.__obj=DATA.__obj||{};(TPL.fields||[]).forEach(f=>{if(f.t==='list')v[f.k+'2']=DATA[f.k+'2']==null?'':DATA[f.k+'2']});return v}
 function fmtDate(v,f){if(!v)return '';const p=String(v).split('-');if(p.length!==3)return v;return p[2]+'-'+p[1]+'-'+p[0]}
 /* draws the full sheet; s = pixels per point. Returns warnings. HITS keeps where each text was drawn (for editing on the card). */
 let HITS=[];
@@ -395,6 +397,7 @@ function drawSheet(ctx,T,V,s,bg,rec){const W=T.sheet.w*s,H=T.sheet.h*s;ctx.fillS
   /* the client's own size, line spacing and move for each detail, on top of the automatic layout */
   Object.keys(LAY).forEach(k=>{const o=LAY[k],sl=T.slots.find(x=>x.k===k),z=SZ(k),gap=o.ys.length>1?(o.ys[1]-o.ys[0]):sl.size*1.22,lh=gap*z*LS(k),n=o.ys.length,last=o.ys[n-1];
     o.size*=z;const anchorLast=k===(T.slots.filter(x=>BIZ.has(x.k)&&!x.t).sort((a,b)=>b.y-a.y)[0]||{}).k;o.ys=o.ys.map((_,j)=>(anchorLast?last-(n-1-j)*lh:o.ys[0]+j*lh)+DY(k))});
+  objDraw(ctx,T,V,s,rec?box:null);
   const NC=(T.cards||[0]).length;(T.cards||[0]).forEach((ox,ci)=>{T.slots.forEach(sl=>{let txt=V[sl.k];if(txt==null)return;const font=fam(T,sl.font);
     if(LAY[sl.k]){const o=LAY[sl.k],al=AL[sl.k]||sl.align||'left',X=(ox+axX(sl,al)+DX(sl.k))*s;ctx.fillStyle=sl.color==='rainbow'?(sl.colors||['#e8262b'])[0]:sl.color;let a=1e9,b=-1e9;
       o.lines.forEach((ln,j)=>{const z=fit(ln,font,o.size,MW(sl));ctx.textAlign=al;ctx.fillText(ln,X,o.ys[j]*s);const w=ctx.measureText(ln).width,l=al==='center'?X-w/2:al==='right'?X-w:X;a=Math.min(a,l);b=Math.max(b,l+w)});
@@ -717,17 +720,17 @@ function editor(){VIEW='edit';document.documentElement.lang=LG;const st=state(CL
   const sm=ev.filter(f=>f.t!=='list');
   $('#app').innerHTML=topbar(true)+'<div class="edtop"><button class="btn s sm" type="button" data-go="home">← '+esc(t('back'))+'</button></div><div class="ed cs" data-tab="'+(TPL?MTAB:'design')+'"><div class="panel"><div class="psc"><div class="pane" data-pane="design">'+
    '<div class="step"><i>'+(LG==='km'?'១':'1')+'</i>'+esc(t('s1'))+'</div>'+pgBox('ed','tpls',TPLS,x=>'<button type="button" data-tpl="'+esc(x.id)+'" class="'+(TPL&&x.id===TPL.id?'on':'')+'"><img alt="" src="t/'+esc(x.id)+'/'+esc(x.thumb||'thumb.jpg')+'">'+esc(x.title&&x.title[LG]||x.title||x.id)+'</button>',TPL&&TPL.id)+
-   '</div><div class="pane" data-pane="text">'+(TPL?'<div class="step"><i>'+(LG==='km'?'២':'2')+'</i>'+esc(t('s2'))+histHtml()+'</div>'+ev.filter(f=>f.t==='list').map(field).join('')+mstyle()+fpick()+(sm.length?'<div class="row2">'+sm.map(field).join('')+'</div>':'')+
+   objPanel()+'</div><div class="pane" data-pane="text">'+(TPL?'<div class="step"><i>'+(LG==='km'?'២':'2')+'</i>'+esc(t('s2'))+histHtml()+'</div>'+ev.filter(f=>f.t==='list').map(field).join('')+mstyle()+fpick()+(sm.length?'<div class="row2">'+sm.map(field).join('')+'</div>':'')+
    '<div class="warn hide" data-warn></div>'+(bz.length?'<details class="biz"><summary>'+esc(t('biz'))+'</summary><div class="in"><p class="note" style="margin:0">'+esc(t('bizT'))+'</p>'+bz.map(field).join('')+'</div></details>':'')+'<p class="saved" data-saved></p>':'<p class="warn">'+esc(t('noTpl'))+'</p>')+'</div>'+
    '</div></div><div class="prev'+(FULL?' full':'')+'"><div class="prevbar"><b>'+esc(t('preview'))+'</b><button type="button" class="btn s sm" data-cvzoom="-1" aria-label="Zoom out"'+(FULL?'':' hidden')+'>−</button><button type="button" class="btn s sm" data-cvzoom="1" aria-label="Zoom in"'+(FULL?'':' hidden')+'>+</button><button type="button" class="btn y sm" data-cvfull>'+(FULL?esc(t('cvDone')):I('edit')+esc(t('cvFull')))+'</button></div><p class="note cvhint">'+esc(t('cvHint'))+'</p><div class="sheet"><div class="cvw" data-cvw'+(FULL?' style="width:'+(ZOOM*100)+'%"':'')+'><canvas data-cv width="1400" height="990"></canvas><div class="selb" data-selb hidden><i class="h tl" data-h="tl"></i><i class="h tr" data-h="tr"></i><i class="h bl" data-h="bl"></i><i class="h br" data-h="br"></i><i class="h ml" data-h="l"></i><i class="h mr" data-h="r"></i><i class="h mt" data-h="t"></i><i class="h mb" data-h="b"></i></div></div></div><div class="cvtb" data-cvtb hidden></div>'+
-   '<div class="pane pdl" data-pane="dl"><div class="step"><i>'+(LG==='km'?'៣':'3')+'</i>'+esc(t('s3'))+'</div><div class="dl"><button class="btn g" type="button" data-dl="pdf">'+I('dl')+esc(t('pdf'))+'</button><button class="btn y" type="button" data-dl="png">'+I('dl')+esc(t('png'))+'</button><button class="btn o" type="button" data-dl="jpg">'+I('dl')+esc(t('jpg'))+'</button><button class="btn s" type="button" data-dl="print">'+I('print')+esc(t('print'))+'</button></div><p class="note">'+esc(t('sheetInfo'))+'</p></div></div></div>'+'<nav class="mtabs">'+[['design',LG==='km'?'ម៉ូដ':'Design'],['text',LG==='km'?'អក្សរ':'Text'],['dl',LG==='km'?'ទាញយក':'Download']].map(x=>'<button type="button" data-mtab="'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>';edFit();
+   '<div class="pane pdl" data-pane="dl"><div class="step"><i>'+(LG==='km'?'៣':'3')+'</i>'+esc(t('s3'))+'</div><div class="dl"><button class="btn g" type="button" data-dl="pdf">'+I('dl')+esc(t('pdf'))+'</button><button class="btn y" type="button" data-dl="png">'+I('dl')+esc(t('png'))+'</button><button class="btn o" type="button" data-dl="jpg">'+I('dl')+esc(t('jpg'))+'</button><button class="btn s" type="button" data-dl="print">'+I('print')+esc(t('print'))+'</button></div><p class="note">'+esc(t('sheetInfo'))+'</p></div></div></div>'+'<nav class="mtabs">'+[['design',LG==='km'?'ម៉ូដ':'Design'],['text',LG==='km'?'អក្សរ':'Text'],['dl',LG==='km'?'ទាញយក':'Download']].map(x=>'<button type="button" data-mtab="'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>';edFit();if(ODOPEN.line)objThumbs();objLogos().then(()=>{if(VIEW==='edit')objLibRedraw()});
   const grow=el=>{el.style.height='auto';el.style.height=el.scrollHeight+2+'px'};
   $$('[data-f]').forEach(el=>{el.addEventListener('input',()=>{DATA[el.dataset.f]=el.value;if(el.classList.contains('grow'))grow(el);preview();queueSave()});if(el.classList.contains('grow'))requestAnimationFrame(()=>grow(el))});
   const bzd=$('details.biz');if(bzd)bzd.addEventListener('toggle',()=>$$('textarea.grow').forEach(grow));
   $$('[data-al]').forEach(b=>b.onclick=()=>{const [k,a]=b.dataset.al.split(':');DATA.__al=Object.assign({},DATA.__al,{[k]:a});b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));preview();queueSave()});
   $$('[data-dl]').forEach(b=>b.onclick=()=>download(b.dataset.dl,b));
   preview()}
-async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.width/TPL.sheet.w;cv.height=Math.round(TPL.sheet.h*s);const bg=await loadBg(TPL);await loadFonts(TPL);await loadChosen(DATA.__f,DATA.__mb!==false);const w=drawSheet(cv.getContext('2d'),TPL,vals(),s,bg,true);selDraw();
+async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.width/TPL.sheet.w;cv.height=Math.round(TPL.sheet.h*s);const bg=await loadBg(TPL);await loadFonts(TPL);await loadChosen(DATA.__f,DATA.__mb!==false);await objLogos();const w=drawSheet(cv.getContext('2d'),TPL,vals(),s,bg,true);selDraw();
   const box=$('[data-warn]');if(box){const m=w.many?t('wMany').replace('{n}',w.many).replace('{max}',w.max):w.long?t('wLong'):'';box.textContent=m;box.classList.toggle('hide',!m)}}
 /* the client's last work is always kept: only what changed is saved (so details our team edits in Admin are not overwritten), and anything waiting is saved at once when the page is closed or hidden */
 /* undo / redo, made to behave like Word and Excel:
@@ -740,7 +743,7 @@ async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.
 let HIST=[],HI=-1,HT=null,HID=null,HBUSY=false,HTYPE=false,HKIND='',HFIELD='',HBOUND=false;
 function histHtml(){return '<span class="hist"><button type="button" data-undo aria-label="'+esc(t('undo'))+' (Ctrl+Z)" title="'+esc(t('undo'))+' (Ctrl+Z)"'+(HI>0?'':' disabled')+'>'+I('undo')+'</button><button type="button" data-redo aria-label="'+esc(t('redo'))+' (Ctrl+Y)" title="'+esc(t('redo'))+' (Ctrl+Y)"'+(HI<HIST.length-1?'':' disabled')+'>'+I('redo')+'</button></span>'}
 function histBtns(){const u=$('[data-undo]'),r=$('[data-redo]');if(u)u.disabled=!(HI>0||(HI>=0&&JSON.stringify(DATA)!==HIST[HI]));if(r)r.disabled=!(HI<HIST.length-1||false)}
-function histStart(){if(HID===ID&&HIST.length)return;HID=ID;HIST=[JSON.stringify(DATA)];HI=0}
+function histStart(){const hk=ID+'|'+(TPL&&TPL.id);if(HID===hk&&HIST.length)return;HID=hk;HIST=[JSON.stringify(DATA)];HI=0}
 function histPush(){clearTimeout(HT);const x=JSON.stringify(DATA);if(x===HIST[HI])return;HIST=HIST.slice(0,HI+1);HIST.push(x);if(HIST.length>100)HIST.shift();HI=HIST.length-1;histBtns()}
 /* called by every save: typing waits for a word end or a pause, other changes are a step at once */
 function histMark(){if(HBUSY)return;if(HTYPE){HTYPE=false;clearTimeout(HT);HT=setTimeout(histPush,1000);setTimeout(histBtns,0)}else histPush()}
@@ -766,9 +769,18 @@ async function histGo(d,kb){histPush();const n=HI+d;if(n<0||n>=HIST.length)retur
 document.addEventListener('click',e=>{if(VIEW!=='edit')return;const b=e.target.closest('[data-undo],[data-redo]');if(!b)return;histGo(b.hasAttribute('data-undo')?-1:1)});
 document.addEventListener('keydown',e=>{if(VIEW!=='edit'||!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
   if(k==='z'&&!e.shiftKey){e.preventDefault();histGo(-1,true)}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();histGo(1,true)}},true);
-let SAVED=null;const jstr=v=>JSON.stringify(v==null?null:v);
-async function saveNow(){clearTimeout(saveT);saveT=null;if(!ID)return;const e=$('[data-saved]');try{const F=await fb();if(SAVED==null)SAVED=JSON.parse(JSON.stringify((await F.get('cards/data/'+ID+'/fields'))||{}));const up={};
-  Object.keys(DATA).forEach(k=>{if(jstr(DATA[k])!==jstr(SAVED[k]))up[k]=DATA[k]==null?null:DATA[k]});if(Object.keys(up).length){await F.update('cards/data/'+ID+'/fields',up);Object.keys(up).forEach(k=>{SAVED[k]=JSON.parse(jstr(up[k]))})}if(e)e.textContent=t('saved')}catch(x){if(e)e.textContent=''}}
+let SAVED=null,FIELDS={},DPATH='';
+/* each design keeps its own work: menu, details, sizes, logos and lines are saved for that design only */
+async function loadCardData(F){if(!TPL){DATA=FIELDS;DPATH='cards/data/'+ID+'/fields';SAVED=JSON.parse(JSON.stringify(DATA));return}
+  DPATH='cards/data/'+ID+'/t/'+TPL.id;let d=null;try{d=await F.get(DPATH)}catch(e){}
+  if(d){DATA=d;SAVED=JSON.parse(JSON.stringify(d))}
+  else{const first=(FIELDS.__tpl||(TPLS[0]&&TPLS[0].id))===TPL.id&&!FIELDS.__mig;DATA={};SAVED={};
+    /* the work made before designs were kept apart belongs to the design that was open */
+    if(first){Object.keys(FIELDS).forEach(k=>{if(k!=='__tpl'&&k!=='__mig')DATA[k]=FIELDS[k]});FIELDS.__mig=true;F.update('cards/data/'+ID+'/fields',{__mig:true}).catch(()=>{})}}
+  DATA.__tpl=TPL.id;if(jstr(DATA)!==jstr(SAVED))saveNow()}
+const jstr=v=>JSON.stringify(v==null?null:v);
+async function saveNow(){clearTimeout(saveT);saveT=null;if(!ID)return;const e=$('[data-saved]');try{const F=await fb();const P=DPATH||('cards/data/'+ID+'/fields');if(SAVED==null)SAVED=JSON.parse(JSON.stringify((await F.get(P))||{}));const up={};
+  Object.keys(DATA).forEach(k=>{if(jstr(DATA[k])!==jstr(SAVED[k]))up[k]=DATA[k]==null?null:DATA[k]});if(Object.keys(up).length){await F.update(P,up);Object.keys(up).forEach(k=>{SAVED[k]=JSON.parse(jstr(up[k]))})}if(e)e.textContent=t('saved')}catch(x){if(e)e.textContent=''}}
 function queueSave(){histMark();const e=$('[data-saved]');if(e)e.textContent=t('saving');clearTimeout(saveT);saveT=setTimeout(saveNow,900)}
 addEventListener('pagehide',()=>{if(saveT)saveNow()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow()});
 /* ---------- edit on the card, like Canva: tap a text to select it, drag to move, corners to resize, sides to change the width, tap again to type ---------- */
@@ -778,7 +790,7 @@ addEventListener('resize',()=>edFit());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mtab]');if(!b)return;MTAB=b.dataset.mtab;const ed=$('.ed.cs');if(ed)ed.dataset.tab=MTAB;const pn=$('.psc');if(pn)pn.scrollTop=0;scrollTo(0,0);requestAnimationFrame(()=>{if(typeof selDraw==='function')selDraw()})});
 let SEL=null,FULL=false,ZOOM=0,DRAG=null,PVBUSY=false,PVAGAIN=false,TXTED=null;
 window.CSHITS=()=>({h:HITS,w:TPL&&TPL.sheet.w,hh:TPL&&TPL.sheet.h});
-function cvFieldLabel(k){const f=(TPL&&TPL.fields||[]).find(x=>x.k===k);return f?(f[LG]||f.en):k}
+function cvFieldLabel(k){if(objIs(k)){const o=objOf(k);return t(o&&o.t==='logo'?'oLogo':'oLine')}const f=(TPL&&TPL.fields||[]).find(x=>x.k===k);return f?(f[LG]||f.en):k}
 function cvSlot(k){return (TPL&&TPL.slots||[]).find(x=>x.k===k)}
 function cvIsList(k){const sl=cvSlot(k);return !!(sl&&sl.t==='list')}
 function cvHit(px,py){let best=null;HITS.forEach(h=>{const pad=4;if(px>=h.x0-pad&&px<=h.x1+pad&&py>=h.y0-pad&&py<=h.y1+pad){const a=(h.x1-h.x0)*(h.y1-h.y0);if(!best||a<best.a)best=Object.assign({a},h)}});return best}
@@ -789,7 +801,7 @@ function selDraw(){const b=$('[data-selb]'),tb=$('[data-cvtb]');if(!b)return;con
   let x=h.x0*kx-4,y=h.y0*ky-4,w=(h.x1-h.x0)*kx+8,hh=(h.y1-h.y0)*ky+8;if(hh<50){y-=(50-hh)/2;hh=50}if(w<60){x-=(60-w)/2;w=60}
   b.style.left=x+'px';b.style.top=y+'px';b.style.width=w+'px';b.style.height=hh+'px';
   if(tb){tb.hidden=false;if(tb.dataset.k!==SEL.k)cvTools()}}
-function cvTools(){const tb=$('[data-cvtb]');if(!tb||!SEL)return;const k=SEL.k,list=cvIsList(k),sl=cvSlot(k)||{},al=(DATA.__al||{})[k]||sl.align||'left';tb.dataset.k=k;
+function cvTools(){const tb=$('[data-cvtb]');if(!tb||!SEL)return;tb.classList.toggle('obj',objIs(SEL.k));if(objIs(SEL.k)){tb.dataset.k=SEL.k;objTools(tb,SEL.k);return}const k=SEL.k,list=cvIsList(k),sl=cvSlot(k)||{},al=(DATA.__al||{})[k]||sl.align||'left';tb.dataset.k=k;
   const pz=Math.round((list?(+DATA.__ms||1):(+((DATA.__sz||{})[k])||1))*100),N=x=>LG==='km'?KN(x):x;
   tb.innerHTML='<b class="cvtn">'+esc(cvFieldLabel(k))+'</b><button type="button" class="cvb y" data-cvedit>'+I('edit')+esc(t('cvType'))+'</button>'+
    '<span class="seg"><button type="button" data-cvz="-1" aria-label="'+esc(t('tSmall'))+'">A−</button><em>'+N(pz)+'%</em><button type="button" data-cvz="1" aria-label="'+esc(t('tBig'))+'">A+</button></span>'+
@@ -798,7 +810,7 @@ function cvTools(){const tb=$('[data-cvtb]');if(!tb||!SEL)return;const k=SEL.k,l
    '<button type="button" class="cvb" data-cvreset>'+esc(t('tReset'))+'</button><button type="button" class="cvb g" data-cvdone>'+esc(t('cvDone'))+'</button>'}
 /* redraw quickly while dragging */
 async function cvRedraw(){if(PVBUSY){PVAGAIN=true;return}PVBUSY=true;try{await preview()}finally{PVBUSY=false;if(PVAGAIN){PVAGAIN=false;requestAnimationFrame(cvRedraw)}}}
-function cvSyncPanel(k){const box=document.querySelector('[data-ftl="'+k+'"]');if(box){let h=ftool(k,box.querySelector('[data-tl]')!=null);if(box.classList.contains('ml'))h=h.replace('<div class="ftl"','<div class="ftl ml"');box.outerHTML=h}
+function cvSyncPanel(k){if(objIs(k))return;const box=document.querySelector('[data-ftl="'+k+'"]');if(box){let h=ftool(k,box.querySelector('[data-tl]')!=null);if(box.classList.contains('ml'))h=h.replace('<div class="ftl"','<div class="ftl ml"');box.outerHTML=h}
   if(cvIsList(k)){const m=$('.mst');if(m)m.outerHTML=mstyle()}const el=document.querySelector('[data-f="'+k+'"]');if(el&&el.value!==String(DATA[k]==null?el.value:DATA[k]))el.value=DATA[k]}
 function cvFull(on){FULL=on;const pv=$('.prev');if(!pv)return;pv.classList.toggle('full',on);document.body.classList.toggle('cvlock',on);if(!ZOOM)ZOOM=(TPL&&(TPL.cards||[0]).length>1)?2:1;const w=$('[data-cvw]');if(w)w.style.width=on?(ZOOM*100)+'%':'';
   const fb=$('[data-cvfull]');if(fb)fb.innerHTML=on?esc(t('cvDone')):I('edit')+esc(t('cvFull'));$$('[data-cvzoom]').forEach(x=>x.hidden=!on);requestAnimationFrame(selDraw)}
@@ -821,10 +833,10 @@ document.addEventListener('click',e=>{if(VIEW!=='edit'||!TPL)return;
 /* drag: move, resize (corners) or width (sides) */
 document.addEventListener('pointerdown',e=>{if(VIEW!=='edit'||!SEL||!TPL)return;const bx=e.target.closest('[data-selb]');if(!bx)return;e.preventDefault();
   const hd=e.target.closest('[data-h]'),k=SEL.k,sl=cvSlot(k)||{},h=HITS.find(x=>x.k===k&&x.ci===SEL.ci)||HITS.find(x=>x.k===k);if(!h)return;
-  DRAG={k,ls:+((DATA.__ls||{})[k])||1,mode:hd?hd.dataset.h:'move',sx:e.clientX,sy:e.clientY,moved:false,dx:+((DATA.__dx||{})[k])||0,dy:+((DATA.__dy||{})[k])||0,sz:cvIsList(k)?(+DATA.__ms||1):(+((DATA.__sz||{})[k])||1),w:+((DATA.__w||{})[k])||sl.maxw||(h.x1-h.x0),bw:h.x1-h.x0,bh:h.y1-h.y0,id:e.pointerId};
+  DRAG={k,ls:+((DATA.__ls||{})[k])||1,mode:hd?hd.dataset.h:'move',sx:e.clientX,sy:e.clientY,moved:false,dx:+((DATA.__dx||{})[k])||0,dy:+((DATA.__dy||{})[k])||0,sz:cvIsList(k)?(+DATA.__ms||1):(+((DATA.__sz||{})[k])||1),w:+((DATA.__w||{})[k])||sl.maxw||(h.x1-h.x0),bw:h.x1-h.x0,bh:h.y1-h.y0,o0:objOf(k)?JSON.parse(JSON.stringify(objOf(k))):null,id:e.pointerId};
   try{bx.setPointerCapture(e.pointerId)}catch(x){}});
 document.addEventListener('pointermove',e=>{if(!DRAG||e.pointerId!==DRAG.id)return;const cv=$('[data-cv]');if(!cv)return;const r=cv.getBoundingClientRect(),dX=(e.clientX-DRAG.sx)/r.width*TPL.sheet.w,dY=(e.clientY-DRAG.sy)/r.height*TPL.sheet.h;
-  if(!DRAG.moved&&Math.abs(e.clientX-DRAG.sx)+Math.abs(e.clientY-DRAG.sy)<4)return;DRAG.moved=true;const k=DRAG.k,m=DRAG.mode;
+  if(!DRAG.moved&&Math.abs(e.clientX-DRAG.sx)+Math.abs(e.clientY-DRAG.sy)<4)return;DRAG.moved=true;const k=DRAG.k,m=DRAG.mode;if(objIs(k)){objDrag(m,dX,dY);cvRedraw();return}
   if(m==='move'){DATA.__dx=Object.assign({},DATA.__dx,{[k]:Math.round((DRAG.dx+dX)*10)/10});DATA.__dy=Object.assign({},DATA.__dy,{[k]:Math.round((DRAG.dy+dY)*10)/10})}
   /* top / bottom handles: taller or shorter. More lines (menu, long details) spread out or close up; one line of text grows or shrinks */
   else if(m==='t'||m==='b'){const sg=m==='b'?1:-1,r=Math.max(.3,(DRAG.bh+sg*dY)/(DRAG.bh||1)),many=cvIsList(k)||DRAG.bh>(DRAG.sz*((cvSlot(k)||{}).size||12))*1.9;
@@ -835,7 +847,7 @@ document.addEventListener('pointermove',e=>{if(!DRAG||e.pointerId!==DRAG.id)retu
   else{const sx=m.indexOf('l')>=0?-1:1,sy=m.indexOf('t')>=0?-1:1,diag=Math.hypot(DRAG.bw,DRAG.bh)||1,proj=(dX*sx*DRAG.bw+dY*sy*DRAG.bh)/diag,f=Math.max(.2,(diag+proj*2)/diag);
     if(cvIsList(k))DATA.__ms=Math.round(Math.max(.5,Math.min(2,DRAG.sz*f))*100)/100;else DATA.__sz=Object.assign({},DATA.__sz,{[k]:Math.round(Math.max(.3,Math.min(4,DRAG.sz*f))*100)/100})}
   cvRedraw()});
-const cvUp=e=>{if(!DRAG||e.pointerId!==DRAG.id)return;const d=DRAG;DRAG=null;if(d.moved){cvTools();cvSyncPanel(d.k);queueSave()}else if(d.mode==='move'){cvTextOpen(d.k)}};
+const cvUp=e=>{if(!DRAG||e.pointerId!==DRAG.id)return;const d=DRAG;DRAG=null;if(d.moved){cvTools();cvSyncPanel(d.k);queueSave()}else if(d.mode==='move'&&!objIs(d.k)){cvTextOpen(d.k)}};
 document.addEventListener('pointerup',cvUp);document.addEventListener('pointercancel',cvUp);
 /* type the text right on the card screen, without scrolling to the form */
 function cvTextOpen(k){cvTextClose();const v=DATA[k]==null?((TPL.fields||[]).find(f=>f.k===k)||{}).def||'':DATA[k];TXTED=k;const d=document.createElement('div');d.className='cvtxt';
@@ -845,6 +857,115 @@ function cvTextOpen(k){cvTextClose();const v=DATA[k]==null?((TPL.fields||[]).fin
 function cvTextClose(){const d=$('.cvtxt');if(d)d.remove();if(TXTED){histPush();TXTED=null}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.cvtxt'))cvTextClose();else if(SEL){SEL=null;selDraw()}else if(FULL)cvFull(false)}});
 
+/* ---------- logos and decorative lines on the card (saved with this design only) ---------- */
+Object.assign(TX.en,{oLogo:'Logo',oLogoT:'Upload your logo once. It is kept for next time.',oUp:'Upload',oAddL:'Left',oAddR:'Right',oAddB:'Both sides',oLogoH:'Tap the logo on the card to move it, make it bigger or smaller, or flip it.',oPickLogo:'Upload a logo first.',
+  oLines:'Lines',oLinesT:'Tap a line to put it on the card. Then drag it, and pull the sides to make it longer or shorter.',oLine:'Line',oLen:'Length',oSize:'Size',oFlip:'Flip',oCut:'Remove background',oCenter:'Centre',oDel:'Delete',oColor:'Colour',oDelT:'Tap again to remove this logo from your saved logos'});
+Object.assign(TX.km,{oLogo:'ឡូហ្គោ',oLogoT:'បញ្ចូលឡូហ្គោម្ដង វានឹងរក្សាទុកសម្រាប់ប្រើលើកក្រោយ។',oUp:'បញ្ចូល',oAddL:'ខាងឆ្វេង',oAddR:'ខាងស្ដាំ',oAddB:'ទាំងសងខាង',oLogoH:'ចុចលើឡូហ្គោនៅលើកាត ដើម្បីរំកិល ពង្រីក បង្រួម ឬត្រឡប់។',oPickLogo:'សូមបញ្ចូលឡូហ្គោជាមុនសិន។',
+  oLines:'បន្ទាត់លម្អ',oLinesT:'ចុចលើបន្ទាត់ ដើម្បីដាក់លើកាត។ បន្ទាប់មកអូសវា ហើយទាញចុងម្ខាងៗ ដើម្បីឱ្យវាវែង ឬខ្លី។',oLine:'បន្ទាត់',oLen:'ប្រវែង',oSize:'ទំហំ',oFlip:'ត្រឡប់',oCut:'លុបផ្ទៃខាងក្រោយ',oCenter:'កណ្ដាល',oDel:'លុប',oColor:'ពណ៌',oDelT:'ចុចម្ដងទៀត ដើម្បីលុបឡូហ្គោនេះចេញពីឡូហ្គោដែលបានរក្សាទុក'});
+IC.flip='<path d="M12 3v18"/><path d="M8 7L3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/>';IC.ctr='<path d="M12 3v18"/><rect x="6" y="8" width="12" height="8" rx="1"/>';IC.trash='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
+const OCOL=['gold','#a61c24','#5c0f14','#b5843f','#1f1f1f','#ffffff'];
+const OST=[['d3','#a61c24'],['dbig','#a61c24'],['knot','#8c1d24'],['swirl','#d42a20'],['chain','#5c0f14'],['star','gold'],['staro','#c9962f'],['stars3','gold'],['leaf','#b5843f'],['petal4','#b8862b'],['dcross','gold'],['heart','gold'],['plain','gold'],['dots','#a61c24']];
+let CLOGO={},CLOGOK=[],CLOGOAT=null,CLOGOID=null,CLSEL=null,ODOPEN={};
+function objLogos(){if(CLOGOAT&&CLOGOID===ID)return CLOGOAT;CLOGOID=ID;CLOGO={};CLOGOK=[];CLOGOAT=(async()=>{try{const F=await fb();const L=(await F.get('cards/data/'+ID+'/wm/logos'))||{};const ks=Object.keys(L).sort((a,b)=>(L[a].at||0)-(L[b].at||0));
+  for(const k of ks){const im=await wmImg(L[k].src);if(im){CLOGO[k]=im;CLOGOK.push(k)}}}catch(e){}if(!CLSEL||!CLOGO[CLSEL])CLSEL=CLOGOK[CLOGOK.length-1]||null})();return CLOGOAT}
+function objCW(T){return T.sheet.w/((T.cards||[0]).length)}
+/* paint for a line: gold is a soft metal gradient along the line, other colours are plain */
+function objPaint(c,col,H){if(col!=='gold')return col;const g=c.createLinearGradient(-H,0,H,0);[[0,'#a8761f'],[.22,'#e3b955'],[.5,'#f6dd8c'],[.78,'#e3b955'],[1,'#a8761f']].forEach(x=>g.addColorStop(x[0],x[1]));return g}
+function objLine(c,st,H,u,col){const P=objPaint(c,col,H);c.fillStyle=P;c.strokeStyle=P;c.lineCap='round';c.lineJoin='round';
+  const bar=(a,b,w)=>{c.fillRect(Math.min(a,b),-w/2,Math.abs(b-a),w)};
+  const taper=(a,b,wa,wb)=>{c.beginPath();c.moveTo(a,-wa/2);c.lineTo(b,-wb/2);c.lineTo(b,wb/2);c.lineTo(a,wa/2);c.closePath();c.fill()};
+  const dia=(x,y,r,fill,lw)=>{c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath();if(fill)c.fill();else{c.lineWidth=lw;c.stroke()}};
+  const star=(x,y,r,fill,lw)=>{const q=r*.13;c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x+q,y-q,x+r,y);c.quadraticCurveTo(x+q,y+q,x,y+r);c.quadraticCurveTo(x-q,y+q,x-r,y);c.quadraticCurveTo(x-q,y-q,x,y-r);c.closePath();if(fill)c.fill();else{c.lineWidth=lw;c.stroke()}};
+  const petal=(x,y,len,wid,ang)=>{c.save();c.translate(x,y);c.rotate(ang);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(wid,-len*.3,wid*.7,-len*.75,0,-len);c.bezierCurveTo(-wid*.7,-len*.75,-wid,-len*.3,0,0);c.fill();c.restore()};
+  const ring=(x,y,r,lw)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.lineWidth=lw;c.stroke()};
+  const dot=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()};
+  if(st==='d3'){bar(-H+u*.6,-u*1.9,u*.2);bar(u*1.9,H-u*.6,u*.2);dia(-H+u*.55,0,u*.55,true);dia(H-u*.55,0,u*.55,true);[-1.2,-.4,.4,1.2].forEach(x=>dia(x*u,0,u*.62,false,u*.17));return}
+  if(st==='dbig'){bar(-H,-u*2.3,u*.2);bar(u*2.3,H,u*.2);dia(0,0,u*1.35,false,u*.17);dia(-u*1.1,0,u*.55,false,u*.15);dia(u*1.1,0,u*.55,false,u*.15);dia(-u*2.05,0,u*.32,true);dia(u*2.05,0,u*.32,true);return}
+  if(st==='knot'){bar(-H,-u*.85,u*.08);bar(u*.85,H,u*.08);[[-.4,0],[.4,0],[0,-.4],[0,.4]].forEach(p=>ring(p[0]*u,p[1]*u,u*.4,u*.1));return}
+  if(st==='swirl'){const w=u*5.2,n=Math.max(1,Math.floor((2*H-u)/w)),x0=-n*w/2;c.lineWidth=u*.34;
+    for(let i=0;i<n;i++){const b=x0+i*w;dot(b+u*.35,0,u*.27);dot(b+u*1.05,0,u*.27);
+      c.beginPath();c.arc(b+u*2.05,u*.05,u*.55,Math.PI*.15,Math.PI*1.55,false);c.stroke();dot(b+u*2.15,u*.12,u*.2);
+      c.beginPath();c.arc(b+u*3.45,u*.05,u*.55,Math.PI*.85,Math.PI*-.55,true);c.stroke();dot(b+u*3.35,u*.12,u*.2);dot(b+u*4.45,0,u*.27)}
+    dot(x0+n*w+u*.35,0,u*.27);return}
+  if(st==='chain'){bar(-H,-u*1.85,u*.11);bar(u*1.85,H,u*.11);ring(-u*1.6,0,u*.24,u*.12);ring(u*1.6,0,u*.24,u*.12);dia(-u*.68,0,u*.68,false,u*.14);dia(u*.68,0,u*.68,false,u*.14);dia(-u*.68,0,u*.24,true);dia(u*.68,0,u*.24,true);return}
+  if(st==='star'){bar(-H,-u*1.55,u*.22);bar(u*1.55,H,u*.22);dot(-u*1.5,0,u*.26);dot(u*1.5,0,u*.26);star(0,0,u*1.15,true);return}
+  if(st==='staro'){taper(-H,-u*.95,0,u*.13);taper(H,u*.95,0,u*.13);star(0,0,u*.75,false,u*.13);return}
+  if(st==='stars3'){taper(-H,-u*2.3,0,u*.26);taper(H,u*2.3,0,u*.26);star(0,0,u*1.3,true);star(-u*1.55,0,u*.75,true);star(u*1.55,0,u*.75,true);dia(-u*2.6,0,u*.22,true);dia(u*2.6,0,u*.22,true);return}
+  if(st==='leaf'){c.lineWidth=u*.17;[-1,1].forEach(sg=>{c.beginPath();c.moveTo(sg*u*.55,u*.75);c.bezierCurveTo(sg*H*.35,-u*.6,sg*H*.55,u*1.4,sg*H,-u*.1);c.stroke()});petal(0,u*.35,u*1.9,u*.62,0);petal(-u*.15,u*.55,u*1.25,u*.48,-1.05);petal(u*.15,u*.55,u*1.25,u*.48,1.05);return}
+  if(st==='petal4'){taper(-H,-u*.95,0,u*.12);taper(H,u*.95,0,u*.12);[0,Math.PI/2,Math.PI,-Math.PI/2].forEach(a=>petal(0,0,u*.9,u*.42,a));return}
+  if(st==='dcross'){taper(-H,-u*.9,u*.28,u*.28);taper(H,u*.9,u*.28,u*.28);taper(-u*1.6,-u*.5,u*.28,u*.9);taper(u*1.6,u*.5,u*.28,u*.9);[[0,-.55],[0,.55],[-.55,0],[.55,0]].forEach(p=>dia(p[0]*u,p[1]*u,u*.48,true));return}
+  if(st==='heart'){c.lineWidth=u*.2;const hx=H-u*1.6;c.beginPath();c.moveTo(-H,u*.6);c.bezierCurveTo(-H*.4,-u*.6,H*.1,u*1.6,hx,u*.7);c.stroke();
+    c.beginPath();c.moveTo(hx,u*.7);c.bezierCurveTo(hx-u*1.7,-u*.2,hx-u*.9,-u*2.2,hx+u*.05,-u*1.1);c.bezierCurveTo(hx+u*.9,-u*2.3,hx+u*2.1,-u*.9,hx,u*.7);c.stroke();return}
+  if(st==='dots'){const g=u*.9,n=Math.max(1,Math.floor(2*H/g));for(let i=0;i<=n;i++)dot(-n*g/2+i*g,0,u*.2);return}
+  bar(-H,H,u*.16)}
+/* draws every logo and line of this design on each card; rec gives the place for editing on the card */
+function objDraw(ctx,T,V,s,box){const O=V.__obj||{},ks=Object.keys(O).sort();if(!ks.length)return;(T.cards||[0]).forEach((ox,ci)=>{ks.forEach(id=>{const o=O[id];if(!o)return;
+  const cx=(ox+o.x)*s,cy=o.y*s;ctx.save();ctx.translate(cx,cy);if(o.fl)ctx.scale(-1,1);
+  if(o.t==='logo'){const im0=CLOGO[o.k];if(!im0){ctx.restore();return}const im=o.cut?wmCut(im0,o.k):im0,w=o.w*s,r=(im0.naturalHeight||im0.height)/(im0.naturalWidth||im0.width),h=w*r;ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();if(box)box('o:'+id,ci,cx-w/2,cy-h/2,cx+w/2,cy+h/2);return}
+  const H=o.L*s/2,u=o.s*s;objLine(ctx,o.st,H,u,o.c||'gold');ctx.restore();if(box)box('o:'+id,ci,cx-H,cy-u*(o.st==='heart'||o.st==='leaf'?2.2:1.5),cx+H,cy+u*(o.st==='heart'||o.st==='leaf'?1.6:1.5))})})}
+/* scroll the card so the new logo or line can be seen */
+function objReveal(){const b=$('[data-selb]'),sh=$('.prev:not(.full) .sheet');if(!b||b.hidden||!sh)return;const r=b.getBoundingClientRect(),q=sh.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)sh.scrollBy({top:(r.top+r.height/2)-(q.top+q.height/2),behavior:'smooth'})}
+function objNew(o){const id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,4);DATA.__obj=Object.assign({},DATA.__obj,{[id]:o});return id}
+function objSet(id,ch){const O=Object.assign({},DATA.__obj);if(!O[id])return;O[id]=Object.assign({},O[id],ch);DATA.__obj=O}
+function objDel(id){const O=Object.assign({},DATA.__obj);delete O[id];DATA.__obj=O}
+function objIs(k){return typeof k==='string'&&k.indexOf('o:')===0}
+function objOf(k){return objIs(k)&&(DATA.__obj||{})[k.slice(2)]}
+/* left side panel: logo and lines */
+function objPanel(){if(!TPL)return '';const N=k=>ODOPEN[k]?' open':'';
+  const lg='<div class="wlogos" data-olib>'+CLOGOK.map(k=>'<span class="wlo'+(k===CLSEL?' on':'')+'"><img alt="" src="'+esc(CLOGO[k].src)+'" data-olpick="'+k+'"><button type="button" data-oldel="'+k+'" aria-label="Remove">'+I('x')+'</button></span>').join('')+'<button type="button" class="wlo add" data-olup>'+I('up')+'<small>'+esc(t('oUp'))+'</small></button></div>';
+  return '<details class="biz objd" data-objd="logo"'+N('logo')+'><summary>'+esc(t('oLogo'))+'</summary><div class="in"><p class="note" style="margin:0">'+esc(t('oLogoT'))+'</p>'+lg+
+   '<div class="seg oadd"><button type="button" data-oladd="l">'+esc(t('oAddL'))+'</button><button type="button" data-oladd="r">'+esc(t('oAddR'))+'</button><button type="button" data-oladd="b">'+esc(t('oAddB'))+'</button></div><p class="note" style="margin:0">'+esc(t('oLogoH'))+'</p></div></details>'+
+   '<details class="biz objd" data-objd="line"'+N('line')+'><summary>'+esc(t('oLines'))+'</summary><div class="in"><p class="note" style="margin:0">'+esc(t('oLinesT'))+'</p><div class="lgrid">'+OST.map(x=>'<button type="button" data-oline="'+x[0]+'" aria-label="'+esc(t('oLine'))+'"><canvas data-lth="'+x[0]+'" width="300" height="56"></canvas></button>').join('')+'</div></div></details>'}
+function objThumbs(){$$('[data-lth]').forEach(cv=>{const st=cv.dataset.lth,c=cv.getContext('2d'),col=(OST.find(x=>x[0]===st)||[])[1]||'gold';c.clearRect(0,0,cv.width,cv.height);c.save();c.translate(cv.width/2,cv.height/2+(st==='heart'?6:st==='leaf'?-2:0));objLine(c,st,cv.width/2-14,st==='heart'?9:st==='swirl'?7:9,col);c.restore()})}
+function objLibRedraw(){const l=$('[data-olib]');if(!l)return;const d=document.createElement('div');d.innerHTML=objPanel();const n=d.querySelector('[data-olib]');if(n)l.replaceWith(n)}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.objd){ODOPEN[d.dataset.objd]=d.open;if(d.open&&d.dataset.objd==='line')objThumbs()}},true);
+async function objUpload(){return new Promise(res=>{const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.style.display='none';document.body.appendChild(fi);fi.onchange=async()=>{const f=fi.files[0];fi.remove();if(!f)return res(null);const p=await wmFile(f);if(!p)return res(null);
+  const k0=Math.min(1,1200/Math.max(p.img.naturalWidth,p.img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(p.img.naturalWidth*k0);c.height=Math.round(p.img.naturalHeight*k0);c.getContext('2d').drawImage(p.img,0,0,c.width,c.height);
+  const src=c.toDataURL('image/png'),k='l'+Date.now().toString(36),im=await wmImg(src);if(!im)return res(null);CLOGO[k]=im;CLOGOK.push(k);CLSEL=k;if(typeof WLOGOS!=='undefined'&&WM&&WLOGOS)WLOGOS.push({k,img:im});
+  try{const F=await fb();await F.set('cards/data/'+ID+'/wm/logos/'+k,{src,at:Date.now()})}catch(e){toast('Error')}res(k)};fi.click()})}
+function objAddLogo(side){const k=CLSEL;if(!k||!CLOGO[k]){toast(t('oPickLogo'));return}const cw=objCW(TPL),w=Math.round(cw*.13),y=Math.round(TPL.sheet.h*.13);let last=null;
+  (side==='b'?['l','r']:[side]).forEach(sd=>{last=objNew({t:'logo',k,x:Math.round(sd==='l'?cw*.2:cw*.8),y,w,fl:false,cut:false})});SEL={k:'o:'+last,ci:0};preview().then(objReveal);queueSave()}
+function objAddLine(st){const cw=objCW(TPL),col=(OST.find(x=>x[0]===st)||[])[1]||'gold';let yy=Math.round(TPL.sheet.h*.5);const O=Object.values(DATA.__obj||{});for(let i=0;i<20&&O.some(o=>Math.abs(o.y-yy)<14);i++)yy+=24;const id=objNew({t:'line',st,c:col,x:Math.round(cw/2),y:yy,L:Math.round(cw*(st==='swirl'?.6:.55)),s:st==='swirl'?6:7,fl:false});SEL={k:'o:'+id,ci:0};preview().then(objReveal);queueSave();
+  if(matchMedia('(max-width:960px)').matches){const pv=$('.prev');if(pv)scrollTo({top:0,behavior:'smooth'})}}
+document.addEventListener('click',async e=>{if(VIEW!=='edit'||!TPL)return;const b=e.target.closest('[data-olpick],[data-oldel],[data-olup],[data-oladd],[data-oline]');if(!b)return;
+  if(b.dataset.olpick){CLSEL=b.dataset.olpick;objLibRedraw();return}
+  if(b.dataset.oldel){if(!b._ok){b._ok=1;b.classList.add('sure');setTimeout(()=>{b._ok=0;b.classList.remove('sure')},3000);toast(t('oDelT'));return}const k=b.dataset.oldel;delete CLOGO[k];CLOGOK=CLOGOK.filter(x=>x!==k);if(CLSEL===k)CLSEL=CLOGOK[CLOGOK.length-1]||null;
+    if(typeof WLOGOS!=='undefined'&&WLOGOS)WLOGOS=WLOGOS.filter(l=>l.k!==k);const O=DATA.__obj||{};if(Object.keys(O).some(id=>O[id].k===k)){const N={};Object.keys(O).forEach(id=>{if(O[id].k!==k)N[id]=O[id]});DATA.__obj=N;if(SEL&&objIs(SEL.k)&&!objOf(SEL.k))SEL=null;preview();queueSave()}
+    objLibRedraw();try{const F=await fb();await F.set('cards/data/'+ID+'/wm/logos/'+k,null)}catch(x){}return}
+  if(b.hasAttribute('data-olup')){const k=await objUpload();if(k){objLibRedraw()}return}
+  if(b.dataset.oladd){objAddLogo(b.dataset.oladd);return}
+  if(b.dataset.oline){objAddLine(b.dataset.oline)}});
+/* the bar under the card when a logo or a line is chosen */
+function objTools(tb,k){const o=objOf(k);if(!o)return;const N=x=>LG==='km'?KN(x):x;
+  const col=o.t==='line'?'<span class="seg ocol" title="'+esc(t('oColor'))+'">'+OCOL.map(c=>'<button type="button" data-oc="'+c+'" class="'+((o.c||'gold')===c?'on':'')+'" aria-label="'+esc(t('oColor'))+'"><i style="background:'+(c==='gold'?'linear-gradient(90deg,#a8761f,#f6dd8c,#a8761f)':c)+'"></i></button>').join('')+'</span>':'';
+  tb.innerHTML=col+
+   '<span class="seg"><button type="button" data-os="-1" aria-label="'+esc(t('tSmall'))+'">A−</button><em>'+esc(t('oSize'))+'</em><button type="button" data-os="1" aria-label="'+esc(t('tBig'))+'">A+</button></span>'+
+   (o.t==='line'?'<span class="seg"><button type="button" data-olen="-1" aria-label="'+esc(t('oLen'))+' −">−</button><em>'+esc(t('oLen'))+'</em><button type="button" data-olen="1" aria-label="'+esc(t('oLen'))+' +">+</button></span>':'')+
+   '<button type="button" class="cvb" data-ofl>'+I('flip')+esc(t('oFlip'))+'</button>'+
+   (o.t==='logo'?'<button type="button" class="cvb'+(o.cut?' on':'')+'" data-ocut>'+esc(t('oCut'))+'</button>':'')+
+   '<button type="button" class="cvb" data-octr>'+I('ctr')+esc(t('oCenter'))+'</button><button type="button" class="cvb" data-odel>'+I('trash')+esc(t('oDel'))+'</button><button type="button" class="cvb g" data-cvdone>'+esc(t('cvDone'))+'</button>'}
+document.addEventListener('click',e=>{if(VIEW!=='edit'||!TPL||!SEL||!objIs(SEL.k))return;const b=e.target.closest('[data-oc],[data-os],[data-olen],[data-ofl],[data-ocut],[data-octr],[data-odel]');if(!b)return;
+  const id=SEL.k.slice(2),o=objOf(SEL.k);if(!o)return;const cl=(x,a,z)=>Math.round(Math.max(a,Math.min(z,x))*10)/10;
+  if(b.dataset.oc)objSet(id,{c:b.dataset.oc});
+  else if(b.dataset.os){const f=1+(+b.dataset.os)*.08;if(o.t==='logo')objSet(id,{w:cl(o.w*f,8,600)});else objSet(id,{s:cl(o.s*f,1.5,40)})}
+  else if(b.dataset.olen)objSet(id,{L:cl(o.L+(+b.dataset.olen)*objCW(TPL)*.05,10,TPL.sheet.w)});
+  else if(b.hasAttribute('data-ofl'))objSet(id,{fl:!o.fl});
+  else if(b.hasAttribute('data-ocut'))objSet(id,{cut:!o.cut});
+  else if(b.hasAttribute('data-octr'))objSet(id,{x:Math.round(objCW(TPL)/2*10)/10});
+  else if(b.hasAttribute('data-odel')){objDel(id);SEL=null;selDraw();preview();queueSave();return}
+  const tb=$('[data-cvtb]');if(tb)objTools(tb,SEL.k);preview();queueSave()});
+document.addEventListener('keydown',e=>{if(VIEW!=='edit'||!SEL||!objIs(SEL.k))return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))return;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();objDel(SEL.k.slice(2));SEL=null;selDraw();preview();queueSave()}});
+/* drag on the card: move; corners make it bigger or smaller; sides make a line longer or shorter; top and bottom make a line thicker */
+function objDrag(m,dX,dY){const id=DRAG.k.slice(2),o0=DRAG.o0;if(!o0)return;const r1=x=>Math.round(x*10)/10;
+  if(m==='move'){objSet(id,{x:r1(o0.x+dX),y:r1(o0.y+dY)});return}
+  const bw=DRAG.bw||1,bh=DRAG.bh||1;
+  if(o0.t==='line'&&(m==='l'||m==='r')){const sg=m==='r'?1:-1;objSet(id,{L:r1(Math.max(10,o0.L+sg*dX*2))});return}
+  if(o0.t==='line'&&(m==='t'||m==='b')){const sg=m==='b'?1:-1,f=Math.max(.2,(bh+sg*dY*2)/bh);objSet(id,{s:r1(Math.max(1.5,Math.min(40,o0.s*f)))});return}
+  let f;if(m==='l'||m==='r'){const sg=m==='r'?1:-1;f=(bw+sg*dX*2)/bw}else if(m==='t'||m==='b'){const sg=m==='b'?1:-1;f=(bh+sg*dY*2)/bh}
+  else{const sx=m.indexOf('l')>=0?-1:1,sy=m.indexOf('t')>=0?-1:1,diag=Math.hypot(bw,bh)||1,proj=(dX*sx*bw+dY*sy*bh)/diag;f=(diag+proj*2)/diag}f=Math.max(.15,f);
+  if(o0.t==='logo')objSet(id,{w:r1(Math.max(8,o0.w*f))});else objSet(id,{s:r1(Math.max(1.5,Math.min(40,o0.s*f))),L:r1(Math.max(10,o0.L*f))})}
+
 /* designs are shown 9 per page, with page buttons 1 2 3 */
 const PGN=9,PG={},PGL={};
 function pgInner(k){const L=PGL[k];const n=Math.max(1,Math.ceil(L.list.length/PGN));PG[k]=Math.min(Math.max(0,PG[k]||0),n-1);const p=PG[k];
@@ -852,8 +973,8 @@ function pgInner(k){const L=PGL[k];const n=Math.max(1,Math.ceil(L.list.length/PG
 function pgBox(k,cls,list,fn,sel){PGL[k]={cls:cls,list:list,fn:fn};if(sel!=null&&PG[k]==null){const i=list.findIndex(x=>x.id===sel);if(i>=0)PG[k]=Math.floor(i/PGN)}return '<div data-pgbox="'+k+'">'+pgInner(k)+'</div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pgn]');if(b){const [k,i]=b.dataset.pgn.split(':');PG[k]=+i;const box=document.querySelector('[data-pgbox="'+k+'"]');if(box){box.innerHTML=pgInner(k);const top=box.getBoundingClientRect().top;if(top<70)window.scrollBy({top:top-80,behavior:'smooth'})}return}
   const tb=e.target.closest('[data-tpl]');if(tb)pickTpl(tb.dataset.tpl)});
-async function pickTpl(id){if(!TPL||TPL.id!==id){try{TPL=await getTpl(id);DATA.__tpl=id;queueSave()}catch(e){toast('Error')}}editor()}
-async function renderFull(){const s=TPL.sheet.dpi/72;const c=document.createElement('canvas');c.width=Math.round(TPL.sheet.w*s);c.height=Math.round(TPL.sheet.h*s);await loadFonts(TPL);drawSheet(c.getContext('2d'),TPL,vals(),s,await loadBg(TPL));return c}
+async function pickTpl(id){if(!TPL||TPL.id!==id){try{const T=await getTpl(id);await saveNow();const F=await fb();TPL=T;SEL=null;await loadCardData(F);FIELDS.__tpl=id;F.update('cards/data/'+ID+'/fields',{__tpl:id}).catch(()=>{});histStart()}catch(e){toast('Error')}}editor()}
+async function renderFull(){const s=TPL.sheet.dpi/72;const c=document.createElement('canvas');c.width=Math.round(TPL.sheet.w*s);c.height=Math.round(TPL.sheet.h*s);await loadFonts(TPL);await objLogos();drawSheet(c.getContext('2d'),TPL,vals(),s,await loadBg(TPL));return c}
 function fname(ext){const d=DATA.date||new Date().toISOString().slice(0,10);return 'menu-card-'+d+'.'+ext}
 function saveBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 /* a one-page PDF with the full-size JPEG, page size = the template sheet (no outside library) */
@@ -909,10 +1030,10 @@ async function start(){
     /* any customer can log in from any Card Studio link: the account comes from the username and password, not from the link */
     if(!ID){await F.A.signOut(F.auth);loginView(t('eWrong'));return}
     offCl=F.on('cards/clients/'+ID,async c=>{const first=!CL;CL=c;if(!c){loginView();return}
-      if(first){F.set('cards/clients/'+ID+'/lastSeen',Date.now()).catch(()=>{});try{DATA=(await F.get('cards/data/'+ID+'/fields'))||{}}catch(e){DATA={}}SAVED=JSON.parse(JSON.stringify(DATA));
+      if(first){F.set('cards/clients/'+ID+'/lastSeen',Date.now()).catch(()=>{});try{FIELDS=(await F.get('cards/data/'+ID+'/fields'))||{}}catch(e){FIELDS={}}DATA=FIELDS;
         let reg=[];try{reg=await (await fetch('t/index.json',{cache:'no-cache'})).json()}catch(e){}
         let off={};try{off=(await F.get('settings/public/cardTplOff'))||{}}catch(e){}
-        TPLS=reg.filter(x=>c.templates&&c.templates[x.id]&&!off[x.id]);const want=DATA.__tpl&&TPLS.some(x=>x.id===DATA.__tpl)?DATA.__tpl:(TPLS[0]&&TPLS[0].id);TPL=null;if(want){try{TPL=await getTpl(want)}catch(e){}}}
+        TPLS=reg.filter(x=>c.templates&&c.templates[x.id]&&!off[x.id]);const want=FIELDS.__tpl&&TPLS.some(x=>x.id===FIELDS.__tpl)?FIELDS.__tpl:(TPLS[0]&&TPLS[0].id);TPL=null;if(want){try{TPL=await getTpl(want)}catch(e){}}await loadCardData(F)}
       if(LINK_ID!==ID){try{history.replaceState(null,'','?c='+ID)}catch(e){}}
       if(first||VIEW==='home')home();else if(VIEW==='edit')editor();if(c.mustChange&&state(c)==='ok'&&!$('[data-first]'))firstView()},()=>{loginView(t('eNet'))})})}
 window.CS_LANG=()=>LG;

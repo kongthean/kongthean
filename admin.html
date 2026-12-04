@@ -5665,8 +5665,10 @@ if(ADMIN_PAGE){
       const c=Object.assign({},rec,{id,uid,gen:1,username,mustChange:true,createdAt:Date.now()});
       await fb.update('cards',{['clients/'+id]:c,['uids/'+uid]:id,['login/'+id]:1,['usernames/'+username]:id});return id},
     ccLogos(id){return loadFb().then(()=>fb.get('cards/data/'+id+'/wm/logos'))},
-    ccBiz(id){return loadFb().then(()=>fb.get('cards/data/'+id+'/fields'))},
-    ccBizSet(id,v){return loadFb().then(()=>fb.update('cards/data/'+id+'/fields',v))},
+    /* each card design keeps its own details: edit the design the client has open now */
+    ccBiz(id){return loadFb().then(()=>fb.get('cards/data/'+id+'/fields')).then(f=>{f=f||{};const tp=f.__tpl;if(!tp||!f.__mig){this._bzp=Object.assign({},this._bzp,{[id]:'cards/data/'+id+'/fields'});return f}
+      return fb.get('cards/data/'+id+'/t/'+tp).then(d=>{this._bzp=Object.assign({},this._bzp,{[id]:'cards/data/'+id+'/t/'+tp});return d||{}})})},
+    ccBizSet(id,v){return loadFb().then(()=>fb.update((this._bzp&&this._bzp[id])||('cards/data/'+id+'/fields'),v))},
     ccLogoSet(id,k,v){return loadFb().then(()=>fb.set('cards/data/'+id+'/wm/logos/'+k,v))},
     async cardSave(id,patch){await loadFb();await fb.update('cards/clients/'+id,patch)},
     async cardRename(id,oldU,newU){await loadFb();const cur=await fb.get('cards/usernames/'+newU);if(cur&&cur!==id)throw new Error('This username is already used. Choose another one.');
