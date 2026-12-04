@@ -81,7 +81,7 @@ button,input{font:inherit}button{cursor:pointer}
 
 /* ===== Dark premium look (D) ===== */
 :root{--bg:#071b26;--ink:#eaf6fa;--mut:#8fb3bf;--line:rgba(255,255,255,.1);--teal:#3ccfdc;--teal2:#2bb6c4;--navy:#3ccfdc;--navy2:#7fe3ec;--glass:rgba(255,255,255,.06)}
-html{background:#071b26}body{background:radial-gradient(130% 70% at 50% 0%,#0d5f7d 0%,#0a3347 38%,#071b26 70%) fixed #071b26;color:var(--ink)}
+html{background:#0d5f7d}body{background:linear-gradient(180deg,#0d5f7d 0,#0a3a50 320px,#071b26 640px) #071b26;color:var(--ink);min-height:100svh}
 .wrap{background:transparent}
 .top{background:none;padding:calc(18px + env(safe-area-inset-top)) 20px 8px;border-radius:0}
 .lgx{background:rgba(255,255,255,.1)}.lgx button.on{background:var(--teal);color:#062430}
@@ -112,7 +112,7 @@ html{background:#071b26}body{background:radial-gradient(130% 70% at 50% 0%,#0d5f
 .tr{display:flex;align-items:center;gap:8px}.thm{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:7px 11px;background:rgba(255,255,255,.1);color:#cfe6ec;font-size:12.5px;font-weight:700}.thm svg{width:16px;height:16px}
 html.lt .thm{background:#e1eff3;color:#33515e}html[lang=km] .thm span{display:none}html[lang=km] .thm{padding:8px}@media(max-width:360px){.thm span{display:none}.thm{padding:8px}}
 /* ===== Light version of D (bright, easy to read in the sun) ===== */
-html.lt{background:#f3f8fa}html.lt body{background:radial-gradient(130% 55% at 50% 0%,#bff3f7 0%,#e6f7fa 40%,#f3f8fa 70%) fixed #f3f8fa;color:#0d2230}
+html.lt{background:#c4f3f7}html.lt body{background:linear-gradient(180deg,#c4f3f7 0,#e3f7fa 320px,#f3f8fa 600px) #f3f8fa;color:#0d2230}
 html.lt{--ink:#0d2230;--mut:#5d7480;--line:#d7e5ea;--teal:#0e9fb8;--teal2:#0a8aa0}
 html.lt .top{color:#0d2230}html.lt .lgx{background:#e1eff3}html.lt .lgx button{color:#33515e}html.lt .lgx button.on{background:#0e9fb8;color:#fff}
 html.lt .hero p{color:#5d7480}html.lt .hero img{box-shadow:0 0 0 6px rgba(14,159,184,.12),0 14px 34px rgba(14,159,184,.3)}
