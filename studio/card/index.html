@@ -263,7 +263,7 @@ function contactBtns(kind){const c=kind==='light'?'btn s':'btn y';const o=kind==
   if(LINKS.messenger)h+='<a class="'+o+'" href="'+esc(url(LINKS.messenger))+'" target="_blank" rel="noopener">'+I('ms')+esc(t('cMs'))+'</a>';
   if(LINKS.phone)h+='<a class="'+o+'" href="tel:'+esc(String(LINKS.phone).replace(/[^0-9+]/g,''))+'">'+I('phone')+esc(t('cCall'))+'</a>';return h}
 /* ---------- top bar ---------- */
-function topbar(withMenu,pub){return '<header class="top"><a class="brand" href="/studio/card/'+(LINK_ID?'?c='+LINK_ID:'')+'"'+(withMenu?' data-go="home"':'')+'><img src="/logo.png" alt=""><span><b>THEAN CARD STUDIO</b><small>'+esc(t('brandSub'))+'</small></span></a><div class="lang"><button type="button" data-lg="km" class="'+(LG==='km'?'on':'')+'">ខ្មែរ</button><button type="button" data-lg="en" class="'+(LG==='en'?'on':'')+'">EN</button></div>'+(withMenu?'<button class="ib" type="button" data-drawer aria-label="'+esc(t('menu'))+'">'+I('menu')+'</button>':'')+(pub?'<a class="btn y sm" href="?login=1">'+I('user')+'<span class="lbt">'+esc(t('loginBtn'))+'</span></a>':'')+'</header>'}
+function topbar(withMenu,pub){return '<header class="top"><a class="brand" href="/studio/card/'+((ID||LINK_ID)?'?c='+(ID||LINK_ID):'')+'"'+(withMenu?' data-go="home"':'')+'><img src="/logo.png" alt=""><span><b>THEAN CARD STUDIO</b><small>'+esc(t('brandSub'))+'</small></span></a><div class="lang"><button type="button" data-lg="km" class="'+(LG==='km'?'on':'')+'">ខ្មែរ</button><button type="button" data-lg="en" class="'+(LG==='en'?'on':'')+'">EN</button></div>'+(withMenu?'<button class="ib" type="button" data-drawer aria-label="'+esc(t('menu'))+'">'+I('menu')+'</button>':'')+(pub?'<a class="btn y sm" href="?login=1">'+I('user')+'<span class="lbt">'+esc(t('loginBtn'))+'</span></a>':'')+'</header>'}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();const v=g.dataset.go;if(v==='home')home();else if(v==='edit')editor();else if(v==='logo')logoView();else if(v==='inv')invView();else if(v.indexOf('tpl:')===0)pickTpl(v.slice(4))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b){LG=b.dataset.lg;try{localStorage.setItem('cs-lang',LG)}catch(x){}document.documentElement.lang=LG;rerender();document.dispatchEvent(new Event('thean:render'))}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(b){e.preventDefault();const m=b.closest('.mo');if(m)m.remove();if(window.TheanChat)window.TheanChat.open()}});
@@ -303,14 +303,13 @@ function emailFor(id,gen){return id.toLowerCase()+'.'+gen+'@card.kongthean.com'}
 function state(c){const n=Date.now();if(!c||!c.active)return 'off';if(c.start&&n<c.start)return 'soon';if(!c.end||n>c.end)return 'exp';return 'ok'}
 /* ---------- login ---------- */
 function loginView(msg){document.documentElement.lang=LG;
-  $('#app').innerHTML=topbar(false)+'<div class="authw"><form class="card" data-login novalidate>'+(LINK_ID?'<div><span class="idpill">'+esc(t('acc'))+' <code>'+esc(ccId(LINK_ID))+'</code></span></div>':'')+'<h2>'+esc(t('loginT'))+'</h2>'+
+  $('#app').innerHTML=topbar(false)+'<div class="authw"><form class="card" data-login novalidate>'+'<h2>'+esc(t('loginT'))+'</h2>'+
   '<label class="f">'+esc(t('user'))+'<input name="u" autocomplete="username" autocapitalize="off" spellcheck="false"></label>'+
   '<label class="f">'+esc(t('pw'))+'<span class="pwrow"><input name="p" type="password" autocomplete="current-password" inputmode="numeric"><button type="button" data-eye>'+esc(t('show'))+'</button></span></label>'+
   '<p class="err" data-err>'+esc(msg||'')+'</p><button class="btn g" type="submit">'+esc(t('login'))+'</button><p class="note">'+esc(t('forgot'))+'</p><div class="cbtns" data-contacts="light">'+contactBtns('light')+'</div></form></div>';
   const f=$('[data-login]');$('[data-eye]').onclick=function(){const p=f.p;p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?t('show'):t('hidePw')};
   f.onsubmit=async e=>{e.preventDefault();const err=$('[data-err]'),btn=f.querySelector('[type=submit]');const u=normU(f.u.value),p=f.p.value;if(!u||!p){err.textContent=t('eFill');return}
     btn.disabled=true;err.textContent='';try{const F=await fb();const id=await F.get('cards/usernames/'+u.replace(/[.#$\[\]\/]/g,''));if(!id){err.textContent=t('eWrong');btn.disabled=false;return}
-      if(LINK_ID&&id!==LINK_ID){err.textContent=t('eOther');btn.disabled=false;return}
       const gen=(await F.get('cards/login/'+id))||1;await F.A.signInWithEmailAndPassword(F.auth,emailFor(id,gen),p);}
     catch(x){btn.disabled=false;const c=x&&x.code||'';err.textContent=/too-many/.test(c)?t('eMany'):/network/.test(c)?t('eNet'):t('eWrong')}};
 }
@@ -865,20 +864,24 @@ function changePw(){const m=openModal(t('chP'),'<form style="display:grid;gap:12
     try{const F=await fb();const u=F.auth.currentUser||USER;await F.A.reauthenticateWithCredential(u,F.A.EmailAuthProvider.credential(u.email,f.c.value));await F.A.updatePassword(u,f.p.value);m.remove();toast(t('pDone'))}catch(x){err.textContent=/invalid|wrong/.test(x&&x.code||'')?t('eCur'):String(x&&(x.code||x.message))}}}
 /* ---------- start ---------- */
 async function start(){
-  if(!LINK_ID&&!params.has('login')){rerender=landing;landing();return}
+  if(!LINK_ID&&!params.has('login')){rerender=landing;landing();
+    /* already logged in on this phone? open the account straight away */
+    try{const F0=await fb();const off=F0.A.onAuthStateChanged(F0.auth,u=>{off();if(u&&!u.isAnonymous){try{history.replaceState(null,'','?login=1')}catch(e){}params.set('login','1');start()}})}catch(e){}
+    return}
   rerender=()=>{if(!USER)loginView();else if(!CL)return;else if(VIEW==='edit')editor();else if(VIEW==='logo')logoView();else if(VIEW==='inv'){if(!IV.slug)invView()}else home()};
   $('#app').innerHTML=topbar(false)+'<div class="authw"><p class="note">…</p></div>';
   let F;try{F=await fb()}catch(e){loginView(t('eNet'));return}
   F.A.onAuthStateChanged(F.auth,async u=>{if(offCl){offCl();offCl=null}USER=u;CL=null;
     if(!u||u.isAnonymous){loginView();return}
     try{ID=await F.get('cards/uids/'+u.uid)}catch(e){ID=null}
-    if(!ID||(LINK_ID&&ID!==LINK_ID)){await F.A.signOut(F.auth);loginView(t('eOther'));return}
+    /* any customer can log in from any Card Studio link: the account comes from the username and password, not from the link */
+    if(!ID){await F.A.signOut(F.auth);loginView(t('eWrong'));return}
     offCl=F.on('cards/clients/'+ID,async c=>{const first=!CL;CL=c;if(!c){loginView();return}
       if(first){F.set('cards/clients/'+ID+'/lastSeen',Date.now()).catch(()=>{});try{DATA=(await F.get('cards/data/'+ID+'/fields'))||{}}catch(e){DATA={}}SAVED=JSON.parse(JSON.stringify(DATA));
         let reg=[];try{reg=await (await fetch('t/index.json',{cache:'no-cache'})).json()}catch(e){}
         let off={};try{off=(await F.get('settings/public/cardTplOff'))||{}}catch(e){}
         TPLS=reg.filter(x=>c.templates&&c.templates[x.id]&&!off[x.id]);const want=DATA.__tpl&&TPLS.some(x=>x.id===DATA.__tpl)?DATA.__tpl:(TPLS[0]&&TPLS[0].id);TPL=null;if(want){try{TPL=await getTpl(want)}catch(e){}}}
-      if(!LINK_ID){try{history.replaceState(null,'','?c='+ID)}catch(e){}}
+      if(LINK_ID!==ID){try{history.replaceState(null,'','?c='+ID)}catch(e){}}
       if(first||VIEW==='home')home();else if(VIEW==='edit')editor();if(c.mustChange&&state(c)==='ok'&&!$('[data-first]'))firstView()},()=>{loginView(t('eNet'))})})}
 window.CS_LANG=()=>LG;
 window.CS_WHO=()=>CL&&ID?{name:(CL.name||'Client')+' · Card '+ccId(ID),contact:'@'+(CL.username||'')}:{};
