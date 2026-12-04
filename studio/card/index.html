@@ -186,7 +186,7 @@ body.cvlock .mtabs{display:none}
 .ed[data-tab=design]~.mtabs [data-mtab=design],.ed[data-tab=text]~.mtabs [data-mtab=text],.ed[data-tab=dl]~.mtabs [data-mtab=dl]{color:var(--green);background:var(--soft)}}
 [data-cvzoom][hidden]{display:none!important}@media(max-width:480px){.top .brand{min-width:0;flex:1}.top .brand b{font-size:14px;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lgrid button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px;cursor:pointer;display:grid;place-items:center}.lgrid button:hover{border-color:var(--gold)}.lgrid canvas{width:100%;height:auto;display:block}
-.oadd{display:grid;grid-template-columns:repeat(3,1fr)}.ocol button{padding:5px 4px}.ocol i{display:block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}.ocol button.on i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green)}.cvtb .cvb.on{background:var(--green);color:#fff}.cvtb .cvb svg{width:15px;height:15px}.cvtb.obj{gap:5px}.cvtb.obj .cvb{padding:7px 10px;font-size:13px}.cvtb.obj .seg em{font-size:12px;padding:0 2px}.cvtb.obj .seg button{padding:6px 8px}
+.oadd{display:grid;grid-template-columns:repeat(3,1fr)}.ocol button{padding:5px 4px}.ocol i{display:block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}.ocol button.on i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green)}.cvtb .cvb.on{background:var(--green);color:#fff}.cvtb .cvb svg{width:15px;height:15px}.cvtb.obj{gap:5px}.cvtb.obj .cvb{padding:7px 10px;font-size:13px}.cvtb.obj .seg em{font-size:12px;padding:0 2px}.cvtb.obj .seg button{padding:6px 8px}.cvtb.obj .seg button.on{background:var(--green);color:#fff;border-radius:999px}
 @media(min-width:961px){.ed.cs>.prev:not(.full){display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9c4b8 transparent;padding:14px 18px 0}
 .ed.cs>.prev:not(.full)>*{margin-bottom:10px}.ed.cs>.prev:not(.full) .sheet{overflow:visible;padding:12px}
 .ed.cs>.prev:not(.full) .cvtb{position:sticky;bottom:0;z-index:5;margin-bottom:0;box-shadow:0 -8px 18px rgba(0,0,0,.08);border-radius:14px 14px 0 0}
@@ -403,7 +403,7 @@ function drawSheet(ctx,T,V,s,bg,rec){const W=T.sheet.w*s,H=T.sheet.h*s;ctx.fillS
   /* the client's own size, line spacing and move for each detail, on top of the automatic layout */
   Object.keys(LAY).forEach(k=>{const o=LAY[k],sl=T.slots.find(x=>x.k===k),z=SZ(k),gap=o.ys.length>1?(o.ys[1]-o.ys[0]):sl.size*1.22,lh=gap*z*LS(k),n=o.ys.length,last=o.ys[n-1];
     o.size*=z;const anchorLast=k===(T.slots.filter(x=>BIZ.has(x.k)&&!x.t).sort((a,b)=>b.y-a.y)[0]||{}).k;o.ys=o.ys.map((_,j)=>(anchorLast?last-(n-1-j)*lh:o.ys[0]+j*lh)+DY(k))});
-  objDraw(ctx,T,V,s,rec?box:null);
+  objDraw(ctx,T,V,s,rec?box:null,0);
   const NC=(T.cards||[0]).length;(T.cards||[0]).forEach((ox,ci)=>{T.slots.forEach(sl=>{let txt=V[sl.k];if(txt==null)return;const font=fam(T,sl.font);
     if(LAY[sl.k]){const o=LAY[sl.k],al=AL[sl.k]||sl.align||'left',X=(ox+axX(sl,al)+DX(sl.k))*s;ctx.fillStyle=sl.color==='rainbow'?(sl.colors||['#e8262b'])[0]:sl.color;let a=1e9,b=-1e9;
       o.lines.forEach((ln,j)=>{const z=fit(ln,font,o.size,MW(sl));ctx.textAlign=al;ctx.fillText(ln,X,o.ys[j]*s);const w=ctx.measureText(ln).width,l=al==='center'?X-w/2:al==='right'?X-w:X;a=Math.min(a,l);b=Math.max(b,l+w)});
@@ -420,6 +420,7 @@ function drawSheet(ctx,T,V,s,bg,rec){const W=T.sheet.w*s,H=T.sheet.h*s;ctx.fillS
       const total=ctx.measureText(txt).width;let cx=al==='center'?x-total/2:al==='right'?x-total:x;ctx.textAlign='left';let ci=0,acc='';
       clusters.forEach(cl=>{const before=ctx.measureText(acc).width;acc+=cl;ctx.fillStyle=cl.trim()?C[ci++%C.length]:'#000';if(cl.trim()){ctx.save();ctx.beginPath();const a=ctx.measureText(acc).width;ctx.rect(cx+before,y-size*s*1.6,a-before+1,size*s*2.4);ctx.clip();ctx.fillText(txt,cx,y);ctx.restore()}})}
     else{ctx.fillStyle=sl.color;ctx.fillText(txt,x,y)}})});
+  objDraw(ctx,T,V,s,rec?box:null,1);
   return warn}
 /* two cards on one sheet: same menu, continue the list, or a different menu on card 2 */
 function mmode(f){if(!TPL||(TPL.cards||[0]).length<2)return '';const m=DATA.__mm||'same',v2=DATA[f.k+'2']==null?'':DATA[f.k+'2'];
@@ -799,7 +800,7 @@ window.CSHITS=()=>({h:HITS,w:TPL&&TPL.sheet.w,hh:TPL&&TPL.sheet.h});
 function cvFieldLabel(k){if(objIs(k)){const o=objOf(k);return t(o&&o.t==='logo'?'oLogo':'oLine')}const f=(TPL&&TPL.fields||[]).find(x=>x.k===k);return f?(f[LG]||f.en):k}
 function cvSlot(k){return (TPL&&TPL.slots||[]).find(x=>x.k===k)}
 function cvIsList(k){const sl=cvSlot(k);return !!(sl&&sl.t==='list')}
-function cvHit(px,py){let best=null;HITS.forEach(h=>{const pad=4;if(px>=h.x0-pad&&px<=h.x1+pad&&py>=h.y0-pad&&py<=h.y1+pad){const a=(h.x1-h.x0)*(h.y1-h.y0);if(!best||a<best.a)best=Object.assign({a},h)}});return best}
+function cvHit(px,py){let best=null;HITS.forEach(h=>{const pad=4;if(px>=h.x0-pad&&px<=h.x1+pad&&py>=h.y0-pad&&py<=h.y1+pad){const a=(h.x1-h.x0)*(h.y1-h.y0);if(!best||(h.fr&&!best.fr)||(!!h.fr===!!best.fr&&a<best.a))best=Object.assign({a},h)}});return best}
 function cvPt(e){const cv=$('[data-cv]'),r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*TPL.sheet.w,y:(e.clientY-r.top)/r.height*TPL.sheet.h,r}}
 function selDraw(){const b=$('[data-selb]'),tb=$('[data-cvtb]');if(!b)return;const h=SEL&&HITS.find(x=>x.k===SEL.k&&x.ci===SEL.ci)||(SEL&&HITS.find(x=>x.k===SEL.k));
   if(!h){b.hidden=true;if(tb)tb.hidden=true;return}const cv=$('[data-cv]'),CW=cv.clientWidth,CH=cv.clientHeight,kx=CW/TPL.sheet.w,ky=CH/TPL.sheet.h;b.hidden=false;
@@ -865,9 +866,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.cvtxt'))cvTe
 
 /* ---------- logos and decorative lines on the card (saved with this design only) ---------- */
 Object.assign(TX.en,{oLogo:'Logo',oLogoT:'Upload your logo once. It is kept for next time. Tap a logo to put it on the card.',oUp:'Upload',oAddL:'Left',oAddR:'Right',oAddB:'Both sides',oLogoH:'Tap the logo on the card to move it, make it bigger or smaller, or flip it.',oPickLogo:'Upload a logo first.',
-  oLines:'Lines',oLinesT:'Tap a line to put it on the card. Then drag it, and pull the sides to make it longer or shorter.',oLine:'Line',oLen:'Length',oSize:'Size',oFlip:'Flip',oCut:'Remove background',oCenter:'Centre',oDel:'Delete',oColor:'Colour',oDelT:'Tap again to remove this logo from your saved logos'});
+  oLines:'Lines',oLinesT:'Tap a line to put it on the card. Then drag it, and pull the sides to make it longer or shorter.',oLine:'Line',oLen:'Length',oSize:'Size',oFlip:'Flip',oCut:'Remove background',oCenter:'Centre',oDel:'Delete',oColor:'Colour',oDelT:'Tap again to remove this logo from your saved logos',oOver:'Over text',oUnder:'Under text'});
 Object.assign(TX.km,{oLogo:'ឡូហ្គោ',oLogoT:'បញ្ចូលឡូហ្គោម្ដង វានឹងរក្សាទុកសម្រាប់ប្រើលើកក្រោយ។ ចុចលើឡូហ្គោ ដើម្បីដាក់វាលើកាត។',oUp:'បញ្ចូល',oAddL:'ខាងឆ្វេង',oAddR:'ខាងស្ដាំ',oAddB:'ទាំងសងខាង',oLogoH:'ចុចលើឡូហ្គោនៅលើកាត ដើម្បីរំកិល ពង្រីក បង្រួម ឬត្រឡប់។',oPickLogo:'សូមបញ្ចូលឡូហ្គោជាមុនសិន។',
-  oLines:'បន្ទាត់លម្អ',oLinesT:'ចុចលើបន្ទាត់ ដើម្បីដាក់លើកាត។ បន្ទាប់មកអូសវា ហើយទាញចុងម្ខាងៗ ដើម្បីឱ្យវាវែង ឬខ្លី។',oLine:'បន្ទាត់',oLen:'ប្រវែង',oSize:'ទំហំ',oFlip:'ត្រឡប់',oCut:'លុបផ្ទៃខាងក្រោយ',oCenter:'កណ្ដាល',oDel:'លុប',oColor:'ពណ៌',oDelT:'ចុចម្ដងទៀត ដើម្បីលុបឡូហ្គោនេះចេញពីឡូហ្គោដែលបានរក្សាទុក'});
+  oLines:'បន្ទាត់លម្អ',oLinesT:'ចុចលើបន្ទាត់ ដើម្បីដាក់លើកាត។ បន្ទាប់មកអូសវា ហើយទាញចុងម្ខាងៗ ដើម្បីឱ្យវាវែង ឬខ្លី។',oLine:'បន្ទាត់',oLen:'ប្រវែង',oSize:'ទំហំ',oFlip:'ត្រឡប់',oCut:'លុបផ្ទៃខាងក្រោយ',oCenter:'កណ្ដាល',oDel:'លុប',oColor:'ពណ៌',oDelT:'ចុចម្ដងទៀត ដើម្បីលុបឡូហ្គោនេះចេញពីឡូហ្គោដែលបានរក្សាទុក',oOver:'លើអក្សរ',oUnder:'ក្រោមអក្សរ'});
 IC.flip='<path d="M12 3v18"/><path d="M8 7L3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/>';IC.ctr='<path d="M12 3v18"/><rect x="6" y="8" width="12" height="8" rx="1"/>';IC.trash='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
 const OCOL=['gold','#a61c24','#5c0f14','#b5843f','#1f1f1f','#ffffff'];
 const OST=[['d3','#a61c24'],['dbig','#a61c24'],['knot','#8c1d24'],['swirl','#d42a20'],['chain','#5c0f14'],['star','gold'],['staro','#c9962f'],['stars3','gold'],['leaf','#b5843f'],['petal4','#b8862b'],['dcross','gold'],['heart','gold'],['plain','gold'],['dots','#a61c24']];
@@ -905,7 +906,9 @@ function objLine(c,st,H,u,col){const P=objPaint(c,col,H);c.fillStyle=P;c.strokeS
   if(st==='dots'){const g=u*.9,n=Math.max(1,Math.floor(2*H/g));for(let i=0;i<=n;i++)dot(-n*g/2+i*g,0,u*.2);return}
   bar(-H,H,u*.16)}
 /* draws every logo and line of this design on each card; rec gives the place for editing on the card */
-function objDraw(ctx,T,V,s,box){const O=V.__obj||{},ks=Object.keys(O).sort();if(!ks.length)return;(T.cards||[0]).forEach((ox,ci)=>{ks.forEach(id=>{const o=O[id];if(!o)return;
+/* layer 0 is drawn under the text, layer 1 over it; logos go over the text unless changed */
+function objFront(o){return o.z!=null?o.z===1:o.t==='logo'}
+function objDraw(ctx,T,V,s,box0,layer){const O=V.__obj||{},ks=Object.keys(O).sort().filter(id=>O[id]&&(objFront(O[id])?1:0)===(layer||0));const box=box0&&((...a)=>{box0(...a);if(layer)HITS[HITS.length-1].fr=1});if(!ks.length)return;(T.cards||[0]).forEach((ox,ci)=>{ks.forEach(id=>{const o=O[id];if(!o)return;
   const cx=(ox+o.x)*s,cy=o.y*s;ctx.save();ctx.translate(cx,cy);if(o.fl)ctx.scale(-1,1);
   if(o.t==='logo'){const im0=CLOGO[o.k];if(!im0){ctx.restore();return}const im=o.cut?wmCut(im0,o.k):im0,w=o.w*s,r=(im0.naturalHeight||im0.height)/(im0.naturalWidth||im0.width),h=w*r;ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();if(box)box('o:'+id,ci,cx-w/2,cy-h/2,cx+w/2,cy+h/2);return}
   const H=o.L*s/2,u=o.s*s;objLine(ctx,o.st,H,u,o.c||'gold');ctx.restore();if(box)box('o:'+id,ci,cx-H,cy-u*(o.st==='heart'||o.st==='leaf'?2.2:1.5),cx+H,cy+u*(o.st==='heart'||o.st==='leaf'?1.6:1.5))})})}
@@ -949,12 +952,13 @@ function objTools(tb,k){const o=objOf(k);if(!o)return;const N=x=>LG==='km'?KN(x)
   tb.innerHTML=col+
    '<span class="seg"><button type="button" data-os="-1" aria-label="'+esc(t('tSmall'))+'">A−</button><em>'+esc(t('oSize'))+'</em><button type="button" data-os="1" aria-label="'+esc(t('tBig'))+'">A+</button></span>'+
    (o.t==='line'?'<span class="seg"><button type="button" data-olen="-1" aria-label="'+esc(t('oLen'))+' −">−</button><em>'+esc(t('oLen'))+'</em><button type="button" data-olen="1" aria-label="'+esc(t('oLen'))+' +">+</button></span>':'')+
-   '<button type="button" class="cvb" data-ofl>'+I('flip')+esc(t('oFlip'))+'</button>'+
+   '<span class="seg"><button type="button" data-oz="1" class="'+(objFront(o)?'on':'')+'">'+esc(t('oOver'))+'</button><button type="button" data-oz="0" class="'+(objFront(o)?'':'on')+'">'+esc(t('oUnder'))+'</button></span>'+'<button type="button" class="cvb" data-ofl>'+I('flip')+esc(t('oFlip'))+'</button>'+
    (o.t==='logo'?'<button type="button" class="cvb'+(o.cut?' on':'')+'" data-ocut>'+esc(t('oCut'))+'</button>':'')+
    '<button type="button" class="cvb" data-octr>'+I('ctr')+esc(t('oCenter'))+'</button><button type="button" class="cvb" data-odel>'+I('trash')+esc(t('oDel'))+'</button><button type="button" class="cvb g" data-cvdone>'+esc(t('cvDone'))+'</button>'}
-document.addEventListener('click',e=>{if(VIEW!=='edit'||!TPL||!SEL||!objIs(SEL.k))return;const b=e.target.closest('[data-oc],[data-os],[data-olen],[data-ofl],[data-ocut],[data-octr],[data-odel]');if(!b)return;
+document.addEventListener('click',e=>{if(VIEW!=='edit'||!TPL||!SEL||!objIs(SEL.k))return;const b=e.target.closest('[data-oc],[data-os],[data-olen],[data-oz],[data-ofl],[data-ocut],[data-octr],[data-odel]');if(!b)return;
   const id=SEL.k.slice(2),o=objOf(SEL.k);if(!o)return;const cl=(x,a,z)=>Math.round(Math.max(a,Math.min(z,x))*10)/10;
   if(b.dataset.oc)objSet(id,{c:b.dataset.oc});
+  else if(b.dataset.oz)objSet(id,{z:+b.dataset.oz});
   else if(b.dataset.os){const f=1+(+b.dataset.os)*.08;if(o.t==='logo')objSet(id,{w:cl(o.w*f,8,600)});else objSet(id,{s:cl(o.s*f,1.5,40)})}
   else if(b.dataset.olen)objSet(id,{L:cl(o.L+(+b.dataset.olen)*objCW(TPL)*.05,10,TPL.sheet.w)});
   else if(b.hasAttribute('data-ofl'))objSet(id,{fl:!o.fl});
