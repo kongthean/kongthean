@@ -1,0 +1,1 @@
+{"name":"Pay Kong Thean","short_name":"Pay","start_url":"/payment/","scope":"/payment/","display":"standalone","background_color":"#c4f3f7","theme_color":"#c4f3f7","icons":[{"src":"/payment/app-icon.png","sizes":"180x180","type":"image/png"},{"src":"/payment/app-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}

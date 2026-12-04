@@ -16,6 +16,11 @@ window.payTheme=function(v){if(v){try{localStorage.setItem("pay-theme",v)}catch(
 <link rel="icon" type="image/png" href="/payment/logo-sm.png?v=3">
 <link rel="apple-touch-icon" href="/payment/app-icon.png?v=3">
 <meta name="apple-mobile-web-app-title" content="Pay">
+<!-- opened from the home screen it runs full screen like an app, with the colour behind the time and battery -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/payment/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
