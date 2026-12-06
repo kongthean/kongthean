@@ -233,6 +233,9 @@ window.THEAN_FIREBASE=window.CS_FB;
 </script>
 <script type="module">
 /* ================= Thean Card Studio ================= */
+/* the same app runs two products: Card Studio (/studio/card) and E-Invitation (/e-invitation) */
+const APP=/^\/e-invitation/i.test(location.pathname)?'inv':'card',BASEP=APP==='inv'?'/e-invitation/':'/studio/card/';
+const APPX={en:{brandSubInv:'Online wedding invitations',wrongInv:'This account is for Thean E-Invitation.',wrongCard:'This account is for Thean Card Studio.',openIt:'Open it here'},km:{brandSubInv:'សំបុត្រអញ្ជើញមង្គលការអនឡាញ',wrongInv:'គណនីនេះសម្រាប់ Thean E-Invitation។',wrongCard:'គណនីនេះសម្រាប់ Thean Card Studio។',openIt:'បើកនៅទីនេះ'}};
 const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -294,7 +297,7 @@ function contactBtns(kind){const c=kind==='light'?'btn s':'btn y';const o=kind==
   if(LINKS.messenger)h+='<a class="'+o+'" href="'+esc(url(LINKS.messenger))+'" target="_blank" rel="noopener">'+I('ms')+esc(t('cMs'))+'</a>';
   if(LINKS.phone)h+='<a class="'+o+'" href="tel:'+esc(String(LINKS.phone).replace(/[^0-9+]/g,''))+'">'+I('phone')+esc(t('cCall'))+'</a>';return h}
 /* ---------- top bar ---------- */
-function topbar(withMenu,pub){return '<header class="top"><a class="brand" href="/studio/card/'+((ID||LINK_ID)?'?c='+(ID||LINK_ID):'')+'"'+(withMenu?' data-go="home"':'')+'><img src="/logo.png" alt=""><span><b>THEAN CARD STUDIO</b><small>'+esc(t('brandSub'))+'</small></span></a><div class="lang"><button type="button" data-lg="km" class="'+(LG==='km'?'on':'')+'">ខ្មែរ</button><button type="button" data-lg="en" class="'+(LG==='en'?'on':'')+'">EN</button></div>'+(withMenu?'<button class="ib" type="button" data-drawer aria-label="'+esc(t('menu'))+'">'+I('menu')+'</button>':'')+(pub?'<a class="btn y sm" href="?login=1">'+I('user')+'<span class="lbt">'+esc(t('loginBtn'))+'</span></a>':'')+'</header>'}
+function topbar(withMenu,pub){return '<header class="top"><a class="brand" href="'+BASEP+((ID||LINK_ID)?'?c='+(ID||LINK_ID):'')+'"'+(withMenu?' data-go="home"':'')+'><img src="/logo.png" alt=""><span><b>'+(APP==='inv'?'THEAN E-INVITATION':'THEAN CARD STUDIO')+'</b><small>'+esc(APP==='inv'?APPX[LG==='km'?'km':'en'].brandSubInv:t('brandSub'))+'</small></span></a><div class="lang"><button type="button" data-lg="km" class="'+(LG==='km'?'on':'')+'">ខ្មែរ</button><button type="button" data-lg="en" class="'+(LG==='en'?'on':'')+'">EN</button></div>'+(withMenu?'<button class="ib" type="button" data-drawer aria-label="'+esc(t('menu'))+'">'+I('menu')+'</button>':'')+(pub?'<a class="btn y sm" href="'+BASEP+'?login=1">'+I('user')+'<span class="lbt">'+esc(t('loginBtn'))+'</span></a>':'')+'</header>'}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();const v=g.dataset.go;if(v==='home')home();else if(v==='edit')editor();else if(v==='logo')logoView();else if(v==='inv')invView();else if(v.indexOf('tpl:')===0)pickTpl(v.slice(4))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b){LG=b.dataset.lg;try{localStorage.setItem('cs-lang',LG)}catch(x){}document.documentElement.lang=LG;rerender();document.dispatchEvent(new Event('thean:render'))}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(b){e.preventDefault();const m=b.closest('.mo');if(m)m.remove();if(window.TheanChat)window.TheanChat.open()}});
@@ -468,7 +471,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fid]');if(
   preview();queueSave()});
 /* ---------- client home screen ---------- */
 let LOGS=null;
-function home(){VIEW='home';document.documentElement.lang=LG;const st=state(CL);if(st!=='ok'){endView(st);return}
+function home(){if(APP==='inv'){invView();return}VIEW='home';document.documentElement.lang=LG;const st=state(CL);if(st!=='ok'){endView(st);return}
   const left=Math.max(0,Math.ceil((CL.end-Date.now())/864e5)),tot=Math.max(1,(CL.end-CL.start)/864e5),pct=Math.max(3,Math.min(100,Math.round(left/tot*100)));
   const hasLast=!!(DATA&&(DATA.menu||DATA.date));
   const tname=id=>{const x=TPLS.find(t=>t.id===id);return x?(x.title&&x.title[LG]||x.title||id):id};
@@ -558,10 +561,10 @@ function ivsThumb(s,photo){var c=s.col||{},w=s.win||{x:14,y:12,w:72,h:76},a=s.na
    '<b>សិរីមង្គលអាពាហ៍ពិពាហ៍</b><span class="ivfr'+(s.frame?'':' nf')+'" style="border-color:'+esc(c.btn||'#c9a04f')+'">'+ph+(s.frame?'<img alt="" src="'+esc(ivsImg(s.frame,500))+'">':'')+'</span><em>ដារ៉ា & សុភា</em>'+
    '<small style="background:'+esc(c.btn||'#c9a04f')+';color:'+esc(c.btnInk||'#fff')+'">បើកសំបុត្រ</small></div>'}
 let IV={styles:null,sample:'',slug:'',d:null,tab:'d',guests:{},wishes:{},open:{},offs:[],saveT:null,q:'',list:null};
-function ivOn(){return !!(CL&&CL.inv&&CL.inv.on)}
+function ivOn(){return APP==='inv'&&!!(CL&&(CL.type==='inv'||CL.inv&&CL.inv.on))}
 function ivLimit(){return +(CL&&CL.inv&&CL.inv.guests)||100}
 function ivMaxInv(){return +(CL&&CL.inv&&CL.inv.max)||1}
-function ivUrl(slug,gid){return location.origin+'/i/?'+slug+(gid?'/'+gid:'')}
+function ivUrl(slug,gid){return location.origin+'/e-invitation/?'+slug+(gid?'/'+gid:'')}
 function ivRand(n){const A='abcdefghjkmnpqrstuvwxyz23456789',r=new Uint8Array(n);crypto.getRandomValues(r);return Array.from(r,x=>A[x%A.length]).join('')}
 function ivOffAll(){IV.offs.forEach(f=>{try{f()}catch(e){}});IV.offs=[]}
 let IVM=null;async function ivMedia(){if(IVM)return IVM;try{const F=await fb();IVM=await F.get('site/content/media')}catch(e){}IVM=IVM&&IVM.cloud?IVM:{cloud:'lzqrjkc8',preset:'thean_video'};return IVM}
@@ -571,7 +574,7 @@ function ivShrink(f,max){return new Promise(r=>{const u=URL.createObjectURL(f),i
 /* list of my invitations */
 async function invView(){VIEW='inv';document.documentElement.lang=LG;const st=state(CL);if(st!=='ok'){endView(st);return}ivOffAll();IV.slug='';
   if(!ivOn()){$('#app').innerHTML=topbar(true)+'<div class="authw"><div class="card"><p>'+esc(t('ivOff'))+'</p><div class="cbtns" data-contacts="light">'+contactBtns('light')+'</div><button class="btn s" data-go="home">← '+esc(t('back'))+'</button></div></div>';return}
-  $('#app').innerHTML=topbar(true)+'<div class="ivw"><div class="ivhead"><button class="btn s sm" type="button" data-go="home">← '+esc(t('back'))+'</button><h2>'+esc(t('ivMine'))+'</h2><button class="btn g" type="button" data-ivnew>'+I('plus')+esc(t('ivNew'))+'</button></div><div data-ivlist><p class="note">…</p></div></div>';
+  $('#app').innerHTML=topbar(true)+'<div class="ivw"><div class="ivhead">'+(APP==='inv'?'':'<button class="btn s sm" type="button" data-go="home">← '+esc(t('back'))+'</button>')+'<h2>'+esc(t('ivMine'))+'</h2><button class="btn g" type="button" data-ivnew>'+I('plus')+esc(t('ivNew'))+'</button></div><div data-ivlist><p class="note">…</p></div></div>';
   try{const F=await fb();const own=(await F.get('inv/own/'+ID))||{};IV.list=own;const ks=Object.keys(own).sort((a,b)=>(own[b].at||0)-(own[a].at||0));if(VIEW!=='inv')return;
     $('[data-ivlist]').innerHTML=ks.length?'<div class="ivlist">'+ks.map(k=>'<button type="button" class="ivit" data-ivopen="'+esc(k)+'"><span class="ivic">'+I('inv')+'</span><span><b>'+esc(own[k].title||k)+'</b><small>'+esc(own[k].when?ivFmt(own[k].when):'')+'</small></span><span class="ivgo">›</span></button>').join('')+'</div>':'<p class="note">'+esc(t('ivNone'))+'</p>'}
   catch(e){$('[data-ivlist]').innerHTML='<p class="note">Error</p>'}}
@@ -1016,7 +1019,7 @@ async function download(kind,btn){const old=btn.innerHTML;btn.disabled=true;btn.
 document.addEventListener('click',e=>{if(e.target.closest('[data-drawer]'))drawer()});
 function drawer(){const ov=document.createElement('div');ov.className='ov';const st=state(CL);
   ov.innerHTML='<nav class="drawer"><div class="who"><small>'+esc(t('hello'))+'</small><b>'+esc(CL&&CL.name||'')+'</b><small>@'+esc(CL&&CL.username||'')+'</small><small style="margin-top:6px">'+esc(t('acc'))+': <b style="display:inline;font-size:14px">'+esc(ccId(ID))+'</b></small><small>'+esc(t('period'))+': '+esc(fmtD(CL&&CL.start))+' → '+esc(fmtD(CL&&CL.end))+'</small><small class="'+(st==='ok'?'ok':'err')+'">'+esc(st==='ok'?t('until').replace('{d}',fmtD(CL.end)):st==='soon'?t('soonT'):t('expT'))+'</small></div>'+
-   '<button class="mi" data-m="home">'+I('star')+esc(t('home'))+'</button><button class="mi" data-m="edit">'+I('card')+esc(t('create'))+'</button><button class="mi" data-m="logo">'+I('logo')+esc(t('lgMenu'))+'</button>'+(ivOn()?'<button class="mi" data-m="inv">'+I('inv')+esc(t('ivMenu'))+'</button>':'')+'<button class="mi" data-m="acct">'+I('user')+esc(t('account'))+'</button><button class="mi" data-m="cu">'+I('user')+esc(t('chU'))+'</button><button class="mi" data-m="cp">'+I('key')+esc(t('chP'))+'</button><button class="mi" data-m="contact">'+I('chat')+esc(t('contact'))+'</button><button class="mi" data-m="cterms">'+I('doc')+esc(t('terms'))+'</button><button class="mi" data-m="cprivacy">'+I('lock')+esc(t('privacy'))+'</button><button class="mi" data-m="lang">'+I('globe')+esc(t('lang'))+'</button><button class="mi red" data-m="out">'+I('out')+esc(t('logout'))+'</button></nav>';
+   (APP==='inv'?'':'<button class="mi" data-m="home">'+I('star')+esc(t('home'))+'</button><button class="mi" data-m="edit">'+I('card')+esc(t('create'))+'</button><button class="mi" data-m="logo">'+I('logo')+esc(t('lgMenu'))+'</button>')+(ivOn()?'<button class="mi" data-m="inv">'+I('inv')+esc(t('ivMenu'))+'</button>':'')+'<button class="mi" data-m="acct">'+I('user')+esc(t('account'))+'</button><button class="mi" data-m="cu">'+I('user')+esc(t('chU'))+'</button><button class="mi" data-m="cp">'+I('key')+esc(t('chP'))+'</button><button class="mi" data-m="contact">'+I('chat')+esc(t('contact'))+'</button><button class="mi" data-m="cterms">'+I('doc')+esc(t('terms'))+'</button><button class="mi" data-m="cprivacy">'+I('lock')+esc(t('privacy'))+'</button><button class="mi" data-m="lang">'+I('globe')+esc(t('lang'))+'</button><button class="mi red" data-m="out">'+I('out')+esc(t('logout'))+'</button></nav>';
   document.body.appendChild(ov);ov.addEventListener('click',e=>{if(e.target===ov){ov.remove();return}const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;ov.remove();
     if(k==='home'){home();return}if(k==='edit'){editor();return}if(k==='logo'){logoView();return}if(k==='inv'){invView();return}
     if(k==='acct')openModal(t('account'),'<div class="who" style="background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:4px"><b>'+esc(CL.name||'')+'</b><span>'+esc(t('acc'))+': <b>'+esc(ccId(ID))+'</b></span><span>'+esc(t('user'))+': <b>@'+esc(CL.username||'')+'</b></span><span>'+esc(t('period'))+': '+esc(fmtD(CL.start))+' → '+esc(fmtD(CL.end))+'</span></div><p class="note">'+esc(t('idTip'))+'</p>');
@@ -1032,10 +1035,10 @@ function changePw(){const m=openModal(t('chP'),'<form style="display:grid;gap:12
   f.onsubmit=async e=>{e.preventDefault();const err=f.querySelector('[data-err]');if(!/^\d{6}$/.test(f.p.value)){err.textContent=t('ePw');return}if(f.p.value!==f.p2.value){err.textContent=t('ePw2');return}
     try{const F=await fb();const u=F.auth.currentUser||USER;await F.A.reauthenticateWithCredential(u,F.A.EmailAuthProvider.credential(u.email,f.c.value));await F.A.updatePassword(u,f.p.value);m.remove();toast(t('pDone'))}catch(x){err.textContent=/invalid|wrong/.test(x&&x.code||'')?t('eCur'):String(x&&(x.code||x.message))}}}
 /* ---------- start ---------- */
-async function start(){
+async function start(){if(APP==='inv')params.set('login','1');
   if(!LINK_ID&&!params.has('login')){rerender=landing;landing();
     /* already logged in on this phone? open the account straight away */
-    try{const F0=await fb();const off=F0.A.onAuthStateChanged(F0.auth,u=>{off();if(u&&!u.isAnonymous){try{history.replaceState(null,'','?login=1')}catch(e){}params.set('login','1');start()}})}catch(e){}
+    try{const F0=await fb();const off=F0.A.onAuthStateChanged(F0.auth,u=>{off();if(u&&!u.isAnonymous){try{history.replaceState(null,'',BASEP+'?login=1')}catch(e){}params.set('login','1');start()}})}catch(e){}
     return}
   rerender=()=>{if(!USER)loginView();else if(!CL)return;else if(VIEW==='edit')editor();else if(VIEW==='logo')logoView();else if(VIEW==='inv'){if(!IV.slug)invView()}else home()};
   $('#app').innerHTML=topbar(false)+'<div class="authw"><p class="note">…</p></div>';
@@ -1046,14 +1049,19 @@ async function start(){
     /* any customer can log in from any Card Studio link: the account comes from the username and password, not from the link */
     if(!ID){await F.A.signOut(F.auth);loginView(t('eWrong'));return}
     offCl=F.on('cards/clients/'+ID,async c=>{const first=!CL;CL=c;if(!c){loginView();return}
-      if(first){F.set('cards/clients/'+ID+'/lastSeen',Date.now()).catch(()=>{});try{FIELDS=(await F.get('cards/data/'+ID+'/fields'))||{}}catch(e){FIELDS={}}DATA=FIELDS;
+      /* each product has its own accounts: send the client to the right place */
+      const isInv=c.type==='inv';if(APP==='inv'?!(isInv||c.inv&&c.inv.on):isInv){const X=APPX[LG==='km'?'km':'en'],to=isInv?'/e-invitation/':'/studio/card/';
+        $('#app').innerHTML=topbar(false)+'<div class="authw"><div class="card"><p>'+esc(isInv?X.wrongInv:X.wrongCard)+'</p><a class="btn g" href="'+to+'">'+esc(X.openIt)+': kongthean.com'+to+'</a><button class="btn s" type="button" data-out2>'+esc(t('logout'))+'</button></div></div>';
+        const o=$('[data-out2]');if(o)o.onclick=async()=>{try{await F.A.signOut(F.auth)}catch(e){}};return}
+      if(first&&APP==='inv'){F.set('cards/clients/'+ID+'/lastSeen',Date.now()).catch(()=>{})}
+      else if(first){F.set('cards/clients/'+ID+'/lastSeen',Date.now()).catch(()=>{});try{FIELDS=(await F.get('cards/data/'+ID+'/fields'))||{}}catch(e){FIELDS={}}DATA=FIELDS;
         let reg=[];try{reg=await (await fetch('t/index.json',{cache:'no-cache'})).json()}catch(e){}
         let off={};try{off=(await F.get('settings/public/cardTplOff'))||{}}catch(e){}
         TPLS=reg.filter(x=>c.templates&&c.templates[x.id]&&!off[x.id]);const want=FIELDS.__tpl&&TPLS.some(x=>x.id===FIELDS.__tpl)?FIELDS.__tpl:(TPLS[0]&&TPLS[0].id);TPL=null;if(want){try{TPL=await getTpl(want)}catch(e){}}await loadCardData(F)}
-      if(LINK_ID!==ID){try{history.replaceState(null,'','?c='+ID)}catch(e){}}
-      if(first||VIEW==='home')home();else if(VIEW==='edit')editor();if(c.mustChange&&state(c)==='ok'&&!$('[data-first]'))firstView()},()=>{loginView(t('eNet'))})})}
+      if(LINK_ID!==ID){try{history.replaceState(null,'',BASEP+'?c='+ID)}catch(e){}}
+      if(first||VIEW==='home')home();else if(VIEW==='edit'&&APP!=='inv')editor();if(c.mustChange&&state(c)==='ok'&&!$('[data-first]'))firstView()},()=>{loginView(t('eNet'))})})}
 window.CS_LANG=()=>LG;
-window.CS_WHO=()=>CL&&ID?{name:(CL.name||'Client')+' · Card '+ccId(ID),contact:'@'+(CL.username||'')}:{};
+window.CS_WHO=()=>CL&&ID?{name:(CL.name||'Client')+(APP==='inv'?' · E-Invitation ':' · Card ')+ccId(ID),contact:'@'+(CL.username||'')}:{};
 start();
 </script>
 <script type="module" src="chat.js"></script>

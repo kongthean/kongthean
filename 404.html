@@ -10,6 +10,8 @@
 /* Clean addresses (kongthean.com/donate): send the visitor to the website, which then shows /donate again. */
 (function(){
   var p=location.pathname.replace(/^\/+/,'').replace(/\/+$/,'');
+  var ei=p.match(/^e-invitation\/(.+)$/i);
+  if(ei){location.replace('/i/?'+ei[1]+(location.hash||''));return}
   var m=p.match(/^studio\/card\/([^\/]+)$/i);
   if(m){location.replace('/studio/card/?c='+encodeURIComponent(m[1])+(location.hash||''));return}
   var last=p.split('/').pop()||'';

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thean E-Invitation · សំបុត្រអញ្ជើញអនឡាញ</title>
+<meta name="description" content="សំបុត្រអញ្ជើញមង្គលការអនឡាញ · Online wedding invitations by Thean">
+<meta property="og:title" content="សំបុត្រអញ្ជើញ · You are invited">
+<meta property="og:description" content="Tap to open your invitation · ចុចដើម្បីបើកសំបុត្រអញ្ជើញ">
+<meta property="og:image" content="https://kongthean.com/i/og.jpg">
+<meta name="theme-color" content="#163023">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script>
+/* kongthean.com/e-invitation
+   · with a guest link (?slug or ?slug/guest) it opens the invitation for the guest
+   · otherwise it opens the E-Invitation app for clients (the same app as Card Studio, in invitation mode) */
+(function(){
+  var q=location.search.slice(1);
+  if(q&&q.indexOf('=')<0){location.replace('/i/?'+q+location.hash);return}
+  fetch('/studio/card/index.html',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(h){
+    h=h.replace('<head>','<head><base href="/studio/card/">').replace(/<title>[\s\S]*?<\/title>/,'<title>Thean E-Invitation · សំបុត្រអញ្ជើញអនឡាញ</title>');
+    document.open();document.write(h);document.close();
+  }).catch(function(){document.body.innerHTML='<p style="font-family:system-ui;text-align:center;padding:40px">Please check your internet and try again.<br>សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។</p>'});
+})();
+</script>
+</head>
+<body style="margin:0;background:#f4f2ea"></body>
+</html>
