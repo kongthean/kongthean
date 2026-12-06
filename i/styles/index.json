@@ -72,7 +72,7 @@
    "km": "សួនច្បារ ធ្នូផ្កា",
    "en": "Garden Arch"
   },
-  "open": "door",
+  "open": "scene",
   "on": false,
   "order": 1,
   "col": {
@@ -84,10 +84,10 @@
    "btn": "#d9a3a0",
    "btnInk": "#ffffff",
    "cardHex": "#ffffff",
-   "cardA": 0.9,
-   "card": "rgba(255,255,255,.9)",
+   "cardA": 0.62,
+   "card": "rgba(255,255,255,.62)",
    "line": "rgba(185,139,94,.35)",
-   "op": "#fff4d8"
+   "op": "#7a5a2e"
   },
   "font": {
    "t": "moul",
@@ -127,7 +127,14 @@
   ],
   "glow": "/i/styles/garden-arch/glow1.png",
   "heroCard": true,
-  "plate": "clear",
-  "doorSeal": true
+  "plate": "",
+  "doorSeal": false,
+  "cardBg": "/i/styles/garden-arch/bg.jpg",
+  "scene": {
+   "bg": "/i/styles/garden-arch/scene.jpg",
+   "bottom": "/i/styles/garden-arch/bottom.png",
+   "hold": 5200
+  },
+  "nav": true
  }
 }
