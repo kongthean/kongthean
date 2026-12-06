@@ -52,7 +52,7 @@ function opening(){var o=S.open||'fade',gname=G&&G.name,h='';
      (o==='seal'?(S.seal?'<img class="seal" alt="" data-open src="'+esc(img(S.seal,600))+'">':''):'<div style="margin:16px 0 6px">'+frame(D.cover,'sm')+'</div>')+
      names()+(gname?'<div class="to">'+esc(t('invite'))+'</div><div class="gn">'+esc(gname)+'</div>':'')+
      '<button class="ob" type="button" data-open>'+esc(o==='seal'&&S.seal?t('tapSeal'):t('open'))+'</button></div>'}
-  return '<div id="op" class="o-'+esc(o)+'">'+h+'</div>'}
+  return '<div id="op" class="o-'+esc(o)+(S.plate==='clear'?' clr':'')+'">'+h+'</div>'}
 /* ---------- page ---------- */
 function render(){document.documentElement.lang=LG;var x=D,ga=x.names&&x.names.a||{},gb=x.names&&x.names.b||{},at=+x.at||0,p=at?dParts(at):null,gname=G&&G.name;
   var bgl=$('#bgl');if(!bgl){bgl=document.createElement('div');bgl.id='bgl';document.body.insertBefore(bgl,document.body.firstChild)}bgl.style.backgroundImage=S.bg?'url("'+img(S.bg,1600)+'")':'none';

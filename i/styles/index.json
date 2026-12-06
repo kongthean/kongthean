@@ -8,17 +8,17 @@
   "on": false,
   "order": 0,
   "col": {
-   "bg": "#eceee8",
-   "cov": "#21403a",
-   "ink": "#2a2a22",
-   "soft": "#5d6258",
-   "acc": "#2f5a4c",
-   "btn": "#b8893b",
+   "bg": "#eeeeee",
+   "cov": "#2f3a3d",
+   "ink": "#2a2f31",
+   "soft": "#5f676b",
+   "acc": "#5f6a70",
+   "btn": "#8b949a",
    "btnInk": "#ffffff",
-   "cardHex": "#fffdf8",
-   "cardA": 0.93,
-   "card": "rgba(255,253,248,.93)",
-   "line": "rgba(184,137,59,.35)"
+   "cardHex": "#ffffff",
+   "cardA": 0.92,
+   "card": "rgba(255,255,255,.92)",
+   "line": "rgba(120,128,134,.35)"
   },
   "font": {
    "t": "moul",
@@ -28,7 +28,7 @@
   "dim": 0,
   "fn": 0.8,
   "fs": 1,
-  "bn": 5,
+  "bn": 4,
   "bg": "/i/styles/emerald-garden/bg.jpg",
   "L": "/i/styles/emerald-garden/L.jpg",
   "R": "/i/styles/emerald-garden/R.jpg",
@@ -59,6 +59,7 @@
    "/i/styles/emerald-garden/fly6.png"
   ],
   "glow": "/i/styles/emerald-garden/glow1.png",
-  "heroCard": true
+  "heroCard": true,
+  "plate": "clear"
  }
 }
