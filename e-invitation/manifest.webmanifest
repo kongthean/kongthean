@@ -1,0 +1,2 @@
+{"name":"Thean E-Invitation","short_name":"ធៀប","start_url":"/e-invitation/","scope":"/e-invitation/","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff",
+"icons":[{"src":"/e-invitation/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/e-invitation/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/e-invitation/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

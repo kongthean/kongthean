@@ -8,8 +8,11 @@
 <meta property="og:title" content="សំបុត្រអញ្ជើញ · You are invited">
 <meta property="og:description" content="Tap to open your invitation · ចុចដើម្បីបើកសំបុត្រអញ្ជើញ">
 <meta property="og:image" content="https://kongthean.com/i/og.jpg">
-<meta name="theme-color" content="#163023">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/e-invitation/icon-96.png" type="image/png">
+<link rel="apple-touch-icon" href="/e-invitation/icon-180.png">
+<link rel="manifest" href="/e-invitation/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="ធៀប">
 <script>
 /* kongthean.com/e-invitation
    · with a guest link (?slug or ?slug/guest) it opens the invitation for the guest
@@ -18,7 +21,10 @@
   var q=location.search.slice(1);
   if(q&&q.indexOf('=')<0){location.replace('/i/?'+q+location.hash);return}
   fetch('/studio/card/index.html',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(h){
-    h=h.replace('<head>','<head><base href="/studio/card/">').replace(/<title>[\s\S]*?<\/title>/,'<title>Thean E-Invitation · សំបុត្រអញ្ជើញអនឡាញ</title>');
+    h=h.replace('<head>','<head><base href="/studio/card/">').replace(/<title>[\s\S]*?<\/title>/,'<title>Thean E-Invitation · សំបុត្រអញ្ជើញអនឡាញ</title>')
+     .replace(/<link rel="icon"[^>]*>/g,'').replace(/<link rel="apple-touch-icon"[^>]*>/,'').replace(/<link rel="manifest"[^>]*>/,'')
+     .replace(/<meta name="theme-color"[^>]*>/,'<meta name="theme-color" content="#ffffff"><link rel="icon" href="/e-invitation/icon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/e-invitation/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/e-invitation/icon-180.png"><link rel="manifest" href="/e-invitation/manifest.webmanifest">')
+     .replace(/<meta name="apple-mobile-web-app-title"[^>]*>/,'<meta name="apple-mobile-web-app-title" content="ធៀប">').replace(/<meta name="apple-mobile-web-app-status-bar-style"[^>]*>/,'<meta name="apple-mobile-web-app-status-bar-style" content="default">');
     document.open();document.write(h);document.close();
   }).catch(function(){document.body.innerHTML='<p style="font-family:system-ui;text-align:center;padding:40px">Please check your internet and try again.<br>សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។</p>'});
 })();

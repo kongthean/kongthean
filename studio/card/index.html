@@ -193,6 +193,18 @@ body.cvlock .mtabs{display:none}
 .ed.cs>.prev:not(.full) .cvtb[hidden]{display:none}
 .ed.cs .pdl{display:none!important}.dltop{gap:6px;flex-wrap:nowrap}.dltop .btn{padding:8px 12px;font-size:13.5px}.ed.cs .prevbar{flex-wrap:wrap}}
 @media(max-width:960px){.dltop{display:none!important}}
+
+/* E-Invitation look: white header with the ធៀប logo, deep teal */
+html.inv{background:#fff}.inv{--green:#223b3d;--green2:#2f5153;--gold:#d9b46a;--bg:#f6f4ef;--soft:#ecebe5}
+.inv .top{background:#fff;color:var(--green);border-bottom:1px solid var(--line)}.inv .brand img{border:0;border-radius:0;background:none;width:auto;height:44px}.inv .brand small{color:#8a7a55}
+.inv .lang{border-color:var(--line)}.inv .lang button.on{background:var(--green);color:#fff}.inv .ib{background:var(--soft);color:var(--green)}
+.inv .btn.y{background:var(--gold);color:#1d2f30}.inv .btn.g{color:#fff}
+.inv .hero{background:radial-gradient(ellipse at 70% 0%,#35605f 0%,var(--green) 55%,#152627 100%)}
+.eilogo{width:min(260px,60vw);height:auto;display:block;margin:0 0 14px}
+.eiph{display:flex;flex-direction:column;align-items:center;gap:10px}.eiph small{color:#d6e2df;font-size:13px}
+.eiphf{width:300px;height:610px;border-radius:44px;border:11px solid #0d1617;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);background:#fff}.eiphf iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:760px){.eiphf{width:270px;height:550px}}
+@media(max-width:600px){.inv .brand>span{display:none}.inv .brand img{height:48px}}
 </style>
 </head>
 <body>
@@ -235,6 +247,7 @@ window.THEAN_FIREBASE=window.CS_FB;
 /* ================= Thean Card Studio ================= */
 /* the same app runs two products: Card Studio (/studio/card) and E-Invitation (/e-invitation) */
 const APP=/^\/e-invitation/i.test(location.pathname)?'inv':'card',BASEP=APP==='inv'?'/e-invitation/':'/studio/card/';
+if(APP==='inv')document.documentElement.classList.add('inv');
 const APPX={en:{brandSubInv:'Online wedding invitations',wrongInv:'This account is for Thean E-Invitation.',wrongCard:'This account is for Thean Card Studio.',openIt:'Open it here'},km:{brandSubInv:'សំបុត្រអញ្ជើញមង្គលការអនឡាញ',wrongInv:'គណនីនេះសម្រាប់ Thean E-Invitation។',wrongCard:'គណនីនេះសម្រាប់ Thean Card Studio។',openIt:'បើកនៅទីនេះ'}};
 const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -297,13 +310,13 @@ function contactBtns(kind){const c=kind==='light'?'btn s':'btn y';const o=kind==
   if(LINKS.messenger)h+='<a class="'+o+'" href="'+esc(url(LINKS.messenger))+'" target="_blank" rel="noopener">'+I('ms')+esc(t('cMs'))+'</a>';
   if(LINKS.phone)h+='<a class="'+o+'" href="tel:'+esc(String(LINKS.phone).replace(/[^0-9+]/g,''))+'">'+I('phone')+esc(t('cCall'))+'</a>';return h}
 /* ---------- top bar ---------- */
-function topbar(withMenu,pub){return '<header class="top"><a class="brand" href="'+BASEP+((ID||LINK_ID)?'?c='+(ID||LINK_ID):'')+'"'+(withMenu?' data-go="home"':'')+'><img src="/logo.png" alt=""><span><b>'+(APP==='inv'?'THEAN E-INVITATION':'THEAN CARD STUDIO')+'</b><small>'+esc(APP==='inv'?APPX[LG==='km'?'km':'en'].brandSubInv:t('brandSub'))+'</small></span></a><div class="lang"><button type="button" data-lg="km" class="'+(LG==='km'?'on':'')+'">ខ្មែរ</button><button type="button" data-lg="en" class="'+(LG==='en'?'on':'')+'">EN</button></div>'+(withMenu?'<button class="ib" type="button" data-drawer aria-label="'+esc(t('menu'))+'">'+I('menu')+'</button>':'')+(pub?'<a class="btn y sm" href="'+BASEP+'?login=1">'+I('user')+'<span class="lbt">'+esc(t('loginBtn'))+'</span></a>':'')+'</header>'}
+function topbar(withMenu,pub){return '<header class="top"><a class="brand" href="'+BASEP+((ID||LINK_ID)?'?c='+(ID||LINK_ID):'')+'"'+(withMenu?' data-go="home"':'')+'><img src="'+(APP==='inv'?'/e-invitation/logo.png':'/logo.png')+'" alt=""><span><b>'+(APP==='inv'?'THEAN E-INVITATION':'THEAN CARD STUDIO')+'</b><small>'+esc(APP==='inv'?APPX[LG==='km'?'km':'en'].brandSubInv:t('brandSub'))+'</small></span></a><div class="lang"><button type="button" data-lg="km" class="'+(LG==='km'?'on':'')+'">ខ្មែរ</button><button type="button" data-lg="en" class="'+(LG==='en'?'on':'')+'">EN</button></div>'+(withMenu?'<button class="ib" type="button" data-drawer aria-label="'+esc(t('menu'))+'">'+I('menu')+'</button>':'')+(pub?'<a class="btn y sm" href="'+BASEP+'?login=1">'+I('user')+'<span class="lbt">'+esc(t('loginBtn'))+'</span></a>':'')+'</header>'}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();const v=g.dataset.go;if(v==='home')home();else if(v==='edit')editor();else if(v==='logo')logoView();else if(v==='inv')invView();else if(v.indexOf('tpl:')===0)pickTpl(v.slice(4))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b){LG=b.dataset.lg;try{localStorage.setItem('cs-lang',LG)}catch(x){}document.documentElement.lang=LG;rerender();document.dispatchEvent(new Event('thean:render'))}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(b){e.preventDefault();const m=b.closest('.mo');if(m)m.remove();if(window.TheanChat)window.TheanChat.open()}});
 let rerender=()=>{};
 /* ---------- landing page ---------- */
-function landing(){document.documentElement.lang=LG;
+function landing(){if(APP==='inv'){einvLanding();return}document.documentElement.lang=LG;
   $('#app').innerHTML=topbar(false,true)+
   '<section class="hero"><div class="in"><div><div class="kick">'+esc(t('hKick'))+'</div><h1>'+esc(t('hTitle'))+'</h1><p>'+esc(t('hText'))+'</p><div class="cta"><a class="btn y" href="#contact">'+I('chat')+esc(t('hContact'))+'</a><a class="btn o" href="#how">'+esc(t('hHow'))+'</a></div></div><div class="pic">'+demoArt()+'</div></div></section>'+
   '<section class="sec" id="how"><div class="kick" style="color:#9a6a00">'+esc(t('hHow'))+'</div><h2>'+esc(t('howT'))+'</h2><div class="steps">'+t('how').map((s,i)=>'<div class="stp"><i>'+(LG==='km'?KN(i+1):i+1)+'</i><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>').join('')+'</div></section>'+
@@ -311,6 +324,21 @@ function landing(){document.documentElement.lang=LG;
   '<section class="sec" id="contact" style="padding-top:0"><div class="contact"><div><div class="kick">'+esc(t('hContact'))+'</div><h2>'+esc(t('cT'))+'</h2><p>'+esc(t('cText'))+'</p></div><div class="cbtns" data-contacts="dark">'+contactBtns('dark')+'</div></div><p class="note" style="text-align:center;margin-top:18px">'+esc(t('have'))+'</p></section>'+
   '<footer class="foot">© '+new Date().getFullYear()+' Thean · <a href="/">kongthean.com</a> · <a href="#" data-legal="cterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="cprivacy">'+esc(t('privacy'))+'</a></footer>';
 }
+
+/* E-Invitation home page (kongthean.com/e-invitation) */
+IC.photo='<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>';IC.pin='<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';IC.gift='<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S9 3 7 4.5 9 8 12 8zm0 0s3-5 5-3.5S15 8 12 8z"/>';IC.music='<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';IC.link='<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>';IC.spark='<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>';
+const EIT={en:{kick:'Thean E-Invitation',h:'Beautiful online wedding invitations',p:'One link for every guest, with their own name on it. Doors that open, falling petals, your photos, music, the map, RSVP and wishes, in Khmer and English.',c:'Contact us',d:'See a sample',stT:'How it works',st:[['Contact us','Tell us your wedding date and how many guests. We give you a login.'],['Fill in your details','Names, parents, date, programme, place, photos and music. Choose a style.'],['Add your guests','Type the guest names. Each guest gets a personal link to send by Telegram.'],['See the replies','Who opened, who will come and how many people, and all the wishes.']],ftT:'Everything in one invitation',ft:[['link','A link for each guest','The invitation opens with the guest name: “To Mr. Chan Vibol and wife”.'],['spark','Opening animation','Doors or curtains open, petals fall and butterflies fly, made from real Canva designs.'],['check','RSVP','Guests answer with one tap and tell you how many people will come.'],['heart','Wishes','Guests write wishes for the couple. You read them all in one place.'],['pin','Map and calendar','Open the venue in Google Maps and add the date to the phone calendar.'],['photo','Photos and music','Your pre-wedding photos and your song while guests read.'],['gift','Wedding gift KHQR','Guests who wish can scan your KHQR.'],['globe','Khmer and English','Guests switch the language with one tap.']],ctT:'Ready to invite your guests?',ctP:'Send us a message. We reply quickly and help you set everything up.',have:'Already have an account? Tap “Log in” at the top.',demo:'Live sample: tap “Open the invitation”'},
+ km:{kick:'Thean E-Invitation',h:'សំបុត្រអញ្ជើញមង្គលការអនឡាញ ដ៏ស្រស់ស្អាត',p:'តំណភ្ជាប់មួយសម្រាប់ភ្ញៀវម្នាក់ៗ មានឈ្មោះភ្ញៀវផ្ទាល់។ ទ្វារបើក ផ្កាជ្រុះ រូបថត តន្ត្រី ផែនទី ការបញ្ជាក់ចូលរួម និងពាក្យជូនពរ ជាភាសាខ្មែរ និងអង់គ្លេស។',c:'ទាក់ទងយើង',d:'មើលគំរូ',stT:'របៀបប្រើ',st:[['ទាក់ទងយើង','ប្រាប់ថ្ងៃមង្គលការ និងចំនួនភ្ញៀវ។ យើងផ្ដល់គណនីចូលប្រើ។'],['បំពេញព័ត៌មាន','ឈ្មោះ ឪពុកម្ដាយ ថ្ងៃខែ កម្មវិធី ទីកន្លែង រូបថត និងតន្ត្រី។ ជ្រើសរើសម៉ូដ។'],['បញ្ចូលភ្ញៀវ','វាយឈ្មោះភ្ញៀវ។ ភ្ញៀវម្នាក់ៗទទួលបានតំណផ្ទាល់ ផ្ញើតាម Telegram។'],['មើលការឆ្លើយតប','អ្នកណាបានបើក អ្នកណាមកចូលរួម ប៉ុន្មាននាក់ និងពាក្យជូនពរទាំងអស់។']],ftT:'អ្វីៗគ្រប់យ៉ាងក្នុងសំបុត្រតែមួយ',ft:[['link','តំណសម្រាប់ភ្ញៀវម្នាក់ៗ','សំបុត្របើកជាមួយឈ្មោះភ្ញៀវ៖ “គោរពជូន លោក ចាន់ វិបុល និងភរិយា”។'],['spark','ចលនាពេលបើក','ទ្វារ ឬវាំងននបើក ផ្កាជ្រុះ មេអំបៅហើរ ធ្វើពីការរចនាពិតក្នុង Canva។'],['check','បញ្ជាក់ការចូលរួម','ភ្ញៀវឆ្លើយដោយចុចម្ដង ហើយប្រាប់ចំនួនអ្នកមកចូលរួម។'],['heart','ពាក្យជូនពរ','ភ្ញៀវសរសេរពាក្យជូនពរ។ អ្នកអានទាំងអស់នៅកន្លែងតែមួយ។'],['pin','ផែនទី និងប្រតិទិន','បើកទីកន្លែងក្នុង Google Maps និងដាក់ថ្ងៃក្នុងប្រតិទិនទូរស័ព្ទ។'],['photo','រូបថត និងតន្ត្រី','រូបថតមុនរៀបការ និងបទចម្រៀងពេលភ្ញៀវអាន។'],['gift','ចំណងដៃ KHQR','ភ្ញៀវដែលចង់ផ្ញើ អាចស្កេន KHQR របស់អ្នក។'],['globe','ខ្មែរ និងអង់គ្លេស','ភ្ញៀវប្ដូរភាសាដោយចុចម្ដង។']],ctT:'ត្រៀមអញ្ជើញភ្ញៀវរបស់អ្នកហើយឬនៅ?',ctP:'ផ្ញើសារមកយើង។ យើងឆ្លើយតបរហ័ស ហើយជួយរៀបចំអ្វីៗទាំងអស់។',have:'មានគណនីរួចហើយ? ចុច “ចូល” នៅខាងលើ។',demo:'គំរូពិត៖ ចុច “បើកសំបុត្រអញ្ជើញ”'}};
+function einvLanding(){document.documentElement.lang=LG;const X=EIT[LG==='km'?'km':'en'],N=i=>LG==='km'?KN(i):i;
+  $('#app').innerHTML=topbar(false,true)+
+  '<section class="hero eih"><div class="in"><div><img class="eilogo" src="/e-invitation/logo-white.png" alt="ធៀប"><div class="kick">'+esc(X.kick)+'</div><h1>'+esc(X.h)+'</h1><p>'+esc(X.p)+'</p><div class="cta"><a class="btn y" href="#contact">'+I('chat')+esc(X.c)+'</a><a class="btn o" href="#demo">'+esc(X.d)+'</a></div></div>'+
+  '<div class="eiph" id="demo"><div class="eiphf"><iframe title="Sample invitation" src="/i/?demo" loading="lazy"></iframe></div><small>'+esc(X.demo)+'</small></div></div></section>'+
+  '<section class="sec"><div class="kick" style="color:#8a6a2c">'+esc(X.stT)+'</div><h2>'+esc(X.stT)+'</h2><div class="steps">'+X.st.map((s2,i)=>'<div class="stp"><i>'+N(i+1)+'</i><b>'+esc(s2[0])+'</b><p>'+esc(s2[1])+'</p></div>').join('')+'</div></section>'+
+  '<section class="sec" style="padding-top:0"><h2>'+esc(X.ftT)+'</h2><div class="feats">'+X.ft.map(f=>'<div class="ft"><span class="ic">'+I(f[0])+'</span><div><b>'+esc(f[1])+'</b><p>'+esc(f[2])+'</p></div></div>').join('')+'</div></section>'+
+  '<section class="sec" id="contact" style="padding-top:0"><div class="contact"><div><div class="kick">'+esc(X.c)+'</div><h2>'+esc(X.ctT)+'</h2><p>'+esc(X.ctP)+'</p></div><div class="cbtns" data-contacts="dark">'+contactBtns('dark')+'</div></div><p class="note" style="text-align:center;margin-top:18px">'+esc(X.have)+'</p></section>'+
+  '<footer class="foot">© '+new Date().getFullYear()+' Thean · <a href="/">kongthean.com</a> · <a href="#" data-legal="cterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="cprivacy">'+esc(t('privacy'))+'</a></footer>'}
+/* the live sample in the phone: send it the ready-made style */
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.invReady||APP!=='inv')return;fetch('/i/styles/index.json').then(r=>r.json()).then(j=>{const k=Object.keys(j)[0];if(k&&e.source)e.source.postMessage({invStyle:j[k],sample:'',opened:false},location.origin)}).catch(()=>{})});
 /* neutral sample illustration (no client design) */
 function demoArt(){const card=x=>'<g transform="translate('+x+',0)"><rect x="14" y="14" width="272" height="392" rx="10" fill="#fff" stroke="#c8a24a" stroke-width="5"/><rect x="26" y="26" width="248" height="368" rx="6" fill="none" stroke="#e7d49b" stroke-width="2"/>'+
   [[40,40],[260,40],[40,380],[260,380]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#e9b949"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#fff"/>').join('')+
@@ -1035,7 +1063,7 @@ function changePw(){const m=openModal(t('chP'),'<form style="display:grid;gap:12
   f.onsubmit=async e=>{e.preventDefault();const err=f.querySelector('[data-err]');if(!/^\d{6}$/.test(f.p.value)){err.textContent=t('ePw');return}if(f.p.value!==f.p2.value){err.textContent=t('ePw2');return}
     try{const F=await fb();const u=F.auth.currentUser||USER;await F.A.reauthenticateWithCredential(u,F.A.EmailAuthProvider.credential(u.email,f.c.value));await F.A.updatePassword(u,f.p.value);m.remove();toast(t('pDone'))}catch(x){err.textContent=/invalid|wrong/.test(x&&x.code||'')?t('eCur'):String(x&&(x.code||x.message))}}}
 /* ---------- start ---------- */
-async function start(){if(APP==='inv')params.set('login','1');
+async function start(){
   if(!LINK_ID&&!params.has('login')){rerender=landing;landing();
     /* already logged in on this phone? open the account straight away */
     try{const F0=await fb();const off=F0.A.onAuthStateChanged(F0.auth,u=>{off();if(u&&!u.isAnonymous){try{history.replaceState(null,'',BASEP+'?login=1')}catch(e){}params.set('login','1');start()}})}catch(e){}
