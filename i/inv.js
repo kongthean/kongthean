@@ -54,7 +54,7 @@ function opening(){var o=S.open||'fade',gname=G&&G.name,h='';
      '<button class="ob" type="button" data-open>'+esc(o==='seal'&&S.seal?t('tapSeal'):t('open'))+'</button></div>'}
   return '<div id="op" class="o-'+esc(o)+(S.plate==='clear'?' clr':'')+'">'+h+'</div>'}
 /* ---------- page ---------- */
-function render(){document.documentElement.lang=LG;var x=D,ga=x.names&&x.names.a||{},gb=x.names&&x.names.b||{},at=+x.at||0,p=at?dParts(at):null,gname=G&&G.name;
+function render(){document.documentElement.lang=LG;if(D&&D.free){D.music='';if(D.photos&&D.photos.length>3)D.photos=D.photos.slice(0,3)}var x=D,ga=x.names&&x.names.a||{},gb=x.names&&x.names.b||{},at=+x.at||0,p=at?dParts(at):null,gname=G&&G.name;
   var bgl=$('#bgl');if(!bgl){bgl=document.createElement('div');bgl.id='bgl';document.body.insertBefore(bgl,document.body.firstChild)}bgl.style.backgroundImage=S.bg?'url("'+img(S.bg,1600)+'")':'none';
   var h=OPENED?'':opening();
   h+='<div id="pg"><section class="hero'+(S.heroCard?' hc':'')+'"><div class="k1 tf">'+esc(t('wed'))+'</div>'+(LG==='km'?'<div class="k1e en">'+esc(t('wedEn'))+'</div>':'')+'<div style="margin-top:14px;width:100%">'+frame(x.cover)+'</div><div class="hn">'+names()+(at?'<div class="dt">'+esc(dLong(at))+'</div>':'')+'</div><div class="scroll"></div></section>';
