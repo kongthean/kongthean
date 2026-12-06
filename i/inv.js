@@ -33,12 +33,15 @@ function applyStyle(){var c=S.col||{},r=document.documentElement.style;
   var f=S.font||{};set('--tf',font(f.t||'moul')||'Moul');set('--bf',font(f.b||'bt')||'Bt');set('--ef',font(f.e||'playfair')||'Georgia');
   var mt=document.querySelector('meta[name=theme-color]');if(mt&&c.bg)mt.setAttribute('content',c.bg)}
 /* ---------- pieces ---------- */
-function frame(photo,cls){var fr=S.frame,w=S.win||{x:14,y:12,w:72,h:76};var ph='<div class="ph" style="'+(photo?'background-image:url(\''+esc(img(photo,1200))+'\');':'')+(fr?'left:'+w.x+'%;top:'+w.y+'%;width:'+w.w+'%;height:'+w.h+'%;'+(w.r?'border-radius:'+w.r+'px '+w.r+'px 0 0;':''):'')+'"></div>';
+function frame(photo,cls){if(photo&&!cls&&D&&D.covMode==='full')return '<div class="fp full"><img class="phi" alt="" src="'+esc(img(photo,1400))+'"></div>';var fr=S.frame,w=S.win||{x:14,y:12,w:72,h:76};var ph='<div class="ph" style="'+(photo?'background-image:url(\''+esc(img(photo,1200))+'\');':'')+(fr?'left:'+w.x+'%;top:'+w.y+'%;width:'+w.w+'%;height:'+w.h+'%;'+(w.r?'border-radius:'+w.r+'px '+w.r+'px 0 0;':''):'')+'"></div>';
   return '<div class="fp'+(fr?'':' nofr')+(cls?' '+cls:'')+'"'+(fr&&S.ratio?' style="aspect-ratio:'+S.ratio+'"':'')+'>'+ph+(fr?'<img class="fr" alt="" src="'+esc(img(fr,1200))+'" onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight">':'')+'</div>'}
 function corners(cls,u){if(!u)return '';u=esc(img(u,600));return ['tl','tr','bl','br'].map(function(p){return '<img class="'+cls+' '+p+'" alt="" src="'+u+'">'}).join('')}
 function head(k){var en=t(k+'En');return (S.divider?'<img class="dv" alt="" src="'+esc(img(S.divider,800))+'">':'<div class="dvx"><i></i></div>')+'<h2 class="tf">'+esc(t(k))+'</h2>'+(en?'<div class="h2e en">'+esc(en)+'</div>':'')}
 function card(inner,id){return '<div class="sec rv"'+(id?' id="'+id+'"':'')+'><div class="cardx'+(S.paper?' pp':'')+'"'+(S.paper?' style="background-image:url(\''+esc(img(S.paper,1200))+'\')"':'')+'>'+corners('co',S.corner)+inner+'</div></div>'}
-function names(cls){var a=D.names&&D.names.a||{},b=D.names&&D.names.b||{};return '<div class="cvn tf'+(cls?' '+cls:'')+'">'+esc(T(a))+' <span class="en">&amp;</span> '+esc(T(b))+'</div>'+(LG==='km'&&(a.en||b.en)?'<div class="cve en">'+esc((a.en||'')+' & '+(b.en||''))+'</div>':'')}
+function amp(lg){return S.amp?'<img class="ampi'+(lg?' lg':'')+'" alt="&amp;" src="'+esc(img(S.amp,300))+'">':(lg?'&amp;':'<span class="en">&amp;</span>')}
+function names(cls){var a=D.names&&D.names.a||{},b=D.names&&D.names.b||{},ns=+D.nameScale||1;
+  if(D.nameImg)return '<img class="nimg" alt="'+esc(T(a)+' & '+T(b))+'" style="width:'+Math.min(100,Math.round(78*ns))+'%" src="'+esc(img(D.nameImg,1200))+'">';
+  return '<div class="cvn tf fit'+(cls?' '+cls:'')+'" style="--ns:'+ns+'">'+esc(T(a))+' '+amp()+' '+esc(T(b))+'</div>'+(LG==='km'&&(a.en||b.en)?'<div class="cve en">'+esc((a.en||'')+' & '+(b.en||''))+'</div>':'')}
 /* ---------- opening screen ---------- */
 function opening(){var o=S.open||'fade',gname=G&&G.name,h='';
   var pane=function(u,cls){return '<div class="'+cls+'"><i style="'+(u?'background-image:url(\''+esc(img(u,1600))+'\')':'background-color:var(--bgc)')+'"></i></div>'};
@@ -56,11 +59,11 @@ function render(){document.documentElement.lang=LG;var x=D,ga=x.names&&x.names.a
   var h=OPENED?'':opening();
   h+='<div id="pg"><section class="hero'+(S.heroCard?' hc':'')+'"><div class="k1 tf">'+esc(t('wed'))+'</div>'+(LG==='km'?'<div class="k1e en">'+esc(t('wedEn'))+'</div>':'')+'<div style="margin-top:14px;width:100%">'+frame(x.cover)+'</div><div class="hn">'+names()+(at?'<div class="dt">'+esc(dLong(at))+'</div>':'')+'</div><div class="scroll"></div></section>';
   h+=card(head('invite')+(gname?'<div class="gname">'+esc(gname)+'</div>':'')+'<div class="p">'+esc(T(x.text)||DEF[LG])+'</div>'+
-   '<div class="couple"><div class="c"><b>'+esc(t('groom'))+'</b><div class="tf">'+esc(T(ga))+'</div></div><div class="amp en">&amp;</div><div class="c"><b>'+esc(t('bride'))+'</b><div class="tf">'+esc(T(gb))+'</div></div></div>'+
+   '<div class="couple"><div class="c"><b>'+esc(t('groom'))+'</b><div class="tf">'+esc(T(ga))+'</div></div><div class="amp en">'+amp(1)+'</div><div class="c"><b>'+esc(t('bride'))+'</b><div class="tf">'+esc(T(gb))+'</div></div></div>'+
    ((x.parents&&(T(x.parents.a)||T(x.parents.b)))?'<div class="par"><div><b>'+esc(t('gside'))+'</b>'+esc(T(x.parents.a))+'</div><div><b>'+esc(t('bside'))+'</b>'+esc(T(x.parents.b))+'</div></div>':''));
   if(at)h+=card(head('save')+'<div class="date"><div class="d1">'+esc(LG==='km'?'ថ្ងៃ'+DAYS[p.w]:new Date(at).toLocaleDateString('en-GB',{weekday:'long'}))+'</div><div class="d2 tf">'+esc(LG==='km'?km(p.d)+' '+MON[p.m]+' '+km(p.y):new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))+'</div><div class="d3">'+esc(tm(p.h,p.mi))+'</div></div><div class="cd" data-cd></div>');
   var pr=(x.prog||[]).filter(function(i){return i&&(i.t||T(i))});
-  if(pr.length)h+=card(head('prog')+'<div class="prog">'+pr.map(function(i){return '<div class="it"><div class="tm">'+esc(LG==='km'?km(i.t||''):i.t||'')+'</div><div class="tx">'+esc(T(i))+'</div></div>'}).join('')+'</div>');
+  if(pr.length)h+=card(head('prog')+'<div class="prog'+(S.bullet?' pb':'')+'">'+pr.map(function(i){return '<div class="it">'+(S.bullet?'<img class="bu" alt="" src="'+esc(img(S.bullet,120))+'">':'')+'<div class="tm">'+esc(LG==='km'?km(i.t||''):i.t||'')+'</div><div class="tx">'+esc(T(i))+'</div></div>'}).join('')+'</div>');
   var v=x.venue||{};if(T(v.name)||v.addr||v.map){var q=v.addr||T(v.name);h+=card(head('venue')+'<div class="p" style="color:var(--ink);font-weight:700">'+esc(T(v.name))+'</div>'+(v.addr?'<div class="p">'+esc(v.addr)+'</div>':'')+
     (q&&MODE==='live'?'<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&output=embed" title="Map"></iframe></div>':'')+
     '<div class="btns"><a class="b2" target="_blank" rel="noopener" href="'+esc(v.map||('https://maps.google.com/?q='+encodeURIComponent(q)))+'">'+ic('pin')+esc(t('map'))+'</a>'+(at?'<button class="b2" type="button" data-cal>'+ic('cal')+esc(t('cal'))+'</button>':'')+'</div>')}
@@ -74,12 +77,15 @@ function render(){document.documentElement.lang=LG;var x=D,ga=x.names&&x.names.a
   h+='<div class="fl">'+(MODE!=='live'?'<button type="button" data-replay aria-label="Replay">'+ic('replay')+'</button>':'')+(x.music?'<button type="button" data-mu aria-label="Music">'+ic('music')+'</button>':'')+'<button type="button" class="lg" data-lg>'+esc(t('lang'))+'</button></div>'+(MODE!=='live'?'<div class="demo">'+esc(t('demo'))+'</div>':'');
   $('#app').innerHTML=h;
   document.body.classList.toggle('locked',!OPENED);
-  drawRsvp();drawWishes();cd();reveal();
+  drawRsvp();drawWishes();cd();reveal();fitNames();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitNames);setTimeout(fitNames,1200);
   if(AUD&&$('[data-mu]'))$('[data-mu]').classList.toggle('spin',!AUD.paused);
 }
 function petals(){if(!window.Petals)return;if(PT)PT.stop();if(PCV)PCV.remove();if(S.petals===false&&!(S.butterflies||[]).length&&!S.glow){PT=null;return}PCV=document.createElement('canvas');PCV.className='pt';document.body.appendChild(PCV);
   var fl=(S.flowers||[]).filter(Boolean).map(function(u){return img(u,160)}),dens=S.fn||1;
   PT=Petals(PCV,{n:Math.max(6,Math.round(innerWidth*innerHeight/(fl.length?34000:26000)*dens)),imgs:fl,size:S.fs||1,flyers:(S.butterflies||[]).filter(Boolean).map(function(u){return img(u,160)}),nf:S.bn||4,glow:S.glow?img(S.glow,200):null,kinds:S.petalKind==='gold'?[['#fff8e1','#f3d27a','#c99a2e'],['#fffaf2','#f8e6c8','#e0b872']]:null})}
+/* couple names stay on one line: shrink the text until it fits */
+function fitNames(){document.querySelectorAll('.cvn.fit').forEach(function(el){el.style.fontSize='';var fs=parseFloat(getComputedStyle(el).fontSize)||24,n=0;while(el.scrollWidth>el.clientWidth+1&&fs>12&&n++<60){fs-=1;el.style.fontSize=fs+'px'}})}
+addEventListener('resize',function(){clearTimeout(window._fnT);window._fnT=setTimeout(fitNames,150)});
 var OPENED=false;
 function openIt(){var op=$('#op');if(!op||op.classList.contains('open'))return;op.classList.add('open');OPENED=true;
   if(D.music){try{AUD=AUD||new Audio(D.music);AUD.loop=true;AUD.volume=.85;AUD.play().then(function(){var b=$('[data-mu]');if(b)b.classList.add('spin')}).catch(function(){})}catch(e){}}
@@ -138,7 +144,7 @@ function fail(){$('#app').innerHTML='<div class="msg">'+esc(L.km.na)+'<br>'+esc(
 parse();
 if(QS.has('demo')||QS.has('style')){MODE='demo';G={name:'លោក ចាន់ វិបុល និងភរិយា'};
   /* Admin and Card Studio send the style to preview with postMessage, or ?style=ID loads a saved style */
-  addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.invStyle)return;S=e.data.invStyle;D=sample(e.data.sample||S.sample||'');OPENED=!!e.data.opened;if(AUD)AUD.pause();go()});
+  addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.invStyle)return;S=e.data.invStyle;D=Object.assign(sample(e.data.sample||S.sample||''),e.data.invData||{});OPENED=!!e.data.opened;if(AUD)AUD.pause();go()});
   if(QS.get('style'))db().then(function(F){return Promise.all([F.get('settings/public/invStyles/'+QS.get('style').replace(/[^\w-]/g,'')),F.get('settings/public/invSample').catch(function(){return null})])}).then(function(a){if(!a[0]){fail();return}S=a[0];D=sample(S.sample||a[1]||'');OPENED=QS.get('opened')==='1';go()}).catch(fail);
   else if(window.parent!==window)window.parent.postMessage({invReady:1},location.origin)}
 else if(!SLUG)fail();

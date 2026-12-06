@@ -4342,6 +4342,8 @@ var IV_PICS=[['bg','Background','1080 × 1920 · JPG','Full phone screen behind 
   ['corner','Corner ornament','600 × 600 · PNG, no background','Top-left corner only. We mirror it to the other corners.',null],
   ['divider','Divider ornament','1000 × 150 · PNG, no background','Small line ornament above each title.',null],
   ['paper','Card paper (optional)','1080 × 1350 · JPG','Texture behind the text boxes. Leave empty to use the card colour.',null],
+  ['amp','& sign (optional)','300 × 300 · PNG, no background','Your own & between the names. Leave empty to use the normal & letter.',null],
+  ['bullet','Programme marker (optional)','120 × 120 · PNG, no background','Small Khmer ornament in front of each programme time, instead of the diamond.',null],
   ['glow','Glowing light (optional)','300 × 300 · PNG, no background','A soft glowing light or firefly. It floats and pulses gently on the screen.',null]];
 function ivHex2rgba(h,a){h=String(h||'#ffffff').replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');var n=parseInt(h,16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+(a==null?1:a)+')'}
 function ivCol(bg,cov,acc,btn,dark){return {bg:bg,cov:cov,ink:dark?'#2b2118':'#3a2c1d',soft:'#6c5a48',acc:acc,btn:btn,btnInk:dark?bg:'#ffffff',cardHex:'#fffcf6',cardA:.94,card:'rgba(255,252,246,.94)',line:ivHex2rgba(acc,.3)}}
