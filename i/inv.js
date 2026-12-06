@@ -93,6 +93,8 @@ function openIt(){var op=$('#op');if(!op||op.classList.contains('open'))return;o
   if(D.music){try{AUD=AUD||new Audio(D.music);AUD.loop=true;AUD.volume=.85;AUD.play().then(function(){var b=$('[data-mu]');if(b)b.classList.add('spin')}).catch(function(){})}catch(e){}}
   setTimeout(function(){if(PT)PT.burst(Math.max(4,Math.round(26*(S.fn||1))))},700);
   setTimeout(function(){document.body.classList.remove('locked');op.style.transition='opacity .8s';op.style.opacity='0';setTimeout(function(){op.remove()},800)},3100);
+  /* general link: count each phone once (no name), so the couple sees about how many phones opened it */
+  if(MODE==='live'&&!GID&&D&&!D.free){var vk='iv-v-'+SLUG,vs=null;try{vs=localStorage.getItem(vk)}catch(e){}if(!vs)db().then(function(F){return F.me().then(function(u){return F.set('inv/views/'+SLUG+'/'+u.uid,F.TS)})}).then(function(){try{localStorage.setItem(vk,'1')}catch(e){}}).catch(function(){})}
   if(MODE==='live'&&G&&!G.seen&&GID)db().then(function(F){return F.me().then(function(){return F.set('inv/guests/'+SLUG+'/'+GID+'/seen',F.TS)})}).catch(function(){})}
 function cd(){var b=$('[data-cd]');if(!b||!D.at)return;var ms=Math.max(0,D.at-Date.now()),a=[Math.floor(ms/864e5),Math.floor(ms%864e5/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)];
   b.innerHTML=[['days',a[0]],['hours',a[1]],['mins',a[2]],['secs',a[3]]].map(function(z){return '<div><b>'+N(('0'+z[1]).slice(-2))+'</b><small>'+esc(t(z[0]))+'</small></div>'}).join('')}
