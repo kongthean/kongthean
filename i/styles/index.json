@@ -26,8 +26,8 @@
    "e": "playfair"
   },
   "dim": 0,
-  "fn": 0.8,
-  "fs": 1,
+  "fn": 0.45,
+  "fs": 0.7,
   "bn": 4,
   "bg": "/i/styles/emerald-garden/bg.jpg",
   "L": "/i/styles/emerald-garden/L.jpg",
