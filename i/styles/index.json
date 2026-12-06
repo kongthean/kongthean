@@ -26,8 +26,8 @@
    "e": "playfair"
   },
   "dim": 0,
-  "fn": 0.4,
-  "fs": 0.6,
+  "fn": 0.45,
+  "fs": 1.0,
   "bn": 4,
   "bg": "/i/styles/emerald-garden/bg.jpg",
   "L": "/i/styles/emerald-garden/L.jpg",
@@ -43,12 +43,17 @@
   "divider": "/i/styles/emerald-garden/divider.png",
   "seal": "/i/styles/emerald-garden/seal.png",
   "flowers": [
-   "/i/styles/emerald-garden/petal1.png",
-   "/i/styles/emerald-garden/petal2.png",
-   "/i/styles/emerald-garden/petal3.png",
-   "/i/styles/emerald-garden/petal4.png",
-   "/i/styles/emerald-garden/petal5.png",
-   "/i/styles/emerald-garden/petal6.png"
+   "/i/styles/emerald-garden/petal1.png?v=3",
+   "/i/styles/emerald-garden/petal2.png?v=3",
+   "/i/styles/emerald-garden/petal3.png?v=3",
+   "/i/styles/emerald-garden/petal4.png?v=3",
+   "/i/styles/emerald-garden/petal5.png?v=3",
+   "/i/styles/emerald-garden/petal6.png?v=3",
+   "/i/styles/emerald-garden/petal7.png?v=3",
+   "/i/styles/emerald-garden/petal8.png?v=3",
+   "/i/styles/emerald-garden/petal9.png?v=3",
+   "/i/styles/emerald-garden/petal10.png?v=3",
+   "/i/styles/emerald-garden/petal11.png?v=3"
   ],
   "butterflies": [
    "/i/styles/emerald-garden/fly1.png",
