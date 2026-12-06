@@ -95,10 +95,10 @@
    "e": "playfair"
   },
   "dim": 0,
-  "fn": 0.5,
+  "fn": 0.25,
   "fs": 1.0,
-  "bn": 4,
-  "bg": "/i/styles/garden-arch/bg.jpg",
+  "bn": 2,
+  "bg": "/i/styles/garden-arch/bg2.jpg",
   "L": "/i/styles/garden-arch/L.jpg",
   "R": "/i/styles/garden-arch/R.jpg",
   "frame": "/i/styles/garden-arch/frame.png",
@@ -129,12 +129,17 @@
   "heroCard": true,
   "plate": "",
   "doorSeal": false,
-  "cardBg": "/i/styles/garden-arch/bg.jpg",
+  "cardBg": "/i/styles/garden-arch/bg2.jpg",
   "scene": {
-   "bg": "/i/styles/garden-arch/scene.jpg",
-   "bottom": "/i/styles/garden-arch/bottom.png",
+   "bg": "/i/styles/garden-arch/scene2.jpg",
+   "bottom": "/i/styles/garden-arch/bottom2.png",
    "hold": 5200
   },
-  "nav": true
+  "nav": true,
+  "sway": {
+   "bg": "/i/styles/garden-arch/wis-bg.png",
+   "scene": "/i/styles/garden-arch/wis-scene.png"
+  },
+  "fxBack": true
  }
 }

@@ -47,8 +47,8 @@ function names(cls){var a=D.names&&D.names.a||{},b=D.names&&D.names.b||{},ns=+D.
 function initials(){var n=D.names||{},f=function(o){var v=(o&&(o.en||o.km)||'').trim();return v?v.charAt(0).toUpperCase():''};var a=f(n.a),b=f(n.b);return a&&b?a+'&'+b:(a||b)}
 function dseal(){return '<div class="dseal" data-open><img alt="" src="'+esc(img(S.seal,600))+'"><b>'+esc(initials())+'</b></div>'}
 function opening(){var o=S.open||'fade',gname=G&&G.name,h='';
-  var pane=function(u,cls){return '<div class="'+cls+'"><i style="'+(u?'background-image:url(\''+esc(img(u,1600))+'\')':'background-color:var(--bgc)')+'"></i></div>'};
-  if(o==='scene'){h+=pane(S.cardBg||S.bg,'pa')+'<div class="ui">'+'<div class="k1 tf">'+esc(t('wed'))+'</div>'+(S.seal?dseal():'')+names()+(gname?'<div class="to">'+esc(t('invite'))+'</div><div class="gn">'+esc(gname)+'</div>':'')+'<button class="ob" type="button" data-open>'+esc(S.seal?t('tapSeal'):t('open'))+'</button></div>'}
+  var pane=function(u,cls,sw){return '<div class="'+cls+'"><i style="'+(u?'background-image:url(\''+esc(img(u,1600))+'\')':'background-color:var(--bgc)')+'"></i>'+sway(sw)+'</div>'};
+  if(o==='scene'){h+=pane(S.cardBg||S.bg,'pa',(S.sway||{}).bg)+'<div class="ui">'+'<div class="k1 tf">'+esc(t('wed'))+'</div>'+(S.seal?dseal():'')+names()+(gname?'<div class="to">'+esc(t('invite'))+'</div><div class="gn">'+esc(gname)+'</div>':'')+'<button class="ob" type="button" data-open>'+esc(S.seal?t('tapSeal'):t('open'))+'</button></div>'}
   else if(o==='door'||o==='curtain'){h+=pane(S.L||S.bg,'pa')+pane(S.R||S.bg,'pb')+'<div class="line"></div>'+
     '<div class="ui"><div class="plate">'+corners('co',S.corner)+(S.doorSeal&&S.seal?dseal():'')+'<div class="k1 tf">'+esc(t('wed'))+'</div>'+names()+(gname?'<div class="to">'+esc(t('invite'))+'</div><div class="gn">'+esc(gname)+'</div>':'')+'<button class="ob" type="button" data-open>'+esc(S.doorSeal&&S.seal?t('tapSeal'):t('open'))+'</button></div></div>'}
   else{h+=pane(S.bg,'pa')+(o==='seal'?pane(S.bg,'pb'):'')+'<div class="line"></div>'+
@@ -61,7 +61,7 @@ function opening(){var o=S.open||'fade',gname=G&&G.name,h='';
 /* every invitation link stays open until 6 months after the wedding day (or 6 months after it was made, if there is no date) */
 function linkOver(){if(MODE!=='live'||!D||QS.has('demo')||QS.has('style'))return false;var base=+D.at||+D.created||0;return !!base&&Date.now()>base+183*864e5}
 function render(){document.documentElement.lang=LG;if(linkOver()){var na=D.names||{};$('#app').innerHTML='<div class="msg">'+esc(T(na.a))+(na.b?' &amp; '+esc(T(na.b)):'')+'<br><br>'+esc('សំបុត្រអញ្ជើញនេះបានបញ្ចប់ហើយ។ សូមអរគុណ។')+'<br>'+esc('This invitation has ended. Thank you.')+'<br><br><a href="https://kongthean.com/e-invitation/">Thean E-Invitation</a></div>';document.body.classList.remove('locked');return}if(D&&D.free){D.music='';if(D.photos&&D.photos.length>3)D.photos=D.photos.slice(0,3)}var x=D,ga=x.names&&x.names.a||{},gb=x.names&&x.names.b||{},at=+x.at||0,p=at?dParts(at):null,gname=G&&G.name;
-  var bgl=$('#bgl');if(!bgl){bgl=document.createElement('div');bgl.id='bgl';document.body.insertBefore(bgl,document.body.firstChild)}bgl.style.backgroundImage=S.bg?'url("'+img(S.bg,1600)+'")':'none';
+  var bgl=$('#bgl');if(!bgl){bgl=document.createElement('div');bgl.id='bgl';document.body.insertBefore(bgl,document.body.firstChild)}bgl.style.backgroundImage=S.bg?'url("'+img(S.bg,1600)+'")':'none';bgl.innerHTML=S.bg?sway((S.sway||{}).bg):'';
   var h=OPENED?'':opening();
   h+='<div id="pg"><section class="hero'+(S.heroCard?' hc':'')+'"><div class="k1 tf">'+esc(t('wed'))+'</div>'+(LG==='km'?'<div class="k1e en">'+esc(t('wedEn'))+'</div>':'')+'<div style="margin-top:14px;width:100%">'+frame(x.cover)+'</div><div class="hn">'+names()+(at?'<div class="dt">'+esc(dLong(at))+'</div>':'')+'</div><div class="scroll"></div></section>';
   h+=card(head('invite')+(gname?'<div class="gname">'+esc(gname)+'</div>':'')+'<div class="p">'+esc(T(x.text)||DEF[LG])+'</div>'+
@@ -84,23 +84,27 @@ function render(){document.documentElement.lang=LG;if(linkOver()){var na=D.names
   h+='<div class="fl'+(S.nav?' up':'')+'">'+(MODE!=='live'?'<button type="button" data-replay aria-label="Replay">'+ic('replay')+'</button>':'')+(x.music?'<button type="button" data-mu aria-label="Music">'+ic('music')+'</button>':'')+'<button type="button" class="lg" data-lg>'+esc(t('lang'))+'</button></div>'+(MODE!=='live'?'<div class="demo">'+esc(t('demo'))+'</div>':'');
   $('#app').innerHTML=h;
   document.body.classList.toggle('locked',!OPENED);
-  drawRsvp();drawWishes();cd();reveal();fitNames();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitNames);setTimeout(fitNames,1200);
+  drawRsvp();drawWishes();cd();reveal();fitNames();fitSway();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitNames);setTimeout(fitNames,1200);
   if(AUD&&$('[data-mu]'))$('[data-mu]').classList.toggle('spin',!AUD.paused);
 }
-function petals(){if(!window.Petals)return;if(PT)PT.stop();if(PCV)PCV.remove();if(S.petals===false&&!(S.butterflies||[]).length&&!S.glow){PT=null;return}PCV=document.createElement('canvas');PCV.className='pt';document.body.appendChild(PCV);
+function petals(){if(!window.Petals)return;if(PT)PT.stop();if(PCV)PCV.remove();if(S.petals===false&&!(S.butterflies||[]).length&&!S.glow){PT=null;return}PCV=document.createElement('canvas');PCV.className='pt'+(S.fxBack?' back':'');document.body.appendChild(PCV);
   var fl=(S.flowers||[]).filter(Boolean).map(function(u){return img(u,160)}),dens=S.fn||1;
   PT=Petals(PCV,{n:Math.max(2,Math.round(innerWidth*innerHeight/(fl.length?34000:26000)*dens)),imgs:fl,size:S.fs||1,flyers:(S.butterflies||[]).filter(Boolean).map(function(u){return img(u,160)}),nf:S.bn||4,glow:S.glow?img(S.glow,200):null,kinds:S.petalKind==='gold'?[['#fff8e1','#f3d27a','#c99a2e'],['#fffaf2','#f8e6c8','#e0b872']]:null})}
 /* couple names stay on one line: shrink the text until it fits */
 function fitNames(){document.querySelectorAll('.cvn.fit').forEach(function(el){el.style.fontSize='';var fs=parseFloat(getComputedStyle(el).fontSize)||24,n=0;while(el.scrollWidth>el.clientWidth+1&&fs>12&&n++<60){fs-=1;el.style.fontSize=fs+'px'}})}
 addEventListener('resize',function(){clearTimeout(window._fnT);window._fnT=setTimeout(fitNames,150)});
 var OPENED=false;
+/* hanging flowers that sway gently: a see-through picture laid over a 1080x1920 background, placed the same way as background-size:cover */
+function sway(u){return u?'<span class="sway"><img alt="" src="'+esc(img(u,1600))+'"></span>':''}
+function fitSway(){[].forEach.call(document.querySelectorAll('.sway'),function(e){var p=e.parentNode,w=p.clientWidth,h=p.clientHeight,k=Math.max(w/1080,h/1920);if(!w||!h)return;e.style.width=Math.ceil(1080*k)+'px';e.style.height=Math.ceil(1920*k)+'px'})}
+addEventListener('resize',function(){clearTimeout(window._swT);window._swT=setTimeout(fitSway,120)});
 function scene(){var sc=S.scene||{},n=D.names||{},a=(n.a&&(n.a.en||n.a.km))||'',b=(n.b&&(n.b.en||n.b.km))||'',at=+D.at||0,fl=(S.butterflies||[]).slice(0,2);
   var el=document.createElement('div');el.id='sc';
-  el.innerHTML='<div class="scam"><i class="sbg" style="background-image:url(\''+esc(img(sc.bg||S.bg,1600))+'\')"></i>'+(sc.bottom?'<img class="sbt" alt="" src="'+esc(img(sc.bottom,1400))+'">':'')+'</div><i class="smist"></i>'+
+  el.innerHTML='<div class="scam"><i class="sbg" style="background-image:url(\''+esc(img(sc.bg||S.bg,1600))+'\')"></i>'+(sc.bottom?'<img class="sbt" alt="" src="'+esc(img(sc.bottom,1400))+'">':'')+sway((S.sway||{}).scene)+'</div><i class="smist"></i>'+
    fl.map(function(u,k){return '<img class="sfly f'+k+'" alt="" src="'+esc(img(u,240))+'">'}).join('')+
    '<div class="stx"><div class="sst">SAVE THE DATE</div>'+(at?'<div class="sdt">'+esc(new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}).toUpperCase())+'</div>':'')+'<div class="snm">'+esc(a)+(a&&b?'<em>&amp;</em>':'')+esc(b)+'</div></div>'+
-   '<i class="sfr" style="background-image:url(\''+esc(img(S.bg,1600))+'\')"></i>';
-  document.body.appendChild(el);requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('on')})});
+   '<i class="sfr" style="background-image:url(\''+esc(img(S.bg,1600))+'\')">'+sway((S.sway||{}).bg)+'</i>';
+  document.body.appendChild(el);fitSway();requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('on')})});
   var T1=setTimeout(function(){el.classList.add('thru')},(sc.hold||5000)),done=false,end=function(){if(done)return;done=true;clearTimeout(T1);clearTimeout(T2);el.classList.add('out');setTimeout(function(){el.remove()},900);if(PT)PT.burst(Math.max(4,Math.round(26*(S.fn||1))))},
    T2=setTimeout(end,(sc.hold||5000)+1700);
   el.addEventListener('click',end)}
