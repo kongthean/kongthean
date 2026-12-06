@@ -156,7 +156,7 @@ canvas.pt{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .fl.up{bottom:calc(80px + env(safe-area-inset-bottom))}
 
 .sway{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible;display:block}
-.sway img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:50% 0;animation:swy 7s ease-in-out infinite alternate;will-change:transform}
-@keyframes swy{0%{transform:skewX(.8deg)}55%{transform:skewX(-.55deg)}100%{transform:skewX(-.8deg)}}
+.sway img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:50% 0;animation:swy 4.6s ease-in-out infinite alternate;will-change:transform}
+@keyframes swy{0%{transform:skewX(2.3deg)}50%{transform:skewX(-.6deg)}100%{transform:skewX(-2.3deg)}}
 @media (prefers-reduced-motion:reduce){.sway img{animation:none}}
 canvas.pt.back{z-index:0}
