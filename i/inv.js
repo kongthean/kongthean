@@ -29,7 +29,7 @@ var BASIC={red:{open:'fade',col:{bg:'#4a0a10',cov:'#f3dfae',ink:'#3a1d12',soft:'
   emerald:{open:'fade',col:{bg:'#0b3a2d',cov:'#f0dca6',ink:'#13251e',soft:'#4a5d55',acc:'#0f4a39',btn:'#d4ad55',btnInk:'#13251e',card:'rgba(250,248,242,.96)',line:'rgba(120,140,110,.35)'}}};
 function applyStyle(){var c=S.col||{},r=document.documentElement.style;
   var set=function(k,v){if(v!=null&&v!=='')r.setProperty(k,v)};
-  set('--bgc',c.bg);set('--cov',c.cov);set('--ink',c.ink);set('--soft',c.soft);set('--acc',c.acc);set('--btn',c.btn);set('--btnInk',c.btnInk);set('--card',c.card);set('--line',c.line);set('--dim',S.dim!=null?S.dim:0);
+  set('--bgc',c.bg);set('--cov',c.cov);set('--opc',c.op||c.cov);set('--ink',c.ink);set('--soft',c.soft);set('--acc',c.acc);set('--btn',c.btn);set('--btnInk',c.btnInk);set('--card',c.card);set('--line',c.line);set('--dim',S.dim!=null?S.dim:0);
   var f=S.font||{};set('--tf',font(f.t||'moul')||'Moul');set('--bf',font(f.b||'bt')||'Bt');set('--ef',font(f.e||'playfair')||'Georgia');
   var mt=document.querySelector('meta[name=theme-color]');if(mt&&c.bg)mt.setAttribute('content',c.bg)}
 /* ---------- pieces ---------- */
@@ -43,10 +43,13 @@ function names(cls){var a=D.names&&D.names.a||{},b=D.names&&D.names.b||{},ns=+D.
   if(D.nameImg)return '<img class="nimg" alt="'+esc(T(a)+' & '+T(b))+'" style="width:'+Math.min(100,Math.round(78*ns))+'%" src="'+esc(img(D.nameImg,1200))+'">';
   return '<div class="cvn tf fit'+(cls?' '+cls:'')+'" style="--ns:'+ns+'">'+esc(T(a))+' '+amp()+' '+esc(T(b))+'</div>'+(LG==='km'&&(a.en||b.en)?'<div class="cve en">'+esc((a.en||'')+' & '+(b.en||''))+'</div>':'')}
 /* ---------- opening screen ---------- */
+/* the seal on the doors, with the couple's first letters pressed into it */
+function initials(){var n=D.names||{},f=function(o){var v=(o&&(o.en||o.km)||'').trim();return v?v.charAt(0).toUpperCase():''};var a=f(n.a),b=f(n.b);return a&&b?a+'&'+b:(a||b)}
+function dseal(){return '<div class="dseal" data-open><img alt="" src="'+esc(img(S.seal,600))+'"><b>'+esc(initials())+'</b></div>'}
 function opening(){var o=S.open||'fade',gname=G&&G.name,h='';
   var pane=function(u,cls){return '<div class="'+cls+'"><i style="'+(u?'background-image:url(\''+esc(img(u,1600))+'\')':'background-color:var(--bgc)')+'"></i></div>'};
   if(o==='door'||o==='curtain'){h+=pane(S.L||S.bg,'pa')+pane(S.R||S.bg,'pb')+'<div class="line"></div>'+
-    '<div class="ui"><div class="plate">'+corners('co',S.corner)+'<div class="k1 tf">'+esc(t('wed'))+'</div>'+names()+(gname?'<div class="to">'+esc(t('invite'))+'</div><div class="gn">'+esc(gname)+'</div>':'')+'<button class="ob" type="button" data-open>'+esc(t('open'))+'</button></div></div>'}
+    '<div class="ui"><div class="plate">'+corners('co',S.corner)+(S.doorSeal&&S.seal?dseal():'')+'<div class="k1 tf">'+esc(t('wed'))+'</div>'+names()+(gname?'<div class="to">'+esc(t('invite'))+'</div><div class="gn">'+esc(gname)+'</div>':'')+'<button class="ob" type="button" data-open>'+esc(S.doorSeal&&S.seal?t('tapSeal'):t('open'))+'</button></div></div>'}
   else{h+=pane(S.bg,'pa')+(o==='seal'?pane(S.bg,'pb'):'')+'<div class="line"></div>'+
     '<div class="ui">'+corners('cvc',S.corner)+'<div class="k1 tf">'+esc(t('wed'))+'</div>'+(LG==='km'?'<div class="k1e en">'+esc(t('wedEn'))+'</div>':'')+
      (o==='seal'?(S.seal?'<img class="seal" alt="" data-open src="'+esc(img(S.seal,600))+'">':''):'<div style="margin:16px 0 6px">'+frame(D.cover,'sm')+'</div>')+
@@ -116,7 +119,7 @@ function ics(){var x=D,s=new Date(x.at),e=new Date(+x.at+4*36e5),f=function(d){r
   if(/Android|CrOS/i.test(navigator.userAgent)){window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ti)+'&dates='+f(s)+'/'+f(e)+'&location='+encodeURIComponent(loc)+'&details='+encodeURIComponent(location.href),'_blank');return}
   var c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Thean//Invitation//EN','BEGIN:VEVENT','UID:'+SLUG+'@kongthean.com','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+ti,'LOCATION:'+loc,'URL:'+location.href,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+ti,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   var u=URL.createObjectURL(new Blob([c],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='invitation.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500)}
-document.addEventListener('click',function(e){var b=e.target.closest('button,img[data-big],img[data-open],.lb');if(!b)return;
+document.addEventListener('click',function(e){var b=e.target.closest('button,img[data-big],img[data-open],.dseal,.lb');if(!b)return;
   if(b.hasAttribute('data-open')){openIt();return}
   if(b.classList.contains('lb')){b.remove();return}
   if(b.hasAttribute('data-big')){var l=document.createElement('div');l.className='lb';l.innerHTML='<img alt="" src="'+esc(b.getAttribute('data-big'))+'">';document.body.appendChild(l);return}

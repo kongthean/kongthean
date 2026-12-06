@@ -66,5 +66,68 @@
   "glow": "/i/styles/emerald-garden/glow1.png",
   "heroCard": true,
   "plate": "clear"
+ },
+ "garden-arch": {
+  "name": {
+   "km": "សួនច្បារ ធ្នូផ្កា",
+   "en": "Garden Arch"
+  },
+  "open": "door",
+  "on": false,
+  "order": 1,
+  "col": {
+   "bg": "#eef6fb",
+   "cov": "#5a4a46",
+   "ink": "#4a3f3c",
+   "soft": "#7a6a66",
+   "acc": "#b98b5e",
+   "btn": "#d9a3a0",
+   "btnInk": "#ffffff",
+   "cardHex": "#ffffff",
+   "cardA": 0.9,
+   "card": "rgba(255,255,255,.9)",
+   "line": "rgba(185,139,94,.35)",
+   "op": "#fff4d8"
+  },
+  "font": {
+   "t": "moul",
+   "b": "bt",
+   "e": "playfair"
+  },
+  "dim": 0,
+  "fn": 0.5,
+  "fs": 1.0,
+  "bn": 4,
+  "bg": "/i/styles/garden-arch/bg.jpg",
+  "L": "/i/styles/garden-arch/L.jpg",
+  "R": "/i/styles/garden-arch/R.jpg",
+  "frame": "/i/styles/garden-arch/frame.png",
+  "win": {
+   "x": 12,
+   "y": 16,
+   "w": 76,
+   "h": 64,
+   "r": 0
+  },
+  "divider": "/i/styles/garden-arch/divider.png",
+  "seal": "/i/styles/garden-arch/seal.png",
+  "amp": "/i/styles/garden-arch/amp.png",
+  "bullet": "/i/styles/garden-arch/bullet.png",
+  "flowers": [
+   "/i/styles/garden-arch/petal1.png",
+   "/i/styles/garden-arch/petal2.png",
+   "/i/styles/garden-arch/petal3.png"
+  ],
+  "butterflies": [
+   "/i/styles/garden-arch/fly1.png",
+   "/i/styles/garden-arch/fly2.png",
+   "/i/styles/garden-arch/fly3.png",
+   "/i/styles/garden-arch/fly4.png",
+   "/i/styles/garden-arch/fly5.png"
+  ],
+  "glow": "/i/styles/garden-arch/glow1.png",
+  "heroCard": true,
+  "plate": "clear",
+  "doorSeal": true
  }
 }
