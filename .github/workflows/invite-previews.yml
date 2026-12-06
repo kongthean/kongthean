@@ -1,0 +1,133 @@
+name: Invitation link previews
+# Every 10 minutes: makes a small page for each E-Invitation and each guest link (the guest's name only when the couple allows it)
+# so that Messenger, Telegram, Facebook and others show the cover photo and the invitation words when a link is sent.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: invite-previews
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install helper
+        run: pip install --quiet google-auth requests
+      - name: Make the preview pages
+        env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, re, html, shutil, urllib.request, urllib.parse, urllib.error
+
+          KEY = os.environ.get('FIREBASE_KEY', '').strip()
+          DB = 'https://thean-12952-default-rtdb.asia-southeast1.firebasedatabase.app'
+          SITE = 'https://kongthean.com'
+          ROOT = 'e-invitation'
+          MARK = 'thean-invite-preview'
+          if not KEY:
+              print('FIREBASE_KEY is missing, nothing to do'); raise SystemExit(0)
+
+          def auth():
+              if KEY.startswith('{'):
+                  from google.oauth2 import service_account
+                  import google.auth.transport.requests
+                  c = service_account.Credentials.from_service_account_info(json.loads(KEY), scopes=[
+                      'https://www.googleapis.com/auth/firebase.database', 'https://www.googleapis.com/auth/userinfo.email'])
+                  c.refresh(google.auth.transport.requests.Request())
+                  return 'access_token=' + c.token
+              return 'auth=' + urllib.parse.quote(KEY)
+          A = auth()
+
+          def get(path):
+              with urllib.request.urlopen(DB + '/' + path + '.json?' + A, timeout=60) as r:
+                  return json.loads(r.read() or b'null')
+
+          ok = re.compile(r'^[A-Za-z0-9_-]{2,60}$')
+
+          def g(o, *ks):
+              for k in ks:
+                  o = o.get(k) if isinstance(o, dict) else None
+              return o if isinstance(o, str) else ''
+
+          def img(u):
+              u = (u or '').strip()
+              if not u.startswith('https://'): return SITE + '/i/og.jpg'
+              m = re.match(r'^(https://res\.cloudinary\.com/[^/]+/image/upload/)(.*)$', u)
+              if m: return m.group(1) + 'c_limit,w_1200,h_1200,q_auto:good,f_jpg/' + m.group(2)
+              return u
+
+          def page(slug, gid, title, desc, image):
+              target = '/i/?' + slug + ('/' + gid if gid else '')
+              e = lambda s: html.escape(s, quote=True)
+              url = SITE + '/' + ROOT + '/' + slug + '/' + (gid + '/' if gid else '')
+              return ('<!doctype html><html lang="km"><head><meta charset="utf-8">'
+                      '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                      '<meta name="robots" content="noindex"><meta name="generator" content="' + MARK + '">'
+                      '<title>' + e(title) + '</title>'
+                      '<meta name="description" content="' + e(desc) + '">'
+                      '<meta property="og:type" content="website"><meta property="og:site_name" content="Thean E-Invitation">'
+                      '<meta property="og:url" content="' + e(url) + '">'
+                      '<meta property="og:title" content="' + e(title) + '">'
+                      '<meta property="og:description" content="' + e(desc) + '">'
+                      '<meta property="og:image" content="' + e(image) + '">'
+                      '<meta name="twitter:card" content="summary_large_image">'
+                      '<meta name="twitter:title" content="' + e(title) + '"><meta name="twitter:image" content="' + e(image) + '">'
+                      '<link rel="icon" href="/e-invitation/icon-96.png">'
+                      '<script>location.replace(' + json.dumps(target) + '+(location.hash||""))</script>'
+                      '</head><body><a href="' + e(target) + '">' + e(title) + '</a></body></html>')
+
+          pub = get('inv/pub') or {}
+          want = {}
+          for slug, d in pub.items():
+              if not ok.match(slug) or not isinstance(d, dict): continue
+              og = d.get('og') if isinstance(d.get('og'), dict) else {}
+              a = g(d, 'names', 'a', 'km') or g(d, 'names', 'a', 'en')
+              b = g(d, 'names', 'b', 'km') or g(d, 'names', 'b', 'en')
+              title = (og.get('t') or '').strip() if isinstance(og.get('t'), str) else ''
+              if not title:
+                  title = 'សិរីមង្គលអាពាហ៍ពិពាហ៍ ' + a + (' ❤️ ' + b if b else '') if (a or b) else 'សំបុត្រអញ្ជើញ · You are invited'
+              desc = (og.get('d') or '').strip() if isinstance(og.get('d'), str) else ''
+              image = img(d.get('ogImg') or d.get('cover') or '')
+              want[slug + '/index.html'] = page(slug, '', title, desc or title, image)
+              # each guest link gets a page too; the guest's name is added only when the couple switched it on
+              withName = d.get('ogG') is True
+              try: guests = get('inv/guests/' + slug) or {}
+              except Exception as x: print('guests', slug, x); guests = {}
+              if isinstance(guests, dict):
+                  for gid, gu in guests.items():
+                      if not ok.match(gid) or not isinstance(gu, dict): continue
+                      nm = (gu.get('name') or '').strip()[:80] if withName else ''
+                      t2 = title + (' | សូមគោរពអញ្ជើញ ' + nm if nm else '')
+                      want[slug + '/' + gid + '/index.html'] = page(slug, gid, t2, ((desc or title) + (' | សូមគោរពអញ្ជើញ ' + nm if nm else '')), image)
+
+          changed = 0
+          for rel, body in want.items():
+              p = os.path.join(ROOT, rel)
+              old = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+              if old != body:
+                  os.makedirs(os.path.dirname(p), exist_ok=True)
+                  open(p, 'w', encoding='utf-8').write(body); changed += 1
+          # remove pages of deleted invitations or guests (only pages this job made)
+          for dp, dn, fn in os.walk(ROOT):
+              for f in fn:
+                  if f != 'index.html' or dp == ROOT: continue
+                  p = os.path.join(dp, f); rel = os.path.relpath(p, ROOT)
+                  if rel not in want and MARK in open(p, encoding='utf-8').read():
+                      os.remove(p); changed += 1
+          for dp, dn, fn in sorted(os.walk(ROOT), key=lambda x: -len(x[0])):
+              if dp != ROOT and not os.listdir(dp): os.rmdir(dp)
+          print('pages:', len(want), 'changed:', changed)
+          PY
+      - name: Save the pages
+        run: |
+          git add -A e-invitation
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git -c user.name="Thean bot" -c user.email="kongthean@users.noreply.github.com" commit -q -m "Invitation link previews"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
