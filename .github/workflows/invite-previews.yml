@@ -59,7 +59,7 @@ jobs:
               u = (u or '').strip()
               if not u.startswith('https://'): return SITE + '/i/og.jpg'
               m = re.match(r'^(https://res\.cloudinary\.com/[^/]+/image/upload/)(.*)$', u)
-              if m: return m.group(1) + 'c_limit,w_1200,h_1200,q_auto:good,f_jpg/' + m.group(2)
+              if m: return m.group(1) + 'c_pad,b_auto,w_1200,h_630,q_auto:good,f_jpg/' + m.group(2)
               return u
 
           def page(slug, gid, title, desc, image):
@@ -76,6 +76,10 @@ jobs:
                       '<meta property="og:title" content="' + e(title) + '">'
                       '<meta property="og:description" content="' + e(desc) + '">'
                       '<meta property="og:image" content="' + e(image) + '">'
+                      '<meta property="og:image:secure_url" content="' + e(image) + '">'
+                      '<meta property="og:image:type" content="image/jpeg">'
+                      '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+                      '<meta property="og:image:alt" content="' + e(title) + '">'
                       '<meta name="twitter:card" content="summary_large_image">'
                       '<meta name="twitter:title" content="' + e(title) + '"><meta name="twitter:image" content="' + e(image) + '">'
                       '<link rel="icon" href="/e-invitation/icon-96.png">'
