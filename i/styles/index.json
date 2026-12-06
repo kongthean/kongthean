@@ -1,0 +1,64 @@
+{
+ "emerald-garden": {
+  "name": {
+   "km": "សួនមរកត",
+   "en": "Emerald Garden"
+  },
+  "open": "door",
+  "on": false,
+  "order": 0,
+  "col": {
+   "bg": "#eceee8",
+   "cov": "#21403a",
+   "ink": "#2a2a22",
+   "soft": "#5d6258",
+   "acc": "#2f5a4c",
+   "btn": "#b8893b",
+   "btnInk": "#ffffff",
+   "cardHex": "#fffdf8",
+   "cardA": 0.93,
+   "card": "rgba(255,253,248,.93)",
+   "line": "rgba(184,137,59,.35)"
+  },
+  "font": {
+   "t": "moul",
+   "b": "bt",
+   "e": "playfair"
+  },
+  "dim": 0,
+  "fn": 0.8,
+  "fs": 1,
+  "bn": 5,
+  "bg": "/i/styles/emerald-garden/bg.jpg",
+  "L": "/i/styles/emerald-garden/L.jpg",
+  "R": "/i/styles/emerald-garden/R.jpg",
+  "frame": "/i/styles/emerald-garden/frame.png",
+  "win": {
+   "x": 5.2,
+   "y": 5.8,
+   "w": 89.6,
+   "h": 88.4,
+   "r": 0
+  },
+  "divider": "/i/styles/emerald-garden/divider.png",
+  "seal": "/i/styles/emerald-garden/seal.png",
+  "flowers": [
+   "/i/styles/emerald-garden/petal1.png",
+   "/i/styles/emerald-garden/petal2.png",
+   "/i/styles/emerald-garden/petal3.png",
+   "/i/styles/emerald-garden/petal4.png",
+   "/i/styles/emerald-garden/petal5.png",
+   "/i/styles/emerald-garden/petal6.png"
+  ],
+  "butterflies": [
+   "/i/styles/emerald-garden/fly1.png",
+   "/i/styles/emerald-garden/fly2.png",
+   "/i/styles/emerald-garden/fly3.png",
+   "/i/styles/emerald-garden/fly4.png",
+   "/i/styles/emerald-garden/fly5.png",
+   "/i/styles/emerald-garden/fly6.png"
+  ],
+  "glow": "/i/styles/emerald-garden/glow1.png",
+  "heroCard": true
+ }
+}
