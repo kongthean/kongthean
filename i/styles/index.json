@@ -101,14 +101,6 @@
   "bg": "/i/styles/garden-arch/bg3.jpg",
   "L": "/i/styles/garden-arch/L.jpg",
   "R": "/i/styles/garden-arch/R.jpg",
-  "frame": "/i/styles/garden-arch/frame.png",
-  "win": {
-   "x": 12,
-   "y": 16,
-   "w": 76,
-   "h": 64,
-   "r": 0
-  },
   "divider": "/i/styles/garden-arch/divider.png",
   "seal": "/i/styles/garden-arch/seal.png",
   "amp": "/i/styles/garden-arch/amp.png",
