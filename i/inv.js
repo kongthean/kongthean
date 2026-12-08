@@ -42,7 +42,7 @@ function amp(lg){return S.amp?'<img class="ampi'+(lg?' lg':'')+'" alt="&amp;" sr
 /* which programme icon: the one the couple chose, or found from the words (Khmer or English) */
 /* programme icons: one shared library for every template (Admin → E-Invitation → Programme icons); a style may swap some icons;
    each line uses the icon the couple chose, or the first icon whose words appear in the line (Khmer or English) */
-var PIDEF=[['photo',['ថតរូប','រូបថត','photo']],['toast',['ជល់កែវ','លើកកែវ','toast','champagne','cheers']],['ring',['ចិញ្ចៀន','ring']],['scarf',['ថោង','ស្បៃ','scarf']],['candle',['ពពិល','បង្វិល','candle','popil']],
+var PIDEF=[['photo',['ថតរូប','រូបថត','photo']],['toast',['ជល់កែវ','លើកកែវ','toast','champagne','cheers']],['ring',['ចិញ្ចៀន','ring']],['scarf',['ថោង','ស្បៃ','scarf']],['candle',['ពពិល','បង្វិល','candle','popil']],['bochea',['បូជាពាលា','ពាលា','sacred tribute','bochea']],['chomreun',['ចម្រើនព្រះបរិត្ត','បរិត្ត','chanting','chomreun']],['cheav',['ជាវខាន់ស្លា','ខាន់ស្លា','buying the areca','cheav']],['sampeah',['សំពះពេលា','ពេលា','auspicious hour','sampeah']],['pisa',['ពិសាស្លា','betel']],
  ['ancestors',['សែន','ដូនតា','ancestor']],['monk',['សូត្រ','សង្ឃ','មន្ត','monk','bless']],['hair',['កាត់សក់','កាត់សក','hair']],['knot',['ចងដៃ','ផ្ទឹម','hand-tying','hand tying','knot','tying']],['flower',['ផ្កាស្លា','ស្លា','areca']],
  ['procession',['ហែ','កំណោះ','ជំនូន','procession','dowry']],['dinner',['ភោជនាហារ','ពិសា','ជប់លៀង','dinner','banquet','reception','lunch','party']]],PIG=null;
 function picLib(){if(S.progIcons===false)return null;var L={},g=PIG||{},sp=S.picons||{};
