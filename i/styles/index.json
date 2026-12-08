@@ -133,5 +133,63 @@
    "scene": "/i/styles/garden-arch/wis-scene2.png"
   },
   "fxBack": true
+ },
+ "red-velvet": {
+  "name": {
+   "km": "វាំងននក្រហម",
+   "en": "Red Velvet"
+  },
+  "open": "scene",
+  "col": {
+   "bg": "#5a0d1c",
+   "cov": "#f4e6c4",
+   "ink": "#f4e6c4",
+   "soft": "#d9c39a",
+   "acc": "#e2c07a",
+   "btn": "#e2c07a",
+   "btnInk": "#4a0a14",
+   "cardHex": "#3c0610",
+   "cardA": 0.5,
+   "card": "rgba(60,6,16,.5)",
+   "line": "rgba(226,192,122,.4)",
+   "op": "#f4e6c4"
+  },
+  "font": {
+   "t": "moul",
+   "b": "bt",
+   "e": "playfair"
+  },
+  "dim": 0,
+  "fn": 0.3,
+  "fs": 0.9,
+  "bn": 2,
+  "bg": "/i/styles/red-velvet/bg.jpg",
+  "cardBg": "/i/styles/red-velvet/bg.jpg",
+  "seal": "/i/styles/red-velvet/seal.png",
+  "corner": "/i/styles/red-velvet/corner.png",
+  "curtain": "/i/styles/red-velvet/curtain.png",
+  "divider": "/i/styles/red-velvet/divider.png",
+  "amp": "/i/styles/red-velvet/amp.png",
+  "bullet": "/i/styles/red-velvet/bullet.png",
+  "flowers": [
+   "/i/styles/red-velvet/petal1.png",
+   "/i/styles/red-velvet/petal2.png",
+   "/i/styles/red-velvet/petal3.png"
+  ],
+  "butterflies": [
+   "/i/styles/red-velvet/fly1.png",
+   "/i/styles/red-velvet/fly2.png",
+   "/i/styles/red-velvet/fly3.png"
+  ],
+  "glow": "/i/styles/red-velvet/glow1.png",
+  "heroCard": true,
+  "plate": "",
+  "doorSeal": false,
+  "scene": {
+   "kind": "type",
+   "text": "The Wedding Of"
+  },
+  "nav": true,
+  "fxBack": true
  }
 }
