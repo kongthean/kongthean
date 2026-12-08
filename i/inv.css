@@ -173,3 +173,6 @@ canvas.pt.back{z-index:0}
 #sc.sty .tsd{margin-top:22px;font:italic 400 clamp(18px,5.6vw,26px)/1.4 var(--ef),Georgia,serif;opacity:0;transition:opacity 1.4s 1.4s}#sc.sty .tdt{font:500 clamp(13px,3.8vw,17px)/1.6 var(--ef),Georgia,serif;letter-spacing:.14em;color:var(--cov);opacity:0;transition:opacity 1.4s 1.9s}
 #sc.sty.typed .tcr{opacity:1;transform:none}#sc.sty.typed .tnm{opacity:1;transform:none}#sc.sty.typed .tsd,#sc.sty.typed .tdt{opacity:1}
 @media (prefers-reduced-motion:reduce){#curt{transition:none}}
+
+.prog.pi{padding-left:58px}.prog.pi .bu{left:-58px;top:4px;width:46px;height:46px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}.prog.pi .it{min-height:54px}
+#sc.sty .tcr.ni{width:min(70vw,330px)}
