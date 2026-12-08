@@ -192,51 +192,5 @@
   "nav": true,
   "fxBack": true,
   "noCover": true
- },
- "photo-story": {
-  "name": {
-   "km": "រឿងរ៉ាវក្នុងរូបថត",
-   "en": "Photo Story"
-  },
-  "open": "photo",
-  "photoBg": true,
-  "noCover": true,
-  "progAlt": true,
-  "nav": true,
-  "col": {
-   "bg": "#efe4cf",
-   "veil": "rgba(245,236,218,.86)",
-   "cov": "#4a3a28",
-   "op": "#fff3d6",
-   "ink": "#4a3a28",
-   "soft": "#7a6650",
-   "acc": "#9c7428",
-   "btn": "#b38b45",
-   "btnInk": "#ffffff",
-   "cardHex": "#ffffff",
-   "cardA": 0,
-   "card": "rgba(255,255,255,0)",
-   "line": "rgba(156,116,40,.45)"
-  },
-  "font": {
-   "t": "moul",
-   "b": "bt",
-   "e": "playfair"
-  },
-  "dim": 0,
-  "fn": 0.3,
-  "fs": 0.8,
-  "bn": 1,
-  "divider": "/i/styles/red-velvet/divider.png",
-  "amp": "/i/styles/red-velvet/amp.png",
-  "flowers": [],
-  "butterflies": [],
-  "heroCard": false,
-  "plate": "clear",
-  "doorSeal": false,
-  "scene": {
-   "hold": 4600
-  },
-  "fxBack": true
  }
 }
