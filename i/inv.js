@@ -40,9 +40,15 @@ function head(k){var en=t(k+'En');return '<i class="anc" id="s-'+k+'"></i>'+(S.d
 function card(inner,id){return '<div class="sec rv"'+(id?' id="'+id+'"':'')+'><div class="cardx'+(S.paper?' pp':'')+'"'+(S.paper?' style="background-image:url(\''+esc(img(S.paper,1200))+'\')"':'')+'>'+corners('co',S.corner)+inner+'</div></div>'}
 function amp(lg){return S.amp?'<img class="ampi'+(lg?' lg':'')+'" alt="&amp;" src="'+esc(img(S.amp,300))+'">':(lg?'&amp;':'<span class="en">&amp;</span>')}
 /* which programme icon: the one the couple chose, or found from the words (Khmer or English) */
-var PKW={procession:['ហែ','ជំនូន','procession','dowry','gift'],hair:['កាត់សក់','កាត់សក','hair'],knot:['ចងដៃ','ផ្ទឹម','សំពះ','knot','tying'],monk:['សូត្រ','សង្ឃ','មន្ត','monk','chant','bless'],ring:['ចិញ្ចៀន','ring'],flower:['ផ្កាស្លា','បាចផ្កា','areca'],dinner:['ភោជនាហារ','ពិសា','ជប់លៀង','dinner','lunch','reception','party','meal'],welcome:['ទទួលភ្ញៀវ','ស្វាគមន៍','welcome','arrive']};
-function picon(i,PI){if(i.icon&&PI[i.icon])return PI[i.icon];var w=((i.km||'')+' '+(i.en||'')).toLowerCase();for(var k in PKW){if(PI[k]&&PKW[k].some(function(x){return w.indexOf(x)>=0}))return PI[k]}return PI.other||''}
-function photo2(){var ps=D.photos||[];return D.bgPhoto||ps[1]||ps[0]||D.cover||S.bg||''}
+/* programme icons: one shared library for every template (Admin → E-Invitation → Programme icons); a style may swap some icons;
+   each line uses the icon the couple chose, or the first icon whose words appear in the line (Khmer or English) */
+var PIDEF=[['photo',['ថតរូប','រូបថត','photo']],['toast',['ជល់កែវ','លើកកែវ','toast','champagne','cheers']],['ring',['ចិញ្ចៀន','ring']],['scarf',['ថោង','ស្បៃ','scarf']],['candle',['ពពិល','បង្វិល','candle','popil']],
+ ['ancestors',['សែន','ដូនតា','ancestor']],['monk',['សូត្រ','សង្ឃ','មន្ត','monk','bless']],['hair',['កាត់សក់','កាត់សក','hair']],['knot',['ចងដៃ','ផ្ទឹម','hand-tying','hand tying','knot','tying']],['flower',['ផ្កាស្លា','ស្លា','areca']],
+ ['procession',['ហែ','កំណោះ','ជំនូន','procession','dowry']],['dinner',['ភោជនាហារ','ពិសា','ជប់លៀង','dinner','banquet','reception','lunch','party']]],PIG=null;
+function picLib(){if(S.progIcons===false)return null;var L={},g=PIG||{},sp=S.picons||{};
+  PIDEF.forEach(function(d){var o=g[d[0]]||{};if(o.off)return;L[d[0]]={u:sp[d[0]]||o.url||'/i/icons/prog/'+d[0]+'.png',kw:d[1].concat(o.kw||[])}});
+  Object.keys(g).forEach(function(k){var o=g[k]||{};if(L[k]||o.off||!o.url)return;L[k]={u:sp[k]||o.url,kw:o.kw||[]}});return L}
+function picon(i,L){if(i.icon==='none')return '';if(i.icon&&L[i.icon])return L[i.icon].u;var w=((i.km||'')+' '+(i.en||'')).toLowerCase();for(var k in L){if(L[k].kw.some(function(x){return x&&w.indexOf(String(x).toLowerCase())>=0}))return L[k].u}return ''}
 function names(cls){var a=D.names&&D.names.a||{},b=D.names&&D.names.b||{},ns=+D.nameScale||1;
   if(D.nameImg)return '<img class="nimg" alt="'+esc(T(a)+' & '+T(b))+'" style="width:'+Math.min(100,Math.round(78*ns))+'%" src="'+esc(img(D.nameImg,1200))+'">';
   return '<div class="cvn tf fit'+(cls?' '+cls:'')+'" style="--ns:'+ns+'">'+esc(T(a))+' '+amp()+' '+esc(T(b))+'</div>'+(LG==='km'&&(a.en||b.en)?'<div class="cve en">'+esc((a.en||'')+' & '+(b.en||''))+'</div>':'')}
@@ -74,8 +80,8 @@ function render(){document.documentElement.lang=LG;if(linkOver()){var na=D.names
    ((x.parents&&(T(x.parents.a)||T(x.parents.b)))?'<div class="par"><div><b>'+esc(t('gside'))+'</b>'+esc(T(x.parents.a))+'</div><div><b>'+esc(t('bside'))+'</b>'+esc(T(x.parents.b))+'</div></div>':''));
   if(at)h+=card(head('save')+'<div class="date"><div class="d1">'+esc(LG==='km'?'ថ្ងៃ'+DAYS[p.w]:new Date(at).toLocaleDateString('en-GB',{weekday:'long'}))+'</div><div class="d2 tf">'+esc(LG==='km'?km(p.d)+' '+MON[p.m]+' '+km(p.y):new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))+'</div><div class="d3">'+esc(tm(p.h,p.mi))+'</div></div><div class="cd" data-cd></div>');
   var pr=(x.prog||[]).filter(function(i){return i&&(i.t||T(i))});
-  var PI=S.picons&&Object.keys(S.picons).length?S.picons:null;
-  if(pr.length)h+=card(head('prog')+'<div class="prog'+(PI?' pb pi':S.bullet?' pb':'')+(S.progAlt?' alt':'')+'">'+pr.map(function(i){var pu=PI?picon(i,PI):'';return '<div class="it">'+(pu?'<img class="bu" alt="" src="'+esc(img(pu,160))+'">':!PI&&S.bullet?'<img class="bu" alt="" src="'+esc(img(S.bullet,120))+'">':'')+'<div class="tm">'+esc(LG==='km'?km(i.t||''):i.t||'')+'</div><div class="tx">'+esc(T(i))+'</div></div>'}).join('')+'</div>');
+  var PI=picLib();
+  if(pr.length)h+=card(head('prog')+'<div class="prog'+(PI?' pb pi':S.bullet?' pb':'')+(S.progAlt?' alt':'')+'">'+pr.map(function(i){var pu=PI?picon(i,PI):'';return '<div class="it'+(PI&&!pu?' nb':'')+'">'+(pu?'<img class="bu" alt="" src="'+esc(img(pu,160))+'">':!PI&&S.bullet?'<img class="bu" alt="" src="'+esc(img(S.bullet,120))+'">':'')+'<div class="tm">'+esc(LG==='km'?km(i.t||''):i.t||'')+'</div><div class="tx">'+esc(T(i))+'</div></div>'}).join('')+'</div>');
   var v=x.venue||{};if(T(v.name)||v.addr||v.map){var q=v.addr||T(v.name);h+=card(head('venue')+'<div class="p" style="color:var(--ink);font-weight:700">'+esc(T(v.name))+'</div>'+(v.addr?'<div class="p">'+esc(v.addr)+'</div>':'')+
     (q&&MODE==='live'?'<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&output=embed" title="Map"></iframe></div>':'')+
     '<div class="btns"><a class="b2" target="_blank" rel="noopener" href="'+esc(v.map||('https://maps.google.com/?q='+encodeURIComponent(q)))+'">'+ic('pin')+esc(t('map'))+'</a>'+(at?'<button class="b2" type="button" data-cal>'+ic('cal')+esc(t('cal'))+'</button>':'')+'</div>')}
@@ -193,7 +199,8 @@ function sample(photo){var at=new Date();at.setDate(at.getDate()+45);at.setHours
   return {names:{a:{km:'ដារ៉ា',en:'Dara'},b:{km:'សុភា',en:'Sophea'}},parents:{a:{km:'លោក សុខ ចាន់\nលោកស្រី ម៉ៅ ស្រីនី'},b:{km:'លោក ហេង រតនា\nលោកស្រី លី សុផល'}},at:+at,
     venue:{name:{km:'សណ្ឋាគារ សុខា ភ្នំពេញ',en:'Sokha Phnom Penh Hotel'},addr:'Sokha Phnom Penh Hotel'},prog:[{t:'07:00',km:'ពិធីហែជំនូន',en:'Procession'},{t:'09:00',km:'ពិធីកាត់សក់',en:'Hair cutting ceremony'},{t:'10:30',km:'ពិធីសំពះផ្ទឹម និងចងដៃ',en:'Knot tying ceremony'},{t:'17:00',km:'អញ្ជើញពិសាភោជនាហារ',en:'Reception dinner'}],
     cover:photo||'',photos:photo?[photo]:[],rsvp:true}}
-function go(){LG=D.lang==='en'?'en':'km';try{var sv=localStorage.getItem('inv-lang');if(sv)LG=sv}catch(e){}
+function go(){if(PIG===null){var once=false,fin=function(v){if(once)return;once=true;PIG=v||{};go()};setTimeout(function(){fin({})},2500);db().then(function(F){return F.get('settings/public/progIcons')}).then(fin,function(){fin({})});return}
+  LG=D.lang==='en'?'en':'km';try{var sv=localStorage.getItem('inv-lang');if(sv)LG=sv}catch(e){}
   applyStyle();document.title=T(D.names&&D.names.a)+' & '+T(D.names&&D.names.b)+' · '+t('wed');render();petals()}
 function fail(){$('#app').innerHTML='<div class="msg">'+esc(L.km.na)+'<br>'+esc(L.en.na)+'</div>';document.body.classList.remove('locked')}
 parse();
