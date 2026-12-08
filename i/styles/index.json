@@ -98,7 +98,7 @@
   "fn": 0.25,
   "fs": 1.0,
   "bn": 2,
-  "bg": "/i/styles/garden-arch/bg2.jpg",
+  "bg": "/i/styles/garden-arch/bg3.jpg",
   "L": "/i/styles/garden-arch/L.jpg",
   "R": "/i/styles/garden-arch/R.jpg",
   "frame": "/i/styles/garden-arch/frame.png",
@@ -129,16 +129,16 @@
   "heroCard": true,
   "plate": "",
   "doorSeal": false,
-  "cardBg": "/i/styles/garden-arch/bg2.jpg",
+  "cardBg": "/i/styles/garden-arch/bg3.jpg",
   "scene": {
-   "bg": "/i/styles/garden-arch/scene2.jpg",
-   "bottom": "/i/styles/garden-arch/bottom2.png",
-   "hold": 5200
+   "bg": "/i/styles/garden-arch/scene3.jpg",
+   "hold": 5200,
+   "ty": 43
   },
   "nav": true,
   "sway": {
-   "bg": "/i/styles/garden-arch/wis-bg.png",
-   "scene": "/i/styles/garden-arch/wis-scene.png"
+   "bg": "/i/styles/garden-arch/wis-bg2.png",
+   "scene": "/i/styles/garden-arch/wis-scene2.png"
   },
   "fxBack": true
  }

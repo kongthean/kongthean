@@ -102,7 +102,7 @@ function scene(){var sc=S.scene||{},n=D.names||{},a=(n.a&&(n.a.en||n.a.km))||'',
   var el=document.createElement('div');el.id='sc';
   el.innerHTML='<div class="scam"><i class="sbg" style="background-image:url(\''+esc(img(sc.bg||S.bg,1600))+'\')"></i>'+(sc.bottom?'<img class="sbt" alt="" src="'+esc(img(sc.bottom,1400))+'">':'')+sway((S.sway||{}).scene)+'</div><i class="smist"></i>'+
    fl.map(function(u,k){return '<img class="sfly f'+k+'" alt="" src="'+esc(img(u,240))+'">'}).join('')+
-   '<div class="stx"><div class="sst">SAVE THE DATE</div>'+(at?'<div class="sdt">'+esc(new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}).toUpperCase())+'</div>':'')+'<div class="snm">'+esc(a)+(a&&b?'<em>&amp;</em>':'')+esc(b)+'</div></div>'+
+   '<div class="stx"'+(sc.ty!=null?' style="top:'+(+sc.ty)+'%"':'')+'><div class="sst">SAVE THE DATE</div>'+(at?'<div class="sdt">'+esc(new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}).toUpperCase())+'</div>':'')+'<div class="snm">'+esc(a)+(a&&b?'<em>&amp;</em>':'')+esc(b)+'</div></div>'+
    '<i class="sfr" style="background-image:url(\''+esc(img(S.bg,1600))+'\')">'+sway((S.sway||{}).bg)+'</i>';
   document.body.appendChild(el);fitSway();requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('on')})});
   var T1=setTimeout(function(){el.classList.add('thru')},(sc.hold||5000)),done=false,end=function(){if(done)return;done=true;clearTimeout(T1);clearTimeout(T2);el.classList.add('out');setTimeout(function(){el.remove()},900);if(PT)PT.burst(Math.max(4,Math.round(26*(S.fn||1))))},
