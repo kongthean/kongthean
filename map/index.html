@@ -305,17 +305,29 @@ const map=L.map('map',{zoomControl:false,attributionControl:true,tap:false}).set
 map.attributionControl.setPrefix(false).setPosition('bottomleft');
 const BASE={
  def:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}),
- sat:L.tileLayer('https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Imagery © Esri World Imagery (Clarity), Maxar, Earthstar Geographics'}),
+ sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}),
  ter:L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,maxNativeZoom:17,attribution:'© OpenStreetMap contributors, SRTM · Style © OpenTopoMap (CC-BY-SA)'})
 };
-/* clearer satellite photos; if one square is missing, use the normal Esri photo for that square */
-BASE.sat.on('tileerror',e=>{const t=e.tile,c=e.coords;if(t&&!t.dataset.fb){t.dataset.fb='1';t.src='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+c.z+'/'+c.y+'/'+c.x}});
 const LABELS=L.layerGroup([
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18}),
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18})
 ]);
 let layKey=LS.get('layer','def'),labOn=LS.get('labels',true);if(!BASE[layKey])layKey='def';
-function setLayer(k){Object.values(BASE).forEach(l=>map.removeLayer(l));map.removeLayer(LABELS);layKey=k;BASE[k].addTo(map);if(k==='sat'&&labOn)LABELS.addTo(map);LS.set('layer',k);
+/* Google satellite (newest photos), used when the owner has added a Google Maps key in Admin */
+let GK=null,gLayer=null,gAttr='',gTry=0,gTimer=null;
+async function gSession(lab,fresh){const ck='gs'+(lab?1:0),c=LS.get(ck,null);if(!fresh&&c&&c.k===GK&&c.exp>Date.now()/1000+3600)return c.s;
+ const r=await fetch('https://tile.googleapis.com/v1/createSession?key='+encodeURIComponent(GK),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({mapType:'satellite',language:'km',region:'KH'},lab?{layerTypes:['layerRoadmap']}:{}))});
+ const j=await r.json();if(!j||!j.session)throw new Error('session');LS.set(ck,{s:j.session,exp:+j.expiry||0,k:GK});return j.session}
+function gAttrSet(t){const a=map.attributionControl;if(gAttr)a.removeAttribution(gAttr);gAttr=t;if(t)a.addAttribution(t)}
+function gAttrUpd(){clearTimeout(gTimer);gTimer=setTimeout(()=>{if(!gLayer)return;const b=map.getBounds(),cl=(v,m)=>Math.max(-m,Math.min(m,v)).toFixed(5);
+ fetch('https://tile.googleapis.com/tile/v1/viewport?session='+encodeURIComponent(gLayer.options.sess)+'&key='+encodeURIComponent(GK)+'&zoom='+map.getZoom()+'&north='+cl(b.getNorth(),85)+'&south='+cl(b.getSouth(),85)+'&east='+cl(b.getEast(),180)+'&west='+cl(b.getWest(),180)).then(r=>r.json()).then(j=>{if(gLayer)gAttrSet('<b>Google</b>'+(j&&j.copyright?' · '+esc(j.copyright):''))}).catch(()=>{})},600)}
+map.on('moveend',()=>{if(gLayer)gAttrUpd()});
+async function useGoogle(fresh){const lab=labOn,sess=await gSession(lab,fresh);if(layKey!=='sat'||lab!==labOn)return;if(gLayer)map.removeLayer(gLayer);
+ gLayer=L.tileLayer('https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?session={sess}&key={gk}',{sess,gk:GK,maxZoom:19,maxNativeZoom:19});
+ let errs=0;gLayer.on('tileerror',()=>{if(++errs===4&&gTry<1){gTry++;useGoogle(true).catch(googleFail)}});gLayer.addTo(map);gAttrSet('<b>Google</b>');gAttrUpd()}
+function googleFail(){GK=null;if(gLayer){map.removeLayer(gLayer);gLayer=null}gAttrSet('');if(layKey==='sat')setLayer('sat')}
+function setLayer(k){Object.values(BASE).forEach(l=>map.removeLayer(l));map.removeLayer(LABELS);if(gLayer){map.removeLayer(gLayer);gLayer=null}gAttrSet('');layKey=k;
+ if(k==='sat'&&GK)useGoogle().catch(googleFail);else{BASE[k].addTo(map);if(k==='sat'&&labOn)LABELS.addTo(map)}LS.set('layer',k);
  $$('#sLay [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===k));$('#lab').classList.toggle('on',labOn);$('#lab').classList.toggle('dis',k!=='sat')}
 setLayer(layKey);
 
@@ -477,7 +489,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&!e.target.c
 $('#mt').onclick=()=>{$('#menu').classList.remove('on');if(T)return;if(viewingSum)closeSum();showAll=true;listTrips();sheet('sStart')};
 
 /* start: continue an unfinished trip if there is one */
-(async function init(){startGps();let a=[];try{a=(await DB.trips())||[]}catch(e){}
+(async function init(){startGps();
+ fetch('https://thean-12952-default-rtdb.asia-southeast1.firebasedatabase.app/settings/public/maps.json').then(r=>r.json()).then(v=>{if(v&&typeof v.gkey==='string'&&v.gkey.trim()){GK=v.gkey.trim();if(layKey==='sat')setLayer('sat')}}).catch(()=>{});let a=[];try{a=(await DB.trips())||[]}catch(e){}
  const open=a.filter(t=>t.status!=='done').sort((x,y)=>y.startAt-x.startAt)[0];
  if(open){T=open;T.status='pause';runStart=0;needSeg=true;mode=T.mode;drawRoute(T);T.pins.forEach(p=>addPinMarker(pinG,p));const last=[...T.segs].reverse().find(s=>s.length);lastPt=last?last[last.length-1]:null;
   clearInterval(tick);tick=setInterval(()=>{paint();if(Date.now()%15000<1000)save()},1000);recUI();toast('ដំណើររបស់អ្នកបានផ្អាក · Your trip is paused. Tap Resume to continue.',4500);

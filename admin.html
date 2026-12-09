@@ -3829,6 +3829,7 @@ app.addEventListener('click',function(e){
     case 'maint':maintToggle();return;
     case 'callaway':awayToggle();return;
     case 'maintedit':maintEdit();return;
+    case 'tmapkey':tmapKeyEdit();return;
     case 'pmaint':maintEdit('post');return;
     case 'pmoff':pmaintSet(Object.assign({},PMAINT||{},{on:false,at:Date.now()}),'Thean Studio maintenance is OFF. The team link no longer works.');return;
     case 'pmlink':pmTeamLink();return;
@@ -4624,9 +4625,9 @@ function dashSection(){
     h+='<div class="dnote">The announcement bar and the message of gratitude are in <button class="btn sm soft" data-dash="home">Home page</button></div>'+dField('brand.sub','Line under the website name');
     h+='<h3 class="dsub">Headings and buttons</h3><input class="dsearch" id="dsq" placeholder="Search, e.g. Explore, Featured, Watch…" value="'+esc(dashFilter.q||'')+'"><div id="dsr">'+textRows(dashFilter.q||'')+'</div>';
   }
-  else if(sec==='settings'){
+  else if(sec==='settings'){tmapLoad();
     h+=dHead('Contact & settings','Links, logo, storage and your team.');
-    h+='<div class="dcards">'+dCard('menu','Menu icon style','Colour, photo, outline or classic grey','data-act="tilestyle"')+dCard('image','Icons','Replace any icon with your own design from Canva. It takes the theme colour.','data-act="icons"')+dCard('info','Terms & Privacy','Edit the Terms of Use and Privacy Policy of the website and Thean Studio, in English and Khmer','data-act="legal"')+maintCard()+dCard('star','Website theme','Default for visitors: '+({thean:'Thean Green & Gold',water:'Water Festival',heritage:'Khmer Heritage',apsara:'Apsara Night',kbach:'Kbach Gold',pchum:'Pchum Ben'}[S.ui&&S.ui.skin]||'Classic')+'. Visitors can switch at the bottom of the page.','data-act="skinform"')+dCard('palette','Theme style','Button shape, menu icon shape and decorations for each theme','data-act="tstyle"')+dCard('link','Contact links & numbers','Facebook, Telegram, phone, email, follower count…','data-act="links"')+callCard()+ivrCard()+awayCard()+dCard('image','Logo','The round logo at the top','data-act="logo"')+dCard('pin','Map image','Picture on the Cambodia map section','data-act="mapimg"')+dCard('video','Photo & video storage',mediaOK()?'Connected ('+esc(S.media.cloud)+')':'Not connected: tap to set up','data-act="media"')+dCard('users','Team & chat inbox','Invite staff, answer customers','onclick="location.href=\'agent\'"')+dCard('download','Backup copy','Download a copy of the website','data-act="export"')+'</div>';
+    h+='<div class="dcards">'+dCard('menu','Menu icon style','Colour, photo, outline or classic grey','data-act="tilestyle"')+dCard('image','Icons','Replace any icon with your own design from Canva. It takes the theme colour.','data-act="icons"')+dCard('info','Terms & Privacy','Edit the Terms of Use and Privacy Policy of the website and Thean Studio, in English and Khmer','data-act="legal"')+maintCard()+dCard('star','Website theme','Default for visitors: '+({thean:'Thean Green & Gold',water:'Water Festival',heritage:'Khmer Heritage',apsara:'Apsara Night',kbach:'Kbach Gold',pchum:'Pchum Ben'}[S.ui&&S.ui.skin]||'Classic')+'. Visitors can switch at the bottom of the page.','data-act="skinform"')+dCard('palette','Theme style','Button shape, menu icon shape and decorations for each theme','data-act="tstyle"')+dCard('link','Contact links & numbers','Facebook, Telegram, phone, email, follower count…','data-act="links"')+callCard()+ivrCard()+awayCard()+dCard('image','Logo','The round logo at the top','data-act="logo"')+dCard('pin','Map image','Picture on the Cambodia map section','data-act="mapimg"')+dCard('compass','THEAN MAP satellite',TMK&&TMK.gkey?'Google satellite photos: ON':'Free satellite photos. Tap to add a Google Maps key for the newest photos','data-act="tmapkey"')+dCard('video','Photo & video storage',mediaOK()?'Connected ('+esc(S.media.cloud)+')':'Not connected: tap to set up','data-act="media"')+dCard('users','Team & chat inbox','Invite staff, answer customers','onclick="location.href=\'agent\'"')+dCard('download','Backup copy','Download a copy of the website','data-act="export"')+'</div>';
   }
   return h;
 }
@@ -4868,6 +4869,16 @@ function awayCard(){var a=CALLAWAY||{},now=awayIsNow(a);return dCard('phone','Ph
 function awaySet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setCallAway){toast('Not connected yet, try again in a moment');return}
   window.TheanAdmin.setCallAway(v).then(function(){CALLAWAY=v;if(msg)toast(msg);render()}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change the phone line':'Not saved: '+(e&&(e.code||e.message)))})}
 function awayToggle(){var a=Object.assign({},CALLAWAY||{});a.on=!a.on;a.at=Date.now();awaySet(a,a.on?'Away is ON. Callers hear the closed message.':'Away is OFF. Calls ring normally'+(a.sched?' during your opening hours.':'.'))}
+var TMK=null;function tmapLoad(){if(TMK!==null||!window.TheanAdmin||!window.TheanAdmin.mapsGet)return;TMK={};window.TheanAdmin.mapsGet().then(function(v){TMK=v||{};render()}).catch(function(){})}
+function tmapKeyEdit(){var c=TMK||{};
+  var m=modal('THEAN MAP: Google satellite','<p style="margin:0 0 8px;color:var(--muted)">With a Google Maps key, the Satellite map on kongthean.com/map shows Google\'s newest photos. Without a key it uses free Esri photos.</p>'+
+   '<ol style="margin:0 0 10px;padding-left:20px;line-height:1.6;color:var(--muted)"><li>Open <a href="https://console.cloud.google.com/google/maps-apis/" target="_blank" rel="noopener">Google Cloud › Google Maps Platform</a> and sign in.</li><li>Turn on <b>Map Tiles API</b>.</li><li>Go to <b>Keys &amp; Credentials</b> and create an API key.</li><li>On the key, set <b>Website restrictions</b> to <b>kongthean.com/*</b> and <b>API restrictions</b> to <b>Map Tiles API</b> only.</li><li>Copy the key and paste it here.</li></ol>'+
+   '<p style="margin:0 0 10px;font-size:13px;color:#8a5a12;background:#fff4e5;padding:8px 10px;border-radius:10px">This key is visible inside the map page, like every Google map key. The website restriction in step 4 stops other websites from using it. Never show the key in a screenshot.</p>'+
+   '<label class="f">Google Maps key<input data-gk autocomplete="off" spellcheck="false" placeholder="AIza..." value="'+esc(c.gkey||'')+'"></label>'+
+   '<div class="row" style="margin-top:12px;gap:8px"><button class="btn" type="button" data-gks>Save</button>'+(c.gkey?'<button class="btn soft" type="button" data-gkr>Remove key</button>':'')+'</div>');
+  function put(v,msg){window.TheanAdmin.mapsSet(v).then(function(){TMK=v||{};m.remove();toast(msg);render()}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change this':'Not saved: '+(e&&(e.code||e.message)))})}
+  m.addEventListener('click',function(e){if(e.target.closest('[data-gks]')){var k=(m.querySelector('[data-gk]').value||'').trim();if(k&&!/^[A-Za-z0-9_\-]{20,60}$/.test(k)){toast('This does not look like a Google key');return}put(k?{gkey:k,at:Date.now()}:null,k?'Saved. Google satellite is on for THEAN MAP.':'Key removed.')}
+    if(e.target.closest('[data-gkr]'))put(null,'Key removed. THEAN MAP uses free satellite photos.')})}
 function maintCardWeb(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')}
 function maintCard(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')+pmaintCard()}
 function maintSet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setMaint){toast('Not connected yet, try again in a moment');return}
@@ -5749,6 +5760,8 @@ if(ADMIN_PAGE){
     einvSet(v){return loadFb().then(()=>fb.set('settings/public/einv',v))},
     einvOwn(id){return loadFb().then(()=>fb.get('inv/own/'+id))},
     picGet(){return loadFb().then(()=>fb.get('settings/public/progIcons'))},
+    mapsGet(){return loadFb().then(()=>fb.get('settings/public/maps'))},
+    mapsSet(v){return loadFb().then(()=>fb.set('settings/public/maps',v))},
     picSet(v){return loadFb().then(()=>fb.set('settings/public/progIcons',v))},
     einvNameGet(slug){return loadFb().then(()=>fb.get('inv/pub/'+slug+'/nameImg'))},
     einvNameSet(slug,u){return loadFb().then(()=>fb.set('inv/pub/'+slug+'/nameImg',u||null))},
