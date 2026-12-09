@@ -150,6 +150,11 @@ h2{margin:0;font-size:19px;font-weight:700;text-wrap:balance}
 .warn{background:#fff4e5;color:#8a5a12;border-radius:14px;padding:10px 12px;font-size:13px;display:none}
 .warn.on{display:block}
 .hide{display:none!important}
+html[data-lang=km] .en,html[data-lang=en] .km,html[data-lang=km] .kmen{display:none!important}
+html[data-lang=en] .kmen{font-size:13px!important;font-weight:600!important;opacity:1!important;color:inherit}
+html[data-lang=en] .lays .kmen{margin-top:4px}
+.lang{padding:12px 16px;border-bottom:1px solid #eef0ed;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--mut)}
+.lang .seg{grid-template-columns:repeat(3,1fr)}.lang .seg button{min-height:38px;font-size:13px}
 </style>
 </head>
 <body>
@@ -197,13 +202,13 @@ h2{margin:0;font-size:19px;font-weight:700;text-wrap:balance}
     <button class="btn" id="pz"></button>
     <button class="btn red" id="fin"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>បញ្ចប់ · Finish</button>
   </div>
-  <div class="hint" id="rhint"></div>
+  <div class="hint" id="rhint" data-nl></div>
 </section>
 
 <!-- 3 Pin -->
 <section class="sheet" id="sPin">
   <span class="grab"></span>
-  <div class="hd"><h2>បោះចំណាំកន្លែង · Pin this place</h2><span class="hint" id="pinn"></span></div>
+  <div class="hd"><h2>បោះចំណាំកន្លែង · Pin this place</h2><span class="hint" id="pinn" data-nl></span></div>
   <div class="photos">
     <div class="ph" id="php">គ្មានរូបថត · No photo yet<button id="phx" aria-label="Remove photo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="phb">
@@ -225,13 +230,13 @@ h2{margin:0;font-size:19px;font-weight:700;text-wrap:balance}
   <span class="grab"></span>
   <div class="hd"><h2>ប្រភេទផែនទី · Map type</h2><button class="x" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1b2a26" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="lays">
-    <button data-l="def"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e9ede6"/><path d="M70 0 C60 40 85 60 75 100" stroke="#bfd8e3" stroke-width="16" fill="none"/><rect x="10" y="12" width="26" height="20" rx="3" fill="#d6e5cf"/><g stroke="#fff" stroke-width="5"><path d="M0 45 L100 52"/><path d="M40 0 L44 100"/></g><path d="M0 75 L100 70" stroke="#f4d68a" stroke-width="6"/></svg><b>ធម្មតា</b><small>Default</small></button>
-    <button data-l="sat"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#3d4a33"/><rect width="40" height="40" fill="#56653f"/><rect x="8" y="55" width="30" height="30" fill="#6b6a48"/><g fill="#8a8473" opacity=".6"><rect x="10" y="10" width="8" height="6"/><rect x="22" y="14" width="10" height="7"/><rect x="50" y="62" width="10" height="8"/></g><path d="M70 0 C60 40 85 60 75 100" stroke="#3e5a5e" stroke-width="16" fill="none"/><path d="M0 45 L100 52 M40 0 L44 100" stroke="#a9a28e" stroke-width="3"/></svg><b>ផ្កាយរណប</b><small>Satellite</small></button>
-    <button data-l="ter"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#eef0e2"/><g fill="none" stroke="#c9b98f" stroke-width="1.4"><ellipse cx="30" cy="35" rx="28" ry="22"/><ellipse cx="30" cy="35" rx="19" ry="14"/><ellipse cx="30" cy="35" rx="10" ry="7"/><ellipse cx="78" cy="80" rx="26" ry="18"/><ellipse cx="78" cy="80" rx="15" ry="10"/></g><path d="M26 35 l4 -6 l4 6z" fill="#8f7a4a"/><path d="M65 0 C58 40 80 55 60 100" stroke="#bfd8e3" stroke-width="7" fill="none"/><path d="M0 60 L100 55" stroke="#fff" stroke-width="4"/></svg><b>ដីភ្នំ</b><small>Terrain</small></button>
+    <button data-l="def"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e9ede6"/><path d="M70 0 C60 40 85 60 75 100" stroke="#bfd8e3" stroke-width="16" fill="none"/><rect x="10" y="12" width="26" height="20" rx="3" fill="#d6e5cf"/><g stroke="#fff" stroke-width="5"><path d="M0 45 L100 52"/><path d="M40 0 L44 100"/></g><path d="M0 75 L100 70" stroke="#f4d68a" stroke-width="6"/></svg><b class="km">ធម្មតា</b><small class="kmen">Default</small></button>
+    <button data-l="sat"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#3d4a33"/><rect width="40" height="40" fill="#56653f"/><rect x="8" y="55" width="30" height="30" fill="#6b6a48"/><g fill="#8a8473" opacity=".6"><rect x="10" y="10" width="8" height="6"/><rect x="22" y="14" width="10" height="7"/><rect x="50" y="62" width="10" height="8"/></g><path d="M70 0 C60 40 85 60 75 100" stroke="#3e5a5e" stroke-width="16" fill="none"/><path d="M0 45 L100 52 M40 0 L44 100" stroke="#a9a28e" stroke-width="3"/></svg><b class="km">ផ្កាយរណប</b><small class="kmen">Satellite</small></button>
+    <button data-l="ter"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#eef0e2"/><g fill="none" stroke="#c9b98f" stroke-width="1.4"><ellipse cx="30" cy="35" rx="28" ry="22"/><ellipse cx="30" cy="35" rx="19" ry="14"/><ellipse cx="30" cy="35" rx="10" ry="7"/><ellipse cx="78" cy="80" rx="26" ry="18"/><ellipse cx="78" cy="80" rx="15" ry="10"/></g><path d="M26 35 l4 -6 l4 6z" fill="#8f7a4a"/><path d="M65 0 C58 40 80 55 60 100" stroke="#bfd8e3" stroke-width="7" fill="none"/><path d="M0 60 L100 55" stroke="#fff" stroke-width="4"/></svg><b class="km">ដីភ្នំ</b><small class="kmen">Terrain</small></button>
   </div>
-  <div class="seg hide" id="satv" style="grid-template-columns:repeat(3,1fr)"><button data-v="new">ថ្មីបំផុត<br><small>Newest</small></button><button data-v="clr">មេឃស្រឡះ<br><small>Less cloud</small></button><button data-v="wb">ជ្រើសថ្ងៃថត<br><small>Photo date</small></button></div>
-  <div id="wbl" class="hide"><div class="lbl" style="margin-bottom:8px"><span>រូបថតនៅទីនេះ · Photos here</span><a href="#" id="wbr">Refresh</a></div><div id="wbc" class="wbc"></div></div>
-  <button class="tog" id="lab"><div><b>បង្ហាញឈ្មោះផ្លូវ · Street names</b><small>On top of satellite photos</small></div><span class="sw"></span></button>
+  <div class="seg hide" id="satv" style="grid-template-columns:repeat(3,1fr)"><button data-v="new"><span class="km">ថ្មីបំផុត</span><small class="kmen">Newest</small></button><button data-v="clr"><span class="km">មេឃស្រឡះ</span><small class="kmen">Less cloud</small></button><button data-v="wb"><span class="km">ជ្រើសថ្ងៃថត</span><small class="kmen">Photo date</small></button></div>
+  <div id="wbl" class="hide"><div class="lbl" style="margin-bottom:8px"><span>រូបថតនៅទីនេះ · Photos here</span><a href="#" id="wbr">ម្ដងទៀត · Refresh</a></div><div id="wbc" class="wbc"></div></div>
+  <button class="tog" id="lab"><div><b>បង្ហាញឈ្មោះផ្លូវ · Street names</b><small>លើរូបថតផ្កាយរណប · On top of satellite photos</small></div><span class="sw"></span></button>
   <div class="hint">ផ្លូវ និងកន្លែងរបស់អ្នក នៅខាងលើជានិច្ច · Your route and pins stay on top in every map type</div>
 </section>
 
@@ -239,24 +244,25 @@ h2{margin:0;font-size:19px;font-weight:700;text-wrap:balance}
 <section class="sheet" id="sSum" style="max-height:62vh">
   <span class="grab"></span>
   <div class="hd"><span class="pill" style="background:var(--g);color:#fff;padding:7px 12px;font-size:13px;font-weight:600;box-shadow:none" id="sbad">ដំណើររួចរាល់ · Trip finished</span><button class="x" id="sx" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1b2a26" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div><input class="sumt" id="stt" maxlength="80" aria-label="Trip name"><div class="hint" style="text-align:left;margin-top:4px" id="sdt"></div></div>
+  <div><input class="sumt" id="stt" maxlength="80" aria-label="Trip name"><div class="hint" style="text-align:left;margin-top:4px" id="sdt" data-nl></div></div>
   <div class="sbox"><div><b id="sd"></b><small>ចម្ងាយ · Distance</small></div><div><b id="st"></b><small>ពេល · Time</small></div><div><b id="sp"></b><small>កន្លែង · Pins</small></div></div>
   <div id="stops" style="display:flex;flex-direction:column;gap:10px"></div>
   <div class="btn3">
-    <button class="btn green" id="ssv">រក្សាទុក<small>Save</small></button>
-    <button class="btn" id="ssh">ចែករំលែក<small>Share</small></button>
-    <button class="btn" id="sdl">ទាញយក<small>Image</small></button>
+    <button class="btn green" id="ssv"><span class="km">រក្សាទុក</span><small class="kmen">Save</small></button>
+    <button class="btn" id="ssh"><span class="km">ចែករំលែក</span><small class="kmen">Share</small></button>
+    <button class="btn" id="sdl"><span class="km">ទាញយក</span><small class="kmen">Image</small></button>
   </div>
   <button class="del" id="sdel">លុបដំណើរនេះ · Delete this trip</button>
 </section>
 
 <div id="menu">
+  <div class="lang"><span>ភាសា · Language</span><div class="seg" id="lng"><button data-g="km">ខ្មែរ</button><button data-g="en">English</button><button data-g="both">ទាំងពីរ · Both</button></div></div>
   <button id="mt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2"><path d="M4 19l5-14 6 10 5-6"/></svg>ដំណើររបស់ខ្ញុំ · My trips</button>
   <a href="/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>kongthean.com</a>
-  <div class="note">ដំណើរ និងរូបថតរបស់អ្នក រក្សាទុកតែនៅក្នុងទូរស័ព្ទនេះប៉ុណ្ណោះ។ Your trips and photos are saved only on this phone. Nobody else can see them unless you share.</div>
+  <div class="note">ដំណើរ និងរូបថតរបស់អ្នក រក្សាទុកតែនៅក្នុងទូរស័ព្ទនេះប៉ុណ្ណោះ។ គ្មាននរណាម្នាក់អាចមើលឃើញទេ លុះត្រាតែអ្នកចែករំលែក។ · Your trips and photos are saved only on this phone. Nobody else can see them unless you share.</div>
 </div>
 <div id="dlg"><h2 id="dh"></h2><p id="dp"></p><div class="row2"><button class="btn" id="dno"></button><button class="btn red" id="dok"></button></div></div>
-<div id="toast"></div>
+<div id="toast" data-nl></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -277,20 +283,31 @@ const IC={
  fuel:{c:'#d0712a',km:'សាំង',en:'Fuel',p:'M4 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M3 20h12M14 9h3l2 3v6a1.5 1.5 0 0 1-3 0v-3h-2M6 8h6'},
  photo:{c:'#1e3b36',km:'រូបថត',en:'Photo',p:'M4 8h3l2-3h6l2 3h3v11H4zM8.5 13a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0'}
 };
+const nm=i=>TL(i.km,i.en);
 const svgI=(k,col,sz)=>'<svg width="'+(sz||18)+'" height="'+(sz||18)+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||'#fff')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(IC[k]||IC.photo).p+'"/></svg>';
 const WALK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="4" r="2"/><path d="M9 21l3-7 3 3v5M8 12l3-4 4 2 3 3"/></svg>';
 const RIDE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 17h6l3-6h-4l-2-3H8M14 6h3l2 5"/></svg>';
 
 /* small helpers */
-function toast(t,ms){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||2600)}
+/* language: km, en or both. Texts are written 'ខ្មែរ · English'; pick() keeps the chosen part */
+let LANG=LS.get('lang','both');if(!/^(km|en|both)$/.test(LANG))LANG='both';
+const KHR=/[\u1780-\u17FF]/;
+function pick(s){if(LANG==='both'||!s||s.indexOf(' · ')<0||!KHR.test(s))return s;const m=s.match(/^([\s\S]+?) · ([^\u1780-\u17FF]*[A-Za-z][^\u1780-\u17FF]*)$/);if(!m||!KHR.test(m[1]))return s;return LANG==='km'?m[1]:m[2]}
+const TL=(k,e)=>LANG==='km'?k:LANG==='en'?e:k+' · '+e;
+function trNode(n){if(!n.parentElement||n.parentElement.closest('[data-nl],script,style,.leaflet-tile-container'))return;if(n._v!==n.nodeValue)n._o=n.nodeValue.indexOf(' · ')>=0?n.nodeValue:null;if(n._o==null)return;const v=pick(n._o);n._v=v;if(n.nodeValue!==v)n.nodeValue=v}
+function trAll(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))trNode(n)}
+function applyLang(){document.documentElement.dataset.lang=LANG;document.documentElement.lang=LANG==='en'?'en':'km';trAll(document.body);$$('#lng button').forEach(b=>b.classList.toggle('on',b.dataset.g===LANG))}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)trNode(n);else if(n.nodeType===1&&!n.classList.contains('leaflet-tile'))trAll(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+function toast(t,ms,raw){const e=$('#toast');e.textContent=raw?t:pick(t);e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||2600)}
 function ask(h,p,ok,no){return new Promise(r=>{$('#dh').textContent=h;$('#dp').textContent=p;$('#dok').textContent=ok;$('#dno').textContent=no;$('#dlg').classList.add('on');$('#veil').classList.add('on');const done=v=>{$('#dlg').classList.remove('on');if(!openModal)$('#veil').classList.remove('on');$('#dok').onclick=$('#dno').onclick=null;r(v)};$('#dok').onclick=()=>done(true);$('#dno').onclick=()=>done(false)})}
 function hav(a,b){const R=6371000,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 const p2=n=>String(n).padStart(2,'0');
 function hms(ms){const s=Math.floor(ms/1000);return p2(Math.floor(s/3600))+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60)}
-function dur(ms){const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+'h '+p2(m%60)+'m'}
+function dur(ms){const m=Math.round(ms/60000),k=LANG==='km';return m<60?m+(k?' នាទី':' min'):Math.floor(m/60)+(k?' ម៉ោង ':'h ')+p2(m%60)+(k?' នាទី':'m')}
 const km=m=>(m/1000).toFixed(m<10000?2:1);
+const ENM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],END=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const KMD=['អាទិត្យ','ច័ន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'],KMM=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
-function dstr(t){const d=new Date(t);return 'ថ្ងៃ'+KMD[d.getDay()]+' '+d.getDate()+' '+KMM[d.getMonth()]+' '+d.getFullYear()}
+function dstr(t){const d=new Date(t);if(LANG==='en')return END[d.getDay()]+' '+d.getDate()+' '+ENM[d.getMonth()]+' '+d.getFullYear();return 'ថ្ងៃ'+KMD[d.getDay()]+' '+d.getDate()+' '+KMM[d.getMonth()]+' '+d.getFullYear()}
 const tstr=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes())};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
@@ -331,12 +348,12 @@ let WBM=null,wbBusy=false;
 async function wbList(){if(wbBusy)return;wbBusy=true;const box=$('#wbc');box.innerHTML='<div class="msg">កំពុងស្វែងរក… · Looking for photos of this place…</div>';
  try{WBM=WBM||await import('https://cdn.jsdelivr.net/npm/@esri/wayback-core@1.1.0/+esm');const c=map.getCenter(),z=Math.max(10,Math.min(18,Math.round(map.getZoom()))),pt={latitude:c.lat,longitude:c.lng};
   const items=(await WBM.getWaybackItemsWithLocalChanges(pt,z)||[]).slice(0,24);
-  if(!items.length){box.innerHTML='<div class="msg">No other photos found here.</div>';wbBusy=false;return}
+  if(!items.length){box.innerHTML='<div class="msg">'+pick('មិនមានរូបថតផ្សេងទៀតនៅទីនេះ · No other photos found here.')+'</div>';wbBusy=false;return}
   const meta=await Promise.all(items.map(it=>WBM.getMetadata(pt,z,it.releaseNum).catch(()=>null)));
   box.innerHTML=items.map((it,i)=>{const m=meta[i],d=new Date(m&&m.date?m.date:it.releaseDatetime);const ok=!isNaN(d);
    return '<button data-n="'+it.releaseNum+'" data-u="'+esc(wbTile(it))+'" data-lb="'+(ok?MEN[d.getMonth()]+' '+d.getFullYear():esc(it.releaseDateLabel))+'"'+(WB&&WB.num===it.releaseNum&&satV==='wb'?' class="on"':'')+'><b>'+(ok?MEN[d.getMonth()]+' '+d.getFullYear():esc(it.releaseDateLabel))+'</b><small>'+(ok?MON[d.getMonth()]+' '+d.getFullYear():'')+(m&&m.provider?' · '+esc(m.provider):'')+'</small></button>'}).join('');
   $$('#wbc button').forEach(b=>b.onclick=()=>{WB={num:+b.dataset.n,url:b.dataset.u,label:b.dataset.lb};LS.set('wb',WB);satV='wb';LS.set('satv','wb');setLayer('sat');$$('#wbc button').forEach(x=>x.classList.toggle('on',x===b));toast('រូបថត · Photo: '+WB.label)})}
- catch(e){box.innerHTML='<div class="msg">Could not load the photo list. Check the internet and tap Refresh.</div>'}wbBusy=false}
+ catch(e){box.innerHTML='<div class="msg">'+pick('មិនអាចទាញយកបញ្ជីរូបថត។ សូមពិនិត្យអ៊ីនធឺណិត ហើយចុច ម្ដងទៀត · Could not load the photo list. Check the internet and tap Refresh.')+'</div>'}wbBusy=false}
 function setLayer(k){Object.values(BASE).forEach(l=>map.removeLayer(l));if(wbLayer)map.removeLayer(wbLayer);map.removeLayer(LABELS);layKey=k;(k==='sat'?satBase():BASE[k]).addTo(map);if(k==='sat'&&labOn)LABELS.addTo(map);LS.set('layer',k);
  $$('#sLay [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===k));$('#lab').classList.toggle('on',labOn);$('#satv').classList.toggle('hide',k!=='sat');$$('#satv button').forEach(b=>b.classList.toggle('on',b.dataset.v===satV));$('#wbl').classList.toggle('hide',!(k==='sat'&&satV==='wb'));$('#lab').classList.toggle('dis',k!=='sat')}
 setLayer(layKey);
@@ -387,23 +404,23 @@ function ringsOf(pl){const r=pl.getLatLngs();return r.length&&Array.isArray(r[0]
 function drawRoute(t){const rings=t.segs.filter(s=>s.length).map(s=>s.map(x=>L.latLng(x[0],x[1])));route.setLatLngs(rings);casing.setLatLngs(rings.map(r=>r.slice()))}
 function paint(){if(!T)return;$('#vt').textContent=hms(active());$('#vd').innerHTML=km(T.dist)+'<span> km</span>';
  if(lastPt&&Date.now()-lastPt[2]>12000)spd*=.5;$('#vs').innerHTML=(T.status==='rec'?spd*3.6:0).toFixed(1)+'<span> km/h</span>';
- const n=T.pins.length;$('#rhint').textContent=(n?n+(n>1?' pins':' pin')+' on this trip · ':'')+'ទុកអេក្រង់ឲ្យភ្លឺ · keep the screen on for the best line'}
+ const n=T.pins.length;$('#rhint').textContent=(n?TL(n+' កន្លែង',n+(n>1?' pins':' pin'))+' · ':'')+TL('ទុកអេក្រង់ឲ្យភ្លឺ','keep the screen on for the best line')}
 async function lockOn(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
 function lockOff(){try{wake&&wake.release()}catch(e){}wake=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&T&&T.status==='rec')lockOn();if(document.visibilityState==='hidden'&&T)save()});
 function save(){if(T){const c=Object.assign({},T,{activeMs:active()});if(T.status==='rec')c.status='pause';return DB.putTrip(c)}}
 function recUI(){const pz=T.status==='pause';$('#rpill').classList.remove('hide');$('#brand').classList.add('hide');$('#rpill').classList.toggle('pz',pz);$('#rtx').textContent=pz?'បានផ្អាក · Paused':'កំពុងកត់ត្រា · Recording';
- $('#mpill').classList.remove('hide');$('#mpill').innerHTML=(T.mode==='ride'?RIDE+'<b>Ride</b>':WALK+'<b>Walk</b>');
+ $('#mpill').classList.remove('hide');$('#mpill').innerHTML=(T.mode==='ride'?RIDE+'<b>'+TL('ជិះ','Ride')+'</b>':WALK+'<b>'+TL('ដើរ','Walk')+'</b>');
  $('#pz').innerHTML=pz?'<svg width="18" height="18" viewBox="0 0 24 24" fill="#1b2a26"><path d="M7 5l12 7-12 7z"/></svg>បន្ត · Resume':'<svg width="18" height="18" viewBox="0 0 24 24" fill="#1b2a26"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>ផ្អាក · Pause';
  sheet('sRec');paint();showStreet()}
 function startTrip(){T={id:uid(),mode,title:'',startAt:Date.now(),endAt:0,status:'rec',segs:[],pins:[],dist:0,activeMs:0};runStart=Date.now();needSeg=true;lastPt=null;spd=0;
  route.setLatLngs([]);casing.setLatLngs([]);pinG.clearLayers();follow=true;$('#loc').classList.add('on');startGps();lockOn();
  if(me){addPoint(me);map.setView([me.lat,me.lng],Math.max(map.getZoom(),17))}
  clearInterval(tick);tick=setInterval(()=>{paint();if(Date.now()%15000<1000)save()},1000);recUI();save();
- if(noDB)toast('Private browsing: trips cannot be kept after you close this page.',4000)}
+ if(noDB)toast('ក្នុងរបៀបឯកជន ដំណើរមិនអាចរក្សាទុកបានទេ · Private browsing: trips cannot be kept after you close this page.',4000)}
 $('#go').onclick=()=>{if(!me&&gpsErr){toast('សូមអនុញ្ញាតទីតាំងសិន · Please allow location first',3500);startGps();return}startTrip();if(!me)toast('កំពុងស្វែងរក GPS… · Waiting for GPS…',3000)};
 $('#pz').onclick=()=>{if(!T)return;if(T.status==='rec'){T.activeMs=active();runStart=0;T.status='pause';spd=0;lockOff()}else{T.status='rec';runStart=Date.now();needSeg=true;lockOn();if(me)addPoint(me)}recUI();save()};
-$('#fin').onclick=async()=>{if(!T)return;const ok=await ask('បញ្ចប់ដំណើរនេះ? · Finish this trip?','You can still look at it, share it and download it later.','បញ្ចប់ · Finish','មិនទាន់ · Not yet');if(!ok)return;
+$('#fin').onclick=async()=>{if(!T)return;const ok=await ask('បញ្ចប់ដំណើរនេះ? · Finish this trip?','អ្នកនៅតែអាចមើល ចែករំលែក និងទាញយកវាបាននៅពេលក្រោយ · You can still look at it, share it and download it later.','បញ្ចប់ · Finish','មិនទាន់ · Not yet');if(!ok)return;
  T.activeMs=active();runStart=0;T.status='done';T.endAt=Date.now();T.title=autoTitle(T);clearInterval(tick);lockOff();await DB.putTrip(T);const done=T;T=null;resetLive();showSum(done,true)};
 function autoTitle(t){const p=t.pins;if(p.length>1)return p[0].name+' ទៅ '+p[p.length-1].name;if(p.length===1)return p[0].name;return (t.mode==='ride'?'ជិះ · Ride ':'ដើរ · Walk ')+dstr(t.startAt).replace('ថ្ងៃ','')}
 function resetLive(){route.setLatLngs([]);casing.setLatLngs([]);pinG.clearLayers();$('#rpill').classList.add('hide');$('#mpill').classList.add('hide');$('#brand').classList.remove('hide');stName='';showStreet()}
@@ -411,7 +428,7 @@ function resetLive(){route.setLatLngs([]);casing.setLatLngs([]);pinG.clearLayers
 /* pins */
 function pinIcon(k){const i=IC[k]||IC.photo;return L.divIcon({className:'',html:'<div class="pin" style="background:'+i.c+'">'+svgI(k,'#fff',18)+'</div>',iconSize:[40,40],iconAnchor:[6,46],popupAnchor:[14,-44]})}
 function numIcon(n){return L.divIcon({className:'',html:'<div class="npin">'+n+'</div>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]})}
-async function popHtml(p){const u=p.photo?await phUrl(p.id):'';const i=IC[p.icon]||IC.photo;return '<div class="pop">'+(u?'<img src="'+u+'" alt="">':'')+'<b>'+esc(p.name)+'</b><small>'+i.km+' · '+i.en+' · '+tstr(p.t)+'</small>'+(p.note?'<p>'+esc(p.note)+'</p>':'')+'</div>'}
+async function popHtml(p){const u=p.photo?await phUrl(p.id):'';const i=IC[p.icon]||IC.photo;return '<div class="pop">'+(u?'<img src="'+u+'" alt="">':'')+'<b>'+esc(p.name)+'</b><small data-nl>'+nm(i)+' · '+tstr(p.t)+'</small>'+(p.note?'<p>'+esc(p.note)+'</p>':'')+'</div>'}
 function addPinMarker(g,p,n){const m=L.marker([p.lat,p.lng],{icon:n?numIcon(n):pinIcon(p.icon)}).addTo(g);m.bindPopup('…',{maxWidth:200});m.on('popupopen',async()=>m.setPopupContent(await popHtml(p)));return m}
 let PP={icon:'food',blob:null,url:''};
 $('#pic').innerHTML=Object.keys(IC).map(k=>'<button type="button" data-ic="'+k+'" style="--c:'+IC[k].c+'">'+svgI(k,'#1e3b36',20)+'<span>'+IC[k].en+'</span></button>').join('');
@@ -421,12 +438,12 @@ function shrink(f,max){return new Promise(r=>{const u=URL.createObjectURL(f),im=
 ['#cam','#gal'].forEach(s=>$(s).onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;setPh(await shrink(f,1600))});
 $('#phx').onclick=e=>{e.stopPropagation();setPh(null)};
 $('#pinb').onclick=()=>{if(!T)return;if(!me){toast('មិនទាន់មានទីតាំង · No location yet, wait for GPS',3000);return}
- PP={icon:'food',blob:null,url:'',lat:me.lat,lng:me.lng};setPh(null);$('#pnm').value='';$('#pnt').value='';$('#pnm').placeholder=stName||'ឧ. ហាងបាយ · e.g. Riverside noodle shop';$$('#pic button').forEach(x=>x.classList.toggle('on',x.dataset.ic==='food'));
- $('#pinn').textContent='Pin '+(T.pins.length+1);modal('sPin');stAt=0;streetMaybe()};
+ PP={icon:'food',blob:null,url:'',lat:me.lat,lng:me.lng};setPh(null);$('#pnm').value='';$('#pnt').value='';$('#pnm').placeholder=stName||pick('ឧ. ហាងបាយ · e.g. Riverside noodle shop');$$('#pic button').forEach(x=>x.classList.toggle('on',x.dataset.ic==='food'));
+ $('#pinn').textContent=TL('កន្លែងទី '+(T.pins.length+1),'Pin '+(T.pins.length+1));modal('sPin');stAt=0;streetMaybe()};
 $('#pcx').onclick=()=>{setPh(null);modal(null)};
-$('#psv').onclick=async()=>{if(!T)return;const i=IC[PP.icon];const name=$('#pnm').value.trim()||stName||(i.km+' · '+i.en);
+$('#psv').onclick=async()=>{if(!T)return;const i=IC[PP.icon];const name=$('#pnm').value.trim()||stName||nm(i);
  const p={id:uid(),lat:+PP.lat.toFixed(6),lng:+PP.lng.toFixed(6),t:Date.now(),name,icon:PP.icon,note:$('#pnt').value.trim(),photo:!!PP.blob,dist:Math.round(T.dist)};
- if(PP.blob){await DB.putPh(p.id,PP.blob);URLS[p.id]=PP.url;PP.url=''}T.pins.push(p);addPinMarker(pinG,p);modal(null);paint();await save();toast('បានបោះចំណាំ · Pinned "'+name+'"')};
+ if(PP.blob){await DB.putPh(p.id,PP.blob);URLS[p.id]=PP.url;PP.url=''}T.pins.push(p);addPinMarker(pinG,p);modal(null);paint();await save();toast(TL('បានបោះចំណាំ','Pinned')+' "'+name+'"',0,1)};
 
 /* layers */
 $('#lb').onclick=()=>{modal(openModal==='sLay'?null:'sLay');if(openModal==='sLay'&&layKey==='sat'&&satV==='wb'&&!$('#wbc').children.length)wbList()};
@@ -440,7 +457,7 @@ let showAll=false;
 async function listTrips(){let a=[];try{a=(await DB.trips())||[]}catch(e){}a=a.filter(t=>t.status==='done').sort((x,y)=>y.startAt-x.startAt);
  const box=$('#trips');$('#all').classList.toggle('hide',a.length<=3);$('#all').textContent=showAll?'តិច · Less':'មើលទាំងអស់ · See all';
  if(!a.length){box.innerHTML='<div class="empty">មិនទាន់មានដំណើរ · No trips yet. Tap Record trip and start walking or riding.</div>';fitSb();return}
- box.innerHTML=(showAll?a:a.slice(0,3)).map(t=>'<button class="trip" data-t="'+esc(t.id)+'"><span class="ic">'+(t.mode==='ride'?RIDE.replace(/#1e3b36/g,'#e7c873'):WALK.replace(/#1e3b36/g,'#e7c873'))+'</span><div><b>'+esc(t.title||'Trip')+'</b><small>'+dstr(t.startAt)+' · '+km(t.dist)+' km · '+t.pins.length+' pins</small></div></button>').join('');
+ box.innerHTML=(showAll?a:a.slice(0,3)).map(t=>'<button class="trip" data-t="'+esc(t.id)+'"><span class="ic">'+(t.mode==='ride'?RIDE.replace(/#1e3b36/g,'#e7c873'):WALK.replace(/#1e3b36/g,'#e7c873'))+'</span><div><b>'+esc(t.title||'Trip')+'</b><small data-nl>'+dstr(t.startAt)+' · '+km(t.dist)+' km · '+TL(t.pins.length+' កន្លែង',t.pins.length+' pins')+'</small></div></button>').join('');
  $$('#trips [data-t]').forEach(b=>b.onclick=()=>{const t=a.find(x=>x.id===b.dataset.t);if(t)showSum(t,false)});fitSb()}
 $('#all').onclick=e=>{e.preventDefault();showAll=!showAll;listTrips()};
 
@@ -452,19 +469,19 @@ async function showSum(t,fresh){curSum=t;viewingSum=true;follow=false;map.remove
  const rings=t.segs.filter(s=>s.length>0).map(s=>s.map(x=>[x[0],x[1]]));if(rings.length){L.polyline(rings,{color:'#fff',weight:11,lineCap:'round',lineJoin:'round'}).addTo(sumG);L.polyline(rings,{color:'#c8352c',weight:6,lineCap:'round',lineJoin:'round'}).addTo(sumG);
   const f=rings[0][0],l=rings[rings.length-1].slice(-1)[0];L.marker(f,{icon:L.divIcon({className:'',html:'<div class="ends"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(sumG);L.marker(l,{icon:L.divIcon({className:'',html:'<div class="ends fin"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(sumG)}
  t.pins.forEach((p,i)=>addPinMarker(sumG,p,i+1));
- $('#sbad').textContent=fresh?'ដំណើររួចរាល់ · Trip finished':(t.mode==='ride'?'ជិះ · Ride':'ដើរ · Walk');
- $('#stt').value=t.title||'';$('#sdt').textContent=dstr(t.startAt)+' · '+tstr(t.startAt)+' – '+tstr(t.endAt||t.startAt)+' · '+(t.mode==='ride'?'Ride':'Walk');
+ $('#sbad').textContent=fresh?TL('ដំណើររួចរាល់','Trip finished'):(t.mode==='ride'?TL('ជិះ','Ride'):TL('ដើរ','Walk'));
+ $('#stt').value=t.title||'';$('#sdt').textContent=dstr(t.startAt)+' · '+tstr(t.startAt)+' – '+tstr(t.endAt||t.startAt)+' · '+(t.mode==='ride'?TL('ជិះ','Ride'):TL('ដើរ','Walk'));
  $('#sd').textContent=km(t.dist)+' km';$('#st').textContent=dur(t.activeMs||0);$('#sp').textContent=t.pins.length;
  const st=$('#stops');st.innerHTML=t.pins.length?'':'<div class="empty">គ្មានកន្លែងបោះចំណាំ · No pins on this trip</div>';
  for(let i=0;i<t.pins.length;i++){const p=t.pins[i],ic=IC[p.icon]||IC.photo,u=p.photo?await phUrl(p.id):'';const d=document.createElement('div');d.className='stop';
-  d.innerHTML='<span class="th" style="'+(u?'background-image:url(&quot;'+u+'&quot;)':'background:'+ic.c)+'">'+(u?'':svgI(p.icon,'#fff',24))+'</span><div style="min-width:0;flex:1"><b>'+(i+1)+' · '+esc(p.name)+'</b><small>'+ic.en+' · '+tstr(p.t)+' · '+km(p.dist||0)+' km</small>'+(p.note?'<p>'+esc(p.note)+'</p>':'')+'</div>';
+  d.innerHTML='<span class="th" style="'+(u?'background-image:url(&quot;'+u+'&quot;)':'background:'+ic.c)+'">'+(u?'':svgI(p.icon,'#fff',24))+'</span><div style="min-width:0;flex:1"><b>'+(i+1)+' · '+esc(p.name)+'</b><small data-nl>'+nm(ic)+' · '+tstr(p.t)+' · '+km(p.dist||0)+' km</small>'+(p.note?'<p>'+esc(p.note)+'</p>':'')+'</div>';
   d.style.cursor='pointer';d.onclick=()=>{map.setView([p.lat,p.lng],17)};st.appendChild(d)}
  sheet('sSum');showStreet();setTimeout(()=>fitTrip(t),60)}
 function closeSum(){viewingSum=false;curSum=null;map.removeLayer(sumG);liveG.addTo(map);sheet('sStart');listTrips();follow=true;if(me)map.setView([me.lat,me.lng],16)}
 $('#sx').onclick=closeSum;
 $('#stt').onchange=async()=>{if(!curSum)return;curSum.title=$('#stt').value.trim()||autoTitle(curSum);await DB.putTrip(curSum)};
 $('#ssv').onclick=async()=>{if(!curSum)return;curSum.title=$('#stt').value.trim()||autoTitle(curSum);await DB.putTrip(curSum);toast('បានរក្សាទុក · Saved on this phone');closeSum()};
-$('#sdel').onclick=async()=>{if(!curSum)return;const ok=await ask('លុបដំណើរនេះ? · Delete this trip?','The route, pins and photos of this trip will be removed from this phone.','លុប · Delete','បោះបង់ · Cancel');if(!ok)return;
+$('#sdel').onclick=async()=>{if(!curSum)return;const ok=await ask('លុបដំណើរនេះ? · Delete this trip?','ផ្លូវ កន្លែង និងរូបថតនៃដំណើរនេះ នឹងត្រូវលុបចេញពីទូរស័ព្ទនេះ · The route, pins and photos of this trip will be removed from this phone.','លុប · Delete','បោះបង់ · Cancel');if(!ok)return;
  for(const p of curSum.pins){if(p.photo)await DB.delPh(p.id)}await DB.delTrip(curSum.id);toast('បានលុប · Deleted');closeSum()};
 
 /* trip picture to share or download */
@@ -474,7 +491,7 @@ function fitText(x,s,w){if(x.measureText(s).width<=w)return s;while(s.length>1&&
 async function tripImage(t){try{await document.fonts.load('700 40px "Kantumruy Pro"');await document.fonts.load('400 28px "Kantumruy Pro"')}catch(e){}
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Kantumruy Pro",sans-serif';
  x.fillStyle='#f6f4ef';x.fillRect(0,0,W,H);x.fillStyle='#1e3b36';x.fillRect(0,0,W,210);
- x.fillStyle='#e7c873';x.font='700 30px '+F;x.fillText('THEAN MAP',60,78);x.fillStyle='#fff';x.font='700 50px '+F;x.fillText(fitText(x,t.title||'Trip',W-120),60,145);x.font='400 26px '+F;x.fillStyle='rgba(255,255,255,.8)';x.fillText(dstr(t.startAt)+' · '+tstr(t.startAt)+' – '+tstr(t.endAt||t.startAt)+' · '+(t.mode==='ride'?'Ride':'Walk'),60,188);
+ x.fillStyle='#e7c873';x.font='700 30px '+F;x.fillText('THEAN MAP',60,78);x.fillStyle='#fff';x.font='700 50px '+F;x.fillText(fitText(x,t.title||'Trip',W-120),60,145);x.font='400 26px '+F;x.fillStyle='rgba(255,255,255,.8)';x.fillText(dstr(t.startAt)+' · '+tstr(t.startAt)+' – '+tstr(t.endAt||t.startAt)+' · '+(t.mode==='ride'?TL('ជិះ','Ride'):TL('ដើរ','Walk')),60,188);
  const bx=60,by=250,bw=W-120,bh=560;rr(x,bx,by,bw,bh,28);x.fillStyle='#e9ede6';x.fill();
  const pts=[];t.segs.forEach(s=>s.forEach(p=>pts.push(p)));t.pins.forEach(p=>pts.push([p.lat,p.lng]));
  if(pts.length){let a=Infinity,b=-Infinity,cc=Infinity,d=-Infinity;pts.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0]);cc=Math.min(cc,p[1]);d=Math.max(d,p[1])});const k=Math.cos((a+b)/2*Math.PI/180),sw=Math.max((d-cc)*k,1e-5),sh=Math.max(b-a,1e-5),pad=70,s=Math.min((bw-2*pad)/sw,(bh-2*pad)/sh);
@@ -482,10 +499,10 @@ async function tripImage(t){try{await document.fonts.load('700 40px "Kantumruy P
   [['#fff',18],['#c8352c',10]].forEach(([col,lw])=>{x.strokeStyle=col;x.lineWidth=lw;t.segs.forEach(sg=>{if(!sg.length)return;x.beginPath();sg.forEach((p,i)=>{const q=P(p);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke()})});
   const fs=t.segs.find(s=>s.length),ls=[...t.segs].reverse().find(s=>s.length);if(fs){let q=P(fs[0]);x.beginPath();x.arc(q[0],q[1],14,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=7;x.strokeStyle='#1e3b36';x.stroke();q=P(ls[ls.length-1]);x.beginPath();x.arc(q[0],q[1],15,0,7);x.fillStyle='#1e3b36';x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.stroke()}
   t.pins.forEach((p,i)=>{const q=P([p.lat,p.lng]);x.beginPath();x.arc(q[0],q[1],24,0,7);x.fillStyle='#c8352c';x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='700 24px '+F;x.textAlign='center';x.fillText(String(i+1),q[0],q[1]+8);x.textAlign='left'})}
- const sy=840,cw=(W-120-40)/3;[[km(t.dist)+' km','ចម្ងាយ · Distance'],[dur(t.activeMs||0),'ពេល · Time'],[String(t.pins.length),'កន្លែង · Pins']].forEach((v,i)=>{const X=60+i*(cw+20);rr(x,X,sy,cw,120,22);x.fillStyle='#fff';x.fill();x.textAlign='center';x.fillStyle='#1b2a26';x.font='700 40px '+F;x.fillText(v[0],X+cw/2,sy+60);x.fillStyle='#5b6965';x.font='400 22px '+F;x.fillText(v[1],X+cw/2,sy+96);x.textAlign='left'});
+ const sy=840,cw=(W-120-40)/3;[[km(t.dist)+' km',pick('ចម្ងាយ · Distance')],[dur(t.activeMs||0),pick('ពេល · Time')],[String(t.pins.length),pick('កន្លែង · Pins')]].forEach((v,i)=>{const X=60+i*(cw+20);rr(x,X,sy,cw,120,22);x.fillStyle='#fff';x.fill();x.textAlign='center';x.fillStyle='#1b2a26';x.font='700 40px '+F;x.fillText(v[0],X+cw/2,sy+60);x.fillStyle='#5b6965';x.font='400 22px '+F;x.fillText(v[1],X+cw/2,sy+96);x.textAlign='left'});
  let y=1000;const shown=t.pins.slice(0,3);for(let i=0;i<shown.length;i++){const p=shown[i],ic=IC[p.icon]||IC.photo;const im=p.photo?await blobImg(await DB.ph(p.id)):null;x.save();rr(x,60,y,90,90,18);x.clip();if(im){const r=Math.max(90/im.width,90/im.height);x.drawImage(im,60+(90-im.width*r)/2,y+(90-im.height*r)/2,im.width*r,im.height*r)}else{x.fillStyle=ic.c;x.fillRect(60,y,90,90);x.translate(75,y+15);x.scale(2.5,2.5);x.strokeStyle='#fff';x.lineWidth=2;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(ic.p))}x.restore();
-  x.fillStyle='#1b2a26';x.font='700 30px '+F;x.fillText(fitText(x,(i+1)+' · '+p.name,W-260),175,y+42);x.fillStyle='#5b6965';x.font='400 22px '+F;x.fillText(ic.en+' · '+tstr(p.t)+' · '+km(p.dist||0)+' km',175,y+76);y+=105}
- if(t.pins.length>3){x.fillStyle='#5b6965';x.font='400 22px '+F;x.fillText('+ '+(t.pins.length-3)+' more places',175,y+20)}
+  x.fillStyle='#1b2a26';x.font='700 30px '+F;x.fillText(fitText(x,(i+1)+' · '+p.name,W-260),175,y+42);x.fillStyle='#5b6965';x.font='400 22px '+F;x.fillText(nm(ic)+' · '+tstr(p.t)+' · '+km(p.dist||0)+' km',175,y+76);y+=105}
+ if(t.pins.length>3){x.fillStyle='#5b6965';x.font='400 22px '+F;x.fillText('+ '+TL((t.pins.length-3)+' កន្លែងទៀត',(t.pins.length-3)+' more places'),175,y+20)}
  x.fillStyle='#1e3b36';x.font='600 24px '+F;x.textAlign='right';x.fillText('kongthean.com/map',W-60,H-36);x.textAlign='left';
  return new Promise(r=>c.toBlob(b=>r(b),'image/png'))}
 function fname(t){return 'thean-map-'+new Date(t.startAt).toISOString().slice(0,10)+'.png'}
@@ -493,15 +510,16 @@ function dl(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.
 $('#sdl').onclick=async()=>{if(!curSum)return;toast('កំពុងរៀបចំរូបភាព · Making the picture…');const b=await tripImage(curSum);dl(b,fname(curSum));toast('បានទាញយក · Downloaded')};
 $('#ssh').onclick=async()=>{if(!curSum)return;const b=await tripImage(curSum),f=new File([b],fname(curSum),{type:'image/png'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:curSum.title||'THEAN MAP'});return}}catch(e){if(e&&e.name==='AbortError')return}
- dl(b,fname(curSum));toast('Sharing is not available here, so the picture was downloaded.',3500)};
+ dl(b,fname(curSum));toast('មិនអាចចែករំលែកនៅទីនេះ ដូច្នេះរូបភាពត្រូវបានទាញយក · Sharing is not available here, so the picture was downloaded.',3500)};
 
 /* menu */
 $('#mb').onclick=e=>{e.stopPropagation();$('#menu').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&!e.target.closest('#mb'))$('#menu').classList.remove('on')});
+$$('#lng button').forEach(b=>b.onclick=e=>{e.stopPropagation();LANG=b.dataset.g;LS.set('lang',LANG);applyLang();if(T){recUI();paint()}listTrips();if(viewingSum&&curSum)showSum(curSum,false);if(openModal==='sLay'&&satV==='wb'&&$('#wbc').children.length)wbList()});
 $('#mt').onclick=()=>{$('#menu').classList.remove('on');if(T)return;if(viewingSum)closeSum();showAll=true;listTrips();sheet('sStart')};
 
 /* start: continue an unfinished trip if there is one */
-(async function init(){startGps();let a=[];try{a=(await DB.trips())||[]}catch(e){}
+(async function init(){applyLang();startGps();let a=[];try{a=(await DB.trips())||[]}catch(e){}
  const open=a.filter(t=>t.status!=='done').sort((x,y)=>y.startAt-x.startAt)[0];
  if(open){T=open;T.status='pause';runStart=0;needSeg=true;mode=T.mode;drawRoute(T);T.pins.forEach(p=>addPinMarker(pinG,p));const last=[...T.segs].reverse().find(s=>s.length);lastPt=last?last[last.length-1]:null;
   clearInterval(tick);tick=setInterval(()=>{paint();if(Date.now()%15000<1000)save()},1000);recUI();toast('ដំណើររបស់អ្នកបានផ្អាក · Your trip is paused. Tap Resume to continue.',4500);
