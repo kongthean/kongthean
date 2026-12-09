@@ -99,6 +99,12 @@ h2{margin:0;font-size:19px;font-weight:700;text-wrap:balance}
 .lays button.on svg{border:3px solid var(--r);box-shadow:0 6px 14px rgba(200,53,44,.22)}
 .lays b{font-size:13px;font-weight:600;margin-top:4px}.lays small{font-size:12px;color:var(--mut)}
 .lays button.on b,.lays button.on small{color:var(--r)}
+.seg button small{font-size:11px;font-weight:500}.seg button{line-height:1.15;height:auto;min-height:44px;flex-direction:column;gap:0;padding:4px 2px;font-size:13px}
+.wbc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.wbc::-webkit-scrollbar{display:none}
+.wbc button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:96px}
+.wbc button b{font-size:14px;font-weight:700}.wbc button small{font-size:11px;color:var(--mut)}
+.wbc button.on{border-color:var(--r);background:#fff5f4}.wbc button.on b{color:var(--r)}
+.wbc .msg{font-size:13px;color:var(--mut);padding:6px 0}
 .tog{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#f3f6f2;border-radius:14px;border:0;width:100%;text-align:left}
 .tog b{font-size:14px;font-weight:600;display:block}.tog small{font-size:12px;color:var(--mut)}
 .sw{width:46px;height:28px;border-radius:999px;background:#c4cbc7;position:relative;flex-shrink:0;transition:.2s}
@@ -223,7 +229,8 @@ h2{margin:0;font-size:19px;font-weight:700;text-wrap:balance}
     <button data-l="sat"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#3d4a33"/><rect width="40" height="40" fill="#56653f"/><rect x="8" y="55" width="30" height="30" fill="#6b6a48"/><g fill="#8a8473" opacity=".6"><rect x="10" y="10" width="8" height="6"/><rect x="22" y="14" width="10" height="7"/><rect x="50" y="62" width="10" height="8"/></g><path d="M70 0 C60 40 85 60 75 100" stroke="#3e5a5e" stroke-width="16" fill="none"/><path d="M0 45 L100 52 M40 0 L44 100" stroke="#a9a28e" stroke-width="3"/></svg><b>ផ្កាយរណប</b><small>Satellite</small></button>
     <button data-l="ter"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#eef0e2"/><g fill="none" stroke="#c9b98f" stroke-width="1.4"><ellipse cx="30" cy="35" rx="28" ry="22"/><ellipse cx="30" cy="35" rx="19" ry="14"/><ellipse cx="30" cy="35" rx="10" ry="7"/><ellipse cx="78" cy="80" rx="26" ry="18"/><ellipse cx="78" cy="80" rx="15" ry="10"/></g><path d="M26 35 l4 -6 l4 6z" fill="#8f7a4a"/><path d="M65 0 C58 40 80 55 60 100" stroke="#bfd8e3" stroke-width="7" fill="none"/><path d="M0 60 L100 55" stroke="#fff" stroke-width="4"/></svg><b>ដីភ្នំ</b><small>Terrain</small></button>
   </div>
-  <div class="seg hide" id="satv"><button data-v="new">ថ្មីបំផុត · Newest</button><button data-v="clr">មេឃស្រឡះ · Less cloud</button></div>
+  <div class="seg hide" id="satv" style="grid-template-columns:repeat(3,1fr)"><button data-v="new">ថ្មីបំផុត<br><small>Newest</small></button><button data-v="clr">មេឃស្រឡះ<br><small>Less cloud</small></button><button data-v="wb">ជ្រើសថ្ងៃថត<br><small>Photo date</small></button></div>
+  <div id="wbl" class="hide"><div class="lbl" style="margin-bottom:8px"><span>រូបថតនៅទីនេះ · Photos here</span><a href="#" id="wbr">Refresh</a></div><div id="wbc" class="wbc"></div></div>
   <button class="tog" id="lab"><div><b>បង្ហាញឈ្មោះផ្លូវ · Street names</b><small>On top of satellite photos</small></div><span class="sw"></span></button>
   <div class="hint">ផ្លូវ និងកន្លែងរបស់អ្នក នៅខាងលើជានិច្ច · Your route and pins stay on top in every map type</div>
 </section>
@@ -315,8 +322,23 @@ const LABELS=L.layerGroup([
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18})
 ]);
 let layKey=LS.get('layer','def'),labOn=LS.get('labels',true),satV=LS.get('satv','new');if(!BASE[layKey]||layKey==='clr')layKey='def';
-function setLayer(k){Object.values(BASE).forEach(l=>map.removeLayer(l));map.removeLayer(LABELS);layKey=k;(k==='sat'&&satV==='clr'?BASE.clr:BASE[k]).addTo(map);if(k==='sat'&&labOn)LABELS.addTo(map);LS.set('layer',k);
- $$('#sLay [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===k));$('#lab').classList.toggle('on',labOn);$('#satv').classList.toggle('hide',k!=='sat');$$('#satv button').forEach(b=>b.classList.toggle('on',b.dataset.v===satV));$('#lab').classList.toggle('dis',k!=='sat')}
+/* older photo versions (Esri World Imagery Wayback): pick the date of the photo */
+let WB=LS.get('wb',null),wbLayer=null;
+function wbTile(it){return String(it.itemURL||'').replace('{level}','{z}').replace('{row}','{y}').replace('{col}','{x}')}
+function satBase(){if(satV==='wb'&&WB&&WB.url){if(!wbLayer||wbLayer._wbn!==WB.num){wbLayer=L.tileLayer(WB.url,{maxZoom:19,maxNativeZoom:18,attribution:'Imagery © Esri World Imagery Wayback, Maxar, Earthstar Geographics'});wbLayer._wbn=WB.num}return wbLayer}return satV==='clr'?BASE.clr:BASE.sat}
+const MON=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let WBM=null,wbBusy=false;
+async function wbList(){if(wbBusy)return;wbBusy=true;const box=$('#wbc');box.innerHTML='<div class="msg">កំពុងស្វែងរក… · Looking for photos of this place…</div>';
+ try{WBM=WBM||await import('https://cdn.jsdelivr.net/npm/@esri/wayback-core@1.1.0/+esm');const c=map.getCenter(),z=Math.max(10,Math.min(18,Math.round(map.getZoom()))),pt={latitude:c.lat,longitude:c.lng};
+  const items=(await WBM.getWaybackItemsWithLocalChanges(pt,z)||[]).slice(0,24);
+  if(!items.length){box.innerHTML='<div class="msg">No other photos found here.</div>';wbBusy=false;return}
+  const meta=await Promise.all(items.map(it=>WBM.getMetadata(pt,z,it.releaseNum).catch(()=>null)));
+  box.innerHTML=items.map((it,i)=>{const m=meta[i],d=new Date(m&&m.date?m.date:it.releaseDatetime);const ok=!isNaN(d);
+   return '<button data-n="'+it.releaseNum+'" data-u="'+esc(wbTile(it))+'" data-lb="'+(ok?MEN[d.getMonth()]+' '+d.getFullYear():esc(it.releaseDateLabel))+'"'+(WB&&WB.num===it.releaseNum&&satV==='wb'?' class="on"':'')+'><b>'+(ok?MEN[d.getMonth()]+' '+d.getFullYear():esc(it.releaseDateLabel))+'</b><small>'+(ok?MON[d.getMonth()]+' '+d.getFullYear():'')+(m&&m.provider?' · '+esc(m.provider):'')+'</small></button>'}).join('');
+  $$('#wbc button').forEach(b=>b.onclick=()=>{WB={num:+b.dataset.n,url:b.dataset.u,label:b.dataset.lb};LS.set('wb',WB);satV='wb';LS.set('satv','wb');setLayer('sat');$$('#wbc button').forEach(x=>x.classList.toggle('on',x===b));toast('រូបថត · Photo: '+WB.label)})}
+ catch(e){box.innerHTML='<div class="msg">Could not load the photo list. Check the internet and tap Refresh.</div>'}wbBusy=false}
+function setLayer(k){Object.values(BASE).forEach(l=>map.removeLayer(l));if(wbLayer)map.removeLayer(wbLayer);map.removeLayer(LABELS);layKey=k;(k==='sat'?satBase():BASE[k]).addTo(map);if(k==='sat'&&labOn)LABELS.addTo(map);LS.set('layer',k);
+ $$('#sLay [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===k));$('#lab').classList.toggle('on',labOn);$('#satv').classList.toggle('hide',k!=='sat');$$('#satv button').forEach(b=>b.classList.toggle('on',b.dataset.v===satV));$('#wbl').classList.toggle('hide',!(k==='sat'&&satV==='wb'));$('#lab').classList.toggle('dis',k!=='sat')}
 setLayer(layKey);
 
 const liveG=L.layerGroup().addTo(map),sumG=L.layerGroup();
@@ -407,9 +429,10 @@ $('#psv').onclick=async()=>{if(!T)return;const i=IC[PP.icon];const name=$('#pnm'
  if(PP.blob){await DB.putPh(p.id,PP.blob);URLS[p.id]=PP.url;PP.url=''}T.pins.push(p);addPinMarker(pinG,p);modal(null);paint();await save();toast('បានបោះចំណាំ · Pinned "'+name+'"')};
 
 /* layers */
-$('#lb').onclick=()=>modal(openModal==='sLay'?null:'sLay');
+$('#lb').onclick=()=>{modal(openModal==='sLay'?null:'sLay');if(openModal==='sLay'&&layKey==='sat'&&satV==='wb'&&!$('#wbc').children.length)wbList()};
 $$('#sLay [data-l]').forEach(b=>b.onclick=()=>setLayer(b.dataset.l));
-$$('#satv button').forEach(b=>b.onclick=()=>{satV=b.dataset.v;LS.set('satv',satV);setLayer('sat')});
+$$('#satv button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='wb'){satV='wb';LS.set('satv','wb');setLayer('sat');if(!$('#wbc').children.length||!WB)wbList();return}satV=b.dataset.v;LS.set('satv',satV);setLayer('sat')});
+$('#wbr').onclick=e=>{e.preventDefault();wbList()};
 $('#lab').onclick=()=>{labOn=!labOn;LS.set('labels',labOn);setLayer(layKey)};
 
 /* trips list */
