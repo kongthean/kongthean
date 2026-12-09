@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>THEAN MAP · Record your trips</title>
+<meta name="description" content="THEAN MAP: record the route you walk or ride, pin places with a photo and name, and keep your trips. កត់ត្រាផ្លូវដែលអ្នកដើរ ឬជិះ និងបោះចំណាំកន្លែងជាមួយរូបថត។">
+<meta property="og:title" content="THEAN MAP">
+<meta property="og:description" content="Record your trip, pin places with photos. កត់ត្រាដំណើរ និងបោះចំណាំកន្លែង។">
+<meta property="og:image" content="https://kongthean.com/icons/map-icon-512.png">
+<link rel="icon" href="/icons/map-favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/icons/map-favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/icons/map-apple-touch-icon.png">
+<link rel="manifest" href="/icons/map.webmanifest">
+<meta name="theme-color" content="#1e3b36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="THEAN MAP">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--g:#1e3b36;--g2:#2c534c;--r:#c8352c;--b:#1e6ec8;--gold:#e7c873;--ink:#1b2a26;--mut:#5b6965;--line:#d7dcd8;--soft:#f1f3f0;--sb:0px;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9ede6;color:var(--ink);font-family:'Kantumruy Pro',system-ui,-apple-system,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+#map{position:fixed;inset:0;background:#e9ede6}
+.leaflet-container{font-family:inherit}
+.leaflet-bottom{bottom:var(--sb);transition:bottom .25s}
+.leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.75)!important;border-radius:6px 6px 0 0}
+.top{position:fixed;left:12px;right:12px;top:calc(var(--top) + 12px);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;z-index:500;pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;box-shadow:0 6px 18px rgba(20,40,35,.16);padding:6px 8px 6px 6px;border:0}
+.brand b{font-weight:700;font-size:15px;letter-spacing:.08em;color:var(--g)}
+.mbtn{width:34px;height:34px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;border:0}
+.sq{width:46px;height:46px;border-radius:15px;background:#fff;box-shadow:0 6px 18px rgba(20,40,35,.16);display:flex;align-items:center;justify-content:center;border:0}
+.sq.dark{background:var(--g)}
+.col{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.recpill{background:var(--r);color:#fff;padding:9px 14px;gap:8px;box-shadow:0 6px 18px rgba(200,53,44,.3)}
+.recpill i{width:10px;height:10px;border-radius:50%;background:#fff;animation:bl 1.2s infinite}
+.recpill.pz{background:#8a6d1f}.recpill.pz i{animation:none}
+@keyframes bl{50%{opacity:.25}}
+.recpill b,.modep b{font-size:14px;font-weight:600}
+.modep{padding:9px 14px}
+.street{position:fixed;left:12px;top:calc(var(--top) + 66px);z-index:500;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 6px 18px rgba(20,40,35,.12);font-size:13px;display:none;align-items:center;gap:6px;max-width:calc(100% - 24px)}
+.street span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#loc{position:fixed;right:12px;bottom:calc(var(--sb) + 14px);z-index:500;transition:bottom .25s}
+#loc.on svg{stroke:var(--b)}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(20,40,35,.14);padding:10px 18px calc(18px + var(--bot));display:none;flex-direction:column;gap:14px;z-index:600;max-height:86vh;overflow:auto}
+.sheet.on{display:flex}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center;flex-shrink:0}
+h2{margin:0;font-size:19px;font-weight:700;text-wrap:balance}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:11px;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--g);box-shadow:0 2px 8px rgba(20,40,35,.1)}
+.big{height:58px;border-radius:18px;border:0;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;width:100%}
+.big.red{background:var(--r);box-shadow:0 8px 20px rgba(200,53,44,.28)}
+.big.green{background:var(--g)}
+.row2{display:flex;gap:10px}
+.btn{flex:1;height:50px;border-radius:16px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.red{background:var(--r);border-color:var(--r);color:#fff}
+.btn.green{background:var(--g);border-color:var(--g);color:#fff}
+.btn:disabled{opacity:.5}
+.lbl{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.lbl a{color:var(--g);font-weight:600;text-decoration:none}
+.trip{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#f7f8f6;border:0;text-align:left;width:100%}
+.trip .ic{width:44px;height:44px;border-radius:12px;background:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.trip b{font-size:15px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trip small{font-size:12px;color:var(--mut)}
+.trip div{min-width:0;flex:1}
+.empty{font-size:13px;color:var(--mut);text-align:center;padding:12px;background:#f7f8f6;border-radius:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{white-space:nowrap;font-size:clamp(20px,6.4vw,26px);font-weight:700;font-variant-numeric:tabular-nums;display:block;line-height:1.15}
+.stats b span{font-size:14px}
+.stats small{font-size:12px;color:var(--mut)}
+.hint{font-size:12px;color:var(--mut);text-align:center}
+.photos{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;height:130px}
+.ph{border-radius:16px;background:#eef1ec center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;overflow:hidden}
+.ph button{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center}
+.ph.has button{display:flex}
+.phb{display:flex;flex-direction:column;gap:8px}
+.phb label{flex:1;border-radius:14px;border:1.5px dashed var(--g);background:#f3f6f2;color:var(--g);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.phb input{display:none}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
+.fld input,.fld textarea{height:48px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font-size:16px;outline:0;background:#fff;color:var(--ink)}
+.fld textarea{height:64px;padding:10px 14px;resize:none;font-size:15px}
+.fld input:focus,.fld textarea:focus{border-color:var(--g)}
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.icons button{aspect-ratio:1.25;border-radius:14px;border:0;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--ink)}
+.icons button.on{background:var(--c);color:#fff}
+.icons button.on svg{stroke:#fff}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{width:34px;height:34px;border-radius:50%;background:var(--soft);border:0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lays button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.lays svg{width:100%;aspect-ratio:1;border-radius:16px;border:2px solid #e3e7e2;display:block}
+.lays button.on svg{border:3px solid var(--r);box-shadow:0 6px 14px rgba(200,53,44,.22)}
+.lays b{font-size:13px;font-weight:600;margin-top:4px}.lays small{font-size:12px;color:var(--mut)}
+.lays button.on b,.lays button.on small{color:var(--r)}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#f3f6f2;border-radius:14px;border:0;width:100%;text-align:left}
+.tog b{font-size:14px;font-weight:600;display:block}.tog small{font-size:12px;color:var(--mut)}
+.sw{width:46px;height:28px;border-radius:999px;background:#c4cbc7;position:relative;flex-shrink:0;transition:.2s}
+.sw:after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tog.on .sw{background:var(--g)}.tog.on .sw:after{left:21px}
+.tog.dis{opacity:.5}
+.sumt{border:0;border-bottom:1.5px dashed var(--line);font-size:20px;font-weight:700;padding:2px 0;width:100%;outline:0;background:transparent}
+.sumt:focus{border-bottom-color:var(--g)}
+.sbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sbox div{background:#f3f6f2;border-radius:14px;padding:10px 6px;text-align:center}
+.sbox b{font-size:19px;font-weight:700;display:block}.sbox small{font-size:12px;color:var(--mut)}
+.stop{display:flex;gap:12px;align-items:center}
+.stop .th{width:56px;height:56px;border-radius:12px;background:#eef1ec center/cover;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.stop b{font-size:15px;font-weight:600;display:block}.stop small{font-size:12px;color:var(--mut)}
+.stop p{margin:2px 0 0;font-size:13px;color:var(--ink)}
+.btn3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn3 .btn{height:52px;font-size:14px;flex-direction:column;gap:0;line-height:1.2}
+.btn3 .btn small{font-size:11px;font-weight:500;opacity:.8}
+.del{border:0;background:none;color:var(--r);font-size:13px;font-weight:600;align-self:center;padding:6px}
+.me{width:22px;height:22px;border-radius:50%;background:var(--b);border:3.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.pin{width:40px;height:40px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center}
+.pin svg{transform:rotate(45deg)}
+.npin{width:28px;height:28px;border-radius:50%;background:var(--r);border:3px solid #fff;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.ends{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--g)}
+.ends.fin{background:var(--g);border-color:#fff}
+.pop{width:180px;font-family:'Kantumruy Pro',sans-serif}
+.pop img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px}
+.pop b{font-size:14px;display:block}.pop small{color:var(--mut);font-size:12px}
+.pop p{margin:4px 0 0;font-size:12px}
+.leaflet-popup-content{margin:10px}
+.leaflet-popup-content-wrapper{border-radius:14px}
+#toast{position:fixed;left:50%;top:calc(var(--top) + 70px);transform:translate(-50%,-20px);background:var(--g);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;z-index:900;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#veil{position:fixed;inset:0;background:rgba(20,35,30,.35);z-index:590;display:none}
+#veil.on{display:block}
+#dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 32px));background:#fff;border-radius:22px;padding:20px;z-index:950;display:none;flex-direction:column;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#dlg.on{display:flex}
+#dlg p{margin:0;font-size:14px;color:var(--mut)}
+#menu{position:fixed;left:12px;top:calc(var(--top) + 64px);background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(20,40,35,.2);z-index:950;display:none;flex-direction:column;min-width:240px;overflow:hidden}
+#menu.on{display:flex}
+#menu a,#menu button{display:flex;gap:10px;align-items:center;padding:14px 16px;border:0;background:none;text-decoration:none;color:var(--ink);font-size:14px;text-align:left;border-bottom:1px solid #eef0ed}
+#menu .note{padding:12px 16px;font-size:12px;color:var(--mut);max-width:260px}
+.warn{background:#fff4e5;color:#8a5a12;border-radius:14px;padding:10px 12px;font-size:13px;display:none}
+.warn.on{display:block}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="top">
+  <div id="tl">
+    <div class="pill brand" id="brand"><button class="mbtn" id="mb" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b>THEAN MAP</b></div>
+    <div class="pill recpill hide" id="rpill"><i></i><b id="rtx">កំពុងកត់ត្រា · Recording</b></div>
+  </div>
+  <div class="col">
+    <div class="row2" style="gap:8px">
+      <div class="pill modep hide" id="mpill"></div>
+      <button class="sq dark" id="lb" aria-label="Map type"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e7c873" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+    </div>
+  </div>
+</div>
+<div class="street" id="street"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6965" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span id="stx"></span></div>
+<button class="sq" id="loc" aria-label="My location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+<div id="veil"></div>
+
+<!-- 1 Start -->
+<section class="sheet on" id="sStart">
+  <span class="grab"></span>
+  <div class="warn" id="gpsw"></div>
+  <div class="seg" id="mode">
+    <button data-m="walk" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="4" r="2"/><path d="M9 21l3-7 3 3v5M8 12l3-4 4 2 3 3"/></svg>ដើរ · Walk</button>
+    <button data-m="ride"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 17h6l3-6h-4l-2-3H8M14 6h3l2 5"/></svg>ជិះ · Ride</button>
+  </div>
+  <button class="big red" id="go"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#c8352c"/></svg>ចាប់ផ្ដើមកត់ត្រា · Record trip</button>
+  <div class="lbl"><span>ដំណើរថ្មីៗ · Recent trips</span><a href="#" id="all" class="hide">មើលទាំងអស់ · See all</a></div>
+  <div id="trips" style="display:flex;flex-direction:column;gap:8px"></div>
+</section>
+
+<!-- 2 Recording -->
+<section class="sheet" id="sRec">
+  <span class="grab"></span>
+  <div class="stats">
+    <div><b id="vt">00:00:00</b><small>ពេលវេលា · Time</small></div>
+    <div><b id="vd">0.00<span> km</span></b><small>ចម្ងាយ · Distance</small></div>
+    <div><b id="vs">0.0<span> km/h</span></b><small>ល្បឿន · Speed</small></div>
+  </div>
+  <button class="big green" id="pinb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e7c873" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path d="M12 6.5v6M9 9.5h6"/></svg>បោះចំណាំកន្លែងនេះ · Pin this place</button>
+  <div class="row2">
+    <button class="btn" id="pz"></button>
+    <button class="btn red" id="fin"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>បញ្ចប់ · Finish</button>
+  </div>
+  <div class="hint" id="rhint"></div>
+</section>
+
+<!-- 3 Pin -->
+<section class="sheet" id="sPin">
+  <span class="grab"></span>
+  <div class="hd"><h2>បោះចំណាំកន្លែង · Pin this place</h2><span class="hint" id="pinn"></span></div>
+  <div class="photos">
+    <div class="ph" id="php">គ្មានរូបថត · No photo yet<button id="phx" aria-label="Remove photo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="phb">
+      <label><input type="file" accept="image/*" capture="environment" id="cam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>ថត · Camera</label>
+      <label><input type="file" accept="image/*" id="gal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>រូបភាព · Gallery</label>
+    </div>
+  </div>
+  <label class="fld">ឈ្មោះកន្លែង · Place name<input id="pnm" maxlength="80" autocomplete="off"></label>
+  <div class="fld">រូបសញ្ញា · Map icon<div class="icons" id="pic"></div></div>
+  <label class="fld">កំណត់ចំណាំ · Note (optional)<textarea id="pnt" maxlength="400" placeholder="..."></textarea></label>
+  <div class="row2">
+    <button class="btn" id="pcx" style="flex:0 0 auto;padding:0 18px">បោះបង់ · Cancel</button>
+    <button class="btn green" id="psv">រក្សាទុក · Save &amp; continue</button>
+  </div>
+</section>
+
+<!-- Map type -->
+<section class="sheet" id="sLay">
+  <span class="grab"></span>
+  <div class="hd"><h2>ប្រភេទផែនទី · Map type</h2><button class="x" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1b2a26" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lays">
+    <button data-l="def"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e9ede6"/><path d="M70 0 C60 40 85 60 75 100" stroke="#bfd8e3" stroke-width="16" fill="none"/><rect x="10" y="12" width="26" height="20" rx="3" fill="#d6e5cf"/><g stroke="#fff" stroke-width="5"><path d="M0 45 L100 52"/><path d="M40 0 L44 100"/></g><path d="M0 75 L100 70" stroke="#f4d68a" stroke-width="6"/></svg><b>ធម្មតា</b><small>Default</small></button>
+    <button data-l="sat"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#3d4a33"/><rect width="40" height="40" fill="#56653f"/><rect x="8" y="55" width="30" height="30" fill="#6b6a48"/><g fill="#8a8473" opacity=".6"><rect x="10" y="10" width="8" height="6"/><rect x="22" y="14" width="10" height="7"/><rect x="50" y="62" width="10" height="8"/></g><path d="M70 0 C60 40 85 60 75 100" stroke="#3e5a5e" stroke-width="16" fill="none"/><path d="M0 45 L100 52 M40 0 L44 100" stroke="#a9a28e" stroke-width="3"/></svg><b>ផ្កាយរណប</b><small>Satellite</small></button>
+    <button data-l="ter"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#eef0e2"/><g fill="none" stroke="#c9b98f" stroke-width="1.4"><ellipse cx="30" cy="35" rx="28" ry="22"/><ellipse cx="30" cy="35" rx="19" ry="14"/><ellipse cx="30" cy="35" rx="10" ry="7"/><ellipse cx="78" cy="80" rx="26" ry="18"/><ellipse cx="78" cy="80" rx="15" ry="10"/></g><path d="M26 35 l4 -6 l4 6z" fill="#8f7a4a"/><path d="M65 0 C58 40 80 55 60 100" stroke="#bfd8e3" stroke-width="7" fill="none"/><path d="M0 60 L100 55" stroke="#fff" stroke-width="4"/></svg><b>ដីភ្នំ</b><small>Terrain</small></button>
+  </div>
+  <button class="tog" id="lab"><div><b>បង្ហាញឈ្មោះផ្លូវ · Street names</b><small>On top of satellite photos</small></div><span class="sw"></span></button>
+  <div class="hint">ផ្លូវ និងកន្លែងរបស់អ្នក នៅខាងលើជានិច្ច · Your route and pins stay on top in every map type</div>
+</section>
+
+<!-- 4 Summary -->
+<section class="sheet" id="sSum" style="max-height:62vh">
+  <span class="grab"></span>
+  <div class="hd"><span class="pill" style="background:var(--g);color:#fff;padding:7px 12px;font-size:13px;font-weight:600;box-shadow:none" id="sbad">ដំណើររួចរាល់ · Trip finished</span><button class="x" id="sx" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1b2a26" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div><input class="sumt" id="stt" maxlength="80" aria-label="Trip name"><div class="hint" style="text-align:left;margin-top:4px" id="sdt"></div></div>
+  <div class="sbox"><div><b id="sd"></b><small>ចម្ងាយ · Distance</small></div><div><b id="st"></b><small>ពេល · Time</small></div><div><b id="sp"></b><small>កន្លែង · Pins</small></div></div>
+  <div id="stops" style="display:flex;flex-direction:column;gap:10px"></div>
+  <div class="btn3">
+    <button class="btn green" id="ssv">រក្សាទុក<small>Save</small></button>
+    <button class="btn" id="ssh">ចែករំលែក<small>Share</small></button>
+    <button class="btn" id="sdl">ទាញយក<small>Image</small></button>
+  </div>
+  <button class="del" id="sdel">លុបដំណើរនេះ · Delete this trip</button>
+</section>
+
+<div id="menu">
+  <button id="mt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2"><path d="M4 19l5-14 6 10 5-6"/></svg>ដំណើររបស់ខ្ញុំ · My trips</button>
+  <a href="/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>kongthean.com</a>
+  <div class="note">ដំណើរ និងរូបថតរបស់អ្នក រក្សាទុកតែនៅក្នុងទូរស័ព្ទនេះប៉ុណ្ណោះ។ Your trips and photos are saved only on this phone. Nobody else can see them unless you share.</div>
+</div>
+<div id="dlg"><h2 id="dh"></h2><p id="dp"></p><div class="row2"><button class="btn" id="dno"></button><button class="btn red" id="dok"></button></div></div>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('tmap-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tmap-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* icons for pins */
+const IC={
+ food:{c:'#c8352c',km:'អាហារ',en:'Food',p:'M5 11h12a3 3 0 0 1 0 6h-1M5 11v6a3 3 0 0 0 3 3h5a3 3 0 0 0 3-3v-6M8 4v3M11 4v3M14 4v3'},
+ temple:{c:'#b8862f',km:'វត្ត',en:'Temple',p:'M12 2l2 4h-4zM8 6h8l2 5H6zM5 11h14v9H5zM10 20v-5h4v5'},
+ coffee:{c:'#7a4a2a',km:'កាហ្វេ',en:'Coffee',p:'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3'},
+ view:{c:'#2f7d5b',km:'ទេសភាព',en:'View',p:'M3 19l6-9 4 6 3-4 5 7zM15 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0'},
+ shop:{c:'#1e6ec8',km:'ហាង',en:'Shop',p:'M4 9l2-5h12l2 5M4 9h16v11H4zM10 20v-6h4v6'},
+ rest:{c:'#6b5bb5',km:'សម្រាក',en:'Rest',p:'M3 18v-6h18v6M3 12V7M21 12V9a2 2 0 0 0-2-2h-8v5'},
+ fuel:{c:'#d0712a',km:'សាំង',en:'Fuel',p:'M4 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M3 20h12M14 9h3l2 3v6a1.5 1.5 0 0 1-3 0v-3h-2M6 8h6'},
+ photo:{c:'#1e3b36',km:'រូបថត',en:'Photo',p:'M4 8h3l2-3h6l2 3h3v11H4zM8.5 13a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0'}
+};
+const svgI=(k,col,sz)=>'<svg width="'+(sz||18)+'" height="'+(sz||18)+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||'#fff')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(IC[k]||IC.photo).p+'"/></svg>';
+const WALK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="4" r="2"/><path d="M9 21l3-7 3 3v5M8 12l3-4 4 2 3 3"/></svg>';
+const RIDE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e3b36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M8 17h6l3-6h-4l-2-3H8M14 6h3l2 5"/></svg>';
+
+/* small helpers */
+function toast(t,ms){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||2600)}
+function ask(h,p,ok,no){return new Promise(r=>{$('#dh').textContent=h;$('#dp').textContent=p;$('#dok').textContent=ok;$('#dno').textContent=no;$('#dlg').classList.add('on');$('#veil').classList.add('on');const done=v=>{$('#dlg').classList.remove('on');if(!openModal)$('#veil').classList.remove('on');$('#dok').onclick=$('#dno').onclick=null;r(v)};$('#dok').onclick=()=>done(true);$('#dno').onclick=()=>done(false)})}
+function hav(a,b){const R=6371000,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+const p2=n=>String(n).padStart(2,'0');
+function hms(ms){const s=Math.floor(ms/1000);return p2(Math.floor(s/3600))+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60)}
+function dur(ms){const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+'h '+p2(m%60)+'m'}
+const km=m=>(m/1000).toFixed(m<10000?2:1);
+const KMD=['អាទិត្យ','ច័ន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'],KMM=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+function dstr(t){const d=new Date(t);return 'ថ្ងៃ'+KMD[d.getDay()]+' '+d.getDate()+' '+KMM[d.getMonth()]+' '+d.getFullYear()}
+const tstr=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes())};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* storage on this phone */
+let DBP=null,noDB=false;const MEM={trips:{},photos:{}};
+function idb(){if(DBP)return DBP;DBP=new Promise((res,rej)=>{try{const r=indexedDB.open('theanmap',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('trips'))d.createObjectStore('trips',{keyPath:'id'});if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});DBP.catch(()=>{noDB=true});return DBP}
+async function op(store,mode,fn){try{const d=await idb();return await new Promise((res,rej)=>{const t=d.transaction(store,mode),q=fn(t.objectStore(store));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}catch(e){noDB=true;throw e}}
+const DB={
+ putTrip:t=>op('trips','readwrite',s=>s.put(JSON.parse(JSON.stringify(t)))).catch(()=>{MEM.trips[t.id]=JSON.parse(JSON.stringify(t))}),
+ trips:()=>op('trips','readonly',s=>s.getAll()).catch(()=>Object.values(MEM.trips)),
+ delTrip:id=>op('trips','readwrite',s=>s.delete(id)).catch(()=>{delete MEM.trips[id]}),
+ putPh:(k,b)=>op('photos','readwrite',s=>s.put(b,k)).catch(()=>{MEM.photos[k]=b}),
+ ph:k=>op('photos','readonly',s=>s.get(k)).catch(()=>MEM.photos[k]),
+ delPh:k=>op('photos','readwrite',s=>s.delete(k)).catch(()=>{delete MEM.photos[k]})
+};
+const URLS={};async function phUrl(k){if(URLS[k])return URLS[k];const b=await DB.ph(k);if(!b)return '';return URLS[k]=URL.createObjectURL(b)}
+
+/* map */
+const map=L.map('map',{zoomControl:false,attributionControl:true,tap:false}).setView([11.5564,104.9282],13);
+map.attributionControl.setPrefix(false).setPosition('bottomleft');
+const BASE={
+ def:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}),
+ sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}),
+ ter:L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,maxNativeZoom:17,attribution:'© OpenStreetMap contributors, SRTM · Style © OpenTopoMap (CC-BY-SA)'})
+};
+const LABELS=L.layerGroup([
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18}),
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18})
+]);
+let layKey=LS.get('layer','def'),labOn=LS.get('labels',true);if(!BASE[layKey])layKey='def';
+function setLayer(k){Object.values(BASE).forEach(l=>map.removeLayer(l));map.removeLayer(LABELS);layKey=k;BASE[k].addTo(map);if(k==='sat'&&labOn)LABELS.addTo(map);LS.set('layer',k);
+ $$('#sLay [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===k));$('#lab').classList.toggle('on',labOn);$('#lab').classList.toggle('dis',k!=='sat')}
+setLayer(layKey);
+
+const liveG=L.layerGroup().addTo(map),sumG=L.layerGroup();
+const casing=L.polyline([],{color:'#fff',weight:12,opacity:1,lineCap:'round',lineJoin:'round',interactive:false}).addTo(liveG);
+const route=L.polyline([],{color:'#c8352c',weight:7,opacity:1,lineCap:'round',lineJoin:'round',interactive:false}).addTo(liveG);
+const pinG=L.layerGroup().addTo(liveG);
+
+/* sheets and the space they take */
+let openModal=null;
+function sheet(id){$$('.sheet').forEach(s=>s.classList.toggle('on',s.id===id));fitSb()}
+function modal(id){openModal=id;$$('#sLay,#sPin').forEach(s=>s.classList.toggle('on',s.id===id));$('#veil').classList.toggle('on',!!id);fitSb()}
+function fitSb(){requestAnimationFrame(()=>{const s=$$('.sheet.on').filter(x=>x.id!=='sLay'&&x.id!=='sPin')[0];document.documentElement.style.setProperty('--sb',(s?s.offsetHeight:0)+'px')})}
+if(window.ResizeObserver)new ResizeObserver(fitSb).observe(document.body);$$('.sheet').forEach(s=>window.ResizeObserver&&new ResizeObserver(fitSb).observe(s));
+$('#veil').onclick=()=>{if($('#dlg').classList.contains('on'))return;if(openModal==='sPin')return;modal(null)};
+$$('[data-close]').forEach(b=>b.onclick=()=>modal(null));
+
+/* location */
+let me=null,meM=null,accC=null,follow=true,firstFix=true,gpsErr=false;
+function meIcon(){return L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[22,22],iconAnchor:[11,11]})}
+function onPos(p){const c=p.coords;me={lat:c.latitude,lng:c.longitude,acc:c.accuracy||50,spd:c.speed,t:p.timestamp||Date.now()};gpsErr=false;$('#gpsw').classList.remove('on');
+ const ll=[me.lat,me.lng];if(!meM){meM=L.marker(ll,{icon:meIcon(),zIndexOffset:1000,interactive:false}).addTo(map);accC=L.circle(ll,{radius:me.acc,color:'#1e6ec8',weight:1,opacity:.3,fillColor:'#1e6ec8',fillOpacity:.12,interactive:false}).addTo(map)}else{meM.setLatLng(ll);accC.setLatLng(ll).setRadius(Math.min(me.acc,300))}
+ if(firstFix){firstFix=false;map.setView(ll,16)}else if(follow&&!viewingSum)map.panTo(ll,{animate:true});
+ if(T&&T.status==='rec')addPoint(me);streetMaybe()}
+function onErr(e){gpsErr=true;const w=$('#gpsw');w.innerHTML=e&&e.code===1?'សូមអនុញ្ញាតទីតាំង · Please allow location. On iPhone: Settings › Privacy › Location Services › Safari Websites › While Using.':'កំពុងស្វែងរកទីតាំង… · Looking for GPS signal. Go outside or near a window.';w.classList.add('on');fitSb()}
+let watchId=null;function startGps(){if(!('geolocation' in navigator)){onErr({code:2});return}if(watchId!=null)return;watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:1000,timeout:30000})}
+map.on('dragstart',()=>{follow=false;$('#loc').classList.remove('on')});
+$('#loc').onclick=()=>{follow=true;$('#loc').classList.add('on');startGps();if(viewingSum&&curSum){fitTrip(curSum);return}if(me)map.setView([me.lat,me.lng],Math.max(map.getZoom(),16));else toast('កំពុងស្វែងរកទីតាំង… · Finding your location…')};
+
+/* street name (OpenStreetMap search, slow and light) */
+let stLast=null,stAt=0,stName='';
+function streetMaybe(){if(!me)return;const now=Date.now();if(!(T&&T.status!=='done')&&openModal!=='sPin')return;if(now-stAt<25000&&stLast&&hav(stLast,[me.lat,me.lng])<60)return;if(now-stAt<8000)return;stAt=now;stLast=[me.lat,me.lng];
+ fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=km,en&lat='+me.lat.toFixed(6)+'&lon='+me.lng.toFixed(6)).then(r=>r.json()).then(j=>{const a=j.address||{};stName=a.road||a.pedestrian||a.neighbourhood||a.suburb||a.village||j.name||'';showStreet()}).catch(()=>{})}
+function showStreet(){const on=!!(stName&&T&&T.status!=='done'&&!viewingSum);$('#street').style.display=on?'flex':'none';$('#stx').textContent=stName;if(openModal==='sPin'&&!$('#pnm').value)$('#pnm').placeholder=stName||'Place name'}
+
+/* trip recording */
+let T=null,runStart=0,spd=0,lastPt=null,tick=null,wake=null,needSeg=true,mode=LS.get('mode','walk');
+function setMode(m){mode=m==='ride'?'ride':'walk';LS.set('mode',mode);$$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode))}
+setMode(mode);$$('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function active(){return T?(T.activeMs||0)+(T.status==='rec'&&runStart?Date.now()-runStart:0):0}
+function addPoint(p){const now=p.t||Date.now();if(p.acc>(lastPt?40:60))return;const pt=[p.lat,p.lng];
+ if(lastPt&&!needSeg){const d=hav([lastPt[0],lastPt[1]],pt),dt=Math.max(.5,(now-lastPt[2])/1000);if(d<Math.max(4,Math.min(p.acc/3,12)))return;if(d/dt>(mode==='ride'?60:12)&&d>80)return;
+  T.dist+=d;const v=p.spd!=null&&p.spd>=0?p.spd:d/dt;spd=spd?spd*.55+v*.45:v}
+ const ll=L.latLng(pt[0],pt[1]);if(needSeg||!T.segs.length){T.segs.push([]);needSeg=false;const rings=[...ringsOf(route),[ll]];route.setLatLngs(rings);casing.setLatLngs(rings.map(r=>r.slice()))}else{const r=route.getLatLngs(),c=casing.getLatLngs();route.addLatLng(ll,r[r.length-1]);casing.addLatLng(ll,c[c.length-1])}
+ T.segs[T.segs.length-1].push([+pt[0].toFixed(6),+pt[1].toFixed(6),now]);lastPt=[pt[0],pt[1],now];paint()}
+function ringsOf(pl){const r=pl.getLatLngs();return r.length&&Array.isArray(r[0])?r.map(x=>x.slice()):(r.length?[r.slice()]:[])}
+function drawRoute(t){const rings=t.segs.filter(s=>s.length).map(s=>s.map(x=>L.latLng(x[0],x[1])));route.setLatLngs(rings);casing.setLatLngs(rings.map(r=>r.slice()))}
+function paint(){if(!T)return;$('#vt').textContent=hms(active());$('#vd').innerHTML=km(T.dist)+'<span> km</span>';
+ if(lastPt&&Date.now()-lastPt[2]>12000)spd*=.5;$('#vs').innerHTML=(T.status==='rec'?spd*3.6:0).toFixed(1)+'<span> km/h</span>';
+ const n=T.pins.length;$('#rhint').textContent=(n?n+(n>1?' pins':' pin')+' on this trip · ':'')+'ទុកអេក្រង់ឲ្យភ្លឺ · keep the screen on for the best line'}
+async function lockOn(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
+function lockOff(){try{wake&&wake.release()}catch(e){}wake=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&T&&T.status==='rec')lockOn();if(document.visibilityState==='hidden'&&T)save()});
+function save(){if(T){const c=Object.assign({},T,{activeMs:active()});if(T.status==='rec')c.status='pause';return DB.putTrip(c)}}
+function recUI(){const pz=T.status==='pause';$('#rpill').classList.remove('hide');$('#brand').classList.add('hide');$('#rpill').classList.toggle('pz',pz);$('#rtx').textContent=pz?'បានផ្អាក · Paused':'កំពុងកត់ត្រា · Recording';
+ $('#mpill').classList.remove('hide');$('#mpill').innerHTML=(T.mode==='ride'?RIDE+'<b>Ride</b>':WALK+'<b>Walk</b>');
+ $('#pz').innerHTML=pz?'<svg width="18" height="18" viewBox="0 0 24 24" fill="#1b2a26"><path d="M7 5l12 7-12 7z"/></svg>បន្ត · Resume':'<svg width="18" height="18" viewBox="0 0 24 24" fill="#1b2a26"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>ផ្អាក · Pause';
+ sheet('sRec');paint();showStreet()}
+function startTrip(){T={id:uid(),mode,title:'',startAt:Date.now(),endAt:0,status:'rec',segs:[],pins:[],dist:0,activeMs:0};runStart=Date.now();needSeg=true;lastPt=null;spd=0;
+ route.setLatLngs([]);casing.setLatLngs([]);pinG.clearLayers();follow=true;$('#loc').classList.add('on');startGps();lockOn();
+ if(me){addPoint(me);map.setView([me.lat,me.lng],Math.max(map.getZoom(),17))}
+ clearInterval(tick);tick=setInterval(()=>{paint();if(Date.now()%15000<1000)save()},1000);recUI();save();
+ if(noDB)toast('Private browsing: trips cannot be kept after you close this page.',4000)}
+$('#go').onclick=()=>{if(!me&&gpsErr){toast('សូមអនុញ្ញាតទីតាំងសិន · Please allow location first',3500);startGps();return}startTrip();if(!me)toast('កំពុងស្វែងរក GPS… · Waiting for GPS…',3000)};
+$('#pz').onclick=()=>{if(!T)return;if(T.status==='rec'){T.activeMs=active();runStart=0;T.status='pause';spd=0;lockOff()}else{T.status='rec';runStart=Date.now();needSeg=true;lockOn();if(me)addPoint(me)}recUI();save()};
+$('#fin').onclick=async()=>{if(!T)return;const ok=await ask('បញ្ចប់ដំណើរនេះ? · Finish this trip?','You can still look at it, share it and download it later.','បញ្ចប់ · Finish','មិនទាន់ · Not yet');if(!ok)return;
+ T.activeMs=active();runStart=0;T.status='done';T.endAt=Date.now();T.title=autoTitle(T);clearInterval(tick);lockOff();await DB.putTrip(T);const done=T;T=null;resetLive();showSum(done,true)};
+function autoTitle(t){const p=t.pins;if(p.length>1)return p[0].name+' ទៅ '+p[p.length-1].name;if(p.length===1)return p[0].name;return (t.mode==='ride'?'ជិះ · Ride ':'ដើរ · Walk ')+dstr(t.startAt).replace('ថ្ងៃ','')}
+function resetLive(){route.setLatLngs([]);casing.setLatLngs([]);pinG.clearLayers();$('#rpill').classList.add('hide');$('#mpill').classList.add('hide');$('#brand').classList.remove('hide');stName='';showStreet()}
+
+/* pins */
+function pinIcon(k){const i=IC[k]||IC.photo;return L.divIcon({className:'',html:'<div class="pin" style="background:'+i.c+'">'+svgI(k,'#fff',18)+'</div>',iconSize:[40,40],iconAnchor:[6,46],popupAnchor:[14,-44]})}
+function numIcon(n){return L.divIcon({className:'',html:'<div class="npin">'+n+'</div>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]})}
+async function popHtml(p){const u=p.photo?await phUrl(p.id):'';const i=IC[p.icon]||IC.photo;return '<div class="pop">'+(u?'<img src="'+u+'" alt="">':'')+'<b>'+esc(p.name)+'</b><small>'+i.km+' · '+i.en+' · '+tstr(p.t)+'</small>'+(p.note?'<p>'+esc(p.note)+'</p>':'')+'</div>'}
+function addPinMarker(g,p,n){const m=L.marker([p.lat,p.lng],{icon:n?numIcon(n):pinIcon(p.icon)}).addTo(g);m.bindPopup('…',{maxWidth:200});m.on('popupopen',async()=>m.setPopupContent(await popHtml(p)));return m}
+let PP={icon:'food',blob:null,url:''};
+$('#pic').innerHTML=Object.keys(IC).map(k=>'<button type="button" data-ic="'+k+'" style="--c:'+IC[k].c+'">'+svgI(k,'#1e3b36',20)+'<span>'+IC[k].en+'</span></button>').join('');
+$$('#pic button').forEach(b=>b.onclick=()=>{PP.icon=b.dataset.ic;$$('#pic button').forEach(x=>x.classList.toggle('on',x===b))});
+function setPh(blob){if(PP.url)URL.revokeObjectURL(PP.url);PP.blob=blob;PP.url=blob?URL.createObjectURL(blob):'';const e=$('#php');e.style.backgroundImage=PP.url?'url("'+PP.url+'")':'';e.classList.toggle('has',!!blob);e.firstChild.textContent=blob?'':'គ្មានរូបថត · No photo yet'}
+function shrink(f,max){return new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>r(b||f),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);r(f)};im.src=u})}
+['#cam','#gal'].forEach(s=>$(s).onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;setPh(await shrink(f,1600))});
+$('#phx').onclick=e=>{e.stopPropagation();setPh(null)};
+$('#pinb').onclick=()=>{if(!T)return;if(!me){toast('មិនទាន់មានទីតាំង · No location yet, wait for GPS',3000);return}
+ PP={icon:'food',blob:null,url:'',lat:me.lat,lng:me.lng};setPh(null);$('#pnm').value='';$('#pnt').value='';$('#pnm').placeholder=stName||'ឧ. ហាងបាយ · e.g. Riverside noodle shop';$$('#pic button').forEach(x=>x.classList.toggle('on',x.dataset.ic==='food'));
+ $('#pinn').textContent='Pin '+(T.pins.length+1);modal('sPin');stAt=0;streetMaybe()};
+$('#pcx').onclick=()=>{setPh(null);modal(null)};
+$('#psv').onclick=async()=>{if(!T)return;const i=IC[PP.icon];const name=$('#pnm').value.trim()||stName||(i.km+' · '+i.en);
+ const p={id:uid(),lat:+PP.lat.toFixed(6),lng:+PP.lng.toFixed(6),t:Date.now(),name,icon:PP.icon,note:$('#pnt').value.trim(),photo:!!PP.blob,dist:Math.round(T.dist)};
+ if(PP.blob){await DB.putPh(p.id,PP.blob);URLS[p.id]=PP.url;PP.url=''}T.pins.push(p);addPinMarker(pinG,p);modal(null);paint();await save();toast('បានបោះចំណាំ · Pinned "'+name+'"')};
+
+/* layers */
+$('#lb').onclick=()=>modal(openModal==='sLay'?null:'sLay');
+$$('#sLay [data-l]').forEach(b=>b.onclick=()=>setLayer(b.dataset.l));
+$('#lab').onclick=()=>{labOn=!labOn;LS.set('labels',labOn);setLayer(layKey)};
+
+/* trips list */
+let showAll=false;
+async function listTrips(){let a=[];try{a=(await DB.trips())||[]}catch(e){}a=a.filter(t=>t.status==='done').sort((x,y)=>y.startAt-x.startAt);
+ const box=$('#trips');$('#all').classList.toggle('hide',a.length<=3);$('#all').textContent=showAll?'តិច · Less':'មើលទាំងអស់ · See all';
+ if(!a.length){box.innerHTML='<div class="empty">មិនទាន់មានដំណើរ · No trips yet. Tap Record trip and start walking or riding.</div>';fitSb();return}
+ box.innerHTML=(showAll?a:a.slice(0,3)).map(t=>'<button class="trip" data-t="'+esc(t.id)+'"><span class="ic">'+(t.mode==='ride'?RIDE.replace(/#1e3b36/g,'#e7c873'):WALK.replace(/#1e3b36/g,'#e7c873'))+'</span><div><b>'+esc(t.title||'Trip')+'</b><small>'+dstr(t.startAt)+' · '+km(t.dist)+' km · '+t.pins.length+' pins</small></div></button>').join('');
+ $$('#trips [data-t]').forEach(b=>b.onclick=()=>{const t=a.find(x=>x.id===b.dataset.t);if(t)showSum(t,false)});fitSb()}
+$('#all').onclick=e=>{e.preventDefault();showAll=!showAll;listTrips()};
+
+/* summary */
+let viewingSum=false,curSum=null;
+function fitTrip(t){const pts=[];t.segs.forEach(s=>s.forEach(x=>pts.push([x[0],x[1]])));t.pins.forEach(p=>pts.push([p.lat,p.lng]));if(!pts.length)return;const h=$('#sSum').offsetHeight||400;
+ map.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[40,90],paddingBottomRight:[40,h+30],maxZoom:17})}
+async function showSum(t,fresh){curSum=t;viewingSum=true;follow=false;map.removeLayer(liveG);sumG.clearLayers().addTo(map);
+ const rings=t.segs.filter(s=>s.length>0).map(s=>s.map(x=>[x[0],x[1]]));if(rings.length){L.polyline(rings,{color:'#fff',weight:11,lineCap:'round',lineJoin:'round'}).addTo(sumG);L.polyline(rings,{color:'#c8352c',weight:6,lineCap:'round',lineJoin:'round'}).addTo(sumG);
+  const f=rings[0][0],l=rings[rings.length-1].slice(-1)[0];L.marker(f,{icon:L.divIcon({className:'',html:'<div class="ends"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(sumG);L.marker(l,{icon:L.divIcon({className:'',html:'<div class="ends fin"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(sumG)}
+ t.pins.forEach((p,i)=>addPinMarker(sumG,p,i+1));
+ $('#sbad').textContent=fresh?'ដំណើររួចរាល់ · Trip finished':(t.mode==='ride'?'ជិះ · Ride':'ដើរ · Walk');
+ $('#stt').value=t.title||'';$('#sdt').textContent=dstr(t.startAt)+' · '+tstr(t.startAt)+' – '+tstr(t.endAt||t.startAt)+' · '+(t.mode==='ride'?'Ride':'Walk');
+ $('#sd').textContent=km(t.dist)+' km';$('#st').textContent=dur(t.activeMs||0);$('#sp').textContent=t.pins.length;
+ const st=$('#stops');st.innerHTML=t.pins.length?'':'<div class="empty">គ្មានកន្លែងបោះចំណាំ · No pins on this trip</div>';
+ for(let i=0;i<t.pins.length;i++){const p=t.pins[i],ic=IC[p.icon]||IC.photo,u=p.photo?await phUrl(p.id):'';const d=document.createElement('div');d.className='stop';
+  d.innerHTML='<span class="th" style="'+(u?'background-image:url(&quot;'+u+'&quot;)':'background:'+ic.c)+'">'+(u?'':svgI(p.icon,'#fff',24))+'</span><div style="min-width:0;flex:1"><b>'+(i+1)+' · '+esc(p.name)+'</b><small>'+ic.en+' · '+tstr(p.t)+' · '+km(p.dist||0)+' km</small>'+(p.note?'<p>'+esc(p.note)+'</p>':'')+'</div>';
+  d.style.cursor='pointer';d.onclick=()=>{map.setView([p.lat,p.lng],17)};st.appendChild(d)}
+ sheet('sSum');showStreet();setTimeout(()=>fitTrip(t),60)}
+function closeSum(){viewingSum=false;curSum=null;map.removeLayer(sumG);liveG.addTo(map);sheet('sStart');listTrips();follow=true;if(me)map.setView([me.lat,me.lng],16)}
+$('#sx').onclick=closeSum;
+$('#stt').onchange=async()=>{if(!curSum)return;curSum.title=$('#stt').value.trim()||autoTitle(curSum);await DB.putTrip(curSum)};
+$('#ssv').onclick=async()=>{if(!curSum)return;curSum.title=$('#stt').value.trim()||autoTitle(curSum);await DB.putTrip(curSum);toast('បានរក្សាទុក · Saved on this phone');closeSum()};
+$('#sdel').onclick=async()=>{if(!curSum)return;const ok=await ask('លុបដំណើរនេះ? · Delete this trip?','The route, pins and photos of this trip will be removed from this phone.','លុប · Delete','បោះបង់ · Cancel');if(!ok)return;
+ for(const p of curSum.pins){if(p.photo)await DB.delPh(p.id)}await DB.delTrip(curSum.id);toast('បានលុប · Deleted');closeSum()};
+
+/* trip picture to share or download */
+function blobImg(b){return new Promise(r=>{if(!b)return r(null);const u=URL.createObjectURL(b),i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u})}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function fitText(x,s,w){if(x.measureText(s).width<=w)return s;while(s.length>1&&x.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
+async function tripImage(t){try{await document.fonts.load('700 40px "Kantumruy Pro"');await document.fonts.load('400 28px "Kantumruy Pro"')}catch(e){}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Kantumruy Pro",sans-serif';
+ x.fillStyle='#f6f4ef';x.fillRect(0,0,W,H);x.fillStyle='#1e3b36';x.fillRect(0,0,W,210);
+ x.fillStyle='#e7c873';x.font='700 30px '+F;x.fillText('THEAN MAP',60,78);x.fillStyle='#fff';x.font='700 50px '+F;x.fillText(fitText(x,t.title||'Trip',W-120),60,145);x.font='400 26px '+F;x.fillStyle='rgba(255,255,255,.8)';x.fillText(dstr(t.startAt)+' · '+tstr(t.startAt)+' – '+tstr(t.endAt||t.startAt)+' · '+(t.mode==='ride'?'Ride':'Walk'),60,188);
+ const bx=60,by=250,bw=W-120,bh=560;rr(x,bx,by,bw,bh,28);x.fillStyle='#e9ede6';x.fill();
+ const pts=[];t.segs.forEach(s=>s.forEach(p=>pts.push(p)));t.pins.forEach(p=>pts.push([p.lat,p.lng]));
+ if(pts.length){let a=Infinity,b=-Infinity,cc=Infinity,d=-Infinity;pts.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0]);cc=Math.min(cc,p[1]);d=Math.max(d,p[1])});const k=Math.cos((a+b)/2*Math.PI/180),sw=Math.max((d-cc)*k,1e-5),sh=Math.max(b-a,1e-5),pad=70,s=Math.min((bw-2*pad)/sw,(bh-2*pad)/sh);
+  const ox=bx+(bw-sw*s)/2,oy=by+(bh-sh*s)/2,P=p=>[ox+(p[1]-cc)*k*s,oy+(b-p[0])*s];x.lineCap='round';x.lineJoin='round';
+  [['#fff',18],['#c8352c',10]].forEach(([col,lw])=>{x.strokeStyle=col;x.lineWidth=lw;t.segs.forEach(sg=>{if(!sg.length)return;x.beginPath();sg.forEach((p,i)=>{const q=P(p);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke()})});
+  const fs=t.segs.find(s=>s.length),ls=[...t.segs].reverse().find(s=>s.length);if(fs){let q=P(fs[0]);x.beginPath();x.arc(q[0],q[1],14,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=7;x.strokeStyle='#1e3b36';x.stroke();q=P(ls[ls.length-1]);x.beginPath();x.arc(q[0],q[1],15,0,7);x.fillStyle='#1e3b36';x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.stroke()}
+  t.pins.forEach((p,i)=>{const q=P([p.lat,p.lng]);x.beginPath();x.arc(q[0],q[1],24,0,7);x.fillStyle='#c8352c';x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='700 24px '+F;x.textAlign='center';x.fillText(String(i+1),q[0],q[1]+8);x.textAlign='left'})}
+ const sy=840,cw=(W-120-40)/3;[[km(t.dist)+' km','ចម្ងាយ · Distance'],[dur(t.activeMs||0),'ពេល · Time'],[String(t.pins.length),'កន្លែង · Pins']].forEach((v,i)=>{const X=60+i*(cw+20);rr(x,X,sy,cw,120,22);x.fillStyle='#fff';x.fill();x.textAlign='center';x.fillStyle='#1b2a26';x.font='700 40px '+F;x.fillText(v[0],X+cw/2,sy+60);x.fillStyle='#5b6965';x.font='400 22px '+F;x.fillText(v[1],X+cw/2,sy+96);x.textAlign='left'});
+ let y=1000;const shown=t.pins.slice(0,3);for(let i=0;i<shown.length;i++){const p=shown[i],ic=IC[p.icon]||IC.photo;const im=p.photo?await blobImg(await DB.ph(p.id)):null;x.save();rr(x,60,y,90,90,18);x.clip();if(im){const r=Math.max(90/im.width,90/im.height);x.drawImage(im,60+(90-im.width*r)/2,y+(90-im.height*r)/2,im.width*r,im.height*r)}else{x.fillStyle=ic.c;x.fillRect(60,y,90,90);x.translate(75,y+15);x.scale(2.5,2.5);x.strokeStyle='#fff';x.lineWidth=2;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(ic.p))}x.restore();
+  x.fillStyle='#1b2a26';x.font='700 30px '+F;x.fillText(fitText(x,(i+1)+' · '+p.name,W-260),175,y+42);x.fillStyle='#5b6965';x.font='400 22px '+F;x.fillText(ic.en+' · '+tstr(p.t)+' · '+km(p.dist||0)+' km',175,y+76);y+=105}
+ if(t.pins.length>3){x.fillStyle='#5b6965';x.font='400 22px '+F;x.fillText('+ '+(t.pins.length-3)+' more places',175,y+20)}
+ x.fillStyle='#1e3b36';x.font='600 24px '+F;x.textAlign='right';x.fillText('kongthean.com/map',W-60,H-36);x.textAlign='left';
+ return new Promise(r=>c.toBlob(b=>r(b),'image/png'))}
+function fname(t){return 'thean-map-'+new Date(t.startAt).toISOString().slice(0,10)+'.png'}
+function dl(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+$('#sdl').onclick=async()=>{if(!curSum)return;toast('កំពុងរៀបចំរូបភាព · Making the picture…');const b=await tripImage(curSum);dl(b,fname(curSum));toast('បានទាញយក · Downloaded')};
+$('#ssh').onclick=async()=>{if(!curSum)return;const b=await tripImage(curSum),f=new File([b],fname(curSum),{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:curSum.title||'THEAN MAP'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ dl(b,fname(curSum));toast('Sharing is not available here, so the picture was downloaded.',3500)};
+
+/* menu */
+$('#mb').onclick=e=>{e.stopPropagation();$('#menu').classList.toggle('on')};
+document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&!e.target.closest('#mb'))$('#menu').classList.remove('on')});
+$('#mt').onclick=()=>{$('#menu').classList.remove('on');if(T)return;if(viewingSum)closeSum();showAll=true;listTrips();sheet('sStart')};
+
+/* start: continue an unfinished trip if there is one */
+(async function init(){startGps();let a=[];try{a=(await DB.trips())||[]}catch(e){}
+ const open=a.filter(t=>t.status!=='done').sort((x,y)=>y.startAt-x.startAt)[0];
+ if(open){T=open;T.status='pause';runStart=0;needSeg=true;mode=T.mode;drawRoute(T);T.pins.forEach(p=>addPinMarker(pinG,p));const last=[...T.segs].reverse().find(s=>s.length);lastPt=last?last[last.length-1]:null;
+  clearInterval(tick);tick=setInterval(()=>{paint();if(Date.now()%15000<1000)save()},1000);recUI();toast('ដំណើររបស់អ្នកបានផ្អាក · Your trip is paused. Tap Resume to continue.',4500);
+  if(lastPt)map.setView([lastPt[0],lastPt[1]],16)}
+ await listTrips();fitSb()})();
+window.addEventListener('pagehide',()=>{save()});
+})();
+</script>
+</body>
+</html>
