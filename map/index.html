@@ -305,9 +305,11 @@ const map=L.map('map',{zoomControl:false,attributionControl:true,tap:false}).set
 map.attributionControl.setPrefix(false).setPosition('bottomleft');
 const BASE={
  def:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}),
- sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}),
+ sat:L.tileLayer('https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Imagery © Esri World Imagery (Clarity), Maxar, Earthstar Geographics'}),
  ter:L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,maxNativeZoom:17,attribution:'© OpenStreetMap contributors, SRTM · Style © OpenTopoMap (CC-BY-SA)'})
 };
+/* clearer satellite photos; if one square is missing, use the normal Esri photo for that square */
+BASE.sat.on('tileerror',e=>{const t=e.tile,c=e.coords;if(t&&!t.dataset.fb){t.dataset.fb='1';t.src='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+c.z+'/'+c.y+'/'+c.x}});
 const LABELS=L.layerGroup([
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18}),
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18})
