@@ -239,5 +239,61 @@
   },
   "fxBack": true,
   "nameFrame": "/i/styles/photo-story/frame.png"
+ },
+ "ceremony": {
+  "name": {
+   "km": "កម្មវិធីបុណ្យ",
+   "en": "Ceremony · បុណ្យ"
+  },
+  "kind": "ceremony",
+  "open": "cer",
+  "col": {
+   "bg": "#f7efe0",
+   "cov": "#4a2418",
+   "op": "#4a2418",
+   "ink": "#4a2418",
+   "soft": "#8a6a50",
+   "acc": "#9a6b1f",
+   "btn": "#d98a1f",
+   "btnInk": "#ffffff",
+   "cardHex": "#fffaf0",
+   "cardA": 0.92,
+   "card": "rgba(255,250,240,.92)",
+   "line": "rgba(184,134,47,.45)"
+  },
+  "font": {
+   "t": "moul",
+   "b": "bt",
+   "e": "playfair"
+  },
+  "dim": 0,
+  "fn": 0.22,
+  "fs": 1.1,
+  "bn": 0,
+  "bg": "/i/styles/ceremony/bg.jpg",
+  "top": "/i/styles/ceremony/top.png",
+  "bottom": "/i/styles/ceremony/bottom.png",
+  "orn": "/i/styles/ceremony/orn.png",
+  "frame": "/i/styles/ceremony/frame.png",
+  "win": {
+   "x": 6.2,
+   "y": 4.4,
+   "w": 87.5,
+   "h": 91.1,
+   "r": 999
+  },
+  "nameFrame": "/i/styles/ceremony/title.png",
+  "nfIn": "17% 11%",
+  "corner": "/i/styles/ceremony/corner.png",
+  "divider": "/i/styles/ceremony/divider.png",
+  "flowers": [
+   "/i/styles/ceremony/lotus.png"
+  ],
+  "butterflies": [],
+  "heroCard": false,
+  "plate": "",
+  "doorSeal": false,
+  "nav": true,
+  "fxBack": true
  }
 }

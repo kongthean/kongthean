@@ -4386,11 +4386,11 @@ var IV_PRE=[['royal-red','រាជវាំងក្រហម','Royal Red Silk'
 function ivBlank(p,i){return {name:{km:p[1],en:p[2]},open:p[3],on:false,order:i+1,col:p[4],font:{t:'moul',b:'bt',e:'playfair'},dim:0,fn:1,fs:1,win:{x:14,y:12,w:72,h:76,r:0},flowers:[]}}
 function ivImg(u,w){return u&&/res\.cloudinary\.com\/.+\/upload\//.test(u)?u.replace('/upload/','/upload/w_'+(w||600)+',q_auto,f_auto/'):(u||'')}
 /* small picture of a style (cover screen) with the sample couple photo; used in Admin and Card Studio */
-function ivThumb(s,photo){var c=s.col||{},w=s.win||{x:14,y:12,w:72,h:76},a=s.name||{};
+function ivThumb(s,photo){var c=s.col||{},w=s.win||{x:14,y:12,w:72,h:76},a=s.name||{};var cer=s.kind==='ceremony';if(cer&&photo&&photo===IVS.sample)photo='';
   var ph='<i class="ivtp" style="'+(photo?'background-image:url(\''+esc(ivImg(photo,400))+'\');':'')+(s.frame?'left:'+w.x+'%;top:'+w.y+'%;width:'+w.w+'%;height:'+w.h+'%;':'')+'"></i>';
   return '<div class="ivth" style="background-color:'+esc(c.bg||'#333')+';'+(s.bg?'background-image:url(\''+esc(ivImg(s.bg,500))+'\');':'')+'color:'+esc(c.cov||'#fff')+'">'+
    (s.corner?'<img class="ivc l" alt="" src="'+esc(ivImg(s.corner,200))+'"><img class="ivc r" alt="" src="'+esc(ivImg(s.corner,200))+'">':'')+
-   '<b>សិរីមង្គលអាពាហ៍ពិពាហ៍</b><span class="ivfr'+(s.frame?'':' nf')+'" style="border-color:'+esc(c.btn||'#c9a04f')+'">'+ph+(s.frame?'<img alt="" src="'+esc(ivImg(s.frame,500))+'">':'')+'</span><em>ដារ៉ា & សុភា</em>'+
+   '<b>'+(cer?'សូមគោរពអញ្ជើញចូលរួម':'សិរីមង្គលអាពាហ៍ពិពាហ៍')+'</b><span class="ivfr'+(s.frame?'':' nf')+'" style="border-color:'+esc(c.btn||'#c9a04f')+'">'+ph+(s.frame?'<img alt="" src="'+esc(ivImg(s.frame,500))+'">':'')+'</span><em>'+(cer?'បុណ្យឡើងផ្ទះថ្មី':'ដារ៉ា & សុភា')+'</em>'+
    '<small style="background:'+esc(c.btn||'#c9a04f')+';color:'+esc(c.btnInk||'#fff')+'">បើកសំបុត្រ</small></div>'}
 function ivReady(s){var need=['bg','frame','divider'];if(s.open==='door'||s.open==='curtain')need.push('L','R');if(s.open==='seal')need.push('seal');var miss=need.filter(function(k){return !s[k]});if(!(s.flowers||[]).length)miss.push('flowers');return miss}
 function ivLoad(){if(IVS.loading)return;IVS.loading=true;Promise.all([window.TheanAdmin.invStyles(),window.TheanAdmin.invSample()]).then(function(a){IVS.list=a[0]||{};IVS.sample=a[1]||'';IVS.loading=false;if(dashSec==='c_inv')render()}).catch(function(er){IVS.loading=false;IVS.list={};toast('Could not load styles: '+(er&&(er.code||er.message)))})}
