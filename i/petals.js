@@ -28,6 +28,6 @@ function Petals(cv,opt){opt=opt||{};const c=cv.getContext('2d');let W,H,D=Math.m
   function step(){if(!run)return;c.clearRect(0,0,W,H);for(let i=P.length-1;i>=0;i--){const p=P[i];if(p.bx!=null){p.x+=p.bx;p.y+=p.by;p.bx*=.96;p.by=p.by*.96+.04;if(Math.abs(p.bx)<.2){p.bx=null}}p.sw+=.012;p.x+=p.vx+Math.sin(p.sw)*.5*(.5+p.z);p.y+=p.vy;p.a+=p.va;p.f+=p.vf;
       if(p.y>H+40){if(P.length>base){P.splice(i,1);continue}Object.assign(p,mk(false))}}
     for(const p of P){c.filter=p.z<.25?'blur(1.5px)':'none';draw(p)}c.filter='none';fly();requestAnimationFrame(step)}
-  size();addEventListener('resize',size);const n=opt.n||Math.round(W*H/9000);var base=n;for(let i=0;i<n;i++)P.push(mk(true));if(fim.length)for(let i=0;i<Math.min(6,opt.nf||4);i++)B.push(mkB(true));if(gim)for(let i=0;i<(opt.ng||3);i++)GL.push(mkG());P.sort((a,b)=>a.z-b.z);step();
+  size();addEventListener('resize',size);const n=opt.n!=null?opt.n:Math.round(W*H/9000);var base=n;for(let i=0;i<n;i++)P.push(mk(true));if(fim.length)for(let i=0;i<Math.min(6,opt.nf||4);i++)B.push(mkB(true));if(gim)for(let i=0;i<(opt.ng||3);i++)GL.push(mkG());P.sort((a,b)=>a.z-b.z);step();
   function burst(n,cx,cy){for(let i=0;i<n;i++){const p=mk(true),ang=Math.random()*6.283,sp=2+Math.random()*7;p.x=cx==null?W/2:cx;p.y=cy==null?H*.45:cy;p.bx=Math.cos(ang)*sp;p.by=Math.sin(ang)*sp-3;p.vy*=2.2;P.push(p)}}
   return{stop(){run=false},start(){if(!run){run=true;step()}},burst}}

@@ -273,7 +273,6 @@
   "bg": "/i/styles/ceremony/bg.jpg",
   "top": "/i/styles/ceremony/top.png",
   "bottom": "/i/styles/ceremony/bottom.png",
-  "orn": "/i/styles/ceremony/orn.png",
   "frame": "/i/styles/ceremony/frame.png",
   "win": {
    "x": 6.2,
@@ -286,14 +285,15 @@
   "nfIn": "17% 11%",
   "corner": "/i/styles/ceremony/corner.png",
   "divider": "/i/styles/ceremony/divider.png",
-  "flowers": [
-   "/i/styles/ceremony/lotus.png"
-  ],
+  "flowers": [],
   "butterflies": [],
   "heroCard": false,
   "plate": "",
   "doorSeal": false,
   "nav": true,
-  "fxBack": true
+  "fxBack": true,
+  "glow": "/i/styles/ceremony/glow.png",
+  "noFall": true,
+  "gn": 6
  }
 }
