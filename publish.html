@@ -309,12 +309,23 @@ body.boot main>*:not(#splash),body.boot .top .in>*:not(.brand){display:none!impo
 .sk .chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 .sk .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .skgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
-.skgrid button{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--soft);aspect-ratio:9/14;cursor:pointer}
-.skgrid img{width:100%;height:100%;object-fit:cover;display:block}
-.skgrid small{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 6px;font-size:.72rem;font-weight:600}
 .skitem video,.skitem img{width:100%;max-height:58vh;object-fit:contain;background:#000;border-radius:14px;display:block}
 .skitem .acts{display:grid;gap:8px;margin-top:12px}
 .skbar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:10px}.skbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.sk .sksep{width:1px;background:var(--line);margin:2px 4px}
+.skt{position:relative}.skt .skth{width:100%;border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--soft);aspect-ratio:9/14;cursor:pointer;display:block;position:relative}
+.skt .skth img{width:100%;height:100%;object-fit:cover;display:block}.skt .skth small{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 6px;font-size:.72rem;font-weight:600}
+.skadd{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.skadd.on{background:var(--accent)}
+.sklinks{margin:10px 0 2px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.sklinks summary{font-weight:700;cursor:pointer}.sklinks .row{margin-top:6px}
+.sktray{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.sktray span{flex:1;font-size:.85rem;font-weight:600}
+.sktr{display:flex;gap:4px;overflow-x:auto}.sktr img{width:30px;height:40px;object-fit:cover;border-radius:6px;flex:none}
+.sktr.big{margin:8px 0}.sktr.big span{position:relative;flex:none}.sktr.big img{width:64px;height:86px;border-radius:9px}
+.skrm{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.skpost{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+.skpost textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:var(--ink);resize:vertical;box-sizing:border-box}
+.skcam{margin:6px 0 0}
 .skcredit{font-size:.78rem;color:var(--muted);margin-top:14px;text-align:center}.skcredit a{color:inherit}
 </style>
 </head>
@@ -580,7 +591,7 @@ body.boot main>*:not(#splash),body.boot .top .in>*:not(.brand){display:none!impo
 (function(){
 'use strict';
 var T={
- en:{psAdd:'Add your video or photos',psLink:'From TikTok',psPhone:'From my phone',psWorks:'Works with:',psChoose:'Choose video or photos',psPhoneN:'Pick one video, or several photos for a photo post.',psPrev:'Preview',psCap:'Caption',psWhere:'Where to post',psWhereS:'Your posts go to the places you turn on here.',psChange:'Change',psWhen:'When',psNowS:'Goes out right away',psLaterS:'Pick a date and time',qt1h:'In 1 hour',qtTn:'Tonight 7 PM',qtTm:'Tomorrow 8 AM',goPost1:'Post to 1 place',goPostN:'Post to {n} places',goSched:'Schedule for {d}',goNone:'Choose where to post',spHubT:'Posting settings',spAccT:'Accounts',spAccS:'Facebook Page, Instagram, Telegram',spAccNote:'Tap an account to connect, change or remove it. More platforms will appear here when they are added.',spFbT:'Page access',spFbS:'Connect or change your Facebook Page',spCapT:'Caption settings',spCapS:'Credit, hashtags, Follow us',spKeyT:'Keys and storage',spKeyS:'Page key, how to get it, video storage',spKeyFb:'Facebook Page key',spKeyCld:'Video and photo storage (Cloudinary)',spConn:'Connected',spNot:'Not connected',spManage:'Manage',spConnect:'Connect',spNConn:'{n} connected',nwT:'News & Promotions',nwMore:'See more',chPhoto:'Change photo',addPhoto:'Add a profile photo',phUp:'Uploading photo…',phDone:'Profile photo updated.',phFail:'Could not upload the photo. Please try again.',phBad:'Please choose a photo.',ntSetLink:'Turn on phone notifications in Settings',ntT:'Notifications',ntNone:'No notifications yet. News and updates from our team will show here.',ntOn:'Phone notifications are on',ntOnS:'You will get news from Thean on this phone.',ntOff:'Get notifications on this phone',ntOffS:'Turn on to receive news and updates from our team, even when the app is closed.',ntTurnOn:'Turn on',ntTurnOff:'Turn off',ntIos:'On iPhone: first add Thean Studio to your Home Screen. In Safari tap Share, then Add to Home Screen. Open it from the Home Screen and tap Turn on here.',ntBlocked:'Notifications are blocked. Please allow them for this app in your phone settings.',ntNo:'This browser cannot receive notifications.',ntDone:'Done. You will get notifications from Thean.',ntOffDone:'Notifications turned off.',ntDeny:'Notifications were not allowed.',ntOpen:'Open',hmHi:'Hello, {n}',hmSub:'What would you like to post today?',hmLink:'From a TikTok link',hmLinkS:'Paste a link and post',hmPhone:'From my phone',hmPhoneS:'Your photos or videos',hmAcc:'{n} accounts connected',hmAcc1:'1 account connected',hmAcc0:'No accounts connected yet',hmManage:'Manage',hmSetup:'Connect now',hmMenu:'Menu',hmSched:'Schedule',hmHist:'History',hmAccts:'Accounts',hmCap:'Caption settings',hmPlans:'Plans',hmHelp:'Help',hmRecent:'Recent posts',hmNone:'No posts yet. Your posts will show here.',hmAll:'See all',hmLess:'Show less',hmPosted:'Posted',hmWait:'Scheduled',hmPlaces:'{n} places',hmOwner:'Team account',hmBack:'Home',hmStock:'Free videos',skT:'Free videos · Pexels & Pixabay',skKeyT:'One-time setup: paste your free {s} key',skKeyHelp:'Sign in at {s}, open the API page and copy your key. It is saved on this phone only. Never show it in screenshots.',skGetKey:'Get a free key',skKeyPh:'Paste your {s} key',skSave:'Save key',skChange:'Change {s} key',skPh:'Paste a Pexels or Pixabay link, or type words like Angkor Wat',skFind:'Find',skVert:'Vertical only',skAll:'All shapes',skNone:'Nothing found. Try other words, in English.',skErr:'Could not reach {s}. Check the key and your internet, then try again.',skBadKey:'{s} did not accept the key. Tap Change key and paste it again.',skNotLink:'This link is not from Pexels or Pixabay.',skMore:'Show more',skBack:'Back to results',skHd:'Download HD',skSmall:'Smaller file',skLoading:'Downloading… {p}',skReady:'Ready. Tap Save to Photos.',skSaveP:'Save to Photos',skShareTip:'In the menu, tap Save Video (or Save Image).',skOpen:'Open the file instead',skOpenTip:'This phone could not download it here. Tap Open the file, then the Share button, then Save Video.',skUse:'Use it in a new post',skBy:'By {a} on {s}',skFree:'Free to use and edit. No need to give credit, but it is kind to do so.',skSearching:'Searching…',skPhoto:'Photo',appSub:'Post to Facebook',helpT:'Need help?',helpS:'Our team is happy to help.',helpChat:'Chat with us',helpMail:'Email us',allRights:'All rights reserved.',linkPh:'Paste a TikTok link',needSetup:'First, connect your Facebook Page (one time on this phone).',openSettings:'Open settings',
+ en:{psAdd:'Add your video or photos',psLink:'From TikTok',psPhone:'From my phone',psWorks:'Works with:',psChoose:'Choose video or photos',psPhoneN:'Pick one video, or several photos for a photo post.',psPrev:'Preview',psCap:'Caption',psWhere:'Where to post',psWhereS:'Your posts go to the places you turn on here.',psChange:'Change',psWhen:'When',psNowS:'Goes out right away',psLaterS:'Pick a date and time',qt1h:'In 1 hour',qtTn:'Tonight 7 PM',qtTm:'Tomorrow 8 AM',goPost1:'Post to 1 place',goPostN:'Post to {n} places',goSched:'Schedule for {d}',goNone:'Choose where to post',spHubT:'Posting settings',spAccT:'Accounts',spAccS:'Facebook Page, Instagram, Telegram',spAccNote:'Tap an account to connect, change or remove it. More platforms will appear here when they are added.',spFbT:'Page access',spFbS:'Connect or change your Facebook Page',spCapT:'Caption settings',spCapS:'Credit, hashtags, Follow us',spKeyT:'Keys and storage',spKeyS:'Page key, how to get it, video storage',spKeyFb:'Facebook Page key',spKeyCld:'Video and photo storage (Cloudinary)',spConn:'Connected',spNot:'Not connected',spManage:'Manage',spConnect:'Connect',spNConn:'{n} connected',nwT:'News & Promotions',nwMore:'See more',chPhoto:'Change photo',addPhoto:'Add a profile photo',phUp:'Uploading photo…',phDone:'Profile photo updated.',phFail:'Could not upload the photo. Please try again.',phBad:'Please choose a photo.',ntSetLink:'Turn on phone notifications in Settings',ntT:'Notifications',ntNone:'No notifications yet. News and updates from our team will show here.',ntOn:'Phone notifications are on',ntOnS:'You will get news from Thean on this phone.',ntOff:'Get notifications on this phone',ntOffS:'Turn on to receive news and updates from our team, even when the app is closed.',ntTurnOn:'Turn on',ntTurnOff:'Turn off',ntIos:'On iPhone: first add Thean Studio to your Home Screen. In Safari tap Share, then Add to Home Screen. Open it from the Home Screen and tap Turn on here.',ntBlocked:'Notifications are blocked. Please allow them for this app in your phone settings.',ntNo:'This browser cannot receive notifications.',ntDone:'Done. You will get notifications from Thean.',ntOffDone:'Notifications turned off.',ntDeny:'Notifications were not allowed.',ntOpen:'Open',hmHi:'Hello, {n}',hmSub:'What would you like to post today?',hmLink:'From a TikTok link',hmLinkS:'Paste a link and post',hmPhone:'From my phone',hmPhoneS:'Your photos or videos',hmAcc:'{n} accounts connected',hmAcc1:'1 account connected',hmAcc0:'No accounts connected yet',hmManage:'Manage',hmSetup:'Connect now',hmMenu:'Menu',hmSched:'Schedule',hmHist:'History',hmAccts:'Accounts',hmCap:'Caption settings',hmPlans:'Plans',hmHelp:'Help',hmRecent:'Recent posts',hmNone:'No posts yet. Your posts will show here.',hmAll:'See all',hmLess:'Show less',hmPosted:'Posted',hmWait:'Scheduled',hmPlaces:'{n} places',hmOwner:'Team account',hmBack:'Home',skVids:'Videos',skPhotos:'Photos',skManyT:'Paste many links',skManyH:'One link per box. Tap + to add another box. Links from Pexels and Pixabay can be mixed.',skAddLink:'Add link',skAddAll:'Add all to post',skNoLinks:'Paste at least one link first.',skNeedKey:'Save your {s} key first, then tap Add all to post again.',skLoadingN:'Getting {n} link(s)…',skAdded:'{n} added to your post.',skBadN:'{n} link(s) could not be opened.',skFull:'A post can have up to {p} photos and {v} videos.',skAddPost:'Add to post',skRemove:'Remove from post',skInBasket:'In your post',skInPost:'{p} photo(s) · {v} video(s)',skNext:'Next',skAddMore:'Add more',skEmpty:'Nothing here yet. Tap + on photos or videos to add them.',skSplit:'Facebook does not allow photos and videos in the same post, so this becomes {n} posts: all photos together as one album, and each video on its own. After one is posted, the next one opens by itself.',skOne:'Check the caption, then tap Create post.',skPostT:'Post {i}',skNPhotos:'{n} photo(s)',skVideo1:'1 video',skNewCap:'New caption',skAIbtn:'AI write',skAIwork:'Writing…',skAIkeyT:'AI captions: paste your free Google Gemini key',skAIkeyH:'Sign in with Google, tap Create API key and copy it. It is saved on this phone only. Never show it in screenshots.',skAIph:'Paste your Gemini key',skAIsaved:'Saved. Tap AI write.',skAIchange:'Change Gemini key',skAIkey:'Gemini did not accept the key. Tap Change Gemini key and paste it again.',skAIerr:'AI could not write now (maybe the free daily limit). Try again later or tap New caption.',skCreate1:'Create post',skCreateN:'Create {n} posts',skPost1:'Your post is ready. Check it, choose where to post, then tap Post.',skPostN:'Post {i} of {n} is ready. Check it, then tap Post. The next one opens after this is posted.',hmStock:'Free videos',skT:'Free videos · Pexels & Pixabay',skKeyT:'One-time setup: paste your free {s} key',skKeyHelp:'Sign in at {s}, open the API page and copy your key. It is saved on this phone only. Never show it in screenshots.',skGetKey:'Get a free key',skKeyPh:'Paste your {s} key',skSave:'Save key',skChange:'Change {s} key',skPh:'Paste a Pexels or Pixabay link, or type words like Angkor Wat',skFind:'Find',skVert:'Vertical only',skAll:'All shapes',skNone:'Nothing found. Try other words, in English.',skErr:'Could not reach {s}. Check the key and your internet, then try again.',skBadKey:'{s} did not accept the key. Tap Change key and paste it again.',skNotLink:'This link is not from Pexels or Pixabay.',skMore:'Show more',skBack:'Back to results',skHd:'Download HD',skSmall:'Smaller file',skLoading:'Downloading… {p}',skReady:'Ready. Tap Save to Photos.',skSaveP:'Save to Photos',skShareTip:'In the menu, tap Save Video (or Save Image).',skOpen:'Open the file instead',skOpenTip:'This phone could not download it here. Tap Open the file, then the Share button, then Save Video.',skUse:'Use it in a new post',skBy:'By {a} on {s}',skFree:'Free to use and edit. No need to give credit, but it is kind to do so.',skSearching:'Searching…',skPhoto:'Photo',appSub:'Post to Facebook',helpT:'Need help?',helpS:'Our team is happy to help.',helpChat:'Chat with us',helpMail:'Email us',allRights:'All rights reserved.',linkPh:'Paste a TikTok link',needSetup:'First, connect your Facebook Page (one time on this phone).',openSettings:'Open settings',
   step1:'1. Paste a TikTok link',step1Sub:'In TikTok tap Share, then Copy link. Videos and photo posts (many photos) both work.',paste:'Paste',get:'Get video or photos',
   orFiles:'Or choose a video or photos from this phone',loading:'Getting the post…',loadSlow:'Still working. TikTok can be slow, please wait.',gotVideo:'Video ready.',gotPhotos:'{n} photos ready. Tap a photo to leave it out.',
   badLink:'Paste a TikTok link first.',fetchFail:'Could not get this post. Check the link is public, then try again in a minute.',captionOnly:'Could not get the video file, but the caption was copied. You can choose the video from this phone.',
@@ -601,7 +612,7 @@ var T={
    'Tap the small i next to the token, then Open in Access Token Tool, then Extend Access Token. Copy the new token.',
    'Back in the Explorer, paste it in the token box, type <code>me/accounts</code> and tap Submit.',
    'Under Thean, copy the <code>access_token</code> value (starts with EAA). Paste it above and tap Check and save. This key does not expire.']},
- km:{psAdd:'បន្ថែមវីដេអូ ឬរូបភាព',psLink:'ពី TikTok',psPhone:'ពីទូរស័ព្ទ',psWorks:'ប្រើបានជាមួយ៖',psChoose:'ជ្រើសវីដេអូ ឬរូបភាព',psPhoneN:'ជ្រើសវីដេអូមួយ ឬរូបភាពច្រើនសម្រាប់ការបង្ហោះរូបភាព។',psPrev:'មើលជាមុន',psCap:'Caption',psWhere:'បង្ហោះទៅកន្លែងណា',psWhereS:'ប៉ុស្តិ៍របស់អ្នកនឹងទៅកន្លែងដែលអ្នកបើកនៅទីនេះ។',psChange:'ប្ដូរ',psWhen:'ពេលណា',psNowS:'បង្ហោះភ្លាមៗ',psLaterS:'ជ្រើសថ្ងៃ និងម៉ោង',qt1h:'១ ម៉ោងទៀត',qtTn:'យប់នេះ ម៉ោង ៧',qtTm:'ស្អែក ម៉ោង ៨ ព្រឹក',goPost1:'បង្ហោះទៅ ១ កន្លែង',goPostN:'បង្ហោះទៅ {n} កន្លែង',goSched:'កំណត់ពេល {d}',goNone:'ជ្រើសកន្លែងបង្ហោះ',spHubT:'ការកំណត់ការបង្ហោះ',spAccT:'គណនី',spAccS:'Facebook Page, Instagram, Telegram',spAccNote:'ចុចលើគណនីដើម្បីភ្ជាប់ ប្ដូរ ឬដកចេញ។ វេទិកាថ្មីៗនឹងបង្ហាញនៅទីនេះពេលបន្ថែម។',spFbT:'ការចូលប្រើ Page',spFbS:'ភ្ជាប់ ឬប្ដូរ Facebook Page របស់អ្នក',spCapT:'ការកំណត់ Caption',spCapS:'Credit, hashtag, Follow us',spKeyT:'Key និងកន្លែងផ្ទុក',spKeyS:'Page key, របៀបយក, កន្លែងផ្ទុកវីដេអូ',spKeyFb:'Facebook Page key',spKeyCld:'កន្លែងផ្ទុកវីដេអូ និងរូបភាព (Cloudinary)',spConn:'បានភ្ជាប់',spNot:'មិនទាន់ភ្ជាប់',spManage:'គ្រប់គ្រង',spConnect:'ភ្ជាប់',spNConn:'បានភ្ជាប់ {n}',nwT:'ព័ត៌មាន និងប្រូម៉ូសិន',nwMore:'មើលបន្ថែម',chPhoto:'ប្ដូររូបភាព',addPhoto:'បន្ថែមរូបប្រូហ្វាល',phUp:'កំពុងបញ្ចូលរូបភាព…',phDone:'បានប្ដូររូបប្រូហ្វាល។',phFail:'មិនអាចបញ្ចូលរូបភាពបានទេ។ សូមព្យាយាមម្ដងទៀត។',phBad:'សូមជ្រើសរើសរូបភាព។',ntSetLink:'បើកការជូនដំណឹងលើទូរស័ព្ទ នៅក្នុងការកំណត់',ntT:'ការជូនដំណឹង',ntNone:'មិនទាន់មានការជូនដំណឹងនៅឡើយ។ ព័ត៌មានថ្មីៗពីក្រុមការងាររបស់យើងនឹងបង្ហាញនៅទីនេះ។',ntOn:'ការជូនដំណឹងលើទូរស័ព្ទបានបើក',ntOnS:'អ្នកនឹងទទួលបានព័ត៌មានពីធាននៅលើទូរស័ព្ទនេះ។',ntOff:'ទទួលការជូនដំណឹងលើទូរស័ព្ទនេះ',ntOffS:'បើកដើម្បីទទួលបានព័ត៌មាន និងការអាប់ដេតពីក្រុមការងារ ទោះបីកម្មវិធីបិទក៏ដោយ។',ntTurnOn:'បើក',ntTurnOff:'បិទ',ntIos:'លើ iPhone៖ ជាដំបូងសូមដាក់ Thean Studio លើអេក្រង់ដើម។ ក្នុង Safari ចុច Share រួច Add to Home Screen។ បើកវាពីអេក្រង់ដើម ហើយចុច បើក នៅទីនេះ។',ntBlocked:'ការជូនដំណឹងត្រូវបានបិទ។ សូមអនុញ្ញាតក្នុងការកំណត់ទូរស័ព្ទ។',ntNo:'កម្មវិធីរុករកនេះមិនអាចទទួលការជូនដំណឹងបានទេ។',ntDone:'រួចរាល់! អ្នកនឹងទទួលបានការជូនដំណឹងពីធាន។',ntOffDone:'បានបិទការជូនដំណឹង។',ntDeny:'មិនបានអនុញ្ញាតទេ។',ntOpen:'បើក',hmHi:'សួស្តី {n}',hmSub:'ថ្ងៃនេះចង់បង្ហោះអ្វី?',hmLink:'ពីតំណ TikTok',hmLinkS:'បិទភ្ជាប់តំណ ហើយបង្ហោះ',hmPhone:'ពីទូរស័ព្ទ',hmPhoneS:'រូបភាព ឬវីដេអូរបស់អ្នក',hmAcc:'បានភ្ជាប់ {n} គណនី',hmAcc1:'បានភ្ជាប់ ១ គណនី',hmAcc0:'មិនទាន់ភ្ជាប់គណនីនៅឡើយ',hmManage:'គ្រប់គ្រង',hmSetup:'ភ្ជាប់ឥឡូវ',hmMenu:'ម៉ឺនុយ',hmSched:'កាលវិភាគ',hmHist:'ប្រវត្តិ',hmAccts:'គណនី',hmCap:'ការកំណត់ Caption',hmPlans:'កញ្ចប់សេវា',hmHelp:'ជំនួយ',hmRecent:'ការបង្ហោះថ្មីៗ',hmNone:'មិនទាន់មានការបង្ហោះ។ ការបង្ហោះរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។',hmAll:'មើលទាំងអស់',hmLess:'បង្ហាញតិច',hmPosted:'បានបង្ហោះ',hmWait:'កំណត់ពេល',hmPlaces:'{n} កន្លែង',hmOwner:'គណនីក្រុមការងារ',hmBack:'ទំព័រដើម',hmStock:'វីដេអូឥតគិតថ្លៃ',skT:'វីដេអូឥតគិតថ្លៃ · Pexels និង Pixabay',skKeyT:'រៀបចំម្តងគត់៖ បិទភ្ជាប់កូនសោ {s} ឥតគិតថ្លៃរបស់អ្នក',skKeyHelp:'ចូលគណនីនៅ {s} បើកទំព័រ API ហើយចម្លងកូនសោរបស់អ្នក។ វារក្សាទុកតែលើទូរស័ព្ទនេះប៉ុណ្ណោះ។ កុំបង្ហាញវាក្នុងរូបថតអេក្រង់។',skGetKey:'យកកូនសោឥតគិតថ្លៃ',skKeyPh:'បិទភ្ជាប់កូនសោ {s}',skSave:'រក្សាទុកកូនសោ',skChange:'ប្តូរកូនសោ {s}',skPh:'បិទភ្ជាប់តំណ Pexels ឬ Pixabay ឬវាយពាក្យ ដូចជា Angkor Wat',skFind:'ស្វែងរក',skVert:'តែបញ្ឈរ',skAll:'គ្រប់ទំហំ',skNone:'រកមិនឃើញ។ សាកពាក្យផ្សេង ជាភាសាអង់គ្លេស។',skErr:'មិនអាចភ្ជាប់ទៅ {s} បានទេ។ សូមពិនិត្យកូនសោ និងអ៊ីនធឺណិត រួចព្យាយាមម្តងទៀត។',skBadKey:'{s} មិនទទួលយកកូនសោនេះទេ។ ចុច ប្តូរកូនសោ ហើយបិទភ្ជាប់ម្តងទៀត។',skNotLink:'តំណនេះមិនមែនមកពី Pexels ឬ Pixabay ទេ។',skMore:'បង្ហាញបន្ថែម',skBack:'ត្រឡប់ទៅលទ្ធផល',skHd:'ទាញយក HD',skSmall:'ឯកសារតូចជាង',skLoading:'កំពុងទាញយក… {p}',skReady:'រួចរាល់។ ចុច រក្សាទុកក្នុង Photos។',skSaveP:'រក្សាទុកក្នុង Photos',skShareTip:'ក្នុងម៉ឺនុយ ចុច Save Video (ឬ Save Image)។',skOpen:'បើកឯកសារជំនួសវិញ',skOpenTip:'ទូរស័ព្ទនេះមិនអាចទាញយកនៅទីនេះបានទេ។ ចុច បើកឯកសារ រួចប៊ូតុង Share ហើយ Save Video។',skUse:'ប្រើវាក្នុងប៉ុស្តិ៍ថ្មី',skBy:'ដោយ {a} នៅលើ {s}',skFree:'ប្រើ និងកែបានដោយឥតគិតថ្លៃ។ មិនចាំបាច់ដាក់ឈ្មោះម្ចាស់ទេ ប៉ុន្តែល្អបើដាក់។',skSearching:'កំពុងស្វែងរក…',skPhoto:'រូបភាព',appSub:'បង្ហោះទៅ Facebook',helpT:'ត្រូវការជំនួយ?',helpS:'ក្រុមការងាររបស់យើងរីករាយជួយអ្នក។',helpChat:'ជជែកជាមួយយើង',helpMail:'ផ្ញើអ៊ីមែល',allRights:'រក្សាសិទ្ធិគ្រប់យ៉ាង។',linkPh:'បិទភ្ជាប់តំណ TikTok',needSetup:'ជាដំបូង សូមភ្ជាប់ទំព័រ Facebook របស់អ្នក (ម្តងគត់នៅលើទូរស័ព្ទនេះ)។',openSettings:'បើកការកំណត់',
+ km:{psAdd:'បន្ថែមវីដេអូ ឬរូបភាព',psLink:'ពី TikTok',psPhone:'ពីទូរស័ព្ទ',psWorks:'ប្រើបានជាមួយ៖',psChoose:'ជ្រើសវីដេអូ ឬរូបភាព',psPhoneN:'ជ្រើសវីដេអូមួយ ឬរូបភាពច្រើនសម្រាប់ការបង្ហោះរូបភាព។',psPrev:'មើលជាមុន',psCap:'Caption',psWhere:'បង្ហោះទៅកន្លែងណា',psWhereS:'ប៉ុស្តិ៍របស់អ្នកនឹងទៅកន្លែងដែលអ្នកបើកនៅទីនេះ។',psChange:'ប្ដូរ',psWhen:'ពេលណា',psNowS:'បង្ហោះភ្លាមៗ',psLaterS:'ជ្រើសថ្ងៃ និងម៉ោង',qt1h:'១ ម៉ោងទៀត',qtTn:'យប់នេះ ម៉ោង ៧',qtTm:'ស្អែក ម៉ោង ៨ ព្រឹក',goPost1:'បង្ហោះទៅ ១ កន្លែង',goPostN:'បង្ហោះទៅ {n} កន្លែង',goSched:'កំណត់ពេល {d}',goNone:'ជ្រើសកន្លែងបង្ហោះ',spHubT:'ការកំណត់ការបង្ហោះ',spAccT:'គណនី',spAccS:'Facebook Page, Instagram, Telegram',spAccNote:'ចុចលើគណនីដើម្បីភ្ជាប់ ប្ដូរ ឬដកចេញ។ វេទិកាថ្មីៗនឹងបង្ហាញនៅទីនេះពេលបន្ថែម។',spFbT:'ការចូលប្រើ Page',spFbS:'ភ្ជាប់ ឬប្ដូរ Facebook Page របស់អ្នក',spCapT:'ការកំណត់ Caption',spCapS:'Credit, hashtag, Follow us',spKeyT:'Key និងកន្លែងផ្ទុក',spKeyS:'Page key, របៀបយក, កន្លែងផ្ទុកវីដេអូ',spKeyFb:'Facebook Page key',spKeyCld:'កន្លែងផ្ទុកវីដេអូ និងរូបភាព (Cloudinary)',spConn:'បានភ្ជាប់',spNot:'មិនទាន់ភ្ជាប់',spManage:'គ្រប់គ្រង',spConnect:'ភ្ជាប់',spNConn:'បានភ្ជាប់ {n}',nwT:'ព័ត៌មាន និងប្រូម៉ូសិន',nwMore:'មើលបន្ថែម',chPhoto:'ប្ដូររូបភាព',addPhoto:'បន្ថែមរូបប្រូហ្វាល',phUp:'កំពុងបញ្ចូលរូបភាព…',phDone:'បានប្ដូររូបប្រូហ្វាល។',phFail:'មិនអាចបញ្ចូលរូបភាពបានទេ។ សូមព្យាយាមម្ដងទៀត។',phBad:'សូមជ្រើសរើសរូបភាព។',ntSetLink:'បើកការជូនដំណឹងលើទូរស័ព្ទ នៅក្នុងការកំណត់',ntT:'ការជូនដំណឹង',ntNone:'មិនទាន់មានការជូនដំណឹងនៅឡើយ។ ព័ត៌មានថ្មីៗពីក្រុមការងាររបស់យើងនឹងបង្ហាញនៅទីនេះ។',ntOn:'ការជូនដំណឹងលើទូរស័ព្ទបានបើក',ntOnS:'អ្នកនឹងទទួលបានព័ត៌មានពីធាននៅលើទូរស័ព្ទនេះ។',ntOff:'ទទួលការជូនដំណឹងលើទូរស័ព្ទនេះ',ntOffS:'បើកដើម្បីទទួលបានព័ត៌មាន និងការអាប់ដេតពីក្រុមការងារ ទោះបីកម្មវិធីបិទក៏ដោយ។',ntTurnOn:'បើក',ntTurnOff:'បិទ',ntIos:'លើ iPhone៖ ជាដំបូងសូមដាក់ Thean Studio លើអេក្រង់ដើម។ ក្នុង Safari ចុច Share រួច Add to Home Screen។ បើកវាពីអេក្រង់ដើម ហើយចុច បើក នៅទីនេះ។',ntBlocked:'ការជូនដំណឹងត្រូវបានបិទ។ សូមអនុញ្ញាតក្នុងការកំណត់ទូរស័ព្ទ។',ntNo:'កម្មវិធីរុករកនេះមិនអាចទទួលការជូនដំណឹងបានទេ។',ntDone:'រួចរាល់! អ្នកនឹងទទួលបានការជូនដំណឹងពីធាន។',ntOffDone:'បានបិទការជូនដំណឹង។',ntDeny:'មិនបានអនុញ្ញាតទេ។',ntOpen:'បើក',hmHi:'សួស្តី {n}',hmSub:'ថ្ងៃនេះចង់បង្ហោះអ្វី?',hmLink:'ពីតំណ TikTok',hmLinkS:'បិទភ្ជាប់តំណ ហើយបង្ហោះ',hmPhone:'ពីទូរស័ព្ទ',hmPhoneS:'រូបភាព ឬវីដេអូរបស់អ្នក',hmAcc:'បានភ្ជាប់ {n} គណនី',hmAcc1:'បានភ្ជាប់ ១ គណនី',hmAcc0:'មិនទាន់ភ្ជាប់គណនីនៅឡើយ',hmManage:'គ្រប់គ្រង',hmSetup:'ភ្ជាប់ឥឡូវ',hmMenu:'ម៉ឺនុយ',hmSched:'កាលវិភាគ',hmHist:'ប្រវត្តិ',hmAccts:'គណនី',hmCap:'ការកំណត់ Caption',hmPlans:'កញ្ចប់សេវា',hmHelp:'ជំនួយ',hmRecent:'ការបង្ហោះថ្មីៗ',hmNone:'មិនទាន់មានការបង្ហោះ។ ការបង្ហោះរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។',hmAll:'មើលទាំងអស់',hmLess:'បង្ហាញតិច',hmPosted:'បានបង្ហោះ',hmWait:'កំណត់ពេល',hmPlaces:'{n} កន្លែង',hmOwner:'គណនីក្រុមការងារ',hmBack:'ទំព័រដើម',skVids:'វីដេអូ',skPhotos:'រូបភាព',skManyT:'បិទភ្ជាប់តំណច្រើន',skManyH:'តំណមួយក្នុងប្រអប់មួយ។ ចុច + ដើម្បីបន្ថែមប្រអប់។ អាចលាយតំណ Pexels និង Pixabay បាន។',skAddLink:'បន្ថែមតំណ',skAddAll:'ដាក់ទាំងអស់ចូលប៉ុស្តិ៍',skNoLinks:'សូមបិទភ្ជាប់តំណយ៉ាងហោចណាស់មួយសិន។',skNeedKey:'សូមរក្សាទុកកូនសោ {s} សិន រួចចុច ដាក់ទាំងអស់ចូលប៉ុស្តិ៍ ម្តងទៀត។',skLoadingN:'កំពុងយកតំណ {n}…',skAdded:'បានដាក់ {n} ចូលប៉ុស្តិ៍។',skBadN:'មានតំណ {n} បើកមិនបាន។',skFull:'ប៉ុស្តិ៍មួយអាចមានរូបភាពរហូតដល់ {p} និងវីដេអូ {v}។',skAddPost:'ដាក់ចូលប៉ុស្តិ៍',skRemove:'ដកចេញពីប៉ុស្តិ៍',skInBasket:'នៅក្នុងប៉ុស្តិ៍',skInPost:'រូបភាព {p} · វីដេអូ {v}',skNext:'បន្ទាប់',skAddMore:'បន្ថែមទៀត',skEmpty:'មិនទាន់មានអ្វីទេ។ ចុច + លើរូបភាព ឬវីដេអូ ដើម្បីដាក់ចូល។',skSplit:'Facebook មិនអនុញ្ញាតឲ្យដាក់រូបភាព និងវីដេអូក្នុងប៉ុស្តិ៍តែមួយទេ ដូច្នេះនឹងក្លាយជា {n} ប៉ុស្តិ៍៖ រូបភាពទាំងអស់ជាអាល់ប៊ុមមួយ ហើយវីដេអូនីមួយៗដាច់ដោយឡែក។ ពេលបង្ហោះមួយរួច មួយបន្ទាប់នឹងបើកឡើងដោយខ្លួនឯង។',skOne:'ពិនិត្យចំណងជើង រួចចុច បង្កើតប៉ុស្តិ៍។',skPostT:'ប៉ុស្តិ៍ {i}',skNPhotos:'រូបភាព {n}',skVideo1:'វីដេអូ 1',skNewCap:'ចំណងជើងថ្មី',skAIbtn:'AI សរសេរ',skAIwork:'កំពុងសរសេរ…',skAIkeyT:'ចំណងជើងដោយ AI៖ បិទភ្ជាប់កូនសោ Google Gemini ឥតគិតថ្លៃ',skAIkeyH:'ចូលដោយគណនី Google ចុច Create API key ហើយចម្លងវា។ វារក្សាទុកតែលើទូរស័ព្ទនេះ។ កុំបង្ហាញវាក្នុងរូបថតអេក្រង់។',skAIph:'បិទភ្ជាប់កូនសោ Gemini',skAIsaved:'បានរក្សាទុក។ ចុច AI សរសេរ។',skAIchange:'ប្តូរកូនសោ Gemini',skAIkey:'Gemini មិនទទួលយកកូនសោទេ។ ចុច ប្តូរកូនសោ Gemini ហើយបិទភ្ជាប់ម្តងទៀត។',skAIerr:'AI មិនអាចសរសេរបានឥឡូវនេះ (ប្រហែលអស់កម្រិតឥតគិតថ្លៃប្រចាំថ្ងៃ)។ សាកម្តងទៀតពេលក្រោយ ឬចុច ចំណងជើងថ្មី។',skCreate1:'បង្កើតប៉ុស្តិ៍',skCreateN:'បង្កើត {n} ប៉ុស្តិ៍',skPost1:'ប៉ុស្តិ៍របស់អ្នករួចរាល់។ ពិនិត្យ ជ្រើសកន្លែងបង្ហោះ រួចចុច Post។',skPostN:'ប៉ុស្តិ៍ {i} ក្នុងចំណោម {n} រួចរាល់។ ពិនិត្យ រួចចុច Post។ មួយបន្ទាប់នឹងបើកពេលនេះបង្ហោះរួច។',hmStock:'វីដេអូឥតគិតថ្លៃ',skT:'វីដេអូឥតគិតថ្លៃ · Pexels និង Pixabay',skKeyT:'រៀបចំម្តងគត់៖ បិទភ្ជាប់កូនសោ {s} ឥតគិតថ្លៃរបស់អ្នក',skKeyHelp:'ចូលគណនីនៅ {s} បើកទំព័រ API ហើយចម្លងកូនសោរបស់អ្នក។ វារក្សាទុកតែលើទូរស័ព្ទនេះប៉ុណ្ណោះ។ កុំបង្ហាញវាក្នុងរូបថតអេក្រង់។',skGetKey:'យកកូនសោឥតគិតថ្លៃ',skKeyPh:'បិទភ្ជាប់កូនសោ {s}',skSave:'រក្សាទុកកូនសោ',skChange:'ប្តូរកូនសោ {s}',skPh:'បិទភ្ជាប់តំណ Pexels ឬ Pixabay ឬវាយពាក្យ ដូចជា Angkor Wat',skFind:'ស្វែងរក',skVert:'តែបញ្ឈរ',skAll:'គ្រប់ទំហំ',skNone:'រកមិនឃើញ។ សាកពាក្យផ្សេង ជាភាសាអង់គ្លេស។',skErr:'មិនអាចភ្ជាប់ទៅ {s} បានទេ។ សូមពិនិត្យកូនសោ និងអ៊ីនធឺណិត រួចព្យាយាមម្តងទៀត។',skBadKey:'{s} មិនទទួលយកកូនសោនេះទេ។ ចុច ប្តូរកូនសោ ហើយបិទភ្ជាប់ម្តងទៀត។',skNotLink:'តំណនេះមិនមែនមកពី Pexels ឬ Pixabay ទេ។',skMore:'បង្ហាញបន្ថែម',skBack:'ត្រឡប់ទៅលទ្ធផល',skHd:'ទាញយក HD',skSmall:'ឯកសារតូចជាង',skLoading:'កំពុងទាញយក… {p}',skReady:'រួចរាល់។ ចុច រក្សាទុកក្នុង Photos។',skSaveP:'រក្សាទុកក្នុង Photos',skShareTip:'ក្នុងម៉ឺនុយ ចុច Save Video (ឬ Save Image)។',skOpen:'បើកឯកសារជំនួសវិញ',skOpenTip:'ទូរស័ព្ទនេះមិនអាចទាញយកនៅទីនេះបានទេ។ ចុច បើកឯកសារ រួចប៊ូតុង Share ហើយ Save Video។',skUse:'ប្រើវាក្នុងប៉ុស្តិ៍ថ្មី',skBy:'ដោយ {a} នៅលើ {s}',skFree:'ប្រើ និងកែបានដោយឥតគិតថ្លៃ។ មិនចាំបាច់ដាក់ឈ្មោះម្ចាស់ទេ ប៉ុន្តែល្អបើដាក់។',skSearching:'កំពុងស្វែងរក…',skPhoto:'រូបភាព',appSub:'បង្ហោះទៅ Facebook',helpT:'ត្រូវការជំនួយ?',helpS:'ក្រុមការងាររបស់យើងរីករាយជួយអ្នក។',helpChat:'ជជែកជាមួយយើង',helpMail:'ផ្ញើអ៊ីមែល',allRights:'រក្សាសិទ្ធិគ្រប់យ៉ាង។',linkPh:'បិទភ្ជាប់តំណ TikTok',needSetup:'ជាដំបូង សូមភ្ជាប់ទំព័រ Facebook របស់អ្នក (ម្តងគត់នៅលើទូរស័ព្ទនេះ)។',openSettings:'បើកការកំណត់',
   step1:'១. បិទភ្ជាប់តំណ TikTok',step1Sub:'ក្នុង TikTok ចុច Share រួច Copy link។ អាចប្រើបានទាំងវីដេអូ និងប៉ុស្តិ៍រូបភាព (រូបច្រើន)។',paste:'បិទភ្ជាប់',get:'យកវីដេអូ ឬរូបភាព',
   orFiles:'ឬជ្រើសវីដេអូ ឬរូបភាពពីទូរស័ព្ទនេះ',loading:'កំពុងយកប៉ុស្តិ៍…',loadSlow:'កំពុងដំណើរការ។ TikTok ពេលខ្លះយឺត សូមរង់ចាំ។',gotVideo:'វីដេអូរួចរាល់។',gotPhotos:'រូបភាព {n} រួចរាល់។ ចុចលើរូបដើម្បីដកចេញ។',
   badLink:'សូមបិទភ្ជាប់តំណ TikTok ជាមុនសិន។',fetchFail:'មិនអាចយកប៉ុស្តិ៍នេះបានទេ។ សូមពិនិត្យថាតំណជាសាធារណៈ រួចព្យាយាមម្តងទៀតក្នុងមួយនាទី។',captionOnly:'មិនអាចយកឯកសារវីដេអូបាន ប៉ុន្តែបានចម្លងចំណងជើងហើយ។ អ្នកអាចជ្រើសវីដេអូពីទូរស័ព្ទនេះ។',
@@ -745,7 +756,8 @@ function buildCaption(){var main='',extra=[],have={};
   (main.match(/#[^\s#]+/g)||[]).forEach(function(x){have[x.toLowerCase()]=1});
   if($('oMine').checked&&C.mine)String(C.mine).split(/\s+/).filter(Boolean).forEach(function(x){x=x[0]==='#'?x:'#'+x;if(!have[x.toLowerCase()]){have[x.toLowerCase()]=1;extra.push(x)}});
   var parts=[];if(main)parts.push(main);if(extra.length)parts.push(extra.join(' '));
-  if($('oCredit').checked&&(ST.user||ST.name))parts.push((C.creditTpl||'Credit: @{user}').split('{user}').join(ST.user||ST.name).split('{name}').join(ST.name||ST.user));
+  if($('oCredit').checked&&ST.camBy)parts.push('Camera by: '+ST.camBy);
+  else if($('oCredit').checked&&(ST.user||ST.name))parts.push((C.creditTpl||'Credit: @{user}').split('{user}').join(ST.user||ST.name).split('{name}').join(ST.name||ST.user));
   if($('oFollow').checked&&followText())parts.push(followText());
   $('cap').value=parts.join('\n\n')}
 function followText(){return String(C.followTpl!=null?C.followTpl:(ACC.team?FOLLOW_DEF:'')).trim()}
@@ -895,7 +907,7 @@ $('post').onclick=function(){
       .catch(function(e){if(r.x||e&&e.cancel)return undo(r);r.st=e&&e.skip?'skip':'fail';r.err=String(e&&e.message||e).slice(0,200)})
       .then(function(){fin++;prog(fin/R.length);drawRes(R)})}))
   .then(function(){var ok=R.filter(function(r){return r.st==='done'});
-    if(ok.length){accCount();logPost(R,cap);var u=fbUrl||ok[0].url||'';C.hist.unshift({u:u,c:(cap.split('\n')[0]||ST.user||'').slice(0,80),at:Date.now(),s:sched||0,d:ok.map(function(r){return r.k})});C.hist=C.hist.slice(0,15);save();drawHist()}
+    if(ok.length){accCount();logPost(R,cap);var u=fbUrl||ok[0].url||'';C.hist.unshift({u:u,c:(cap.split('\n')[0]||ST.user||'').slice(0,80),at:Date.now(),s:sched||0,d:ok.map(function(r){return r.k})});C.hist=C.hist.slice(0,15);save();drawHist();if(SKQ.length)setTimeout(skNext,1200)}
     btn.disabled=false;btn.textContent=t('postBtn');setTimeout(function(){prog(null)},800)})};
 
 
@@ -1014,72 +1026,150 @@ document.addEventListener('click',function(e){
   else if(k==='plans')openPlans();
   else if(k==='help')openChat();
   else if(k==='stock')openStock()});
-/* ---------- free stock videos (team only): Pexels and Pixabay ---------- */
-var SK={src:C.skSrc||'pexels',vert:C.skVert!==false,q:'',page:1,list:[],more:false,item:null,file:null,busy:false,keyEdit:false};
+/* ---------- free stock videos (team only): Pexels and Pixabay, a post basket, captions and Camera by ---------- */
+var SK={src:C.skSrc||'pexels',vert:C.skVert!==false,kind:C.skKind||'video',q:'',page:1,list:[],more:false,item:null,file:null,busy:false,keyEdit:false,view:'list',basket:[],caps:{},capN:{},links:[''],aiKey:false},SKQ=[],SKQN=0;
 var SKN={pexels:'Pexels',pixabay:'Pixabay'},SKK={pexels:'pxKey',pixabay:'pbKey'},SKU={pexels:'https://www.pexels.com/api/',pixabay:'https://pixabay.com/api/docs/'};
+var SKMAXP=10,SKMAXV=5;
+var SKIC={plus:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',ok:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',x:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 function openStock(){if(!(ACC&&ACC.team))return;$('stock').hidden=false;skDraw()}
-function skKey(){return C[SKK[SK.src]]||''}
+function skKey(s){return C[SKK[s||SK.src]]||''}
 function skMsg(k,h){var b=$('skMsg');if(b)b.innerHTML=h?'<div class="msg '+k+'">'+h+'</div>':''}
 function skDur(s){s=Math.round(+s||0);return s?Math.floor(s/60)+':'+('0'+s%60).slice(-2):''}
 function skMB(n){return n?(n/1048576).toFixed(n>10485760?0:1)+' MB':''}
-function skDraw(){var b=$('skBody');if(!b)return;var nm=SKN[SK.src],x='<div class="sk">';
-  x+='<div class="pseg">'+['pexels','pixabay'].map(function(s){return '<button type="button" data-sksrc="'+s+'" class="'+(SK.src===s?'on':'')+'">'+SKN[s]+'</button>'}).join('')+'</div>';
-  if(!skKey()||SK.keyEdit){x+='<p style="font-weight:700;margin:4px 0">'+esc(t('skKeyT',{s:nm}))+'</p><p class="note">'+esc(t('skKeyHelp',{s:nm}))+' <a href="'+SKU[SK.src]+'" target="_blank" rel="noopener">'+esc(t('skGetKey'))+'</a></p>'+
-    '<div class="row"><input type="password" id="skKeyIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(t('skKeyPh',{s:nm}))+'"><button class="btn" data-ska="key">'+esc(t('skSave'))+'</button></div><div id="skMsg"></div></div>';
-    b.innerHTML=x;return}
-  if(SK.item){x+=skItemHtml()+'</div>';b.innerHTML=x;return}
-  x+='<div class="row"><input type="search" id="skQ" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(SK.q)+'" placeholder="'+esc(t('skPh'))+'"><button class="btn" data-ska="find">'+esc(t('skFind'))+'</button></div>'+
-    '<div class="opts"><button type="button" class="chip'+(SK.vert?' on':'')+'" data-ska="vert">'+esc(t('skVert'))+'</button><button type="button" class="chip'+(SK.vert?'':' on')+'" data-ska="all">'+esc(t('skAll'))+'</button>'+
-    ['Angkor Wat','Phnom Penh','Siem Reap','Cambodia','Mekong','Kampot'].map(function(w){return '<button type="button" class="chip" data-skw="'+esc(w)+'">'+esc(w)+'</button>'}).join('')+'</div><div id="skMsg"></div>';
-  x+='<div class="skgrid">'+SK.list.map(function(v,i){return '<button type="button" data-ski="'+i+'"><img loading="lazy" alt="" src="'+esc(v.thumb)+'">'+(v.dur?'<small>'+skDur(v.dur)+'</small>':v.photo?'<small>'+esc(t('skPhoto'))+'</small>':'')+'</button>'}).join('')+'</div>';
-  if(SK.more)x+='<button class="btn soft" style="width:100%;margin-top:12px" data-ska="more">'+esc(t('skMore'))+'</button>';
-  x+='<p class="skcredit"><a href="'+(SK.src==='pexels'?'https://www.pexels.com':'https://pixabay.com')+'" target="_blank" rel="noopener">'+(SK.src==='pexels'?'Videos provided by Pexels':'Videos provided by Pixabay')+'</a> · <button class="link" data-ska="chkey">'+esc(t('skChange',{s:nm}))+'</button></p></div>';
-  b.innerHTML=x}
-function skItemHtml(){var v=SK.item,f=SK.file,x='<button class="link" data-ska="back" style="margin-bottom:10px">‹ '+esc(t('skBack'))+'</button><div class="skitem">';
-  x+=v.photo?'<img alt="" src="'+esc(v.prev)+'">':'<video controls playsinline preload="metadata" poster="'+esc(v.thumb)+'" src="'+esc(v.prev)+'"></video>';
-  x+='<p class="note" style="margin-top:8px">'+esc(t('skBy',{a:v.by||'—',s:SKN[v.src]}))+(v.page?' · <a href="'+esc(v.page)+'" target="_blank" rel="noopener">'+SKN[v.src]+'</a>':'')+'<br>'+esc(t('skFree'))+'</p>';
-  x+='<div class="acts">';
-  if(f){x+='<div class="msg ok">'+esc(t('skReady'))+'</div><button class="btn" data-ska="share">'+esc(t('skSaveP'))+'</button><p class="note" style="margin:0">'+esc(t('skShareTip'))+'</p>'+
-     '<button class="btn soft" data-ska="use">'+esc(t('skUse'))+'</button>'}
-  else{x+='<button class="btn" data-ska="dl" data-u="hd"'+(SK.busy?' disabled':'')+'>'+esc(t('skHd'))+(v.hd&&v.hd.size?' · '+esc(v.hd.size):'')+'</button>'+
-     (v.sm&&v.sm.url!==v.hd.url?'<button class="btn soft" data-ska="dl" data-u="sm"'+(SK.busy?' disabled':'')+'>'+esc(t('skSmall'))+(v.sm.size?' · '+esc(v.sm.size):'')+'</button>':'')+
-     '<div class="skbar" id="skBar" hidden><i></i></div>'}
-  return x+'<div id="skMsg"></div></div></div>'}
-/* pick the best mp4: HD = short side up to 1080, small = up to 720 */
+function skUid(v){return v.src+(v.photo?'p':'v')+v.id}
+function skIn(v){return SK.basket.some(function(b){return skUid(b)===skUid(v)})}
+function skSlug(u){var m=String(u||'').match(/\/(?:video|photo)\/([^\/?#]+?)-?\d*\/?(?:[?#]|$)/);return m?m[1].replace(/-\d+$/,'').replace(/-/g,' '):''}
+/* ---- turn API answers into one simple shape ---- */
 function skPick(fs,max){fs=fs.filter(function(f){return f.url}).sort(function(a,b){return Math.min(b.w,b.h)-Math.min(a.w,a.h)});
   return fs.filter(function(f){return Math.min(f.w,f.h)<=max})[0]||fs[fs.length-1]||null}
 function skPexV(v){var fs=(v.video_files||[]).filter(function(f){return /mp4/.test(f.file_type||'')}).map(function(f){return {url:f.link,w:+f.width||0,h:+f.height||0}});
   var hd=skPick(fs,1080),sm=skPick(fs,720),pv=skPick(fs,540)||sm;
-  return {src:'pexels',id:v.id,w:v.width,h:v.height,dur:v.duration,thumb:v.image,prev:pv&&pv.url,hd:hd,sm:sm,by:v.user&&v.user.name,page:v.url}}
-function skPixV(v){var o=v.videos||{},fs=['large','medium','small','tiny'].map(function(k){var f=o[k]||{};return {url:f.url,w:+f.width||0,h:+f.height||0,size:skMB(f.size),thumb:f.thumbnail}}).filter(function(f){return f.url});
+  return {src:'pexels',id:v.id,w:v.width,h:v.height,dur:v.duration,thumb:v.image,prev:pv&&pv.url,hd:hd,sm:sm,post:hd&&hd.url,by:v.user&&v.user.name,page:v.url,title:skSlug(v.url),tags:[]}}
+function skPixV(v){var o=v.videos||{},fs=['large','medium','small','tiny'].map(function(k){var f=o[k]||{};return {url:f.url,w:+f.width||0,h:+f.height||0,size:skMB(f.size)}}).filter(function(f){return f.url});
   var hd=skPick(fs,1080),sm=skPick(fs,720),pv=skPick(fs,540)||sm,th=(o.medium&&o.medium.thumbnail)||(o.small&&o.small.thumbnail)||(o.tiny&&o.tiny.thumbnail)||'';
-  var w=(fs[0]||{}).w,h=(fs[0]||{}).h;return {src:'pixabay',id:v.id,w:w,h:h,dur:v.duration,thumb:th,prev:pv&&pv.url,hd:hd,sm:sm,by:v.user,page:v.pageURL}}
-function skPexP(p){var s=p.src||{};return {src:'pexels',photo:true,id:p.id,w:p.width,h:p.height,thumb:s.portrait||s.medium,prev:s.large||s.large2x,hd:{url:s.original},sm:{url:s.large2x||s.large},by:p.photographer,page:p.url}}
-function skPixP(p){return {src:'pixabay',photo:true,id:p.id,w:p.imageWidth,h:p.imageHeight,thumb:p.webformatURL,prev:p.webformatURL,hd:{url:p.largeImageURL,size:skMB(p.imageSize)},sm:{url:p.webformatURL},by:p.user,page:p.pageURL}}
+  return {src:'pixabay',id:v.id,w:(fs[0]||{}).w,h:(fs[0]||{}).h,dur:v.duration,thumb:th,prev:pv&&pv.url,hd:hd,sm:sm,post:hd&&hd.url,by:v.user,page:v.pageURL,title:'',tags:String(v.tags||'').split(/\s*,\s*/).filter(Boolean)}}
+function skPexP(p){var s=p.src||{};return {src:'pexels',photo:true,id:p.id,w:p.width,h:p.height,thumb:s.portrait||s.medium,prev:s.large||s.large2x,hd:{url:s.original},sm:{url:s.large2x||s.large},post:s.large2x||s.large||s.original,by:p.photographer,page:p.url,title:p.alt||skSlug(p.url),tags:[]}}
+function skPixP(p){return {src:'pixabay',photo:true,id:p.id,w:p.imageWidth,h:p.imageHeight,thumb:p.webformatURL,prev:p.webformatURL,hd:{url:p.largeImageURL,size:skMB(p.imageSize)},sm:{url:p.webformatURL},post:p.largeImageURL,by:p.user,page:p.pageURL,title:'',tags:String(p.tags||'').split(/\s*,\s*/).filter(Boolean)}}
 function skGet(src,url){var o=src==='pexels'?{headers:{Authorization:C.pxKey}}:{};
   return fetch(url,o).then(function(r){if(r.status===401||r.status===403||(src==='pixabay'&&r.status===400)){var e=new Error('key');e.key=true;throw e}if(!r.ok)throw new Error('http '+r.status);return r.json()})}
 function skFail(src,e){skMsg('bad',esc(t(e&&e.key?'skBadKey':'skErr',{s:SKN[src]})))}
-/* a pasted link opens that one video or photo */
-function skLink(raw){var m=String(raw).match(/https?:\/\/\S+/);if(!m)return null;var u=m[0],id;
+/* ---- links ---- */
+function skLinks(raw){return (String(raw||'').match(/https?:\/\/[^\s,]+/g)||[])}
+function skLink(u){var id;
   if(/pexels\.com/i.test(u)){id=(u.match(/(\d{3,})\/?(?:[?#]|$)/)||[])[1];return id?{src:'pexels',id:id,photo:/\/photo\//i.test(u)}:{bad:1}}
   if(/pixabay\.com/i.test(u)){id=(u.match(/(\d{3,})\/?(?:[?#]|$)/)||[])[1];return id?{src:'pixabay',id:id,photo:!/\/videos?\//i.test(u)}:{bad:1}}
   return {bad:1}}
-function skOne(L){if(!C[SKK[L.src]]){SK.src=L.src;skDraw();return}
-  SK.src=L.src;C.skSrc=L.src;save();skDraw();skMsg('info',esc(t('skSearching')));
+function skFetch(L){if(!skKey(L.src)){var e=new Error('nokey');e.nokey=L.src;return Promise.reject(e)}
   var url=L.src==='pexels'?(L.photo?'https://api.pexels.com/v1/photos/':'https://api.pexels.com/videos/videos/')+L.id
     :(L.photo?'https://pixabay.com/api/?key=':'https://pixabay.com/api/videos/?key=')+encodeURIComponent(C.pbKey)+'&id='+L.id;
-  skGet(L.src,url).then(function(j){var v=L.src==='pexels'?(L.photo?skPexP(j):skPexV(j)):((j.hits||[])[0]?(L.photo?skPixP(j.hits[0]):skPixV(j.hits[0])):null);
-    if(!v||!v.hd){skMsg('bad',esc(t('skNone')));return}SK.item=v;SK.file=null;skDraw()}).catch(function(e){skFail(L.src,e)})}
-function skSearch(add){var q=SK.q.trim();if(!q)return;var src=SK.src;if(!add){SK.page=1;SK.list=[]}else SK.page++;
+  return skGet(L.src,url).then(function(j){var v=L.src==='pexels'?(L.photo?skPexP(j):skPexV(j)):((j.hits||[])[0]?(L.photo?skPixP(j.hits[0]):skPixV(j.hits[0])):null);
+    if(!v||!v.hd||!v.post)throw new Error('none');return v})}
+function skOne(u){var L=skLink(u);if(L.bad){skMsg('bad',esc(t('skNotLink')));return}
+  if(!skKey(L.src)){SK.src=L.src;skDraw();return}
   skMsg('info',esc(t('skSearching')));
-  var url=src==='pexels'?'https://api.pexels.com/videos/search?per_page=30&size=medium&page='+SK.page+(SK.vert?'&orientation=portrait':'')+'&query='+encodeURIComponent(q)
-    :'https://pixabay.com/api/videos/?safesearch=true&per_page=50&page='+SK.page+'&key='+encodeURIComponent(C.pbKey)+'&q='+encodeURIComponent(q.slice(0,100));
-  skGet(src,url).then(function(j){if(src!==SK.src)return;var a=src==='pexels'?(j.videos||[]).map(skPexV):(j.hits||[]).map(skPixV);
-    if(SK.vert)a=a.filter(function(v){return !v.w||v.h>v.w});
-    SK.list=SK.list.concat(a.filter(function(v){return v.hd&&v.thumb}));
-    SK.more=src==='pexels'?!!j.next_page:(SK.page*50<(+j.totalHits||0));skDraw();if(!SK.list.length)skMsg('bad',esc(t('skNone')))})
-  .catch(function(e){skDraw();skFail(src,e)})}
-/* step 1: download the file with a progress bar; step 2: Save to Photos (iPhone share sheet needs its own tap) */
+  skFetch(L).then(function(v){SK.item=v;SK.file=null;skDraw()}).catch(function(e){if(e&&e.message==='none')skMsg('bad',esc(t('skNone')));else skFail(L.src,e)})}
+/* many links at once: each one goes into the post basket */
+function skAddLinks(){var all=[];SK.links.forEach(function(x){skLinks(x).forEach(function(u){if(all.indexOf(u)<0)all.push(u)})});
+  if(!all.length){skMsg('bad',esc(t('skNoLinks')));return}
+  var need={};all.forEach(function(u){var L=skLink(u);if(!L.bad&&!skKey(L.src))need[L.src]=1});
+  if(Object.keys(need).length){SK.src=Object.keys(need)[0];SK.keyEdit=true;skDraw();skMsg('info',esc(t('skNeedKey',{s:SKN[SK.src]})));return}
+  skMsg('info',esc(t('skLoadingN',{n:all.length})));var ok=0,bad=0,full=0;
+  Promise.all(all.map(function(u){var L=skLink(u);if(L.bad){bad++;return}
+    return skFetch(L).then(function(v){var r=skAdd(v,true);if(r==='full')full++;else ok++},function(){bad++})}))
+  .then(function(){SK.links=[''];skDraw();skMsg(bad||full?'info':'ok',esc(t('skAdded',{n:ok}))+(bad?' '+esc(t('skBadN',{n:bad})):'')+(full?' '+esc(t('skFull',{p:SKMAXP,v:SKMAXV})):''))})}
+/* ---- post basket ---- */
+function skAdd(v,quiet){if(skIn(v)){SK.basket=SK.basket.filter(function(b){return skUid(b)!==skUid(v)});return 'out'}
+  var np=SK.basket.filter(function(b){return b.photo}).length,nv=SK.basket.length-np;
+  if(v.photo?np>=SKMAXP:nv>=SKMAXV){if(!quiet)skMsg('bad',esc(t('skFull',{p:SKMAXP,v:SKMAXV})));return 'full'}
+  SK.basket.push(v);return 'in'}
+function skGroups(){var ph=SK.basket.filter(function(b){return b.photo}),g=[];
+  if(ph.length)g.push({key:'photos',kind:'photos',items:ph});
+  SK.basket.filter(function(b){return !b.photo}).forEach(function(v){g.push({key:skUid(v),kind:'video',items:[v]})});
+  return g}
+function skCamBy(items){var seen={},out=[];items.forEach(function(v){var n=(v.by||'').trim();if(!n)return;var k=(n+v.src).toLowerCase();if(seen[k])return;seen[k]=1;out.push(n+' ('+SKN[v.src]+')')});return out.join(', ')}
+/* free caption: built from titles, tags and the search words */
+var SKPLACE=[['angkor wat','អង្គរវត្ត'],['angkor thom','អង្គរធំ'],['bayon','ប្រាសាទបាយ័ន'],['ta prohm','ប្រាសាទតាព្រហ្ម'],['banteay srei','ប្រាសាទបន្ទាយស្រី'],['preah vihear','ប្រាសាទព្រះវិហារ'],['royal palace','ព្រះបរមរាជវាំង'],['independence monument','វិមានឯករាជ្យ'],['tonle sap','ទន្លេសាប'],['mekong','ទន្លេមេគង្គ'],['koh rong','កោះរ៉ុង'],['bokor','ភ្នំបូកគោ'],['angkor','អង្គរ'],['phnom penh','ភ្នំពេញ'],['siem reap','សៀមរាប'],['battambang','បាត់ដំបង'],['kampot','កំពត'],['kep','កែប'],['sihanoukville','ក្រុងព្រះសីហនុ'],['mondulkiri','មណ្ឌលគិរី'],['ratanakiri','រតនគិរី'],['kratie','ក្រចេះ']];
+var SKTHING=[['rice field','វាលស្រែ'],['street food','អាហារតាមផ្លូវ'],['waterfall','ទឹកធ្លាក់'],['temple','ប្រាសាទ'],['beach','ឆ្នេរសមុទ្រ'],['sunset','ថ្ងៃលិច'],['sunrise','ថ្ងៃរះ'],['market','ផ្សារ'],['monk','ព្រះសង្ឃ'],['island','កោះ'],['river','ទន្លេ'],['mountain','ភ្នំ'],['village','ភូមិ'],['boat','ទូក'],['forest','ព្រៃឈើ'],['food','ម្ហូប'],['city','ទីក្រុង']];
+var SKHOOK=[['{km} ស្អាតខ្លាំងណាស់! តើអ្នកធ្លាប់ទៅទីនេះទេ?','{en} is so beautiful! Have you been here?'],
+  ['មកលេង {km} ម្តង នឹងចង់មកម្តងទៀត។','Visit {en} once, and you will want to come back.'],
+  ['តើអ្នកចង់ទៅ {km} ជាមួយអ្នកណា? Tag គាត់មក!','Who would you go to {en} with? Tag them!'],
+  ['ភាពស្រស់ស្អាតនៃ {km} ដែលអ្នកមិនគួររំលង។','The beauty of {en} you should not miss.'],
+  ['មោទនភាពខ្មែរ · {km}','Proud of Cambodia · {en}. Share if you love it too!']];
+function skTopic(items){var own=items.map(function(v){return (v.title||'')+' '+(v.tags||[]).join(' ')}).join(' ').toLowerCase();
+  return skTopicIn(own)||skTopicIn(String(SK.q).toLowerCase())||{en:'Cambodia',km:'កម្ពុជា',tag:''}}
+function skTopicIn(txt){if(!txt.trim())return null;
+  for(var i=0;i<SKPLACE.length;i++)if(txt.indexOf(SKPLACE[i][0])>=0)return {en:SKPLACE[i][0].replace(/\b\w/g,function(c){return c.toUpperCase()}),km:SKPLACE[i][1],tag:SKPLACE[i][0]};
+  for(i=0;i<SKTHING.length;i++)if(new RegExp('\\b'+SKTHING[i][0]+'s?\\b').test(txt))return {en:SKTHING[i][0]+'s of Cambodia',km:SKTHING[i][1]+'នៅកម្ពុជា',tag:SKTHING[i][0]};
+  return null}
+function skFreeCap(g){var n=SK.capN[g.key]=(SK.capN[g.key]==null?Math.floor(Math.random()*SKHOOK.length):SK.capN[g.key]+1)%SKHOOK.length,tp=skTopic(g.items),h=SKHOOK[n];
+  var tags=['#Cambodia','#កម្ពុជា','#VisitCambodia'];if(tp.tag)tags.splice(2,0,'#'+tp.tag.replace(/\b\w/g,function(c){return c.toUpperCase()}).replace(/\s+/g,''));
+  return h[0].split('{km}').join(tp.km)+'\n'+h[1].split('{en}').join(tp.en)+'\n\n'+tags.join(' ')}
+function skAI(g,btn){if(!C.gmKey){SK.aiKey=true;skDraw();return}
+  var desc=g.items.map(function(v,i){return (i+1)+'. '+[v.title,(v.tags||[]).join(', ')].filter(Boolean).join(' · ')}).join('\n');
+  var prompt='Write one Facebook caption for "Thean", a Facebook page about Cambodia.\nThe post has '+(g.kind==='photos'?g.items.length+' photo(s)':'one short video')+'. What they show:\n'+(desc||'(no description)')+(SK.q?'\nSearch words used: '+SK.q:'')+
+    '\nRules: write it in Khmer first, then the same idea in English. Start with one short hook line that makes people stop scrolling. 2 to 3 short lines per language. End with 3 to 5 hashtags, including #Cambodia and #កម្ពុជា. Do not write credits or "Camera by". Do not invent facts like dates, prices or names. Plain text only, no markdown, at most 2 emoji.';
+  btn.disabled=true;var old=btn.textContent;btn.textContent=t('skAIwork');
+  function call(m){return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(C.gmKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.9}})})
+    .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error((j.error&&j.error.message)||('http '+r.status));e.st=r.status;throw e}return j})})}
+  call('gemini-flash-latest').catch(function(e){if(e.st===404)return call('gemini-2.5-flash');throw e})
+  .then(function(j){var x=(((j.candidates||[])[0]||{}).content||{}).parts||[];x=x.map(function(p){return p.text||''}).join('').replace(/\*\*/g,'').trim();if(!x)throw new Error('empty');
+    SK.caps[g.key]=x;skDraw()})
+  .catch(function(e){btn.disabled=false;btn.textContent=old;skMsg('bad',esc(e&&(e.st===400||e.st===403)?t('skAIkey'):t('skAIerr')))})}
+/* load one group into the normal post screen */
+function skLoad(g,i,n){reset();
+  if(g.kind==='photos'){ST.kind='photos';ST.images=g.items.map(function(v){return v.post});ST.sel=ST.images.map(function(){return true})}
+  else{ST.kind='video';ST.video=g.items[0].post;ST.cover=g.items[0].thumb}
+  ST.text=g.cap;ST.camBy=skCamBy(g.items);$('oText').checked=true;$('oCredit').checked=true;show();setView('post');
+  msg('m1','ok',esc(n>1?t('skPostN',{i:i,n:n}):t('skPost1')))}
+function skCreate(){var gs=skGroups();if(!gs.length)return;
+  gs.forEach(function(g){var ta=document.querySelector('[data-skcap="'+g.key+'"]');g.cap=ta?ta.value:(SK.caps[g.key]||skFreeCap(g))});
+  SKQ=gs.slice(1);SKQN=gs.length;$('stock').hidden=true;skLoad(gs[0],1,gs.length);SK.basket=[];SK.caps={};SK.view='list'}
+function skNext(){if(!SKQ.length)return;var g=SKQ.shift();skLoad(g,SKQN-SKQ.length,SKQN)}
+/* ---- drawing ---- */
+function skDraw(){var b=$('skBody');if(!b)return;var nm=SKN[SK.src],x='<div class="sk">';
+  if(SK.view!=='basket')x+='<div class="pseg">'+['pexels','pixabay'].map(function(s){return '<button type="button" data-sksrc="'+s+'" class="'+(SK.src===s?'on':'')+'">'+SKN[s]+'</button>'}).join('')+'</div>';
+  if(SK.view!=='basket'&&(!skKey()||SK.keyEdit)){x+='<p style="font-weight:700;margin:4px 0">'+esc(t('skKeyT',{s:nm}))+'</p><p class="note">'+esc(t('skKeyHelp',{s:nm}))+' <a href="'+SKU[SK.src]+'" target="_blank" rel="noopener">'+esc(t('skGetKey'))+'</a></p>'+
+    '<div class="row"><input type="password" id="skKeyIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(t('skKeyPh',{s:nm}))+'"><button class="btn" data-ska="key">'+esc(t('skSave'))+'</button></div><div id="skMsg"></div></div>';
+    b.innerHTML=x;return}
+  if(SK.view==='basket'){b.innerHTML=x+skBasketHtml()+'</div>';return}
+  x+=skTrayHtml();
+  if(SK.item){x+=skItemHtml()+'</div>';b.innerHTML=x;return}
+  x+='<div class="row"><input type="search" id="skQ" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(SK.q)+'" placeholder="'+esc(t('skPh'))+'"><button class="btn" data-ska="find">'+esc(t('skFind'))+'</button></div>'+
+    '<div class="opts"><button type="button" class="chip'+(SK.kind==='video'?' on':'')+'" data-ska="kv">'+esc(t('skVids'))+'</button><button type="button" class="chip'+(SK.kind==='photo'?' on':'')+'" data-ska="kp">'+esc(t('skPhotos'))+'</button><span class="sksep"></span>'+
+    '<button type="button" class="chip'+(SK.vert?' on':'')+'" data-ska="vert">'+esc(t('skVert'))+'</button><button type="button" class="chip'+(SK.vert?'':' on')+'" data-ska="all">'+esc(t('skAll'))+'</button></div>'+
+    '<div class="opts">'+['Angkor Wat','Phnom Penh','Siem Reap','Cambodia','Mekong','Kampot'].map(function(w){return '<button type="button" class="chip" data-skw="'+esc(w)+'">'+esc(w)+'</button>'}).join('')+'</div>';
+  x+='<details class="sklinks"'+(SK.links.length>1||SK.links[0]?' open':'')+'><summary>'+esc(t('skManyT'))+'</summary><p class="note">'+esc(t('skManyH'))+'</p>'+
+    SK.links.map(function(l,i){return '<div class="row"><input type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" data-li="'+i+'" value="'+esc(l)+'" placeholder="https://www.pexels.com/video/…">'+(SK.links.length>1?'<button class="ib" data-lx="'+i+'" aria-label="Remove">'+SKIC.x+'</button>':'')+'</div>'}).join('')+
+    '<div class="row" style="margin-top:8px"><button class="btn soft" data-ska="lplus">'+SKIC.plus+' '+esc(t('skAddLink'))+'</button><button class="btn" data-ska="ladd">'+esc(t('skAddAll'))+'</button></div></details><div id="skMsg"></div>';
+  x+='<div class="skgrid">'+SK.list.map(function(v,i){var on=skIn(v);return '<div class="skt"><button type="button" class="skth" data-ski="'+i+'"><img loading="lazy" alt="" src="'+esc(v.thumb)+'">'+(v.dur?'<small>'+skDur(v.dur)+'</small>':v.photo?'<small>'+esc(t('skPhoto'))+'</small>':'')+'</button><button type="button" class="skadd'+(on?' on':'')+'" data-skadd="'+i+'" aria-label="'+esc(t(on?'skRemove':'skAddPost'))+'">'+(on?SKIC.ok:SKIC.plus)+'</button></div>'}).join('')+'</div>';
+  if(SK.more)x+='<button class="btn soft" style="width:100%;margin-top:12px" data-ska="more">'+esc(t('skMore'))+'</button>';
+  x+='<p class="skcredit"><a href="'+(SK.src==='pexels'?'https://www.pexels.com':'https://pixabay.com')+'" target="_blank" rel="noopener">'+(SK.src==='pexels'?'Photos and videos provided by Pexels':'Photos and videos provided by Pixabay')+'</a> · <button class="link" data-ska="chkey">'+esc(t('skChange',{s:nm}))+'</button></p></div>';
+  b.innerHTML=x}
+function skTrayHtml(){if(!SK.basket.length)return '';var np=SK.basket.filter(function(b){return b.photo}).length,nv=SK.basket.length-np;
+  return '<div class="sktray"><div class="sktr">'+SK.basket.map(function(v){return '<img alt="" src="'+esc(v.thumb)+'">'}).join('')+'</div><span>'+esc(t('skInPost',{p:np,v:nv}))+'</span><button class="btn sm" data-ska="basket">'+esc(t('skNext'))+'</button></div>'}
+function skItemHtml(){var v=SK.item,f=SK.file,on=skIn(v),x='<button class="link" data-ska="back" style="margin-bottom:10px">‹ '+esc(t('skBack'))+'</button><div class="skitem">';
+  x+=v.photo?'<img alt="" src="'+esc(v.prev)+'">':'<video controls playsinline preload="metadata" poster="'+esc(v.thumb)+'" src="'+esc(v.prev)+'"></video>';
+  x+='<p class="note" style="margin-top:8px">'+esc(t('skBy',{a:v.by||'—',s:SKN[v.src]}))+(v.page?' · <a href="'+esc(v.page)+'" target="_blank" rel="noopener">'+SKN[v.src]+'</a>':'')+'<br>'+esc(t('skFree'))+'</p>';
+  x+='<div class="acts"><button class="btn'+(on?' soft':'')+'" data-ska="toggle">'+(on?SKIC.ok+' '+esc(t('skInBasket')):SKIC.plus+' '+esc(t('skAddPost')))+'</button>';
+  if(f){x+='<div class="msg ok">'+esc(t('skReady'))+'</div><button class="btn soft" data-ska="share">'+esc(t('skSaveP'))+'</button><p class="note" style="margin:0">'+esc(t('skShareTip'))+'</p>'}
+  else{x+='<button class="btn soft" data-ska="dl" data-u="hd"'+(SK.busy?' disabled':'')+'>'+esc(t('skHd'))+(v.hd&&v.hd.size?' · '+esc(v.hd.size):'')+'</button>'+
+     '<div class="skbar" id="skBar" hidden><i></i></div>'}
+  return x+'<div id="skMsg"></div></div></div>'}
+function skBasketHtml(){var gs=skGroups(),x='<button class="link" data-ska="addmore" style="margin-bottom:10px">‹ '+esc(t('skAddMore'))+'</button>';
+  if(!gs.length)return x+'<p class="note">'+esc(t('skEmpty'))+'</p>';
+  x+='<p class="note">'+esc(gs.length>1?t('skSplit',{n:gs.length}):t('skOne'))+'</p>';
+  gs.forEach(function(g,i){if(SK.caps[g.key]==null)SK.caps[g.key]=skFreeCap(g);
+    x+='<div class="skpost"><b>'+esc(t('skPostT',{i:i+1}))+' · '+esc(g.kind==='photos'?t('skNPhotos',{n:g.items.length}):t('skVideo1'))+'</b><div class="sktr big">'+
+      g.items.map(function(v){return '<span><img alt="" src="'+esc(v.thumb)+'"><button class="skrm" data-skrm="'+esc(skUid(v))+'" aria-label="Remove">'+SKIC.x+'</button></span>'}).join('')+'</div>'+
+      '<textarea data-skcap="'+esc(g.key)+'" rows="6">'+esc(SK.caps[g.key])+'</textarea>'+
+      '<div class="row" style="margin-top:6px"><button class="btn soft sm" data-skfree="'+esc(g.key)+'">'+esc(t('skNewCap'))+'</button><button class="btn soft sm" data-skai="'+esc(g.key)+'">'+esc(t('skAIbtn'))+'</button></div>'+
+      '<p class="note skcam">Camera by: '+esc(skCamBy(g.items)||'—')+'</p></div>'});
+  if(SK.aiKey||!C.gmKey&&SK.aiKey){}
+  if(SK.aiKey)x+='<div class="skpost"><b>'+esc(t('skAIkeyT'))+'</b><p class="note">'+esc(t('skAIkeyH'))+' <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">'+esc(t('skGetKey'))+'</a></p><div class="row"><input type="password" id="skGmIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(t('skAIph'))+'"><button class="btn" data-ska="gmkey">'+esc(t('skSave'))+'</button></div></div>';
+  else if(C.gmKey)x+='<p class="note" style="text-align:right"><button class="link" data-ska="gmchange">'+esc(t('skAIchange'))+'</button></p>';
+  x+='<div id="skMsg"></div><button class="btn wide" style="margin-top:10px" data-ska="create">'+esc(gs.length>1?t('skCreateN',{n:gs.length}):t('skCreate1'))+'</button>';
+  return x}
+/* ---- download to phone (still available) ---- */
 function skDownload(which){var v=SK.item,f=v&&v[which];if(!f||!f.url||SK.busy)return;SK.busy=true;skDraw();var bar=$('skBar');if(bar)bar.hidden=false;
   fetch(f.url).then(function(r){if(!r.ok)throw new Error('http '+r.status);var tot=+r.headers.get('content-length')||0;
     if(!r.body||!r.body.getReader)return r.blob();var rd=r.body.getReader(),parts=[],got=0;
@@ -1092,23 +1182,47 @@ function skDownload(which){var v=SK.item,f=v&&v[which];if(!f||!f.url||SK.busy)re
 function skShare(){var f=SK.file;if(!f)return;
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
   else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}}
-function skUse(){var f=SK.file;if(!f)return;try{var dt=new DataTransfer();dt.items.add(f);$('files').files=dt.files;$('stock').hidden=true;setView('post');$('files').dispatchEvent(new Event('change'))}catch(e){skShare()}}
+function skSearch(add){var q=SK.q.trim();if(!q)return;var src=SK.src,ph=SK.kind==='photo';if(!add){SK.page=1;SK.list=[]}else SK.page++;
+  skMsg('info',esc(t('skSearching')));var k=encodeURIComponent(C.pbKey||''),qq=encodeURIComponent(q.slice(0,100));
+  var url=src==='pexels'?(ph?'https://api.pexels.com/v1/search?per_page=30':'https://api.pexels.com/videos/search?per_page=30&size=medium')+'&page='+SK.page+(SK.vert?'&orientation=portrait':'')+'&query='+qq
+    :(ph?'https://pixabay.com/api/?image_type=photo'+(SK.vert?'&orientation=vertical':''):'https://pixabay.com/api/videos/?video_type=film')+'&safesearch=true&per_page=50&page='+SK.page+'&key='+k+'&q='+qq;
+  skGet(src,url).then(function(j){if(src!==SK.src)return;
+    var a=src==='pexels'?(ph?(j.photos||[]).map(skPexP):(j.videos||[]).map(skPexV)):(j.hits||[]).map(ph?skPixP:skPixV);
+    if(SK.vert)a=a.filter(function(v){return !v.w||v.h>v.w});
+    SK.list=SK.list.concat(a.filter(function(v){return v.hd&&v.thumb&&v.post}));
+    SK.more=src==='pexels'?!!j.next_page:(SK.page*50<(+j.totalHits||0));skDraw();if(!SK.list.length)skMsg('bad',esc(t('skNone')))})
+  .catch(function(e){skDraw();skFail(src,e)})}
+document.addEventListener('input',function(e){var i=e.target&&e.target.getAttribute&&e.target.getAttribute('data-li');if(i!=null)SK.links[+i]=e.target.value;
+  var c=e.target&&e.target.getAttribute&&e.target.getAttribute('data-skcap');if(c!=null)SK.caps[c]=e.target.value});
 document.addEventListener('click',function(e){var st=$('stock');if(!st||st.hidden)return;
   if(e.target.closest('[data-skclose]')){st.hidden=true;return}
   var s=e.target.closest('[data-sksrc]');if(s){var ns=s.getAttribute('data-sksrc');if(ns!==SK.src){SK.src=ns;C.skSrc=ns;save();SK.list=[];SK.item=null;SK.file=null;SK.keyEdit=false;skDraw();if(SK.q&&skKey())skSearch()}return}
   var w=e.target.closest('[data-skw]');if(w){SK.q=w.getAttribute('data-skw');skDraw();skSearch();return}
-  var it=e.target.closest('[data-ski]');if(it){SK.item=SK.list[+it.getAttribute('data-ski')];SK.file=null;skDraw();$('stock').querySelector('.sheet').scrollTop=0;return}
+  var ad=e.target.closest('[data-skadd]');if(ad){var r=skAdd(SK.list[+ad.getAttribute('data-skadd')]);if(r!=='full'){var y=st.querySelector('.sheet').scrollTop;skDraw();st.querySelector('.sheet').scrollTop=y}return}
+  var it=e.target.closest('[data-ski]');if(it){SK.item=SK.list[+it.getAttribute('data-ski')];SK.file=null;skDraw();st.querySelector('.sheet').scrollTop=0;return}
+  var lx=e.target.closest('[data-lx]');if(lx){SK.links.splice(+lx.getAttribute('data-lx'),1);if(!SK.links.length)SK.links=[''];skDraw();return}
+  var rm=e.target.closest('[data-skrm]');if(rm){var u=rm.getAttribute('data-skrm');SK.basket=SK.basket.filter(function(b){return skUid(b)!==u});if(u.indexOf('p')<0||!SK.basket.some(function(b){return b.photo}))delete SK.caps[u];skDraw();return}
+  var fr=e.target.closest('[data-skfree]');if(fr){var k=fr.getAttribute('data-skfree'),g=skGroups().filter(function(x){return x.key===k})[0];if(g){SK.caps[k]=skFreeCap(g);skDraw()}return}
+  var ai=e.target.closest('[data-skai]');if(ai){var k2=ai.getAttribute('data-skai'),g2=skGroups().filter(function(x){return x.key===k2})[0];if(g2)skAI(g2,ai);return}
   var b=e.target.closest('[data-ska]');if(!b)return;var a=b.getAttribute('data-ska');
-  if(a==='key'){var k=($('skKeyIn').value||'').trim();if(!k)return;C[SKK[SK.src]]=k;save();SK.keyEdit=false;skDraw();if(SK.q)skSearch()}
+  if(a==='key'){var kk=($('skKeyIn').value||'').trim();if(!kk)return;C[SKK[SK.src]]=kk;save();SK.keyEdit=false;skDraw();if(SK.q)skSearch()}
   else if(a==='chkey'){SK.keyEdit=true;skDraw()}
-  else if(a==='find'){var q=($('skQ').value||'').trim();if(!q)return;var L=skLink(q);
-    if(L){if(L.bad){skMsg('bad',esc(t('skNotLink')));return}skOne(L);return}SK.q=q;skSearch()}
+  else if(a==='find'){var q=($('skQ').value||'').trim();if(!q)return;var ls=skLinks(q);
+    if(ls.length>1){SK.links=ls;skAddLinks();return}if(ls.length){skOne(ls[0]);return}SK.q=q;skSearch()}
   else if(a==='more')skSearch(true);
   else if(a==='vert'||a==='all'){SK.vert=a==='vert';C.skVert=SK.vert;save();skDraw();if(SK.q)skSearch()}
+  else if(a==='kv'||a==='kp'){SK.kind=a==='kv'?'video':'photo';C.skKind=SK.kind;save();skDraw();if(SK.q)skSearch()}
+  else if(a==='lplus'){SK.links.push('');skDraw();var ins=st.querySelectorAll('[data-li]');if(ins.length)ins[ins.length-1].focus()}
+  else if(a==='ladd')skAddLinks();
   else if(a==='back'){SK.item=null;SK.file=null;skDraw()}
+  else if(a==='toggle'){skAdd(SK.item);skDraw()}
+  else if(a==='basket'){SK.view='basket';SK.item=null;skDraw();st.querySelector('.sheet').scrollTop=0}
+  else if(a==='addmore'){SK.view='list';skDraw()}
+  else if(a==='gmkey'){var gk=($('skGmIn').value||'').trim();if(!gk)return;C.gmKey=gk;save();SK.aiKey=false;skDraw();skMsg('ok',esc(t('skAIsaved')))}
+  else if(a==='gmchange'){SK.aiKey=true;skDraw()}
+  else if(a==='create')skCreate();
   else if(a==='dl')skDownload(b.getAttribute('data-u'));
-  else if(a==='share')skShare();
-  else if(a==='use')skUse()});
+  else if(a==='share')skShare()});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='skQ'){e.preventDefault();var f=document.querySelector('[data-ska="find"]');if(f)f.click()}});
 
 function drawHist(){var h=C.hist||[];$('histCard').hidden=!h.length;
