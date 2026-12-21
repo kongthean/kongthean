@@ -105,7 +105,7 @@
       "km": "ពណ៌ក្រហម អាពាហ៍ពិពាហ៍ចិន"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-green-gold",
@@ -121,6 +121,60 @@
     "title": {
       "en": "Green garden wedding",
       "km": "សួនច្បារបៃតង អាពាហ៍ពិពាហ៍"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-gold-swirl",
+    "title": {
+      "en": "Gold swirl corners",
+      "km": "ជ្រុងក្បាច់មាស"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-gold-flower",
+    "title": {
+      "en": "Gold flower frame",
+      "km": "ស៊ុមផ្កាមាស"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-tan-pattern",
+    "title": {
+      "en": "Tan flower pattern",
+      "km": "ផ្ទៃត្នោត មានផ្កា"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-tan-gold",
+    "title": {
+      "en": "Tan and gold frame",
+      "km": "ស៊ុមត្នោត និងមាស"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-grey-damask",
+    "title": {
+      "en": "Grey damask",
+      "km": "ក្បាច់ពណ៌ប្រផេះ"
+    },
+    "client": "",
+    "thumb": "thumb.jpg"
+  },
+  {
+    "id": "thean-red-happiness",
+    "title": {
+      "en": "Red double happiness",
+      "km": "ក្រហម សុភមង្គលទ្វេ"
     },
     "client": "",
     "thumb": "thumb.jpg"

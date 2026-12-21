@@ -1,0 +1,181 @@
+{
+  "id": "thean-red-happiness",
+  "title": {
+    "en": "Red double happiness",
+    "km": "ក្រហម សុភមង្គលទ្វេ"
+  },
+  "client": "",
+  "note": "Thean design (Canva). 2 cards (A5) on A4 landscape, 4 mm border.",
+  "sheet": {
+    "w": 841.89,
+    "h": 595.28,
+    "mm": [
+      297,
+      210
+    ],
+    "dpi": 300
+  },
+  "bg": "bg.jpg",
+  "thumb": "thumb.jpg",
+  "cards": [
+    0,
+    420.945
+  ],
+  "fonts": {
+    "title": {
+      "family": "CS Muol",
+      "url": "/studio/card/fonts/Moul-Regular.ttf"
+    },
+    "text": {
+      "family": "CS Battambang",
+      "url": "/studio/card/fonts/Battambang-Regular.ttf"
+    },
+    "menu": {
+      "family": "CS Battambang Bold",
+      "url": "/studio/card/fonts/Battambang-Bold.ttf"
+    },
+    "latin": {
+      "family": "CS Playfair",
+      "url": "/studio/card/fonts/lib/playfair.ttf"
+    }
+  },
+  "fields": [
+    {
+      "k": "menu",
+      "g": "event",
+      "t": "list",
+      "en": "Menu (one dish per line)",
+      "km": "មុខម្ហូប (មួយបន្ទាត់ មួយមុខ)",
+      "def": "មហាសម្បត្តិទាំង៥\nញាំជើងមាន់គ្រឿងសមុទ្រ\nស៊ុបសាច់ក្តាម\nទាខ្វៃទឹកឃ្មុំ\nត្រីចំហុយទឹកស៊ីអ៊ីវ\nបង្គាខ្ទិះនិងនំប៉័ង\nបាយឆា បាយស\nបង្អែមខ្មែរ"
+    },
+    {
+      "k": "date",
+      "g": "event",
+      "t": "date",
+      "en": "Date",
+      "km": "កាលបរិច្ឆេទ",
+      "def": ""
+    },
+    {
+      "k": "closing",
+      "g": "event",
+      "t": "text",
+      "en": "Closing words",
+      "km": "សារបញ្ចប់",
+      "def": "សូមអញ្ជើញពិសារដោយរីករាយ!"
+    },
+    {
+      "k": "name",
+      "g": "biz",
+      "t": "text",
+      "en": "Name",
+      "km": "ឈ្មោះ",
+      "def": "ចុងភៅ ឈ្មោះហាង"
+    },
+    {
+      "k": "svc",
+      "g": "biz",
+      "t": "text",
+      "en": "Services",
+      "km": "សេវាកម្ម",
+      "def": "មានទទួលធ្វើម្ហូបក្នុងពិធីមង្គលការ បុណ្យ និងពិធីជប់លៀងផ្សេងៗ"
+    },
+    {
+      "k": "addr",
+      "g": "biz",
+      "t": "text",
+      "en": "Address",
+      "km": "អាសយដ្ឋាន",
+      "def": "អាសយដ្ឋាន៖ ភូមិ... ឃុំ... ស្រុក... ខេត្ត..."
+    },
+    {
+      "k": "tel",
+      "g": "biz",
+      "t": "text",
+      "en": "Phone",
+      "km": "លេខទូរស័ព្ទ",
+      "def": "Tel : 012 345 678 | 098 765 432"
+    }
+  ],
+  "slots": [
+    {
+      "k": "name",
+      "x": 210.47,
+      "y": 78,
+      "size": 21.77,
+      "font": "title",
+      "align": "center",
+      "maxw": 246.07,
+      "color": "#ffe08a"
+    },
+    {
+      "k": "svc",
+      "x": 210.47,
+      "y": 102,
+      "size": 10.41,
+      "font": "text",
+      "align": "center",
+      "maxw": 274.46,
+      "color": "#ffd35c"
+    },
+    {
+      "k": "addr",
+      "x": 210.47,
+      "y": 118,
+      "size": 9.94,
+      "font": "text",
+      "align": "center",
+      "maxw": 274.46,
+      "color": "#ffd35c"
+    },
+    {
+      "k": "tel",
+      "x": 210.47,
+      "y": 138,
+      "size": 12.3,
+      "font": "latin",
+      "align": "center",
+      "maxw": 274.46,
+      "color": "#ffe08a"
+    },
+    {
+      "k": "menu",
+      "x": 150,
+      "y": 378,
+      "size": 12.3,
+      "font": "menu",
+      "align": "left",
+      "maxw": 235,
+      "color": "#ffe08a",
+      "t": "list",
+      "gap": 20,
+      "step": 20,
+      "minstep": 14,
+      "maxy": 502,
+      "num": "km"
+    },
+    {
+      "k": "closing",
+      "x": 262,
+      "y": 533,
+      "size": 12.3,
+      "font": "title",
+      "align": "center",
+      "maxw": 230,
+      "color": "#ffe08a"
+    },
+    {
+      "k": "date",
+      "x": 262,
+      "y": 556,
+      "size": 12.3,
+      "font": "latin",
+      "align": "center",
+      "maxw": 200,
+      "color": "#ffe08a",
+      "t": "date",
+      "format": "dd-mm-yyyy"
+    }
+  ],
+  "v": 1
+}

@@ -206,6 +206,7 @@ body.cvlock .mtabs{display:none}
 .ed[data-tab=design]~.mtabs [data-mtab=design],.ed[data-tab=text]~.mtabs [data-mtab=text],.ed[data-tab=dl]~.mtabs [data-mtab=dl]{color:var(--green);background:var(--soft)}}
 [data-cvzoom][hidden]{display:none!important}@media(max-width:480px){.top .brand{min-width:0;flex:1}.top .brand b{font-size:14px;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lgrid button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px;cursor:pointer;display:grid;place-items:center}.lgrid button:hover{border-color:var(--gold)}.lgrid canvas{width:100%;height:auto;display:block}
+.fdg button{height:64px}.fdg img{max-width:100%;max-height:50px;display:block}.fdc{margin:4px 0 8px}
 .oadd{display:grid;grid-template-columns:repeat(3,1fr)}.ocol button{padding:5px 4px}.ocol i{display:block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}.ocol button.on i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green)}.cvtb .cvb.on{background:var(--green);color:#fff}.cvtb .cvb svg{width:15px;height:15px}.cvtb.obj{gap:5px}.cvtb.obj .cvb{padding:7px 10px;font-size:13px}.cvtb.obj .seg em{font-size:12px;padding:0 2px}.cvtb.obj .seg button{padding:6px 8px}.cvtb.obj .seg button.on{background:var(--green);color:#fff;border-radius:999px}
 @media(min-width:961px){.ed.cs>.prev:not(.full){display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9c4b8 transparent;padding:14px 18px 0}
 .ed.cs>.prev:not(.full)>*{margin-bottom:10px}.ed.cs>.prev:not(.full) .sheet{overflow:visible;padding:12px}
@@ -997,7 +998,7 @@ function editor(){VIEW='edit';document.documentElement.lang=LG;const st=state(CL
   $$('[data-dl]').forEach(b=>b.onclick=()=>download(b.dataset.dl,b));
   $$('[data-paper]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('cs-paper',b.dataset.paper)}catch(e){}$$('[data-paper]').forEach(x=>x.classList.toggle('on',x===b));const n=$('[data-papern]');if(n)n.textContent=t(b.dataset.paper==='one'?'paperOneT':'paperSheetT')});
   preview()}
-async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.width/TPL.sheet.w;cv.height=Math.round(TPL.sheet.h*s);const bg=await loadBg(TPL);await loadFonts(TPL);await loadChosen(DATA.__f,DATA.__mb!==false);await objLogos();const w=drawSheet(cv.getContext('2d'),TPL,vals(),s,bg,true);selDraw();
+async function preview(){const cv=$('[data-cv]');if(!cv||!TPL)return;const s=cv.width/TPL.sheet.w;cv.height=Math.round(TPL.sheet.h*s);const bg=await loadBg(TPL);await loadFonts(TPL);await loadChosen(DATA.__f,DATA.__mb!==false);await objLogos();await fdLoad(DATA);const w=drawSheet(cv.getContext('2d'),TPL,vals(),s,bg,true);selDraw();
   const box=$('[data-warn]');if(box){const m=w.many?t('wMany').replace('{n}',w.many).replace('{max}',w.max):w.long?t('wLong'):'';box.textContent=m;box.classList.toggle('hide',!m)}}
 /* the client's last work is always kept: only what changed is saved (so details our team edits in Admin are not overwritten), and anything waiting is saved at once when the page is closed or hidden */
 /* undo / redo, made to behave like Word and Excel:
@@ -1057,7 +1058,7 @@ addEventListener('resize',()=>edFit());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mtab]');if(!b)return;MTAB=b.dataset.mtab;const ed=$('.ed.cs');if(ed)ed.dataset.tab=MTAB;const pn=$('.psc');if(pn)pn.scrollTop=0;scrollTo(0,0);requestAnimationFrame(()=>{if(typeof selDraw==='function')selDraw()})});
 let SEL=null,FULL=false,ZOOM=0,DRAG=null,PVBUSY=false,PVAGAIN=false,TXTED=null;
 window.CSHITS=()=>({h:HITS,w:TPL&&TPL.sheet.w,hh:TPL&&TPL.sheet.h});
-function cvFieldLabel(k){if(objIs(k)){const o=objOf(k);return t(o&&o.t==='logo'?'oLogo':'oLine')}const f=(TPL&&TPL.fields||[]).find(x=>x.k===k);return f?(f[LG]||f.en):k}
+function cvFieldLabel(k){if(objIs(k)){const o=objOf(k);return t(o&&o.t==='logo'?'oLogo':o&&o.t==='fd'?'oDiv':'oLine')}const f=(TPL&&TPL.fields||[]).find(x=>x.k===k);return f?(f[LG]||f.en):k}
 function cvSlot(k){return (TPL&&TPL.slots||[]).find(x=>x.k===k)}
 function cvIsList(k){const sl=cvSlot(k);return !!(sl&&sl.t==='list')}
 function cvHit(px,py){let best=null;HITS.forEach(h=>{const pad=4;if(px>=h.x0-pad&&px<=h.x1+pad&&py>=h.y0-pad&&py<=h.y1+pad){const a=(h.x1-h.x0)*(h.y1-h.y0);if(!best||(h.fr&&!best.fr)||(!!h.fr===!!best.fr&&a<best.a))best=Object.assign({a},h)}});return best}
@@ -1126,12 +1127,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.cvtxt'))cvTe
 
 /* ---------- logos and decorative lines on the card (saved with this design only) ---------- */
 Object.assign(TX.en,{oLogo:'Logo',oLogoT:'Upload your logo once. It is kept for next time. Tap a logo to put it on the card.',oUp:'Upload',oAddL:'Left',oAddR:'Right',oAddB:'Both sides',oLogoH:'Tap the logo on the card to move it, make it bigger or smaller, or flip it.',oPickLogo:'Upload a logo first.',
-  oLines:'Lines',oLinesT:'Tap a line to put it on the card. Then drag it, and pull the sides to make it longer or shorter.',oLine:'Line',oLen:'Length',oSize:'Size',oFlip:'Flip',oCut:'Remove background',oCenter:'Centre',oDel:'Delete',oColor:'Colour',oDelT:'Tap again to remove this logo from your saved logos',oOver:'Over text',oUnder:'Under text'});
+  oLines:'Lines',oLinesT:'Tap a line to put it on the card. Then drag it, and pull the sides to make it longer or shorter.',oLine:'Line',oLen:'Length',oSize:'Size',oFlip:'Flip',oCut:'Remove background',oCenter:'Centre',oDel:'Delete',oColor:'Colour',oDelT:'Tap again to remove this logo from your saved logos',oOver:'Over text',oUnder:'Under text',oDivs:'Flourish dividers',oDivsT:'Choose gold or grey, then tap a divider to put it on the card. Drag it, and pull a corner to make it bigger or smaller.',oDiv:'Divider',oGold:'Gold',oGrey:'Grey'});
 Object.assign(TX.km,{oLogo:'ឡូហ្គោ',oLogoT:'បញ្ចូលឡូហ្គោម្ដង វានឹងរក្សាទុកសម្រាប់ប្រើលើកក្រោយ។ ចុចលើឡូហ្គោ ដើម្បីដាក់វាលើកាត។',oUp:'បញ្ចូល',oAddL:'ខាងឆ្វេង',oAddR:'ខាងស្ដាំ',oAddB:'ទាំងសងខាង',oLogoH:'ចុចលើឡូហ្គោនៅលើកាត ដើម្បីរំកិល ពង្រីក បង្រួម ឬត្រឡប់។',oPickLogo:'សូមបញ្ចូលឡូហ្គោជាមុនសិន។',
-  oLines:'បន្ទាត់លម្អ',oLinesT:'ចុចលើបន្ទាត់ ដើម្បីដាក់លើកាត។ បន្ទាប់មកអូសវា ហើយទាញចុងម្ខាងៗ ដើម្បីឱ្យវាវែង ឬខ្លី។',oLine:'បន្ទាត់',oLen:'ប្រវែង',oSize:'ទំហំ',oFlip:'ត្រឡប់',oCut:'លុបផ្ទៃខាងក្រោយ',oCenter:'កណ្ដាល',oDel:'លុប',oColor:'ពណ៌',oDelT:'ចុចម្ដងទៀត ដើម្បីលុបឡូហ្គោនេះចេញពីឡូហ្គោដែលបានរក្សាទុក',oOver:'លើអក្សរ',oUnder:'ក្រោមអក្សរ'});
+  oLines:'បន្ទាត់លម្អ',oLinesT:'ចុចលើបន្ទាត់ ដើម្បីដាក់លើកាត។ បន្ទាប់មកអូសវា ហើយទាញចុងម្ខាងៗ ដើម្បីឱ្យវាវែង ឬខ្លី។',oLine:'បន្ទាត់',oLen:'ប្រវែង',oSize:'ទំហំ',oFlip:'ត្រឡប់',oCut:'លុបផ្ទៃខាងក្រោយ',oCenter:'កណ្ដាល',oDel:'លុប',oColor:'ពណ៌',oDelT:'ចុចម្ដងទៀត ដើម្បីលុបឡូហ្គោនេះចេញពីឡូហ្គោដែលបានរក្សាទុក',oOver:'លើអក្សរ',oUnder:'ក្រោមអក្សរ',oDivs:'ក្បាច់ខណ្ឌ',oDivsT:'ជ្រើសពណ៌មាស ឬប្រផេះ រួចចុចលើក្បាច់ ដើម្បីដាក់លើកាត។ អូសវា ហើយទាញជ្រុង ដើម្បីពង្រីក ឬបង្រួម។',oDiv:'ក្បាច់ខណ្ឌ',oGold:'មាស',oGrey:'ប្រផេះ'});
 IC.flip='<path d="M12 3v18"/><path d="M8 7L3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/>';IC.ctr='<path d="M12 3v18"/><rect x="6" y="8" width="12" height="8" rx="1"/>';IC.trash='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
 const OCOL=['gold','#a61c24','#5c0f14','#b5843f','#1f1f1f','#ffffff'];
 const OST=[['d3','#a61c24'],['dbig','#a61c24'],['knot','#8c1d24'],['swirl','#d42a20'],['chain','#5c0f14'],['star','gold'],['staro','#c9962f'],['stars3','gold'],['leaf','#b5843f'],['petal4','#b8862b'],['dcross','gold'],['heart','gold'],['plain','gold'],['dots','#a61c24']];
+/* flourish dividers: pictures in fd/, each in gold and grey */
+const FDS=['scroll','frame','thin','dots','damask','swoosh','arrow','fleur'];let FDC='gold';const FDIMG={};
+function fdLoad(V){const O=(V&&V.__obj)||{};return Promise.all(Object.values(O).filter(o=>o&&o.t==='fd').map(o=>{const n=o.k+'-'+(o.c||'gold');if(FDIMG[n])return null;return new Promise(r=>{const im=new Image();im.onload=()=>{FDIMG[n]=im;r()};im.onerror=()=>r();im.src='fd/'+n+'.png'})}))}
+function fdAdd(k){const cw=objCW(TPL);let yy=Math.round(TPL.sheet.h*.3);const O=Object.values(DATA.__obj||{});for(let i=0;i<20&&O.some(o=>Math.abs(o.y-yy)<14);i++)yy+=24;const id=objNew({t:'fd',k,c:FDC,x:Math.round(cw/2),y:yy,w:Math.round(cw*(k==='damask'?.5:.62)),fl:false});SEL={k:'o:'+id,ci:0};preview().then(objReveal);queueSave();
+  if(matchMedia('(max-width:960px)').matches){const pv=$('.prev');if(pv)scrollTo({top:0,behavior:'smooth'})}}
+function fdGrid(){return '<div class="seg fdc"><button type="button" data-fdc="gold" class="'+(FDC==='gold'?'on':'')+'">'+esc(t('oGold'))+'</button><button type="button" data-fdc="grey" class="'+(FDC==='grey'?'on':'')+'">'+esc(t('oGrey'))+'</button></div><div class="lgrid fdg">'+FDS.map(k=>'<button type="button" data-ofd="'+k+'" aria-label="'+esc(t('oDiv'))+'"><img alt="" src="fd/th/'+k+'-'+FDC+'.png"></button>').join('')+'</div>'}
+document.addEventListener('click',e=>{if(VIEW!=='edit'||!TPL)return;const b=e.target.closest('[data-ofd],[data-fdc]');if(!b)return;
+  if(b.dataset.fdc){FDC=b.dataset.fdc;const g=$('[data-fdbox]');if(g)g.innerHTML=fdGrid();return}fdAdd(b.dataset.ofd)});
 let CLOGO={},CLOGOK=[],CLOGOAT=null,CLOGOID=null,CLSEL=null,ODOPEN={};
 function objLogos(){if(CLOGOAT&&CLOGOID===ID)return CLOGOAT;CLOGOID=ID;CLOGO={};CLOGOK=[];CLOGOAT=(async()=>{try{const F=await fb();const L=(await F.get('cards/data/'+ID+'/wm/logos'))||{};const ks=Object.keys(L).sort((a,b)=>(L[a].at||0)-(L[b].at||0));
   for(const k of ks){const im=await wmImg(L[k].src);if(im){CLOGO[k]=im;CLOGOK.push(k)}}}catch(e){}if(!CLSEL||!CLOGO[CLSEL])CLSEL=CLOGOK[CLOGOK.length-1]||null})();return CLOGOAT}
@@ -1171,6 +1180,7 @@ function objFront(o){return o.z!=null?o.z===1:o.t==='logo'}
 function objDraw(ctx,T,V,s,box0,layer){const O=V.__obj||{},ks=Object.keys(O).sort().filter(id=>O[id]&&(objFront(O[id])?1:0)===(layer||0));const box=box0&&((...a)=>{box0(...a);if(layer)HITS[HITS.length-1].fr=1});if(!ks.length)return;(T.cards||[0]).forEach((ox,ci)=>{ks.forEach(id=>{const o=O[id];if(!o)return;
   const cx=(ox+o.x)*s,cy=o.y*s;ctx.save();ctx.translate(cx,cy);if(o.fl)ctx.scale(-1,1);
   if(o.t==='logo'){const im0=CLOGO[o.k];if(!im0){ctx.restore();return}const im=o.cut?wmCut(im0,o.k):im0,w=o.w*s,r=(im0.naturalHeight||im0.height)/(im0.naturalWidth||im0.width),h=w*r;ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();if(box)box('o:'+id,ci,cx-w/2,cy-h/2,cx+w/2,cy+h/2);return}
+  if(o.t==='fd'){const im=FDIMG[o.k+'-'+(o.c||'gold')];if(!im){ctx.restore();return}const w=o.w*s,h=w*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();if(box)box('o:'+id,ci,cx-w/2,cy-h/2,cx+w/2,cy+h/2);return}
   const H=o.L*s/2,u=o.s*s;objLine(ctx,o.st,H,u,o.c||'gold');ctx.restore();if(box)box('o:'+id,ci,cx-H,cy-u*(o.st==='heart'||o.st==='leaf'?2.2:1.5),cx+H,cy+u*(o.st==='heart'||o.st==='leaf'?1.6:1.5))})})}
 /* scroll the card so the new logo or line can be seen */
 function objReveal(){const b=$('[data-selb]'),sh=$('.prev:not(.full) .sheet');if(!b||b.hidden||!sh)return;const r=b.getBoundingClientRect(),q=sh.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)sh.scrollBy({top:(r.top+r.height/2)-(q.top+q.height/2),behavior:'smooth'})}
@@ -1184,7 +1194,8 @@ function objPanel(){if(!TPL)return '';const N=k=>ODOPEN[k]?' open':'';
   const lg='<div class="wlogos" data-olib>'+CLOGOK.map(k=>'<span class="wlo'+(k===CLSEL?' on':'')+'"><img alt="" src="'+esc(CLOGO[k].src)+'" data-olpick="'+k+'"><button type="button" data-oldel="'+k+'" aria-label="Remove">'+I('x')+'</button></span>').join('')+'<button type="button" class="wlo add" data-olup>'+I('up')+'<small>'+esc(t('oUp'))+'</small></button></div>';
   return '<details class="biz objd" data-objd="logo"'+N('logo')+'><summary>'+esc(t('oLogo'))+'</summary><div class="in"><p class="note" style="margin:0">'+esc(t('oLogoT'))+'</p>'+lg+
    '<div class="seg oadd"><button type="button" data-oladd="l">'+esc(t('oAddL'))+'</button><button type="button" data-oladd="r">'+esc(t('oAddR'))+'</button><button type="button" data-oladd="b">'+esc(t('oAddB'))+'</button></div><p class="note" style="margin:0">'+esc(t('oLogoH'))+'</p></div></details>'+
-   '<details class="biz objd" data-objd="line"'+N('line')+'><summary>'+esc(t('oLines'))+'</summary><div class="in"><p class="note" style="margin:0">'+esc(t('oLinesT'))+'</p><div class="lgrid">'+OST.map(x=>'<button type="button" data-oline="'+x[0]+'" aria-label="'+esc(t('oLine'))+'"><canvas data-lth="'+x[0]+'" width="300" height="56"></canvas></button>').join('')+'</div></div></details>'}
+   '<details class="biz objd" data-objd="line"'+N('line')+'><summary>'+esc(t('oLines'))+'</summary><div class="in"><p class="note" style="margin:0">'+esc(t('oLinesT'))+'</p><div class="lgrid">'+OST.map(x=>'<button type="button" data-oline="'+x[0]+'" aria-label="'+esc(t('oLine'))+'"><canvas data-lth="'+x[0]+'" width="300" height="56"></canvas></button>').join('')+'</div></div></details>'+
+   '<details class="biz objd" data-objd="fd"'+N('fd')+'><summary>'+esc(t('oDivs'))+'</summary><div class="in"><p class="note" style="margin:0">'+esc(t('oDivsT'))+'</p><div data-fdbox>'+fdGrid()+'</div></div></details>'}
 function objThumbs(){$$('[data-lth]').forEach(cv=>{const st=cv.dataset.lth,c=cv.getContext('2d'),col=(OST.find(x=>x[0]===st)||[])[1]||'gold';c.clearRect(0,0,cv.width,cv.height);c.save();c.translate(cv.width/2,cv.height/2+(st==='heart'?6:st==='leaf'?-2:0));objLine(c,st,cv.width/2-14,st==='heart'?9:st==='swirl'?7:9,col);c.restore()})}
 function objLibRedraw(){const l=$('[data-olib]');if(!l)return;const d=document.createElement('div');d.innerHTML=objPanel();const n=d.querySelector('[data-olib]');if(n)l.replaceWith(n)}
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.objd){ODOPEN[d.dataset.objd]=d.open;if(d.open&&d.dataset.objd==='line')objThumbs()}},true);
@@ -1208,7 +1219,7 @@ document.addEventListener('click',async e=>{if(VIEW!=='edit'||!TPL)return;const 
   if(b.dataset.oline){objAddLine(b.dataset.oline)}});
 /* the bar under the card when a logo or a line is chosen */
 function objTools(tb,k){const o=objOf(k);if(!o)return;const N=x=>LG==='km'?KN(x):x;
-  const col=o.t==='line'?'<span class="seg ocol" title="'+esc(t('oColor'))+'">'+OCOL.map(c=>'<button type="button" data-oc="'+c+'" class="'+((o.c||'gold')===c?'on':'')+'" aria-label="'+esc(t('oColor'))+'"><i style="background:'+(c==='gold'?'linear-gradient(90deg,#a8761f,#f6dd8c,#a8761f)':c)+'"></i></button>').join('')+'</span>':'';
+  const col=o.t==='line'?'<span class="seg ocol" title="'+esc(t('oColor'))+'">'+OCOL.map(c=>'<button type="button" data-oc="'+c+'" class="'+((o.c||'gold')===c?'on':'')+'" aria-label="'+esc(t('oColor'))+'"><i style="background:'+(c==='gold'?'linear-gradient(90deg,#a8761f,#f6dd8c,#a8761f)':c)+'"></i></button>').join('')+'</span>':o.t==='fd'?'<span class="seg ocol" title="'+esc(t('oColor'))+'">'+['gold','grey'].map(c=>'<button type="button" data-oc="'+c+'" class="'+((o.c||'gold')===c?'on':'')+'" aria-label="'+esc(t(c==='gold'?'oGold':'oGrey'))+'"><i style="background:'+(c==='gold'?'linear-gradient(90deg,#a8761f,#f6dd8c,#a8761f)':'linear-gradient(90deg,#5a5a5a,#b5b5b5,#5a5a5a)')+'"></i></button>').join('')+'</span>':'';
   tb.innerHTML=col+
    '<span class="seg"><button type="button" data-os="-1" aria-label="'+esc(t('tSmall'))+'">A−</button><em>'+esc(t('oSize'))+'</em><button type="button" data-os="1" aria-label="'+esc(t('tBig'))+'">A+</button></span>'+
    (o.t==='line'?'<span class="seg"><button type="button" data-olen="-1" aria-label="'+esc(t('oLen'))+' −">−</button><em>'+esc(t('oLen'))+'</em><button type="button" data-olen="1" aria-label="'+esc(t('oLen'))+' +">+</button></span>':'')+
@@ -1219,7 +1230,7 @@ document.addEventListener('click',e=>{if(VIEW!=='edit'||!TPL||!SEL||!objIs(SEL.k
   const id=SEL.k.slice(2),o=objOf(SEL.k);if(!o)return;const cl=(x,a,z)=>Math.round(Math.max(a,Math.min(z,x))*10)/10;
   if(b.dataset.oc)objSet(id,{c:b.dataset.oc});
   else if(b.dataset.oz)objSet(id,{z:+b.dataset.oz});
-  else if(b.dataset.os){const f=1+(+b.dataset.os)*.08;if(o.t==='logo')objSet(id,{w:cl(o.w*f,8,600)});else objSet(id,{s:cl(o.s*f,1.5,40)})}
+  else if(b.dataset.os){const f=1+(+b.dataset.os)*.08;if(o.t!=='line')objSet(id,{w:cl(o.w*f,8,600)});else objSet(id,{s:cl(o.s*f,1.5,40)})}
   else if(b.dataset.olen)objSet(id,{L:cl(o.L+(+b.dataset.olen)*objCW(TPL)*.05,10,TPL.sheet.w)});
   else if(b.hasAttribute('data-ofl'))objSet(id,{fl:!o.fl});
   else if(b.hasAttribute('data-ocut'))objSet(id,{cut:!o.cut});
@@ -1236,7 +1247,7 @@ function objDrag(m,dX,dY){const id=DRAG.k.slice(2),o0=DRAG.o0;if(!o0)return;cons
   if(o0.t==='line'&&(m==='t'||m==='b')){const sg=m==='b'?1:-1,f=Math.max(.2,(bh+sg*dY*2)/bh);objSet(id,{s:r1(Math.max(1.5,Math.min(40,o0.s*f)))});return}
   let f;if(m==='l'||m==='r'){const sg=m==='r'?1:-1;f=(bw+sg*dX*2)/bw}else if(m==='t'||m==='b'){const sg=m==='b'?1:-1;f=(bh+sg*dY*2)/bh}
   else{const sx=m.indexOf('l')>=0?-1:1,sy=m.indexOf('t')>=0?-1:1,diag=Math.hypot(bw,bh)||1,proj=(dX*sx*bw+dY*sy*bh)/diag;f=(diag+proj*2)/diag}f=Math.max(.15,f);
-  if(o0.t==='logo')objSet(id,{w:r1(Math.max(8,o0.w*f))});else objSet(id,{s:r1(Math.max(1.5,Math.min(40,o0.s*f))),L:r1(Math.max(10,o0.L*f))})}
+  if(o0.t!=='line')objSet(id,{w:r1(Math.max(8,o0.w*f))});else objSet(id,{s:r1(Math.max(1.5,Math.min(40,o0.s*f))),L:r1(Math.max(10,o0.L*f))})}
 
 /* designs are shown 9 per page, with page buttons 1 2 3 */
 const PGN=9,PG={},PGL={};
@@ -1246,7 +1257,7 @@ function pgBox(k,cls,list,fn,sel){PGL[k]={cls:cls,list:list,fn:fn};if(sel!=null&
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pgn]');if(b){const [k,i]=b.dataset.pgn.split(':');PG[k]=+i;const box=document.querySelector('[data-pgbox="'+k+'"]');if(box){box.innerHTML=pgInner(k);const top=box.getBoundingClientRect().top;if(top<70)window.scrollBy({top:top-80,behavior:'smooth'})}return}
   const tb=e.target.closest('[data-tpl]');if(tb)pickTpl(tb.dataset.tpl)});
 async function pickTpl(id){if(!TPL||TPL.id!==id){try{const T=await getTpl(id);await saveNow();const F=await fb();TPL=T;SEL=null;await loadCardData(F);FIELDS.__tpl=id;F.update('cards/data/'+ID+'/fields',{__tpl:id}).catch(()=>{});histStart()}catch(e){toast('Error')}}editor()}
-async function renderFull(){const s=TPL.sheet.dpi/72;const c=document.createElement('canvas');c.width=Math.round(TPL.sheet.w*s);c.height=Math.round(TPL.sheet.h*s);await loadFonts(TPL);await objLogos();drawSheet(c.getContext('2d'),TPL,vals(),s,await loadBg(TPL));return c}
+async function renderFull(){const s=TPL.sheet.dpi/72;const c=document.createElement('canvas');c.width=Math.round(TPL.sheet.w*s);c.height=Math.round(TPL.sheet.h*s);await loadFonts(TPL);await objLogos();await fdLoad(DATA);drawSheet(c.getContext('2d'),TPL,vals(),s,await loadBg(TPL));return c}
 function fname(ext){const d=DATA.date||new Date().toISOString().slice(0,10);return 'menu-card-'+d+'.'+ext}
 function saveBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 /* a PDF with one JPEG per page, each page exactly the size of the picture (no outside library) */
