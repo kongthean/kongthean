@@ -19,7 +19,7 @@
   "thumb": "thumb.jpg",
   "cards": [
     0,
-    421.0
+    420.945
   ],
   "fonts": {
     "title": {
@@ -109,12 +109,12 @@
   "slots": [
     {
       "k": "name",
-      "x": 209.75,
-      "y": 95.2,
-      "size": 23.5,
+      "x": 210.47,
+      "y": 88.71,
+      "size": 24.1,
       "font": "title",
       "align": "center",
-      "maxw": 240,
+      "maxw": 246.23,
       "color": "rainbow",
       "colors": [
         "#e8262b",
@@ -126,81 +126,82 @@
     },
     {
       "k": "svc",
-      "x": 209.75,
-      "y": 162.8,
-      "size": 14.0,
+      "x": 210.47,
+      "y": 158.03,
+      "size": 14.35,
       "font": "text",
       "align": "center",
-      "maxw": 345,
+      "maxw": 353.96,
       "color": "#003399"
     },
     {
       "k": "addr",
-      "x": 209.75,
-      "y": 191.2,
-      "size": 12.0,
+      "x": 210.47,
+      "y": 187.15,
+      "size": 12.3,
       "font": "text",
       "align": "center",
-      "maxw": 345,
+      "maxw": 353.96,
       "color": "#003399"
     },
     {
       "k": "slogan",
-      "x": 209.75,
-      "y": 219.2,
-      "size": 13.0,
+      "x": 210.47,
+      "y": 215.86,
+      "size": 13.33,
       "font": "text",
       "align": "center",
-      "maxw": 345,
+      "maxw": 353.96,
       "color": "#009933"
     },
     {
       "k": "tel",
-      "x": 209.75,
-      "y": 252.6,
-      "size": 17,
+      "x": 210.47,
+      "y": 250.1,
+      "size": 17.43,
       "font": "latin",
       "align": "center",
-      "maxw": 340,
+      "maxw": 348.83,
       "color": "#009933"
     },
     {
       "k": "menu",
       "t": "list",
-      "x": 95.2,
-      "gap": 24.2,
-      "y": 298.3,
-      "step": 20.7,
-      "size": 14.0,
-      "minstep": 16.1,
-      "maxy": 470,
+      "x": 92.21,
+      "gap": 24.81,
+      "y": 296.96,
+      "step": 21.22,
+      "size": 14.35,
+      "minstep": 16.51,
+      "maxy": 473.01,
       "font": "menu",
       "align": "left",
-      "maxw": 300,
+      "maxw": 307.79,
       "color": "#003399",
       "num": "km"
     },
     {
       "k": "closing",
-      "x": 350,
-      "y": 509.9,
-      "size": 15,
+      "x": 353.62,
+      "y": 513.92,
+      "size": 15.38,
       "font": "title",
       "align": "right",
-      "maxw": 125,
+      "maxw": 128.24,
       "color": "#ff0000"
     },
     {
       "k": "date",
       "t": "date",
-      "x": 109.0,
-      "y": 542.0,
-      "size": 18,
+      "x": 106.37,
+      "y": 546.84,
+      "size": 18.46,
       "font": "latin",
       "align": "left",
-      "maxw": 200,
+      "maxw": 205.19,
       "color": "#009933",
       "format": "dd-mm-yyyy"
     }
-  ]
+  ],
+  "v": 2
 }
