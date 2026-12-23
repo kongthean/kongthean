@@ -207,10 +207,13 @@ body.cvlock .mtabs{display:none}
 [data-cvzoom][hidden]{display:none!important}@media(max-width:480px){.top .brand{min-width:0;flex:1}.top .brand b{font-size:14px;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lgrid button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px;cursor:pointer;display:grid;place-items:center}.lgrid button:hover{border-color:var(--gold)}.lgrid canvas{width:100%;height:auto;display:block}
 .fdg button{height:64px}.fdg img{max-width:100%;max-height:50px;display:block}.fdc{margin:4px 0 8px}.fdh{display:block;margin-top:6px;font-size:14px}
-.tca{display:grid;gap:6px}.tca>span{font-weight:600;font-size:14px}.tcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tcs button,.tcs .pick{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0;position:relative}
-.tcs .orig{width:auto;border-radius:15px;padding:0 10px;background:#fff;font-size:12px;color:inherit}.tcs .on{outline:2px solid var(--gold);outline-offset:2px}
-.tcs .pick{background:conic-gradient(#e33,#ec3,#3c5,#3ae,#a3e,#e33);overflow:hidden}.tcs input,.tcol input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
-.tcol{display:inline-block;width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);position:relative;flex:none;cursor:pointer}
+.tca{display:grid;gap:6px}.tca>span{font-weight:600;font-size:14px}.tcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tcs.my small{width:100%;color:#777;font-size:12px}
+.tcs .sw,.tcs .pick{width:30px;height:30px;border-radius:50%;border:1px solid #d8d2c4;cursor:pointer;padding:0;position:relative;display:inline-grid;place-items:center;box-sizing:border-box}
+.tcs .orig{height:30px;border-radius:15px;padding:0 10px;background:#fff;border:1px solid #d8d2c4;font-size:12px;color:inherit;cursor:pointer}.tcs .on{outline:2px solid var(--gold);outline-offset:2px}
+.swb{position:relative;display:inline-block}.swx{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;border:0;background:#555;color:#fff;font-size:11px;line-height:16px;padding:0;cursor:pointer}.swx.sure{background:#c0392b}
+.tcs .pick{background:conic-gradient(#e33,#ec3,#3c5,#3ae,#a3e,#e33);overflow:hidden}.tcs .pick b{color:#fff;font-size:18px;text-shadow:0 0 3px #000;pointer-events:none}.tcs input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.tcol{display:inline-block;width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c9c2b2;flex:none;cursor:pointer;padding:0}
+.tcpop{position:fixed;z-index:9999;background:#fff;color:#222;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:12px;display:grid;gap:8px;width:min(300px,calc(100vw - 16px));box-sizing:border-box}.tcpop>b{font-size:13px}
 .oadd{display:grid;grid-template-columns:repeat(3,1fr)}.ocol button{padding:5px 4px}.ocol i{display:block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}.ocol button.on i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green)}.cvtb .cvb.on{background:var(--green);color:#fff}.cvtb .cvb svg{width:15px;height:15px}.cvtb.obj{gap:5px}.cvtb.obj .cvb{padding:7px 10px;font-size:13px}.cvtb.obj .seg em{font-size:12px;padding:0 2px}.cvtb.obj .seg button{padding:6px 8px}.cvtb.obj .seg button.on{background:var(--green);color:#fff;border-radius:999px}
 @media(min-width:961px){.ed.cs>.prev:not(.full){display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9c4b8 transparent;padding:14px 18px 0}
 .ed.cs>.prev:not(.full)>*{margin-bottom:10px}.ed.cs>.prev:not(.full) .sheet{overflow:visible;padding:12px}
@@ -489,24 +492,39 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!
   preview();queueSave()});
 /* menu text style: bold on/off and size */
 /* size, up/down and line spacing for one text on the card */
-/* text colours: each text can have its own colour; '*' changes all of them */
-const TCOLS=['#000000','#3b2a1a','#5a3516','#8b1a1a','#b3121b','#b8862b','#1f3a68','#1f5a3a','#ffffff'];
+/* text colours: each text can have its own colour; '*' changes all of them. Colours the client makes are kept for next time (on every device) */
+const TCOLS=['#000000','#ffffff','#3b2a1a','#5a3516','#b8862b','#d4af37','#8b1a1a','#b3121b','#d35400','#c2185b','#1f3a68','#1f5a3a'];
+let TCMY=null,TCMYID=null,TCPOP=null;
 function hex6(c){c=String(c||'');if(/^#[0-9a-f]{3}$/i.test(c))c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return /^#[0-9a-f]{6}$/i.test(c)?c.toLowerCase():'#000000'}
 function tcOrig(k){const sl=(TPL&&TPL.slots||[]).find(x=>x.k===k)||{};return hex6(sl.color==='rainbow'?(sl.colors||['#e8262b'])[0]:sl.color)}
 function tcNow(k){const C=DATA.__tc||{};return hex6(C[k]||C['*']||tcOrig(k))}
 function tcSet(k,c){const C=Object.assign({},DATA.__tc);if(k==='*'){Object.keys(C).forEach(x=>delete C[x]);if(c)C['*']=c}else{if(c)C[k]=c;else delete C[k]}DATA.__tc=C}
-function tcAll(){const C=DATA.__tc||{},a=C['*']||'';
-  return '<div class="tca" data-tca><span>'+esc(t('tAllCol'))+'</span><div class="tcs"><button type="button" data-tcp="" class="orig'+(Object.keys(C).length?'':' on')+'">'+esc(t('tColOrig'))+'</button>'+TCOLS.map(c=>'<button type="button" data-tcp="'+c+'" class="sw'+(a===c&&Object.keys(C).length===1?' on':'')+'" style="background:'+c+'" aria-label="'+c+'"></button>').join('')+
-   '<label class="sw pick" title="'+esc(t('tColPick'))+'"><input type="color" data-tc="*" value="'+hex6(a||'#000000')+'"></label></div><p class="note" style="margin:0">'+esc(t('tAllColT'))+'</p></div>'}
-function tcRefresh(){const b=$('[data-tca]');if(b)b.outerHTML=tcAll();$$('input[data-tc]').forEach(i=>{if(i.dataset.tc!=='*'){i.value=tcNow(i.dataset.tc);const l=i.closest('.tcol');if(l)l.style.background=i.value}})}
-document.addEventListener('click',e=>{if(VIEW!=='edit'||!TPL)return;const b=e.target.closest('[data-tcp]');if(!b)return;tcSet('*',b.dataset.tcp);tcRefresh();preview();queueSave()});
-document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('input[data-tc]');if(!i||!TPL)return;const k=i.dataset.tc;tcSet(k,i.value);if(k!=='*'){const l=i.closest('.tcol');if(l)l.style.background=i.value}preview()});
-document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('input[data-tc]');if(!i||!TPL)return;tcRefresh();queueSave()});
+async function tcMyLoad(){if(TCMY&&TCMYID===ID)return;TCMYID=ID;TCMY=[];try{const F=await fb();const L=await F.get('cards/data/'+ID+'/wm/cols');if(Array.isArray(L))TCMY=L.filter(x=>/^#[0-9a-f]{6}$/.test(x)).slice(0,12)}catch(e){}tcRefresh()}
+async function tcMyAdd(c){c=hex6(c);if(TCOLS.includes(c))return;TCMY=[c].concat((TCMY||[]).filter(x=>x!==c)).slice(0,12);try{const F=await fb();await F.set('cards/data/'+ID+'/wm/cols',TCMY)}catch(e){}}
+async function tcMyDel(c){TCMY=(TCMY||[]).filter(x=>x!==c);try{const F=await fb();await F.set('cards/data/'+ID+'/wm/cols',TCMY.length?TCMY:null)}catch(e){}}
+/* the colour choices: Original, 12 colours, the client's own colours, and + to make a new one */
+function tcSw(k){const C=DATA.__tc||{},cur=k==='*'?(Object.keys(C).length===1?C['*']||'':''):(C[k]||''),none=k==='*'?!Object.keys(C).length:!C[k];
+  const sw=(c,my)=>'<span class="swb"><button type="button" data-tcp="'+k+'|'+c+'" class="sw'+(cur===c?' on':'')+'" style="background:'+c+'" aria-label="'+c+'"></button>'+(my?'<button type="button" class="swx" data-tcx="'+c+'" aria-label="Remove">×</button>':'')+'</span>';
+  return '<div class="tcs"><button type="button" data-tcp="'+k+'|" class="orig'+(none?' on':'')+'">'+esc(t('tColOrig'))+'</button>'+TCOLS.map(c=>sw(c)).join('')+'</div>'+
+   '<div class="tcs my"><small>'+esc(t('tColMy'))+'</small>'+(TCMY||[]).map(c=>sw(c,1)).join('')+'<label class="sw pick" title="'+esc(t('tColPick'))+'"><input type="color" data-tc="'+k+'" value="'+(k==='*'?hex6(C['*']||'#000000'):tcNow(k))+'"><b>+</b></label></div>'}
+function tcAll(){return '<div class="tca" data-tca><span>'+esc(t('tAllCol'))+'</span>'+tcSw('*')+'<p class="note" style="margin:0">'+esc(t('tAllColT'))+'</p></div>'}
+function tcBtn(k){return '<button type="button" class="tcol" data-tcb="'+k+'" style="background:'+tcNow(k)+'" title="'+esc(t('tCol'))+'" aria-label="'+esc(t('tCol'))+'"></button>'}
+function tcClose(){if(TCPOP){TCPOP.remove();TCPOP=null}}
+function tcOpen(btn){const k=btn.dataset.tcb;if(TCPOP&&TCPOP.dataset.k===k){tcClose();return}tcClose();const p=document.createElement('div');p.className='tcpop';p.dataset.k=k;p.innerHTML='<b>'+esc(cvFieldLabel(k))+' · '+esc(t('tCol'))+'</b>'+tcSw(k);document.body.appendChild(p);TCPOP=p;
+  const r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.top-h-8;if(y<8)y=r.bottom+8;p.style.left=x+'px';p.style.top=Math.min(y,innerHeight-h-8)+'px'}
+function tcRefresh(){const b=$('[data-tca]');if(b)b.outerHTML=tcAll();$$('[data-tcb]').forEach(x=>x.style.background=tcNow(x.dataset.tcb));if(TCPOP){const k=TCPOP.dataset.k;TCPOP.innerHTML='<b>'+esc(cvFieldLabel(k))+' · '+esc(t('tCol'))+'</b>'+tcSw(k)}}
+function tcAfter(){const k=TCPOP&&TCPOP.dataset.k;tcRefresh();preview();queueSave()}
+document.addEventListener('click',async e=>{if(VIEW!=='edit'||!TPL){tcClose();return}const ob=e.target.closest('[data-tcb]');if(ob){e.preventDefault();tcOpen(ob);return}
+  const x=e.target.closest('[data-tcx]');if(x){if(!x._ok){x._ok=1;x.classList.add('sure');setTimeout(()=>{x._ok=0;x.classList.remove('sure')},2500);return}await tcMyDel(x.dataset.tcx);tcRefresh();return}
+  const b=e.target.closest('[data-tcp]');if(b){const i=b.dataset.tcp.indexOf('|'),k=b.dataset.tcp.slice(0,i),c=b.dataset.tcp.slice(i+1);tcSet(k,c);tcAfter();return}
+  if(TCPOP&&!e.target.closest('.tcpop'))tcClose()},true);
+document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('input[data-tc]');if(!i||!TPL)return;tcSet(i.dataset.tc,i.value);$$('[data-tcb]').forEach(x=>x.style.background=tcNow(x.dataset.tcb));preview()});
+document.addEventListener('change',async e=>{const i=e.target.closest&&e.target.closest('input[data-tc]');if(!i||!TPL)return;tcSet(i.dataset.tc,i.value);await tcMyAdd(i.value);tcAfter()});
 function ftool(k,multi){const z=+((DATA.__sz||{})[k])||1,dy=+((DATA.__dy||{})[k])||0,ls=+((DATA.__ls||{})[k])||1,N=x=>LG==='km'?KN(x):x,pz=Math.round(z*100),pl=Math.round(ls*100),ch=z!==1||dy!==0||ls!==1||!!(DATA.__tc||{})[k];
   return '<div class="ftl" data-ftl="'+k+'"><span class="seg" title="'+esc(t('tSize'))+'"><button type="button" data-tz="'+k+':-1" aria-label="'+esc(t('tSmall'))+'">A−</button><em>'+N(pz)+'%</em><button type="button" data-tz="'+k+':1" aria-label="'+esc(t('tBig'))+'">A+</button></span>'+
    '<span class="seg"><button type="button" data-ty="'+k+':-1" aria-label="'+esc(t('tUp'))+'" title="'+esc(t('tUp'))+'">'+I('mvu')+'</button><button type="button" data-ty="'+k+':1" aria-label="'+esc(t('tDown'))+'" title="'+esc(t('tDown'))+'">'+I('mvd')+'</button></span>'+
    (multi?'<span class="seg" title="'+esc(t('tLine'))+'"><button type="button" data-tl="'+k+':-1" aria-label="'+esc(t('tLess'))+'">'+I('lsp')+'−</button><em>'+N(pl)+'%</em><button type="button" data-tl="'+k+':1" aria-label="'+esc(t('tMore'))+'">'+I('lsp')+'+</button></span>':'')+
-   '<label class="tcol" style="background:'+tcNow(k)+'" title="'+esc(t('tCol'))+'" aria-label="'+esc(t('tCol'))+'"><input type="color" data-tc="'+k+'" value="'+tcNow(k)+'"></label>'+
+   tcBtn(k)+
    (ch?'<button type="button" class="mrs" data-tr="'+k+'">'+esc(t('tReset'))+'</button>':'')+'</div>'}
 document.addEventListener('click',e=>{if(VIEW!=='edit'||!TPL)return;const b=e.target.closest('[data-tz],[data-ty],[data-tl],[data-tr]');if(!b)return;
   const v=b.dataset.tz||b.dataset.ty||b.dataset.tl,[k,d0]=(v||b.dataset.tr+':0').split(':'),d=+d0,cl=(x,a,z)=>Math.round(Math.max(a,Math.min(z,x))*100)/100;
@@ -996,7 +1014,7 @@ document.addEventListener('change',e=>{if(VIEW!=='logo')return;const el=e.target
 
 /* ---------- main editor ---------- */
 let saveT=null;
-function editor(){VIEW='edit';document.documentElement.lang=LG;const st=state(CL);if(st!=='ok'){endView(st);return}histStart();
+function editor(){VIEW='edit';setTimeout(tcMyLoad,0);document.documentElement.lang=LG;const st=state(CL);if(st!=='ok'){endView(st);return}histStart();
   const lab=f=>f[LG]||f.en;const ev=(TPL?TPL.fields:[]).filter(f=>f.g!=='biz'),bz=(TPL?TPL.fields:[]).filter(f=>f.g==='biz');
   const field=f=>{const v=DATA[f.k]==null?f.def:DATA[f.k];if(f.t==='list')return '<label class="f">'+esc(lab(f))+(LG==='km'?' <small>លេខត្រូវបានបន្ថែមដោយស្វ័យប្រវត្តិ</small>':' <small>Numbers are added for you</small>')+'<textarea class="menu" data-f="'+f.k+'">'+esc(v)+'</textarea></label>'+mmode(f);
     if(f.t==='date')return '<div class="f"><label class="f" style="margin:0">'+esc(lab(f))+'<input type="date" data-f="'+f.k+'" value="'+esc(v||'')+'"></label>'+ftool(f.k,false)+'</div>';
@@ -1089,7 +1107,7 @@ function selDraw(){const b=$('[data-selb]'),tb=$('[data-cvtb]');if(!b)return;con
   if(tb){tb.hidden=false;if(tb.dataset.k!==SEL.k)cvTools()}}
 function cvTools(){const tb=$('[data-cvtb]');if(!tb||!SEL)return;tb.classList.toggle('obj',objIs(SEL.k));if(objIs(SEL.k)){tb.dataset.k=SEL.k;objTools(tb,SEL.k);return}const k=SEL.k,list=cvIsList(k),sl=cvSlot(k)||{},al=(DATA.__al||{})[k]||sl.align||'left';tb.dataset.k=k;
   const pz=Math.round((list?(+DATA.__ms||1):(+((DATA.__sz||{})[k])||1))*100),N=x=>LG==='km'?KN(x):x;
-  tb.innerHTML='<b class="cvtn">'+esc(cvFieldLabel(k))+'</b><button type="button" class="cvb y" data-cvedit>'+I('edit')+esc(t('cvType'))+'</button>'+'<label class="tcol" style="background:'+tcNow(k)+'" title="'+esc(t('tCol'))+'" aria-label="'+esc(t('tCol'))+'"><input type="color" data-tc="'+k+'" value="'+tcNow(k)+'"></label>'+
+  tb.innerHTML='<b class="cvtn">'+esc(cvFieldLabel(k))+'</b><button type="button" class="cvb y" data-cvedit>'+I('edit')+esc(t('cvType'))+'</button>'+tcBtn(k)+
    '<span class="seg"><button type="button" data-cvz="-1" aria-label="'+esc(t('tSmall'))+'">A−</button><em>'+N(pz)+'%</em><button type="button" data-cvz="1" aria-label="'+esc(t('tBig'))+'">A+</button></span>'+
    (list?'':'<span class="seg">'+[['left','alL'],['center','alC'],['right','alR']].map(a=>'<button type="button" data-cval="'+a[0]+'" class="'+(al===a[0]?'on':'')+'" aria-label="'+esc(t(a[1]))+'">'+I(a[1])+'</button>').join('')+'</span>')+
    '<span class="seg"><button type="button" data-cvl="-1" aria-label="'+esc(t('tLess'))+'">'+I('lsp')+'−</button><button type="button" data-cvl="1" aria-label="'+esc(t('tMore'))+'">'+I('lsp')+'+</button></span>'+
@@ -1145,9 +1163,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.cvtxt'))cvTe
 
 /* ---------- logos and decorative lines on the card (saved with this design only) ---------- */
 Object.assign(TX.en,{oLogo:'Logo',oLogoT:'Upload your logo once. It is kept for next time. Tap a logo to put it on the card.',oUp:'Upload',oAddL:'Left',oAddR:'Right',oAddB:'Both sides',oLogoH:'Tap the logo on the card to move it, make it bigger or smaller, or flip it.',oPickLogo:'Upload a logo first.',
-  oLines:'Lines',oLinesT:'Tap a line to put it on the card. Then drag it, and pull the sides to make it longer or shorter.',oLine:'Line',oLen:'Length',oSize:'Size',oFlip:'Flip',oCut:'Remove background',oCenter:'Centre',oDel:'Delete',oColor:'Colour',oDelT:'Tap again to remove this logo from your saved logos',oOver:'Over text',oUnder:'Under text',oDivs:'Flourish dividers',oDivsT:'Choose gold or grey, then tap a divider to put it on the card. Drag it, and pull a corner to make it bigger or smaller.',oDiv:'Divider',oGold:'Gold',oGrey:'Grey',tCol:'Colour',tAllCol:'Colour of all text',tAllColT:'Tap a colour to change every text at once. Each text also has its own colour button.',tColOrig:'Original',tColPick:'Choose'});
+  oLines:'Lines',oLinesT:'Tap a line to put it on the card. Then drag it, and pull the sides to make it longer or shorter.',oLine:'Line',oLen:'Length',oSize:'Size',oFlip:'Flip',oCut:'Remove background',oCenter:'Centre',oDel:'Delete',oColor:'Colour',oDelT:'Tap again to remove this logo from your saved logos',oOver:'Over text',oUnder:'Under text',oDivs:'Flourish dividers',oDivsT:'Choose gold or grey, then tap a divider to put it on the card. Drag it, and pull a corner to make it bigger or smaller.',oDiv:'Divider',oGold:'Gold',oGrey:'Grey',tCol:'Colour',tAllCol:'Colour of all text',tAllColT:'Tap a colour to change every text at once. Each text also has its own colour button.',tColOrig:'Original',tColPick:'Make your own colour',tColMy:'Your colours'});
 Object.assign(TX.km,{oLogo:'ឡូហ្គោ',oLogoT:'បញ្ចូលឡូហ្គោម្ដង វានឹងរក្សាទុកសម្រាប់ប្រើលើកក្រោយ។ ចុចលើឡូហ្គោ ដើម្បីដាក់វាលើកាត។',oUp:'បញ្ចូល',oAddL:'ខាងឆ្វេង',oAddR:'ខាងស្ដាំ',oAddB:'ទាំងសងខាង',oLogoH:'ចុចលើឡូហ្គោនៅលើកាត ដើម្បីរំកិល ពង្រីក បង្រួម ឬត្រឡប់។',oPickLogo:'សូមបញ្ចូលឡូហ្គោជាមុនសិន។',
-  oLines:'បន្ទាត់លម្អ',oLinesT:'ចុចលើបន្ទាត់ ដើម្បីដាក់លើកាត។ បន្ទាប់មកអូសវា ហើយទាញចុងម្ខាងៗ ដើម្បីឱ្យវាវែង ឬខ្លី។',oLine:'បន្ទាត់',oLen:'ប្រវែង',oSize:'ទំហំ',oFlip:'ត្រឡប់',oCut:'លុបផ្ទៃខាងក្រោយ',oCenter:'កណ្ដាល',oDel:'លុប',oColor:'ពណ៌',oDelT:'ចុចម្ដងទៀត ដើម្បីលុបឡូហ្គោនេះចេញពីឡូហ្គោដែលបានរក្សាទុក',oOver:'លើអក្សរ',oUnder:'ក្រោមអក្សរ',oDivs:'ក្បាច់ខណ្ឌ',oDivsT:'ជ្រើសពណ៌មាស ឬប្រផេះ រួចចុចលើក្បាច់ ដើម្បីដាក់លើកាត។ អូសវា ហើយទាញជ្រុង ដើម្បីពង្រីក ឬបង្រួម។',oDiv:'ក្បាច់ខណ្ឌ',oGold:'មាស',oGrey:'ប្រផេះ',tCol:'ពណ៌',tAllCol:'ពណ៌អក្សរទាំងអស់',tAllColT:'ចុចលើពណ៌ ដើម្បីប្ដូរពណ៌អក្សរទាំងអស់ក្នុងពេលតែមួយ។ អក្សរនីមួយៗក៏មានប៊ូតុងពណ៌ផ្ទាល់ខ្លួនដែរ។',tColOrig:'ដើម',tColPick:'ជ្រើសរើស'});
+  oLines:'បន្ទាត់លម្អ',oLinesT:'ចុចលើបន្ទាត់ ដើម្បីដាក់លើកាត។ បន្ទាប់មកអូសវា ហើយទាញចុងម្ខាងៗ ដើម្បីឱ្យវាវែង ឬខ្លី។',oLine:'បន្ទាត់',oLen:'ប្រវែង',oSize:'ទំហំ',oFlip:'ត្រឡប់',oCut:'លុបផ្ទៃខាងក្រោយ',oCenter:'កណ្ដាល',oDel:'លុប',oColor:'ពណ៌',oDelT:'ចុចម្ដងទៀត ដើម្បីលុបឡូហ្គោនេះចេញពីឡូហ្គោដែលបានរក្សាទុក',oOver:'លើអក្សរ',oUnder:'ក្រោមអក្សរ',oDivs:'ក្បាច់ខណ្ឌ',oDivsT:'ជ្រើសពណ៌មាស ឬប្រផេះ រួចចុចលើក្បាច់ ដើម្បីដាក់លើកាត។ អូសវា ហើយទាញជ្រុង ដើម្បីពង្រីក ឬបង្រួម។',oDiv:'ក្បាច់ខណ្ឌ',oGold:'មាស',oGrey:'ប្រផេះ',tCol:'ពណ៌',tAllCol:'ពណ៌អក្សរទាំងអស់',tAllColT:'ចុចលើពណ៌ ដើម្បីប្ដូរពណ៌អក្សរទាំងអស់ក្នុងពេលតែមួយ។ អក្សរនីមួយៗក៏មានប៊ូតុងពណ៌ផ្ទាល់ខ្លួនដែរ។',tColOrig:'ដើម',tColPick:'បង្កើតពណ៌ផ្ទាល់ខ្លួន',tColMy:'ពណ៌របស់អ្នក'});
 IC.flip='<path d="M12 3v18"/><path d="M8 7L3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/>';IC.ctr='<path d="M12 3v18"/><rect x="6" y="8" width="12" height="8" rx="1"/>';IC.trash='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
 const OCOL=['gold','#a61c24','#5c0f14','#b5843f','#1f1f1f','#ffffff'];
 const OST=[['d3','#a61c24'],['dbig','#a61c24'],['knot','#8c1d24'],['swirl','#d42a20'],['chain','#5c0f14'],['star','gold'],['staro','#c9962f'],['stars3','gold'],['leaf','#b5843f'],['petal4','#b8862b'],['dcross','gold'],['heart','gold'],['plain','gold'],['dots','#a61c24']];
