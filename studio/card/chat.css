@@ -149,3 +149,7 @@ body.maint-nochat #tc{display:none!important}
 #tc{--bg:#f4f1ea;--bg2:#ece8df;--surface:#fff;--ink:#17211b;--muted:#68706a;--line:#e3ddd0;--stone:#163023;--stone-d:#0f2219;--char:#163023;--char-ink:#f3b11c;--accent:#1f6b45;--accent-soft:#e6f0e9;--danger:#b3362f;--ok:#1d7a3d;--gold2:#f3b11c;--shadow:0 12px 32px rgba(0,0,0,.18);--body:"Kantumruy Pro",system-ui,sans-serif;--c-bg:#f4f1ea;--c-surface:#fff;--c-ink:#17211b;--c-muted:#68706a;--c-line:#e3ddd0;--c-soft:#ece8df;--c-out:#e6f0e9;--c-out-ink:#17211b;--c-accent:#1f6b45;--c-grad:linear-gradient(135deg,#f6c445,#e0a00e);--c-head:linear-gradient(135deg,#0f2219,#163023)}
 #tc .tc-send{background:linear-gradient(135deg,#f6c445,#e0a00e)!important}
 #tc .tc-send{color:#163023!important}
+
+/* round logo in the chat header (the page itself has no .logo style) */
+#tc .tc-head .logo{display:block;width:42px;height:42px;border-radius:50%;overflow:hidden;background:#163023 url(/logo.png) center/cover no-repeat;flex:none}
+#tc .tc-head .logo img{width:100%;height:100%;object-fit:cover;display:block}
