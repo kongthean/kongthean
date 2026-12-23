@@ -5,7 +5,7 @@
     "km": "សួនច្បារបៃតង អាពាហ៍ពិពាហ៍"
   },
   "client": "",
-  "note": "Design from Thean (Canva). 2 cards (A5) on A4 landscape. Top was trimmed to fit A5.",
+  "note": "Design from Thean (Canva). 2 cards (A5) on A4 landscape, even dark green border.",
   "sheet": {
     "w": 841.89,
     "h": 595.28,
@@ -101,7 +101,7 @@
     {
       "k": "name",
       "x": 210.47,
-      "y": 49.76,
+      "y": 46,
       "size": 18.93,
       "font": "title",
       "align": "center",
@@ -111,7 +111,7 @@
     {
       "k": "svc",
       "x": 210.47,
-      "y": 69.01,
+      "y": 64,
       "size": 8.99,
       "font": "text",
       "align": "center",
@@ -121,7 +121,7 @@
     {
       "k": "addr",
       "x": 210.47,
-      "y": 82.47,
+      "y": 77,
       "size": 8.52,
       "font": "text",
       "align": "center",
@@ -131,7 +131,7 @@
     {
       "k": "tel",
       "x": 210.47,
-      "y": 98.83,
+      "y": 93,
       "size": 10.41,
       "font": "latin",
       "align": "center",
@@ -141,23 +141,23 @@
     {
       "k": "menu",
       "t": "list",
-      "x": 122.96,
-      "gap": 18.93,
-      "y": 196.0,
-      "step": 14.67,
-      "size": 10.88,
-      "minstep": 10.88,
-      "maxy": 296.06,
+      "x": 118,
+      "gap": 19,
+      "y": 122,
+      "step": 13.2,
+      "size": 10.6,
+      "minstep": 10,
+      "maxy": 214,
       "font": "menu",
       "align": "left",
-      "maxw": 198.75,
-      "color": "#22401b",
+      "maxw": 200,
+      "color": "#fffdf3",
       "num": "km"
     },
     {
       "k": "closing",
       "x": 210.47,
-      "y": 312.42,
+      "y": 292,
       "size": 9.94,
       "font": "title",
       "align": "center",
@@ -167,7 +167,7 @@
     {
       "k": "date",
       "x": 210.47,
-      "y": 325.89,
+      "y": 308,
       "size": 9.46,
       "font": "latin",
       "align": "center",
@@ -177,5 +177,5 @@
       "format": "dd-mm-yyyy"
     }
   ],
-  "v": 2
+  "v": 3
 }
