@@ -3872,6 +3872,9 @@ app.addEventListener('click',function(e){
     case 'pmaint':maintEdit('post');return;
     case 'pmoff':pmaintSet(Object.assign({},PMAINT||{},{on:false,at:Date.now()}),'Thean Studio maintenance is OFF. The team link no longer works.');return;
     case 'pmlink':pmTeamLink();return;
+    case 'am_card':maintEdit('card');return;case 'am_einv':maintEdit('einv');return;
+    case 'amoff_card':case 'amoff_einv':var ap0=d.act.slice(6);amaintSet(ap0,Object.assign({},APPM[ap0]||{},{on:false,at:Date.now()}),AMN[ap0]+' maintenance is OFF. The team link no longer works.');return;
+    case 'amlink_card':case 'amlink_einv':amTeamLink(d.act.slice(7));return;
     case 'msghide':S.message.show=false;changed();toast('Hidden. Visitors no longer see this section.');return;
     case 'msgshow':S.message.show=true;changed();toast(String(S.message.km||S.message.en||'').trim()||S.message.video?'Shown on the website':'Shown. Add the message text so visitors can see it.');return;
     case 'links':linksForm();return;
@@ -3921,7 +3924,7 @@ function composeText(f){var k=f.dataset.form,n=(f.querySelector('#c-name-'+k)||{
 /* =================== OWNER EDITOR =================== */
 function enterAdmin(u){
   adminUser=u;admin=true;adminView='dash';editing=false;
-  try{if(window.TheanAdmin&&window.TheanAdmin.onMaint&&!window.__mSub){window.__mSub=1;window.TheanAdmin.onMaint(function(v){MAINT=v||null;if(admin&&adminView==='dash')render()});if(window.TheanAdmin.onPostMaint)window.TheanAdmin.onPostMaint(function(v){PMAINT=v||null;if(admin&&adminView==='dash')render()})}}catch(e){}
+  try{if(window.TheanAdmin&&window.TheanAdmin.onMaint&&!window.__mSub){window.__mSub=1;window.TheanAdmin.onMaint(function(v){MAINT=v||null;if(admin&&adminView==='dash')render()});['card','einv'].forEach(function(ap){if(window.TheanAdmin.onAppMaint)window.TheanAdmin.onAppMaint(ap,function(v){APPM[ap]=v||null;if(admin&&adminView==='dash')render()})});if(window.TheanAdmin.onPostMaint)window.TheanAdmin.onPostMaint(function(v){PMAINT=v||null;if(admin&&adminView==='dash')render()})}}catch(e){}
   try{if(window.TheanAdmin&&window.TheanAdmin.onCallAway&&!window.__aSub){window.__aSub=1;window.TheanAdmin.onCallAway(function(v){CALLAWAY=v||null;if(admin&&adminView==='dash')render()})}}catch(e){}
   try{var d=localStorage.getItem(DRAFT_KEY);if(d){S=mediaName(Object.assign({},EMBED,upgrade(JSON.parse(d))));dirty=true}}catch(e){}
   render();
@@ -4368,7 +4371,7 @@ function studioOverview(){ovStart();
 function cardOverview(){ovStart();
   return '<div class="dhead"><div><h2>Card Studio</h2><p>Menu card clients, their logins, service periods and templates.</p></div><button class="btn" data-act="ccnew">'+I('plus')+' New client</button></div>'+
    '<div class="ovstats" data-ovst>'+ovStats()+'</div>'+
-   '<h3 class="dsub">Manage</h3><div class="dcards">'+dCard('users','Clients','Search, service period, templates, logins','data-act="cardapp"')+dCard('plus','New client','Create an account and a personal link','data-act="ccnew"')+dCard('image','Templates','All card designs you can give to clients','data-dash="c_tpl"')+dCard('info','Terms and privacy','Card Studio terms and privacy policy','data-act="legal"')+'</div>'}
+   '<h3 class="dsub">Manage</h3><div class="dcards">'+dCard('users','Clients','Search, service period, templates, logins','data-act="cardapp"')+amaintCard('card')+dCard('plus','New client','Create an account and a personal link','data-act="ccnew"')+dCard('image','Templates','All card designs you can give to clients','data-dash="c_tpl"')+dCard('info','Terms and privacy','Card Studio terms and privacy policy','data-act="legal"')+'</div>'}
 /* show long lists 9 at a time with page buttons 1 2 3 (items stay in the page, so ticks are kept) */
 function pgApply(box,sel,per){if(!box)return;var it=[].slice.call(box.querySelectorAll(sel)),n=Math.ceil(it.length/per),old=box.querySelector('.pgr');if(old)old.remove();if(n<2)return;
   var pg=document.createElement('div');pg.className='pgr';box.appendChild(pg);
@@ -4448,7 +4451,7 @@ function einvOverview(){if(!EOV.on){EOV.on=true;window.TheanAdmin.onCards(functi
   return '<div class="dhead"><div><h2>Thean E-Invitation</h2><p>Online wedding invitations at <b>kongthean.com/e-invitation</b>. Clients can create a free account there themselves, or you create one for them. Guest links look like kongthean.com/e-invitation/(invitation)/(guest)/.</p></div><button class="btn" data-act="einew">'+I('plus')+' New client</button></div>'+
    (RQ.length?'<div class="ereqs"><h3 class="dsub">Asked for a package ('+RQ.length+')</h3>'+RQ.map(function(c){return '<button type="button" class="ccrow" data-eview="'+esc(c.id)+'"><span class="ccid">'+esc(ccId(c.id))+'</span><span class="ccm"><b>'+esc(c.name||'Client')+'</b><small>@'+esc(c.username||'')+' · '+esc(c.req.guests||'')+' guest names'+(c.req.price?' · '+esc(c.req.price):'')+' · '+ccFmt(c.req.at)+'</small></span><span class="ccs req">Review</span></button>'}).join('')+'</div>':'')+
    (EOV.c?'<div class="ccstats">'+[['Clients',L.length],['With a package',cnt.ok+cnt.warn],['Free only',cnt.free],['Asked for a package',cnt.req]].map(function(x){return '<div class="ccst"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>'}).join('')+'</div>':'<div class="dempty">Loading…</div>')+
-   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn soft" data-act="einvapp">'+I('users')+' All clients</button><button class="btn soft" data-dash="c_inv">'+I('invite')+' Templates & styles</button><a class="btn soft" href="/e-invitation/" target="_blank" rel="noopener">'+I('globe')+' Open E-Invitation</a></div>'+lpvBox()}
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn soft" data-act="einvapp">'+I('users')+' All clients</button><button class="btn soft" data-dash="c_inv">'+I('invite')+' Templates & styles</button><a class="btn soft" href="/e-invitation/" target="_blank" rel="noopener">'+I('globe')+' Open E-Invitation</a></div><div class="dcards" style="margin-top:14px">'+amaintCard('einv')+'</div>'+lpvBox()}
 /* E-Invitation free sign-up: plans, prices and opening Premium */
 var EIP=null;function einvP(){if(EIP)return Promise.resolve(EIP);return window.TheanAdmin.einvGet().then(function(v){EIP=v||{};return EIP}).catch(function(){EIP={};return EIP})}
 function einvPlanRows(){var L=(EIP&&EIP.plans)||{};return Object.keys(L).map(function(k){return Object.assign({k:k},L[k])}).filter(function(x){return x.price&&x.guests}).sort(function(a,b){return (+a.guests||0)-(+b.guests||0)})}
@@ -4710,6 +4713,7 @@ function renderDash(){
   return '<div class="dash"><header class="dtop"><img class="dlogo" alt="" src="/icons/admin-favicon-96.png"><div class="dttl"><b>Website editor</b><small>'+esc((adminUser&&adminUser.agent&&adminUser.agent.name)||'')+'</small></div><span class="dpub" data-pubst>'+pubHtml()+'</span>'+
     '<div class="dtools"><a class="btn sm soft" target="_blank" href="./'+(MAINT&&MAINT.on?'?preview=1':'')+'">'+I('globe')+(MAINT&&MAINT.on?' Preview website':' View website')+'</a><a class="btn sm soft" target="_blank" href="./#check">'+I('info')+' Check website</a><button class="btn sm soft" data-act="pagemode">'+I('edit')+' Edit on page</button><a class="btn sm soft" href="agent">'+I('chat')+' Inbox</a><button class="btn sm soft" data-act="exit">Sign out</button></div></header>'+
     '<div class="derr" data-puberr hidden></div>'+(MAINT&&MAINT.on?'<div class="dmaint">'+I('gear')+'<span><b>Website maintenance is ON.</b> Visitors see the maintenance screen'+(MAINT.chat===false?' and cannot chat.':' and can only use the chat.')+'</span><button class="btn sm soft" data-act="maintedit">Edit message</button><button class="btn sm" data-act="maint">Turn off</button></div>':'')+
+    ['card','einv'].map(function(ap){var v=APPM[ap];return v&&v.on?'<div class="dmaint">'+I('gear')+'<span><b>'+AMN[ap]+' maintenance is ON.</b> Customers see the maintenance screen'+(v.chat===false?'.':', but can still chat with us.')+'</span><button class="btn sm soft" data-act="amlink_'+ap+'">Team link</button><button class="btn sm soft" data-act="am_'+ap+'">Edit message</button><button class="btn sm" data-act="amoff_'+ap+'">Turn off</button></div>':''}).join('')+
     (PMAINT&&PMAINT.on?'<div class="dmaint">'+I('gear')+'<span><b>Thean Studio maintenance is ON.</b> Customers see the maintenance screen and cannot post'+(PMAINT.chat===false?'.':', but can still chat with us.')+'</span><button class="btn sm soft" data-act="pmlink">Team link</button><button class="btn sm soft" data-act="pmaint">Edit message</button><button class="btn sm" data-act="pmoff">Turn off</button></div>':'')+
     '<div class="dbody"><nav class="dnav">'+svcNav()+'</nav><main class="dmain">'+dashSection()+'</main></div></div>';
 }
@@ -4943,13 +4947,13 @@ function awaySet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setCallAway){t
   window.TheanAdmin.setCallAway(v).then(function(){CALLAWAY=v;if(msg)toast(msg);render()}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change the phone line':'Not saved: '+(e&&(e.code||e.message)))})}
 function awayToggle(){var a=Object.assign({},CALLAWAY||{});a.on=!a.on;a.at=Date.now();awaySet(a,a.on?'Away is ON. Callers hear the closed message.':'Away is OFF. Calls ring normally'+(a.sched?' during your opening hours.':'.'))}
 function maintCardWeb(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')}
-function maintCard(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')+pmaintCard()}
+function maintCard(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')+pmaintCard()+amaintCard('card')+amaintCard('einv')}
 function maintSet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setMaint){toast('Not connected yet, try again in a moment');return}
   window.TheanAdmin.setMaint(v).then(function(){toast(msg)}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change maintenance mode':'Not saved: '+(e&&(e.code||e.message)))})}
 function maintToggle(){var cur=Object.assign({},MAINT||{});cur.on=!cur.on;cur.at=Date.now();maintSet(cur,cur.on?'Maintenance mode is ON. Visitors now see the maintenance screen.':'Maintenance mode is OFF. The website is open again.')}
-function maintEdit(which){var post=which==='post',c=(post?PMAINT:MAINT)||{};
+function maintEdit(which){var app=(which==='card'||which==='einv')?which:'',post=which==='post'||!!app,c=(app?APPM[app]:post?PMAINT:MAINT)||{};
   var chk=function(k,on,lbl){return '<label class="f" style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-'+k+' style="width:auto"'+(on?' checked':'')+'> '+lbl+'</label>'};
-  var m=modal(post?'Thean Studio maintenance':'Website maintenance','<p style="margin:0 0 6px;color:var(--muted)">'+(post?'Customers of Thean Studio see this screen and cannot post. You and your team can still use the app.':'Visitors see this screen instead of the website. You and your team can still use Admin and the Inbox.')+' Leave a box empty to use the standard text. Both languages are shown.</p>'+
+  var m=modal(app?AMN[app]+' maintenance':post?'Thean Studio maintenance':'Website maintenance','<p style="margin:0 0 6px;color:var(--muted)">'+(app?'Customers of '+AMN[app]+' see this screen and cannot use the app. Your team opens it with the Team link.':post?'Customers of Thean Studio see this screen and cannot post. You and your team can still use the app.':'Visitors see this screen instead of the website. You and your team can still use Admin and the Inbox.')+' Leave a box empty to use the standard text. Both languages are shown.</p>'+
     chk('mon',c.on,'<span style="color:#b3362f">Maintenance mode is ON</span>')+
     fieldHtml(['ttl','Big title','bi'],{en:c.titleEn||'',km:c.titleKm||''})+
     fieldHtml(['msg','Small text below the title','biarea'],{en:c.en||'',km:c.km||''})+
@@ -4961,7 +4965,8 @@ function maintEdit(which){var post=which==='post',c=(post?PMAINT:MAINT)||{};
     '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn soft" type="button" data-close>Cancel</button><button class="btn" type="button" data-mok>Save</button></div>');
   m.querySelector('[data-mok]').onclick=function(){var g=function(k,l){return m.querySelector('[data-k="'+k+'"][data-l="'+l+'"]').value.trim()},q=function(k){return m.querySelector('[data-'+k+']').checked};
     var v={on:q('mon'),titleEn:g('ttl','en'),titleKm:g('ttl','km'),en:g('msg','en'),km:g('msg','km'),backEn:g('back','en'),backKm:g('back','km'),chat:q('mchatok'),contacts:q('mcontacts'),at:Date.now()};m.remove();
-    var name=post?'Thean Studio':'Website';
+    var name=app?AMN[app]:post?'Thean Studio':'Website';
+    if(app){amaintSet(app,v,v.on?'Saved. '+name+' maintenance is ON.':'Saved. '+name+' maintenance is OFF.');return}
     (post?pmaintSet:maintSet)(v,v.on?'Saved. '+name+' maintenance is ON.':'Saved. '+name+' maintenance is OFF.')}}
 var PMAINT=null;
 function pmHash(k){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(k))).then(function(h){return [].map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
@@ -4978,6 +4983,16 @@ function pmaintSet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setPostMaint
   var wasOn=!!(PMAINT&&PMAINT.on&&PMAINT.keyHash),T=window.TheanAdmin;
   var keyP=v.on?(wasOn?Promise.resolve(PMAINT.keyHash):(function(){var k=pmNewKey();return T.setPMKey(k).then(function(){return pmHash(k)})})()):T.setPMKey(null).then(function(){return null},function(){return null});
   keyP.then(function(h){v.keyHash=h||null;return T.setPostMaint(v)}).then(function(){PMAINT=v;toast(msg+(v.on&&!wasOn?' Tap "Team link" in the red bar to let your team sign in.':''));if(admin&&adminView==='dash')render()}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change maintenance mode':'Not saved: '+(e&&(e.code||e.message)))})}
+var APPM={card:null,einv:null},AMN={card:'Card Studio',einv:'E-Invitation'};
+function amaintCard(ap){var on=APPM[ap]&&APPM[ap].on;return dCard('gear',AMN[ap]+' maintenance',on?'ON: customers see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show customers of '+AMN[ap]+' a maintenance screen.','data-act="am_'+ap+'"')}
+function amaintSet(ap,v,msg){var T=window.TheanAdmin;if(!T||!T.setAppMaint){toast('Not connected yet, try again in a moment');return}var cur=APPM[ap],wasOn=!!(cur&&cur.on&&cur.keyHash);
+  var keyP=v.on?(wasOn?Promise.resolve(cur.keyHash):(function(){var k=pmNewKey();return T.setAppMKey(ap,k).then(function(){return pmHash(k)})})()):T.setAppMKey(ap,null).then(function(){return null},function(){return null});
+  keyP.then(function(h){v.keyHash=h||null;return T.setAppMaint(ap,v)}).then(function(){APPM[ap]=v;toast(msg+(v.on&&!wasOn?' Tap "Team link" in the red bar to let your team in.':''));if(admin&&adminView==='dash')render()}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'No permission: the database rules must allow settings/public/'+ap+'Maint and settings/private/'+ap+'MaintKey for the owner.':'Not saved: '+(e&&(e.code||e.message)))})}
+function amTeamLink(ap){var T=window.TheanAdmin;if(!T||!T.getAppMKey)return;var cur=APPM[ap];if(!(cur&&cur.on)){toast('The team link exists only while '+AMN[ap]+' maintenance is ON.');return}
+  T.getAppMKey(ap).then(function(k){if(k&&cur.keyHash)return k;k=pmNewKey();return T.setAppMKey(ap,k).then(function(){return pmHash(k)}).then(function(h){var v=Object.assign({},cur,{keyHash:h});return T.setAppMaint(ap,v).then(function(){APPM[ap]=v;return k})})}).then(function(k){if(!k)return;
+    var url=location.origin.replace(/\/$/,'')+(ap==='card'?'/studio/card/':'/e-invitation/')+'?team='+k;
+    var m=modal('Team link for '+AMN[ap],'<p style="margin:0 0 8px;color:var(--muted)">Send this link only to your team. It opens '+AMN[ap]+' during maintenance on that phone or computer. It stops working as soon as you turn maintenance off.</p><input readonly data-pml value="'+esc(url)+'" style="width:100%;font-size:.9rem" onclick="this.select()"><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn soft" type="button" data-close>Close</button><button class="btn" type="button" data-pmcopy>Copy link</button></div>');
+    m.querySelector('[data-pmcopy]').onclick=function(){try{navigator.clipboard.writeText(url).then(function(){toast('Team link copied')})}catch(e){m.querySelector('[data-pml]').select();document.execCommand('copy');toast('Team link copied')}}}).catch(function(e){toast('Problem: '+(e&&(e.code||e.message)))})}
 function pmaintCard(){var on=PMAINT&&PMAINT.on;return dCard('gear','Thean Studio maintenance',on?'ON: customers see the maintenance screen in the app. Tap to edit or turn off.':'Off. Tap to show customers of Thean Studio a maintenance screen.','data-act="pmaint"')}
 function skinForm(){var k=(S.ui&&S.ui.skin)||'thean';
   var m=modal('Website theme','<p style="margin:0 0 12px;color:var(--muted)">Choose the look new visitors see first. Each visitor can still change it with the Theme switch at the very bottom of the website.</p><div style="display:grid;gap:10px">'+[['thean','Thean Green & Gold','Deep green and gold taken from the new Thean logo'],['classic','Classic','Misty stone greys, the original look'],['heritage','Khmer Heritage','Sandstone, gold and lacquer red with Khmer ornament'],['apsara','Apsara Night','Jade, lotus and night-sky indigo with gold kbach, floating lanterns and twinkling stars'],['kbach','Kbach Gold','Black lacquer tiles with moving gold kbach patterns and gold Khmer cultural icons'],['water','Water Festival','Cream and river blue by day, maroon and gold at night, with dragon boats, paddles and waves'],['pchum','Pchum Ben','Pagoda scenes and festival icons; visitors choose light, dark or automatic']].map(function(o){return '<button type="button" class="skpick'+(k===o[0]?' on':'')+'" data-sk="'+o[0]+'"><i class="sw sw-'+o[0]+'"></i><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></button>'}).join('')+'</div>');
@@ -5864,6 +5879,11 @@ if(ADMIN_PAGE){
     async setPMKey(k){await loadFb();await fb.set('settings/private/postMaintKey',k)},
     async getPMKey(){await loadFb();return await fb.get('settings/private/postMaintKey')},
     onPostMaint(cb){loadFb().then(()=>fb.on('settings/public/postMaint',cb)).catch(()=>{})},
+    /* Card Studio (card) and E-Invitation (einv) maintenance */
+    async setAppMaint(app,v){await loadFb();await fb.set('settings/public/'+app+'Maint',v)},
+    async setAppMKey(app,k){await loadFb();await fb.set('settings/private/'+app+'MaintKey',k)},
+    async getAppMKey(app){await loadFb();return await fb.get('settings/private/'+app+'MaintKey')},
+    onAppMaint(app,cb){loadFb().then(()=>fb.on('settings/public/'+app+'Maint',cb)).catch(()=>{})},
     async setCallAway(v){await loadFb();await fb.set('settings/public/callAway',v)},
     async pushQueue(v){await loadFb();const u=await authUser();v.at=TS;v.status='queued';v.by=(u&&u.email)||'';return fb.push('push/queue',v)},
     onPushQueue(cb){let off=null,dead=false;loadFb().then(()=>{if(!dead)off=fb.onRecent('push/queue','at',15,cb)}).catch(()=>{});return()=>{dead=true;try{off&&off()}catch(e){}}},
