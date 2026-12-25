@@ -553,7 +553,7 @@ function applyChatText(ct){if(!ct||typeof ct!=='object')return;const M={autoEnd:
     if(ct.bLive&&ct.bLive[lg])BTN[lg].live=ct.bLive[lg];if(ct.bMore&&ct.bMore[lg])BTN[lg].more=ct.bMore[lg]})}
 const ekey=e=>String(e||'').toLowerCase().split('.').join(',');
 const isOwner=()=>!!agent&&(agent.role==='owner'||!agent.role);
-const RKN=r=>({owner:'CEO',it:'IT Manager',verifier:'Verifier Officer',content_mgr:'Content Manager',content_editor:'Content Editor',client_mgr:'Client Manager',finance:'Finance',support:'Support Agent',agent:'Support Agent',viewer:'Viewer'})[r||'owner']||'Team member';
+const RKN=r=>({owner:'Founder & CEO',it:'IT Manager',verifier:'Approval Officer',content_mgr:'Content Manager',content_editor:'Content Editor',client_mgr:'Client Manager',finance:'Finance Officer',support:'Customer Support',agent:'Customer Support',viewer:'Viewer'})[r||'owner']||'Team member';
 const ENDED={en:'Your chat session has ended. Thank you for contacting us today.',km:'វគ្គជជែករបស់អ្នកបានបញ្ចប់។ អរគុណសម្រាប់ការទាក់ទងមកយើងនៅថ្ងៃនេះ។'};
 const SYS={close:{en:()=>'This chat was closed. Thank you! Send a message any time if you need more help.',km:()=>'ការជជែកនេះត្រូវបានបិទ។ អរគុណ! ផ្ញើសារមកពេលណាក៏បាន ប្រសិនបើត្រូវការជំនួយបន្ថែម។'}};
 
