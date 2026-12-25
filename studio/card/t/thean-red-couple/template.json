@@ -100,52 +100,52 @@
   "slots": [
     {
       "k": "name",
-      "x": 271.67,
+      "x": 272.92,
       "y": 86.32,
       "size": 20.1,
       "font": "title",
       "align": "center",
-      "maxw": 224.97,
+      "maxw": 229.6,
       "color": "#b3121b"
     },
     {
       "k": "svc",
-      "x": 271.67,
+      "x": 272.92,
       "y": 110.38,
       "size": 10.05,
       "font": "text",
       "align": "center",
-      "maxw": 224.97,
+      "maxw": 229.6,
       "color": "#7a1a12"
     },
     {
       "k": "addr",
-      "x": 271.67,
+      "x": 272.92,
       "y": 126.73,
       "size": 9.57,
       "font": "text",
       "align": "center",
-      "maxw": 224.97,
+      "maxw": 229.6,
       "color": "#7a1a12"
     },
     {
       "k": "tel",
-      "x": 271.67,
+      "x": 272.92,
       "y": 145.97,
       "size": 11.97,
       "font": "latin",
       "align": "center",
-      "maxw": 224.97,
+      "maxw": 229.6,
       "color": "#b3121b"
     },
     {
       "k": "menu",
-      "x": 49.57,
+      "x": 46.27,
       "y": 247.96,
       "size": 12.92,
       "font": "menu",
       "align": "left",
-      "maxw": 181.89,
+      "maxw": 185.6,
       "color": "#6a1410",
       "t": "list",
       "gap": 21.06,
@@ -156,26 +156,26 @@
     },
     {
       "k": "closing",
-      "x": 145.3,
+      "x": 143.97,
       "y": 426.91,
       "size": 11.97,
       "font": "title",
       "align": "center",
-      "maxw": 191.46,
+      "maxw": 195.4,
       "color": "#b3121b"
     },
     {
       "k": "date",
-      "x": 145.3,
+      "x": 143.97,
       "y": 451.92,
       "size": 11.97,
       "font": "latin",
       "align": "center",
-      "maxw": 181.89,
+      "maxw": 185.6,
       "color": "#b3121b",
       "t": "date",
       "format": "dd-mm-yyyy"
     }
   ],
-  "v": 3
+  "v": 4
 }

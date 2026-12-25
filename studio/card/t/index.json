@@ -6,7 +6,7 @@
       "km": "ស៊ុមផ្កាខ្មែរ"
     },
     "client": "ចុងភៅខូវ ស៊ាង",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "khovsieng-gold",
@@ -15,7 +15,7 @@
       "km": "ស៊ុមពណ៌មាស"
     },
     "client": "ចុងភៅខូវ ស៊ាង",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "khovsieng-orange",
@@ -24,7 +24,7 @@
       "km": "ស៊ុមពណ៌ទឹកក្រូច"
     },
     "client": "ចុងភៅខូវ ស៊ាង",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "khovsieng-coral",
@@ -33,7 +33,7 @@
       "km": "ស៊ុមពណ៌ផ្កាឈូក"
     },
     "client": "ចុងភៅខូវ ស៊ាង",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-lotus-crown",
@@ -42,7 +42,7 @@
       "km": "មកុដផ្កាឈូក"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-lotus-banner",
@@ -51,7 +51,7 @@
       "km": "ផ្កាឈូក និងក្បាច់មាស"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-gold-classic",
@@ -60,7 +60,7 @@
       "km": "ស៊ុមមាសបុរាណ"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-blue-classic",
@@ -69,7 +69,7 @@
       "km": "ស៊ុមខៀវបុរាណ"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-gold-scroll",
@@ -78,7 +78,7 @@
       "km": "ស៊ុមក្បាច់មាស"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-gold-corner",
@@ -87,7 +87,7 @@
       "km": "ស៊ុមជ្រុងមាស"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-white-roses",
@@ -96,7 +96,7 @@
       "km": "ស៊ុមផ្កាកុលាបស"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-red-couple",
@@ -105,7 +105,7 @@
       "km": "ពណ៌ក្រហម អាពាហ៍ពិពាហ៍ចិន"
     },
     "client": "",
-    "thumb": "thumb.jpg?v=3"
+    "thumb": "thumb.jpg?v=4"
   },
   {
     "id": "thean-green-gold",
@@ -114,7 +114,7 @@
       "km": "ស៊ុមបៃតង និងមាស"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=3"
   },
   {
     "id": "thean-green-garden",
@@ -123,7 +123,7 @@
       "km": "សួនច្បារបៃតង អាពាហ៍ពិពាហ៍"
     },
     "client": "",
-    "thumb": "thumb.jpg?v=3"
+    "thumb": "thumb.jpg?v=4"
   },
   {
     "id": "thean-gold-swirl",
@@ -132,7 +132,7 @@
       "km": "ជ្រុងក្បាច់មាស"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=2"
   },
   {
     "id": "thean-gold-flower",
@@ -141,7 +141,7 @@
       "km": "ស៊ុមផ្កាមាស"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=2"
   },
   {
     "id": "thean-tan-pattern",
@@ -150,7 +150,7 @@
       "km": "ផ្ទៃត្នោត មានផ្កា"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=2"
   },
   {
     "id": "thean-tan-gold",
@@ -159,7 +159,7 @@
       "km": "ស៊ុមត្នោត និងមាស"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=2"
   },
   {
     "id": "thean-grey-damask",
@@ -168,7 +168,7 @@
       "km": "ក្បាច់ពណ៌ប្រផេះ"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=2"
   },
   {
     "id": "thean-red-happiness",
@@ -177,6 +177,6 @@
       "km": "ក្រហម សុភមង្គលទ្វេ"
     },
     "client": "",
-    "thumb": "thumb.jpg"
+    "thumb": "thumb.jpg?v=2"
   }
 ]
