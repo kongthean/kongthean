@@ -1424,7 +1424,7 @@ var PMKH=null;
 function pmBypass(){return !!(PMKH&&PM&&PM.keyHash&&PMKH===PM.keyHash)}
 function pmLink(k,v){v=String(v||'').trim();if(k==='email')return 'mailto:'+v;if(k==='phone')return 'tel:'+v.replace(/[^\d+]/g,'');
   var pre={telegram:'t.me/',messenger:'m.me/'};if(pre[k]&&!/^https?:/i.test(v)&&v.indexOf('/')<0)v=pre[k]+v.replace(/^@/,'');return /^https?:/i.test(v)?v:'https://'+v}
-function pmDraw(){var m=PM,inn=ACC.st==='in',team=inn&&ACC.team,on=!!(m&&m.on)&&!team&&!(pmBypass()&&!inn),el=$('pmaint');
+function pmDraw(){var m=PM,inn=ACC.st==='in',team=inn&&ACC.team&&!(m&&m.lockTeam&&!pmBypass()),on=!!(m&&m.on)&&!team&&!(pmBypass()&&!inn),el=$('pmaint');/* lockTeam (Admin tick): team accounts also need the Team link */
   document.body.classList.toggle('pm-on',on);document.body.classList.toggle('pm-nochat',!!(m&&m.on&&!team&&m.chat===false));
   if(!on){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.id='pmaint';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
