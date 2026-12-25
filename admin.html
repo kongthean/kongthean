@@ -5579,6 +5579,7 @@ function altLinks(){const Lk=T.S.links||{};return '<div class="tc-alt">'+['messe
 function chatLive(){return !!(chat&&(chat.status==='waiting'||chat.status==='assigned'))}
 function msgHtml(m,isLast){
   if(m.staff)return '';
+  if(m.fbReply&&m.from==='visitor')return ''; /* the feedback answer shows only to the team; the customer sees the thank-you on the card */
   if(m.from==='system')return '<div class="tc-sys">'+esc(m.text)+(m.alt?altLinks():'')+'</div>';
   const out=m.from==='visitor',by=m.from==='agent'?(m.agentName||'Agent'):m.from==='bot'?w('assistant'):'';
   let h='<div class="tc-m '+(out?'out':'in')+'">'+(by?'<span class="by">'+esc(by)+(m.from==='agent'?' · '+esc(w('live')):'')+'</span>':'')+esc(m.kind==='fb'&&!m.text?w('fbMsg'):m.text)+
