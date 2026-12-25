@@ -1245,7 +1245,7 @@ Object.assign(TX.km,{oLogo:'ឡូហ្គោ',oLogoT:'បញ្ចូលឡូ
 IC.flip='<path d="M12 3v18"/><path d="M8 7L3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/>';IC.ctr='<path d="M12 3v18"/><rect x="6" y="8" width="12" height="8" rx="1"/>';IC.trash='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
 const OCOL=['gold','#a61c24','#5c0f14','#b5843f','#1f1f1f','#ffffff'];
 const OST=[['d3','#a61c24'],['dbig','#a61c24'],['knot','#8c1d24'],['swirl','#d42a20'],['chain','#5c0f14'],['star','gold'],['staro','#c9962f'],['stars3','gold'],['leaf','#b5843f'],['petal4','#b8862b'],['dcross','gold'],['heart','gold'],['plain','gold'],['dots','#a61c24']];
-const CS_VER='2026.12.25 10:30'; /* updated on every change: shows at the bottom so you can see the new version has arrived */
+const CS_VER='2026.12.25 11:12'; /* updated on every change: shows at the bottom so you can see the new version has arrived */
 /* flourish dividers: pictures in fd/, each in gold and grey */
 const FDS=['scroll','frame','thin','dots','damask','swoosh','arrow','fleur'];let FDC='gold';const FDIMG={};
 function fdLoad(V){const O=(V&&V.__obj)||{};return Promise.all(Object.values(O).filter(o=>o&&o.t==='fd').map(o=>{const n=o.k+'-'+(o.c||'gold');if(FDIMG[n])return null;return new Promise(r=>{const im=new Image();im.onload=()=>{FDIMG[n]=im;r()};im.onerror=()=>r();im.src='fd/'+n+'.png'})}))}

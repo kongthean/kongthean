@@ -110,7 +110,7 @@ const W = {
    busy:'Sorry, all our agents are busy right now. Please try again later. You can keep chatting with me in the meantime.',
    ended:'Your chat session has ended. Thank you for contacting us today.',endedSys:'The customer ended the live chat.',
    more:'What would you like to know?',noLive:'Live chat is not available at the moment. You can still reach our team here:',
-   peek:'New message from our team',typing:'typing',assistant:'Assistant',
+   peek:'New message from our team',typing:'typing',assistant:'Assistant',fbMsg:'Your feedback is very important to us, and we would like to know how you think we are doing.',fbAsk:'Please rate us from 1 to 5, where 5 is the best and 1 is the lowest.',fbLowQ:'We are sorry the service was not good. What should we improve?',fbHighQ:'Thank you! What did you like the most?',fbLowOpts:'Hard to use the website\nSlow reply\nThe agent was not helpful\nInformation was not clear\nThe problem was not solved',fbHighOpts:'Fast reply\nFriendly and helpful\nClear information\nProblem solved\nEasy to use',fbMore:'Additional comments (please specify)',fbSend:'Submit',fbThanks:'Thank you for your feedback!',
    bLive:'Talk to Live Agent',bCall:'Call us',bMore:'More Options',bEnd:'End Live Chat',
    opts:[['plan','Plan my trip'],['culture','Culture & traditions'],['dest','Destinations'],['time','Best time to visit'],['stay','Where to stay'],['tips','Travel tips'],['contact','Contact']],
    autoEnd:'This chat was closed automatically after {min} minutes without new messages. Send us a message any time if you need more help.',
@@ -131,7 +131,7 @@ const W = {
    busy:'សូមអភ័យទោស ភ្នាក់ងាររបស់យើងទាំងអស់កំពុងរវល់នៅពេលនេះ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។ អ្នកអាចបន្តជជែកជាមួយខ្ញុំក្នុងពេលនេះ។',
    ended:'វគ្គជជែករបស់អ្នកបានបញ្ចប់។ អរគុណសម្រាប់ការទាក់ទងមកយើងនៅថ្ងៃនេះ។',endedSys:'អតិថិជនបានបញ្ចប់ការជជែកផ្ទាល់។',
    more:'តើអ្នកចង់ដឹងអំពីអ្វី?',noLive:'ការជជែកផ្ទាល់មិនទាន់អាចប្រើបានទេពេលនេះ។ អ្នកនៅតែអាចទាក់ទងក្រុមការងាររបស់យើងតាម៖',
-   peek:'សារថ្មីពីក្រុមការងាររបស់យើង',typing:'កំពុងសរសេរ',assistant:'ជំនួយការ',
+   peek:'សារថ្មីពីក្រុមការងាររបស់យើង',typing:'កំពុងសរសេរ',assistant:'ជំនួយការ',fbMsg:'មតិកែលម្អរបស់អ្នកមានសារៈសំខាន់ណាស់សម្រាប់យើង ហើយយើងចង់ដឹងថាអ្នកគិតយ៉ាងណាចំពោះសេវាកម្មរបស់យើង។',fbAsk:'ដោយផ្អែកលើបទពិសោធន៍រួម សូមវាយតម្លៃយើងពី 1 ដល់ 5 ដែល 5 ជាចំណាត់ថ្នាក់ល្អបំផុត និង 1 ជាចំណាត់ថ្នាក់ទាបបំផុត។',fbLowQ:'ខ្ញុំសុំទោសដែលអ្នកទទួលបានសេវាកម្មមិនល្អ តើអ្នកយល់ថាយើងខ្ញុំគួរតែពង្រឹងបន្ថែមលើចំណុចណាខ្លះ?',fbHighQ:'អរគុណ! តើអ្នកពេញចិត្តចំណុចណាខ្លះ?',fbLowOpts:'ពិបាកប្រើប្រាស់គេហទំព័រ\nការឆ្លើយតបយឺតយ៉ាវ\nភ្នាក់ងារគ្មានជំនាញ\nព័ត៌មានមិនច្បាស់លាស់\nការដោះស្រាយមិនត្រឹមត្រូវ',fbHighOpts:'ឆ្លើយតបរហ័ស\nរួសរាយ និងជួយបានល្អ\nព័ត៌មានច្បាស់លាស់\nដោះស្រាយបញ្ហាបាន\nងាយស្រួលប្រើ',fbMore:'មតិបន្ថែម (សូមបញ្ជាក់)',fbSend:'ដាក់ស្នើ',fbThanks:'អរគុណសម្រាប់មតិកែលម្អរបស់អ្នក!',
    bLive:'ជជែកជាមួយភ្នាក់ងារ',bCall:'ហៅមកយើង',bMore:'ជម្រើសផ្សេងៗ',bEnd:'បញ្ចប់ការជជែកផ្ទាល់',
    opts:[['plan','រៀបចំដំណើររបស់ខ្ញុំ'],['culture','វប្បធម៌ និងប្រពៃណី'],['dest','គោលដៅទេសចរណ៍'],['time','ពេលល្អសម្រាប់ទស្សនា'],['stay','កន្លែងស្នាក់នៅ'],['tips','គន្លឹះធ្វើដំណើរ'],['contact','ទំនាក់ទំនង']],
    autoEnd:'ការជជែកនេះត្រូវបានបិទដោយស្វ័យប្រវត្តិ បន្ទាប់ពី {min} នាទីដោយគ្មានសារថ្មី។ សូមផ្ញើសារមកយើងពេលណាក៏បាន ប្រសិនបើត្រូវការជំនួយបន្ថែម។',
@@ -565,9 +565,10 @@ function msgHtml(m,isLast){
   if(m.staff)return '';
   if(m.from==='system')return '<div class="tc-sys">'+esc(m.text)+(m.alt?altLinks():'')+'</div>';
   const out=m.from==='visitor',by=m.from==='agent'?(m.agentName||'Agent'):m.from==='bot'?w('assistant'):'';
-  let h='<div class="tc-m '+(out?'out':'in')+'">'+(by?'<span class="by">'+esc(by)+(m.from==='agent'?' · '+esc(w('live')):'')+'</span>':'')+esc(m.text)+
+  let h='<div class="tc-m '+(out?'out':'in')+'">'+(by?'<span class="by">'+esc(by)+(m.from==='agent'?' · '+esc(w('live')):'')+'</span>':'')+esc(m.kind==='fb'&&!m.text?w('fbMsg'):m.text)+
     (m.links&&m.links.length?'<span class="lk">'+m.links.map(x=>'<a href="'+esc(safeHref(x.h))+'"'+(/^https/.test(x.h)?' target="_blank" rel="noopener"':' data-nav')+'>'+esc(x.l)+'</a>').join('')+'</span>':'');
   if(m.form&&getForm(m.form)&&m.from!=='visitor')h+=formHtml(m);
+  if(m.kind==='fb'&&m.from!=='visitor')h+=fbHtml(m);
   if(m.file)h+=chatFileHtml(m.file);
   if(Array.isArray(m.imgs)&&m.imgs.length)h+='<span class="tc-imgs">'+m.imgs.filter(u=>/^https:\/\//.test(u)).map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener"><img alt="" src="'+esc(u)+'"></a>').join('')+'</span>';
   if(m.btns&&m.btns.length)h+='<span class="tc-btns">'+m.btns.map(b=>{const lk=chatLive()&&b.a!=='end';return '<button type="button" data-act="'+esc(b.a)+'"'+(lk?' class="lock" disabled tabindex="-1" aria-disabled="true"':isLast?'':' class="old"')+'>'+esc(b.l)+'</button>'}).join('')+'</span>';
@@ -581,6 +582,23 @@ window.THEAN_FORMS_DEF=defForms;
 function getForm(id){const C=T.S&&Array.isArray(T.S.chatForms)?T.S.chatForms:null,f=C&&C.find(x=>x&&x.id===id);return f&&Array.isArray(f.fields)?f:(defForms().find(x=>x.id===id)||null)}
 const fLab=(x,lg)=>String((x&&(x[lg]||x.en||x.km))||(x&&x.k)||'');
 function fLang(m){const t=String(m&&m.text||'');return /[ក-៿]/.test(t)?'km':(/[A-Za-z]/.test(t)?'en':L())}
+/* customer feedback: the team sends a feedback request (kind 'fb'); stars, then options that depend on the stars, a comment and Submit.
+   Texts are edited in Admin → Words & headings → Chat messages. Answers are kept in chats/<id>/fbs and shown in Admin → Feedback. */
+function fbOpts(k,lg){return String(w(k,lg)||'').split('\n').map(x=>x.trim()).filter(Boolean)}
+function fbHtml(m){const lg=L(),id=m.id||'',v=FV[id]||{},done=msgs.concat(local).find(x=>x.fbReply===id);
+  if(done){const s=+(done.fb&&done.fb.s)||0;return '<span class="tc-fdone">'+'★'.repeat(s)+'☆'.repeat(Math.max(0,5-s))+' · '+esc(w('fbThanks',lg))+'</span>'}
+  const s=+v.s||0;let h='<span class="tc-fb" data-fbid="'+esc(id)+'"><span class="tc-fbask">'+esc(w('fbAsk',lg))+'</span><span class="tc-stars">'+[1,2,3,4,5].map(n=>'<button type="button" data-fbstar="'+n+'" class="'+(n<=s?'on':'')+'" aria-label="'+n+'/5">★</button>').join('')+'</span>';
+  if(s){const low=s<=3,sel=v.o||[];h+='<span class="tc-fbq">'+esc(w(low?'fbLowQ':'fbHighQ',lg))+'</span>'+fbOpts(low?'fbLowOpts':'fbHighOpts',lg).map(o=>'<label class="tc-fbo"><input type="checkbox" data-fbopt="'+esc(o)+'"'+(sel.includes(o)?' checked':'')+'><span>'+esc(o)+'</span></label>').join('')+
+    '<textarea data-fbc rows="2" placeholder="'+esc(w('fbMore',lg))+'">'+esc(v.c||'')+'</textarea><button type="button" class="tc-fbsend" data-fbsend>'+esc(w('fbSend',lg))+'</button>'}
+  return h+'</span>'}
+async function submitFb(box){const id=box.dataset.fbid,v=FV[id]||{},lg=L(),s=+v.s||0;if(!s)return;const o=(v.o||[]).slice(0,12),c=String(v.c||'').trim().slice(0,1500);
+  const text='★'.repeat(s)+'☆'.repeat(5-s)+' ('+s+'/5)'+(o.length?'\n• '+o.join('\n• '):'')+(c?'\n'+c:'');
+  await say({from:'visitor',text,fbReply:id,fb:{s,o,c}});
+  try{if(fb&&user&&chat){await fb.push(CP()+'/fbs',{s,o,c,lang:lg,src:'chat',page:location.pathname,at:TS});await fb.update(CP(),{fbAt:TS,fbNew:true,updatedAt:TS,lastMsg:'Feedback '+s+'/5',lastFrom:'visitor',unreadAgent:INC(1)})}}catch(e){}
+  lastBody='';draw(true)}
+/* website feedback form (no chat needed): saved for the team in Admin → Feedback */
+window.THEAN_FEEDBACK=async function(o){await ensureChat(L());const d={s:Math.max(0,Math.min(5,+o.s||0)),o:[],c:String(o.c||'').trim().slice(0,2000),name:String(o.name||'').trim().slice(0,80),contact:String(o.contact||'').trim().slice(0,120),lang:L(),src:'form',page:location.pathname+location.hash,at:TS};
+  await fb.push(CP()+'/fbs',d);const up={fbAt:TS,fbNew:true};if(chat&&!chat.name&&d.name)up.name=d.name;if(chat&&!chat.contact&&d.contact)up.contact=d.contact;await fb.update(CP(),up);return true};
 function formHtml(m){const lg=fLang(m),fd=getForm(m.form),id=m.id||'',v=FV[id]||{};if(!fd)return '';
   if(msgs.some(x=>x.formReply===id)||(local.some(x=>x.formReply===id)))return '<span class="tc-fdone">'+esc(w('fSent',lg))+'</span>';
   let h='<span class="tc-cform" data-fid="'+esc(id)+'" data-fk="'+esc(m.form)+'" data-fl="'+lg+'">';
@@ -648,9 +666,12 @@ function draw(scroll){
     f.onsubmit=e=>{e.preventDefault();send(ta.value)};
     ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>520){e.preventDefault();send(ta.value)}});
     ta.addEventListener('input',()=>{ta.style.height='';ta.style.height=Math.min(110,ta.scrollHeight)+'px';typingPing()});
-    panel.addEventListener('input',e=>{const el=e.target.closest('[data-ff]');if(!el)return;const id=el.closest('[data-fid]').dataset.fid;FV[id]=FV[id]||{};FV[id][el.dataset.ff]=el.value});
+    panel.addEventListener('input',e=>{const fc=e.target.closest('[data-fbc]');if(fc){const id=fc.closest('[data-fbid]').dataset.fbid;FV[id]=FV[id]||{};FV[id].c=fc.value;return}const el=e.target.closest('[data-ff]');if(!el)return;const id=el.closest('[data-fid]').dataset.fid;FV[id]=FV[id]||{};FV[id][el.dataset.ff]=el.value});
     panel.addEventListener('change',e=>{const el=e.target.closest('[data-ff]');if(!el)return;const id=el.closest('[data-fid]').dataset.fid;FV[id]=FV[id]||{};FV[id][el.dataset.ff]=el.value});
     panel.addEventListener('click',e=>{const fs=e.target.closest('[data-fsend]');if(fs){const box=fs.closest('[data-fid]');fs.disabled=true;submitForm(box).catch(()=>{}).finally(()=>{fs.disabled=false});return}
+      const fst=e.target.closest('[data-fbstar]');if(fst){const id=fst.closest('[data-fbid]').dataset.fbid;FV[id]=FV[id]||{};const ns=+fst.dataset.fbstar;if((FV[id].s<=3)!==(ns<=3))FV[id].o=[];FV[id].s=ns;lastBody='';draw(false);return}
+      const fop=e.target.closest('[data-fbopt]');if(fop){const id=fop.closest('[data-fbid]').dataset.fbid;FV[id]=FV[id]||{};const L2=FV[id].o=(FV[id].o||[]).filter(x=>x!==fop.dataset.fbopt);if(fop.checked)L2.push(fop.dataset.fbopt);return}
+      const fsb=e.target.closest('[data-fbsend]');if(fsb){const box=fsb.closest('[data-fbid]');fsb.disabled=true;submitFb(box).catch(()=>{}).finally(()=>{fsb.disabled=false});return}
       const fu=e.target.closest('[data-fup]');if(fu){const box=fu.closest('[data-fid]'),id=box.dataset.fid,lg=L();const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;
         inp.onchange=async()=>{const files=[...inp.files].slice(0,3);if(!files.length)return;FV[id]=FV[id]||{};box.querySelectorAll('[data-ff]').forEach(el=>{FV[id][el.dataset.ff]=el.value});FV[id].imgs=FV[id].imgs||[];const msg=box.querySelector('[data-fupmsg]');msg.textContent=w('fUping',lg);
           for(const f of files){if(FV[id].imgs.length>=3)break;try{FV[id].imgs.push(await uploadShot(f));FV[id].upMsg=''}catch(er){FV[id].upMsg=w('fUpErr',lg)}}

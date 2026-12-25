@@ -70,6 +70,11 @@ body.admin #tc{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tc-thumbs img,.tc-imgs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .tc-imgs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .tc-fdone{display:block;margin-top:8px;font-size:.8rem;font-weight:600;color:var(--ok)}
+.tc-fb{display:grid;gap:8px;margin-top:10px;padding:10px;border-radius:12px;background:rgba(127,127,127,.08)}.tc-fbask,.tc-fbq{font-size:.85rem;font-weight:600}
+.tc-stars{display:flex;gap:4px}.tc-stars button{border:0;background:none;font-size:1.9rem;line-height:1;color:#c9c9c9;cursor:pointer;padding:0 2px}.tc-stars button.on{color:#f0a832}
+.tc-fbo{display:flex;gap:8px;align-items:center;font-size:.85rem;cursor:pointer}.tc-fbo input{width:18px;height:18px;flex:none;margin:0}
+.tc-fb textarea{width:100%;box-sizing:border-box;border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:8px;font:inherit;font-size:.85rem;background:var(--surface,#fff);color:inherit;resize:vertical}
+.tc-fbsend{justify-self:center;border:0;border-radius:99px;padding:9px 26px;background:#f0a832;color:#1b1b1b;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
 .tc-clr{border:0;background:rgba(255,255,255,.14);color:inherit;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:1.1rem;flex:none;margin-left:auto}
 .tc-clr:hover{background:rgba(255,255,255,.25)}
 .tc-clr+.tc-x{margin-left:6px}
