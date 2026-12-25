@@ -4571,7 +4571,7 @@ function ivEdit(id,s,isNew){s.col=s.col||{};s.font=s.font||{};s.win=s.win||{x:14
 
 /* ---------- Feedback: answers from the chat (Get feedback in the Inbox) and the website feedback form ---------- */
 var FBD={list:null,f:'new',err:''};
-function fbSrc(x){var p=String(x.page||'');var site=p.indexOf('/studio/card')===0?'Card Studio':p.indexOf('/e-invitation')===0?'E-Invitation':'Website';return (x.src==='form'?'Feedback form':'Chat')+' · '+site}
+function fbSrc(x){var p=String(x.page||'');var site=p.indexOf('/studio/card')===0?'Card Studio':p.indexOf('/e-invitation')===0?'E-Invitation':p.indexOf('/publish')===0?'Thean Studio':'Website';return (x.src==='form'?'Feedback form':'Chat')+' · '+site}
 function fbStars(n){n=+n||0;return '<span class="fdbst">'+'★'.repeat(n)+'<i>'+'★'.repeat(Math.max(0,5-n))+'</i></span>'}
 function fbContactBtns(c){c=String(c||'').trim();if(!c)return '';var h='<span class="fdbct">'+esc(c)+'</span><button class="btn sm soft" data-fbcopy="'+esc(c)+'">Copy</button>',d=c.replace(/[^\d+]/g,'');
   if(/@/.test(c)&&/\./.test(c)&&!/^@/.test(c))h+='<a class="btn sm soft" href="mailto:'+esc(c)+'">Email</a>';else if(/^@|t\.me\//i.test(c))h+='<a class="btn sm soft" target="_blank" rel="noopener" href="https://t.me/'+esc(c.replace(/^@|.*t\.me\//i,''))+'">Telegram</a>';

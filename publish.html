@@ -159,7 +159,8 @@ body.out .top #chatBtn{display:none}
 .cm .tx{white-space:pre-line}.cm.in{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
 .cm.out{align-self:flex-end;background:#e9eef3;color:#0f2238;border-bottom-right-radius:4px}
 .cm .by{display:block;font-size:.74rem;font-weight:700;opacity:.65;margin-bottom:2px}.cm time{display:block;font-size:.68rem;opacity:.55;margin-top:3px;text-align:right}
-.cm-btns{display:grid;gap:6px;margin-top:10px}.cm-btns button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+.cm-btns{display:grid;gap:6px;margin-top:10px}
+.fbc2{display:grid;gap:8px;margin-top:8px;padding:10px;border-radius:12px;background:rgba(127,127,127,.08)}.fbc2 b{font-size:.88rem}.fbst2{display:flex;gap:4px}.fbst2 button{border:0;background:none;font-size:1.9rem;line-height:1;color:#c9c9c9;cursor:pointer;padding:0 2px}.fbst2 button.on{color:#f0a832}.fbo2{display:flex;gap:8px;align-items:center;font-size:.88rem;cursor:pointer}.fbo2 input{width:18px;height:18px;flex:none;margin:0}.fbc2 textarea{width:100%;box-sizing:border-box;min-height:64px;height:72px}.fbc2 .btn{justify-self:center}.fbdone{margin-top:8px;font-size:.82rem;font-weight:600;color:#1f9d55}.cm-btns button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .cm-btns button.old{opacity:.65}
 .cm-btns button.lock{background:var(--soft,#eef2f7);color:var(--muted);border-color:transparent;opacity:.55;cursor:default;pointer-events:none}
 .cm-sys{align-self:center;text-align:center;font-size:.78rem;color:var(--muted);background:var(--soft);border-radius:14px;padding:6px 12px;max-width:92%}
@@ -1513,7 +1514,9 @@ $('me').addEventListener('click',function(e){if(e.target===$('me')||e.target.clo
   if(a==='chat'){$('me').hidden=true;openChat();return}
   if(a==='out'){signOut();return}
   if(a==='copyid'){try{navigator.clipboard.writeText(myCid());toast(t('copied'))}catch(x){}return}
-  if(a==='edit'||a==='pw'||a==='del'||a==='devs'){MEF=MEF===a?'':a;msg('m10','','');drawMe();return}
+  if(a==='edit'||a==='pw'||a==='del'||a==='devs'||a==='fb'){MEF=MEF===a?'':a;msg('m10','','');drawMe();return}
+  if(/^fbs\d$/.test(a)){var keepC=($('fbCt')||{}).value,keepT=($('fbTx')||{}).value;FBV._form=+a.slice(3);drawMe();if($('fbCt'))$('fbCt').value=keepC||'';if($('fbTx'))$('fbTx').value=keepT||'';return}
+  if(a==='fbSend'){b.disabled=true;fbFormSend().then(function(){b.disabled=false});return}
   if(a==='saveEdit'){var nm=$('meN').value.trim(),ph=$('meP').value.trim(),fl=$('meF').value.trim();if(!nm){msg('m10','bad',esc(t('aeNeedName')));return}
     b.disabled=true;FBX.d.update(R('postusers/'+ACC.user.uid+'/profile'),{email:ACC.user.email||'',name:nm.slice(0,90),phone:ph.slice(0,40),fb:fl.slice(0,290)}).then(function(){MEF='';msg('m10','ok',esc(t('saved')));drawMe()}).catch(function(err){b.disabled=false;msg('m10','bad',esc(authErr(err)))});return}
   if(a==='savePw'){var o=$('meO').value,n=$('meNw').value;if(n.length<6){msg('m10','bad',esc(t('aeWeak')));return}b.disabled=true;
@@ -1534,7 +1537,7 @@ function drawMe(){var p=ACC.prof||{},em=ACC.user&&ACC.user.email||'',h='';
       '<span class="inc">'+esc(t('canPostTo'))+' '+esc(allowed().map(function(d){return t({fb:'dFbPost',fbs:'dFbStory',ig:'dIgPost',igs:'dIgStory',tg:'dTg'}[d])}).join(', '))+'</span>'+
       '<button class="btn sm" data-plans>'+esc(t(planOn()?'renew':'seePlans'))+'</button></div>'}
   var row=function(a,k,cls){return '<button class="merow'+(cls||'')+'" data-mea="'+a+'"><span>'+esc(t(k))+'</span><i></i></button>'};
-  h+='<div class="melist">'+(ACC.team?'':'<button class="merow" data-mea="devs"><span>'+esc(t('myDevs',{a:Object.keys(ACC.devices||{}).length,b:devLimit()}))+'</span><i></i></button>'+(MEF==='devs'?'<div class="meform"><ul class="devul">'+devList()+'</ul><p class="note" style="margin:4px 0 0">'+esc(t('devNote'))+'</p></div>':''))+row('set','postSettings')+row('chat','helpChat')+row('edit','editProfile')+
+  h+='<div class="melist">'+(ACC.team?'':'<button class="merow" data-mea="devs"><span>'+esc(t('myDevs',{a:Object.keys(ACC.devices||{}).length,b:devLimit()}))+'</span><i></i></button>'+(MEF==='devs'?'<div class="meform"><ul class="devul">'+devList()+'</ul><p class="note" style="margin:4px 0 0">'+esc(t('devNote'))+'</p></div>':''))+row('set','postSettings')+row('chat','helpChat')+row('fb','fbMenu')+(MEF==='fb'?'<div class="meform"><p class="note" style="margin:0 0 6px">'+esc(t('fbIntro'))+'</p><div class="fbst2">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-mea="fbs'+n+'" class="'+(n<=(FBV._form||0)?'on':'')+'" aria-label="'+n+'/5">★</button>'}).join('')+'</div><label class="f" for="fbCt">'+esc(t('fbContact'))+'</label><input type="text" id="fbCt" inputmode="tel" value="'+esc((ACC.prof&&ACC.prof.phone)||'')+'"><label class="f" for="fbTx">'+esc(t('fbMsg2'))+'</label><textarea id="fbTx" rows="3"></textarea><button class="btn sm" data-mea="fbSend" style="margin-top:10px">'+esc(t('fbSendBtn'))+'</button></div>':'')+row('edit','editProfile')+
     (MEF==='edit'?'<div class="meform"><label class="f" for="meN">'+esc(t('aName'))+'</label><input type="text" id="meN" value="'+esc(p.name||'')+'">'+
       '<label class="f" for="meP">'+esc(t('phone'))+'</label><input type="text" id="meP" inputmode="tel" value="'+esc(p.phone||'')+'">'+
       '<label class="f" for="meF">'+esc(t('aFb'))+'</label><input type="url" id="meF" autocapitalize="off" value="'+esc(p.fb||'')+'">'+
@@ -1709,16 +1712,40 @@ $('chat').addEventListener('click',function(e){if(e.target===$('chat')||e.target
   if(e.target.closest('#chClr')){$('chConf').hidden=false;return}
   var c=e.target.closest('[data-clr]');if(c){$('chConf').hidden=true;if(c.getAttribute('data-clr')!=='yes')return;
     var p=live()?endLive(C.lang):Promise.resolve();p.then(function(){try{localStorage.setItem(clrKey(),String(Date.now()+500))}catch(x){}drawChat();setTimeout(function(){welcome(C.lang)},600)});return}
+  var fs=e.target.closest('[data-fbstar]');if(fs){var id=fs.closest('[data-fbid]').getAttribute('data-fbid'),ns=+fs.getAttribute('data-fbstar');FBV[id]=FBV[id]||{};if((FBV[id].s<=3)!==(ns<=3))FBV[id].o=[];FBV[id].s=ns;drawChat();return}
+  var fo=e.target.closest('[data-fbopt]');if(fo){var id2=fo.closest('[data-fbid]').getAttribute('data-fbid'),ov=fo.getAttribute('data-fbopt');FBV[id2]=FBV[id2]||{};FBV[id2].o=(FBV[id2].o||[]).filter(function(x){return x!==ov});if(fo.checked)FBV[id2].o.push(ov);return}
+  var fsb=e.target.closest('[data-fbsend]');if(fsb){fsb.disabled=true;fbSubmit(fsb.closest('[data-fbid]')).catch(function(){toast(t('fbFail'))}).then(function(){fsb.disabled=false;drawChat()});return}
   var b=e.target.closest('[data-ca]');if(b)act(b.getAttribute('data-ca'),b.textContent)});
-function drawChat(){if($('chat').hidden)return;var c=CH.chat||{},st=c.status;
+$('chat').addEventListener('input',function(e){var c=e.target.closest('[data-fbc]');if(!c)return;var id=c.closest('[data-fbid]').getAttribute('data-fbid');FBV[id]=FBV[id]||{};FBV[id].c=c.value});
+/* customer feedback in the chat (sent from the Inbox with Get feedback). Texts can be changed in Admin → Words & headings → Chat messages */
+var FBV={},CTX=null;
+function FBTX(k){var lg=C.lang==='km'?'km':'en',o=CTX&&CTX[k]&&CTX[k][lg];return (typeof o==='string'&&o.trim())?o:t(k)}
+function fbLoadTx(){if(CTX!==null||!FBX)return;CTX={};FBX.d.get(R('site/content/chatText')).then(function(s){CTX=s.val()||{};drawChat()}).catch(function(){})}
+function fbCard(m,M){var id=m.id||'',v=FBV[id]||{},done=M.concat(CH.msgs||[]).filter(function(x){return x.fbReply===id})[0];
+  if(done){var n=+(done.fb&&done.fb.s)||0;return '<div class="fbdone">'+'★'.repeat(n)+'☆'.repeat(Math.max(0,5-n))+' · '+esc(FBTX('fbThanks'))+'</div>'}
+  var st=+v.s||0,h='<div class="fbc2" data-fbid="'+esc(id)+'"><b>'+esc(FBTX('fbAsk'))+'</b><div class="fbst2">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-fbstar="'+n+'" class="'+(n<=st?'on':'')+'" aria-label="'+n+'/5">★</button>'}).join('')+'</div>';
+  if(st){var low=st<=3,sel=v.o||[];h+='<b>'+esc(FBTX(low?'fbLowQ':'fbHighQ'))+'</b>'+String(FBTX(low?'fbLowOpts':'fbHighOpts')).split('\n').map(function(x){return x.trim()}).filter(Boolean).map(function(o){return '<label class="fbo2"><input type="checkbox" data-fbopt="'+esc(o)+'"'+(sel.indexOf(o)>=0?' checked':'')+'><span>'+esc(o)+'</span></label>'}).join('')+
+    '<textarea data-fbc rows="2" placeholder="'+esc(FBTX('fbMore'))+'">'+esc(v.c||'')+'</textarea><button type="button" class="btn sm" data-fbsend>'+esc(FBTX('fbSend'))+'</button>'}
+  return h+'</div>'}
+function fbSubmit(box){var id=box.getAttribute('data-fbid'),v=FBV[id]||{},n=+v.s||0;if(!n)return Promise.resolve();var o=(v.o||[]).slice(0,12),c=String(v.c||'').trim().slice(0,1500),ts=FBX.d.serverTimestamp();
+  var text='★'.repeat(n)+'☆'.repeat(5-n)+' ('+n+'/5)'+(o.length?'\n• '+o.join('\n• '):'')+(c?'\n'+c:'');
+  return push({from:'visitor',text:text,fbReply:id,fb:{s:n,o:o,c:c}}).then(function(){return FBX.d.push(R(chP()+'/fbs'),{s:n,o:o,c:c,lang:C.lang,src:'chat',page:'/publish',at:ts}).catch(function(){})})
+   .then(function(){return touch({fbAt:ts,fbNew:true,lastMsg:'Feedback '+n+'/5',lastFrom:'visitor',unreadAgent:FBX.d.increment(1)})})}
+/* feedback form (account menu): goes to Admin → Feedback with the contact the customer gives */
+function fbFormSend(){var g=function(id){return (($(id)||{}).value||'').trim()},o={s:+(FBV._form||0),name:(myName()||'Customer')+' · Thean Studio'+(myCid()?' · ID '+myCid():''),contact:g('fbCt'),c:g('fbTx')};
+  if(!o.s&&!o.c){msg('m10','bad',esc(t('fbNeed')));return Promise.resolve()}
+  return chEnsure().then(function(){return FBX.d.push(R(chP()+'/fbs'),{s:o.s,o:[],c:o.c.slice(0,2000),name:o.name.slice(0,120),contact:o.contact.slice(0,120),lang:C.lang,src:'form',page:'/publish',at:FBX.d.serverTimestamp()})})
+   .then(function(){return touch({fbAt:FBX.d.serverTimestamp(),fbNew:true})}).then(function(){FBV._form=0;MEF='';drawMe();msg('m10','ok',esc(t('fbDone')))}).catch(function(){msg('m10','bad',esc(t('fbFail')))})}
+function drawChat(){if($('chat').hidden)return;fbLoadTx();var c=CH.chat||{},st=c.status;
   $('chatSt').textContent=st==='assigned'?t('chWith',{n:c.agentName||t('ourTeam')}):st==='waiting'?t('chWaiting'):t('chBotSt');
   $('chDot').className='chdot'+(st==='assigned'?' on':st==='waiting'?' wait':'');
   var box=$('chatList'),near=box.scrollHeight-box.scrollTop-box.clientHeight<120,M=shown(),last=-1;
   M.forEach(function(m,i){if(m.btns)last=i});
   box.innerHTML=M.map(function(m,i){var tm=+m.ts?new Date(+m.ts):null,ts=tm?('0'+tm.getHours()).slice(-2)+':'+('0'+tm.getMinutes()).slice(-2):'';
     if(m.from==='system')return '<div class="cm-sys">'+esc(m.text||'')+'</div>';
+    if(m.fbReply&&m.from==='visitor')return '';if(m.kind==='fb'&&!m.text)m=Object.assign({},m,{text:FBTX('fbMsg')});
     var me=m.from==='visitor',by=m.from==='agent'?esc(m.agentName||t('ourTeam'))+' · '+esc(t('liveAgent')):m.from==='bot'?esc(t('assistant')):'';
-    return '<div class="cm '+(me?'out':'in')+'">'+(by?'<span class="by">'+by+'</span>':'')+(m.text?'<div class="tx">'+esc(m.text)+'</div>':'')+fileHtml(m.file)+
+    return '<div class="cm '+(me?'out':'in')+'">'+(by?'<span class="by">'+by+'</span>':'')+(m.text?'<div class="tx">'+esc(m.text)+'</div>':'')+(m.kind==='fb'&&m.from!=='visitor'?fbCard(m,M):'')+fileHtml(m.file)+
       (m.btns&&m.btns.length?'<div class="cm-btns">'+m.btns.map(function(x){var lk=live()&&x.a!=='end';return '<button type="button" class="'+(lk?'lock':i===last?'':'old')+'"'+(lk?' disabled tabindex="-1" aria-disabled="true"':'')+' data-ca="'+esc(x.a)+'">'+esc(x.l)+'</button>'}).join('')+'</div>':'')+
       '<time>'+ts+'</time></div>'}).join('')+(CH.typing?'<div class="cm-typing"><i></i><i></i><i></i></div>':'');
   if(near||CH.typing)box.scrollTop=box.scrollHeight}
@@ -1787,6 +1814,8 @@ Object.assign(T.en,{
   a_pay:'How to pay:\n1. Tap Upgrade, choose a plan, then Pay with KHQR.\n2. Pay with any bank app (ABA, ACLEDA, Wing…).\n3. Tap Upload receipt and choose your screenshot.\nYour plan turns on automatically, usually within 5 to 15 minutes. If it takes longer, tap "Talk to our team".',
   a_conn:'How to connect Facebook:\n1. Our team adds you to our Facebook app (usually within 1 day after you sign up).\n2. Open developers.facebook.com/requests and tap Accept.\n3. Open Posting settings, tap Connect with Facebook, choose your Page and allow everything.',
   a_prob:'Please try these first:\n1. Pull down to refresh the page.\n2. In Posting settings, tap Connect with Facebook again.\n3. Check your internet.\nStill not working? Tap "Talk to our team" and tell us what you see.',
+  fbMsg:'Your feedback is very important to us, and we would like to know how you think we are doing.',fbAsk:'Please rate us from 1 to 5, where 5 is the best and 1 is the lowest.',fbLowQ:'We are sorry the service was not good. What should we improve?',fbHighQ:'Thank you! What did you like the most?',fbLowOpts:'Hard to use the website\nSlow reply\nThe agent was not helpful\nInformation was not clear\nThe problem was not solved',fbHighOpts:'Fast reply\nFriendly and helpful\nClear information\nProblem solved\nEasy to use',fbMore:'Additional comments (please specify)',fbSend:'Submit',fbThanks:'Thank you for your feedback!',
+  fbMenu:'Send feedback',fbIntro:'Tell us how we are doing. Leave your phone, Telegram or email so our team can contact you.',fbContact:'Phone, Telegram or email (so we can reply)',fbMsg2:'Message',fbSendBtn:'Send feedback',fbDone:'Thank you! Your feedback has reached our team.',fbFail:'Could not send. Please check your internet and try again.',fbNeed:'Please choose stars or write a message.',
   helpChat:'Chat with us'
 });
 Object.assign(T.km,{
@@ -1827,6 +1856,8 @@ Object.assign(T.km,{
   a_pay:'របៀបបង់ប្រាក់៖\n១. ចុច ដំឡើងគម្រោង ជ្រើសគម្រោង រួចចុច បង់តាម KHQR។\n២. បង់តាមកម្មវិធីធនាគារណាមួយ (ABA, ACLEDA, Wing…)។\n៣. ចុច ផ្ញើបង្កាន់ដៃ ហើយជ្រើសរូបថតអេក្រង់។\nគម្រោងនឹងបើកដោយស្វ័យប្រវត្តិ ជាធម្មតាក្នុងរយៈពេល ៥ ទៅ ១៥ នាទី។ ប្រសិនបើយូរជាងនេះ សូមចុច «និយាយជាមួយក្រុមការងារ»។',
   a_conn:'របៀបភ្ជាប់ Facebook៖\n១. ក្រុមការងារបន្ថែមអ្នកទៅក្នុងកម្មវិធី Facebook របស់យើង (ជាធម្មតាក្នុង ១ ថ្ងៃ បន្ទាប់ពីចុះឈ្មោះ)។\n២. បើក developers.facebook.com/requests ហើយចុច Accept។\n៣. បើក ការកំណត់ការបង្ហោះ ចុច ភ្ជាប់ជាមួយ Facebook ជ្រើសទំព័រ ហើយអនុញ្ញាតទាំងអស់។',
   a_prob:'សូមសាកល្បងទាំងនេះជាមុន៖\n១. អូសចុះក្រោម ដើម្បីផ្ទុកទំព័រឡើងវិញ។\n២. ក្នុង ការកំណត់ការបង្ហោះ ចុច ភ្ជាប់ជាមួយ Facebook ម្តងទៀត។\n៣. ពិនិត្យអ៊ីនធឺណិត។\nនៅតែមិនដំណើរការ? សូមចុច «និយាយជាមួយក្រុមការងារ» ហើយប្រាប់យើងពីអ្វីដែលអ្នកឃើញ។',
+  fbMsg:'មតិកែលម្អរបស់អ្នកមានសារៈសំខាន់ណាស់សម្រាប់យើង ហើយយើងចង់ដឹងថាអ្នកគិតយ៉ាងណាចំពោះសេវាកម្មរបស់យើង។',fbAsk:'ដោយផ្អែកលើបទពិសោធន៍រួម សូមវាយតម្លៃយើងពី 1 ដល់ 5 ដែល 5 ជាចំណាត់ថ្នាក់ល្អបំផុត និង 1 ជាចំណាត់ថ្នាក់ទាបបំផុត។',fbLowQ:'ខ្ញុំសុំទោសដែលអ្នកទទួលបានសេវាកម្មមិនល្អ តើអ្នកយល់ថាយើងខ្ញុំគួរតែពង្រឹងបន្ថែមលើចំណុចណាខ្លះ?',fbHighQ:'អរគុណ! តើអ្នកពេញចិត្តចំណុចណាខ្លះ?',fbLowOpts:'ពិបាកប្រើប្រាស់គេហទំព័រ\nការឆ្លើយតបយឺតយ៉ាវ\nភ្នាក់ងារគ្មានជំនាញ\nព័ត៌មានមិនច្បាស់លាស់\nការដោះស្រាយមិនត្រឹមត្រូវ',fbHighOpts:'ឆ្លើយតបរហ័ស\nរួសរាយ និងជួយបានល្អ\nព័ត៌មានច្បាស់លាស់\nដោះស្រាយបញ្ហាបាន\nងាយស្រួលប្រើ',fbMore:'មតិបន្ថែម (សូមបញ្ជាក់)',fbSend:'ដាក់ស្នើ',fbThanks:'អរគុណសម្រាប់មតិកែលម្អរបស់អ្នក!',
+  fbMenu:'ផ្ញើមតិកែលម្អ',fbIntro:'ប្រាប់យើងពីសេវាកម្មរបស់យើង។ សូមទុកលេខទូរស័ព្ទ Telegram ឬអ៊ីមែល ដើម្បីឱ្យក្រុមការងារទាក់ទងអ្នកវិញ។',fbContact:'លេខទូរស័ព្ទ Telegram ឬអ៊ីមែល (ដើម្បីឆ្លើយតបវិញ)',fbMsg2:'សារ',fbSendBtn:'ផ្ញើមតិកែលម្អ',fbDone:'អរគុណ! មតិកែលម្អរបស់អ្នកបានដល់ក្រុមការងាររបស់យើងហើយ។',fbFail:'មិនអាចផ្ញើបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។',fbNeed:'សូមជ្រើសរើសផ្កាយ ឬសរសេរសារ។',
   helpChat:'ជជែកជាមួយយើង'
 });
 
