@@ -4661,12 +4661,12 @@ document.addEventListener('click',function(e){if(dashSec!=='feedback')return;var
    Rank is kept in agents/<uid>/role. Services, menu items and cards a rank cannot use are hidden.
    Website changes that a rank may not publish directly become requests that must be signed:
    content  : Content Manager
-   big      : Content Manager > IT Manager > Verifier Officer > Owner   (steps up to the requester's own rank are skipped)
+   big      : Content Manager > IT Manager > Verifier Officer > CEO   (steps up to the requester's own rank are skipped)
    The owner can sign any step. Everything is written to the activity log. */
 var RANKS=[
- ['owner','Owner','#b8862b','Full control of everything. Final signature on big changes.'],
+ ['owner','CEO','#b8862b','Full control of everything. Final signature on big changes.'],
  ['it','IT Manager','#1f6fb2','Website design, features and settings, maintenance, team accounts. Signs big changes.'],
- ['verifier','Verifier Officer','#7b4dff','Checks big changes before the owner. Can look at everything, cannot edit.'],
+ ['verifier','Verifier Officer','#7b4dff','Checks big changes before the CEO. Can look at everything, cannot edit.'],
  ['content_mgr','Content Manager','#1f9d55','Publishes website content straight away. Signs Content Editor work. Starts big change requests.'],
  ['content_editor','Content Editor','#2a9d8f','Writes website content. A Content Manager signs it before it goes live.'],
  ['client_mgr','Client Manager','#d35400','Clients of Thean Studio, Card Studio and E-Invitation.'],
@@ -4739,7 +4739,7 @@ function rqStepper(q){var S2=q.steps||[];return '<div class="rqst">'+S2.map(func
 function fmtD(t){return new Date(+t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
 function rqStatus(q){var m={pending:['Waiting','#b8862b'],approved:['Approved','#1f9d55'],applied:['Live','#1f9d55'],rejected:['Rejected','#c0392b'],cancelled:['Cancelled','#8a8f98'],done:['Done','#1f9d55']}[q.status]||['?','#888'];return '<span class="rqpill" style="--c:'+m[1]+'">'+m[0]+'</span>'}
 function reqPage(){rqStart();var L=RQ.list,r=myRank(),me=adminUser&&adminUser.uid;
-  var h=dHead('Requests & signatures','Changes that need signatures before they go live. <b>Content</b> is signed by a Content Manager. <b>Big changes</b> go Content Manager → IT Manager → Verifier Officer → Owner. You are <b>'+esc(rkName(r))+'</b>.')+
+  var h=dHead('Requests & signatures','Changes that need signatures before they go live. <b>Content</b> is signed by a Content Manager. <b>Big changes</b> go Content Manager → IT Manager → Verifier Officer → CEO. You are <b>'+esc(rkName(r))+'</b>.')+
    '<div class="fdbtop"><button class="btn" data-rqnew>'+I('plus')+' New request</button></div>';
   if(!L)return h+'<div class="dempty">Loading requests…</div>';
   var mine=L.filter(rqMine).length;
@@ -4756,7 +4756,7 @@ function reqOpen(id){var q=(RQ.list||[]).find(function(x){return x.id===id});if(
    (q.note?'<div class="rqnote">'+esc(q.note)+'</div>':'')+(q.keys&&q.keys.length?'<div class="rqkeys">'+q.keys.map(function(k){return '<span>'+esc(KEYNAME[k]||k)+'</span>'}).join('')+'</div>':'')+
    (q.site?'<p class="rqhint">When the last person signs, these website changes go live by themselves.'+(q.status==='pending'?' <a href="#" data-rqprev="'+esc(q.id)+'">Preview the changes</a>':'')+'</p>':'')+
    (hist?'<ul class="rqhist">'+hist+'</ul>':'')+
-   (mineNow?'<label class="f">Note (optional, the requester sees it)<textarea data-rqsn rows="2"></textarea></label><div class="rqact"><button class="btn del" data-rqno>Reject</button><span></span>'+(r==='owner'&&(q.steps||[]).filter(function(s){return s.status==='wait'}).length>1?'<button class="btn soft" data-rqall>Sign all as Owner</button>':'')+'<button class="btn" data-rqok>Sign and approve</button></div>':'')+
+   (mineNow?'<label class="f">Note (optional, the requester sees it)<textarea data-rqsn rows="2"></textarea></label><div class="rqact"><button class="btn del" data-rqno>Reject</button><span></span>'+(r==='owner'&&(q.steps||[]).filter(function(s){return s.status==='wait'}).length>1?'<button class="btn soft" data-rqall>Sign all as CEO</button>':'')+'<button class="btn" data-rqok>Sign and approve</button></div>':'')+
    (isMe&&q.status==='pending'?'<div class="rqact"><span></span><button class="btn soft" data-rqcancel>Cancel my request</button></div>':'')+
    (!q.site&&q.status==='approved'&&(isMe||r==='owner'||r==='it')?'<div class="rqact"><span></span><button class="btn" data-rqdone>Mark as done</button></div>':'')+'</div>');
   var note=function(){var t=m.querySelector('[data-rqsn]');return t?t.value.trim():''},go=function(p,msg){p.then(function(){m.remove();toast(msg);render()}).catch(function(e){toast('Not saved: '+(e&&(e.code||e.message)))})};
@@ -4767,7 +4767,7 @@ function reqOpen(id){var q=(RQ.list||[]).find(function(x){return x.id===id});if(
     else if(b.hasAttribute('data-rqcancel')){go(window.TheanAdmin.reqUpdate(q.id,{status:'cancelled',upd:Date.now()}).then(function(){rqLog('cancelled',{req:q.id,title:q.title})}),'Request cancelled')}
     else if(b.hasAttribute('data-rqdone')){go(window.TheanAdmin.reqUpdate(q.id,{status:'done',upd:Date.now()}).then(function(){rqLog('done',{req:q.id,title:q.title})}),'Marked as done')}
     else if(b.dataset.rqprev){e.preventDefault();try{var snap=JSON.parse(q.site);S=Object.assign({},S,snap);dirty=false;m.remove();toast('Preview only. Nothing is saved. Reload to go back.');adminView='page';render()}catch(x){}}})}
-function reqNewForm(){var m=modal('New request','<p style="margin:0 0 10px;color:var(--muted)">Ask for any big or important change, for example new prices, a new feature, deleting a client, or a new team member. It goes Content Manager → IT Manager → Verifier Officer → Owner (the steps up to your own rank are skipped).</p><label class="f">What do you need?<input data-rqt placeholder="For example: change Card Studio price to $15"></label><label class="f">Details and reason<textarea data-rqn rows="4"></textarea></label><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn soft" data-close>Cancel</button><button class="btn" data-rqgo>Send request</button></div>');
+function reqNewForm(){var m=modal('New request','<p style="margin:0 0 10px;color:var(--muted)">Ask for any big or important change, for example new prices, a new feature, deleting a client, or a new team member. It goes Content Manager → IT Manager → Verifier Officer → CEO (the steps up to your own rank are skipped).</p><label class="f">What do you need?<input data-rqt placeholder="For example: change Card Studio price to $15"></label><label class="f">Details and reason<textarea data-rqn rows="4"></textarea></label><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn soft" data-close>Cancel</button><button class="btn" data-rqgo>Send request</button></div>');
   m.querySelector('[data-rqgo]').onclick=function(){var t=m.querySelector('[data-rqt]').value.trim();if(!t){toast('Write what you need');return}this.disabled=true;var b=this;rqCreate({kind:'big',title:t,note:m.querySelector('[data-rqn]').value.trim()}).then(function(){m.remove();toast('Request sent');render()}).catch(function(e){b.disabled=false;toast(/permission/i.test(String(e&&(e.code||e.message)))?'No permission to send requests yet: the database rules need the teamreq rule.':'Not sent: '+(e&&(e.code||e.message)))})}}
 /* team & ranks */
 function teamPage(){if(!RQ.team){window.TheanAdmin.teamAll().then(function(v){RQ.team=v||{};render()}).catch(function(e){RQ.team={};toast('Could not load the team: '+(e&&(e.code||e.message)))});return dHead('Team & ranks','')+'<div class="dempty">Loading team…</div>'}
@@ -4781,8 +4781,8 @@ function teamPage(){if(!RQ.team){window.TheanAdmin.teamAll().then(function(v){RQ
   return h}
 function rnk(a){var x=a&&a.role;return !x||x==='owner'?'owner':x==='agent'?'support':(RK[x]?x:'viewer')}
 document.addEventListener('change',function(e){var s=e.target.closest('[data-tmrank]');if(!s)return;var id=s.dataset.tmrank,v=s.value,a=(RQ.team||{})[id]||{},old=rnk(a);
-  if(v==='owner'&&!confirm('Make '+(a.name||a.email)+' an Owner? Owners have full control.')){s.value=old;return}
-  window.TheanAdmin.setRank(id,v).then(function(){a.role=v;rqLog('rank',{who:a.email||a.name||id,from:old,to:v});toast((a.name||a.email)+' is now '+rkName(v));render()}).catch(function(er){s.value=old;toast(/permission/i.test(String(er&&(er.code||er.message)))?'No permission: only the owner can change this (database rules).':'Not saved: '+(er&&(er.code||er.message)))})});
+  if(v==='owner'&&!confirm('Make '+(a.name||a.email)+' a CEO? The CEO has full control.')){s.value=old;return}
+  window.TheanAdmin.setRank(id,v).then(function(){a.role=v;rqLog('rank',{who:a.email||a.name||id,from:old,to:v});toast((a.name||a.email)+' is now '+rkName(v));render()}).catch(function(er){s.value=old;toast(/permission/i.test(String(er&&(er.code||er.message)))?'No permission: only the CEO can change this (database rules).':'Not saved: '+(er&&(er.code||er.message)))})});
 function logPage(){if(!RQ.log){window.TheanAdmin.logAll().then(function(v){RQ.log=Object.keys(v||{}).map(function(k){return v[k]}).sort(function(a,b){return (+b.at||0)-(+a.at||0)});render()}).catch(function(){RQ.log=[];render()});return dHead('Activity log','')+'<div class="dempty">Loading…</div>'}
   var T={login:'Signed in to Admin',request:'Sent a request',signed:'Signed',rejected:'Rejected',applied:'Made live',cancelled:'Cancelled a request',done:'Marked done',rank:'Changed a rank'};
   return dHead('Activity log','Who did what and when. Every sign-in, request, signature and rank change is kept here.')+(RQ.log.length?'<div class="lglist">'+RQ.log.slice(0,300).map(function(x){return '<div class="lgrow"><small>'+fmtD(x.at)+'</small><b>'+esc(x.name||x.email||'')+'</b>'+rkChip(x.rank)+'<span>'+esc(T[x.t]||x.t)+(x.title?': '+esc(x.title):'')+(x.t==='rank'?': '+esc(x.who||'')+' → '+esc(rkName(x.to)):'')+'</span><small class="lgem">'+esc(x.email||'')+'</small></div>'}).join('')+'</div>':'<div class="dempty">Nothing yet.</div>')}
