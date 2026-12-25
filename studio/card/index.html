@@ -570,7 +570,7 @@ function home(){if(APP==='inv'){invHome();return}VIEW='home';document.documentEl
    '<div class="h2c"><section class="hcard"><h3>'+esc(t('recent'))+'</h3><div data-recent><p class="note">…</p></div></section>'+
    '<section class="hcard"><h3>'+esc(t('quick'))+'</h3><ol class="hq">'+t('q').map((q,i)=>'<li><i>'+(LG==='km'?KN(i+1):i+1)+'</i><span><b>'+esc(q[0])+'</b><small>'+esc(q[1])+'</small></span></li>').join('')+'</ol></section></div>'+
    '<section class="hcard"><h3>'+esc(t('help'))+'</h3><p class="note">'+esc(t('helpT'))+'</p><div class="cbtns" data-contacts="light" style="margin-top:10px">'+contactBtns('light')+'</div></section>'+
-   '<p class="foot" style="padding:8px 0 24px"><a href="#" data-legal="cterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="cprivacy">'+esc(t('privacy'))+'</a></p></div>';
+   '<p class="foot" style="padding:8px 0 24px"><a href="#" data-legal="cterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="cprivacy">'+esc(t('privacy'))+'</a><br><span class="ver">'+esc(t('ver'))+' '+CS_VER+'</span></p></div>';
   const drawR=()=>{const box=$('[data-recent]');if(!box)return;const L=Object.values(LOGS||{}).filter(x=>x&&x.at).sort((a,b)=>b.at-a.at).slice(0,6);
     box.innerHTML=L.length?'<ul class="hrec">'+L.map(x=>{const d=new Date(x.at);return '<li><span class="ic">'+I(x.type==='print'?'print':'dl')+'</span><span><b>'+esc(tname(x.tpl))+'</b><small>'+esc(fmtD(x.at))+' · '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'</small></span><em>'+esc(String(x.type||'').toUpperCase())+'</em></li>'}).join('')+'</ul>':'<p class="note">'+esc(t('noRecent'))+'</p>'};
   if(LOGS)drawR();else fb().then(F=>F.get('cards/log/'+ID)).then(v=>{LOGS=v||{};drawR()}).catch(()=>{LOGS={};drawR()})}
@@ -741,7 +741,7 @@ async function invHome2(){VIEW='ihome';document.documentElement.lang=LG;const st
    '<section class="hcard upcta"><div><h3>'+esc(t('upT'))+'</h3><p class="note">'+esc(t('upTx'))+'</p></div><button class="btn y" type="button" data-upg>'+I('star')+esc(t('upMore'))+'</button></section>'+
    '<section class="hcard"><h3>'+esc(t('ihHow'))+'</h3><ol class="hq">'+t('ihQ').map((q,i)=>'<li><i>'+N(i+1)+'</i><span><b>'+esc(q[0])+'</b><small>'+esc(q[1])+'</small></span></li>').join('')+'</ol></section>'+
    '<section class="hcard"><h3>'+esc(t('help'))+'</h3><p class="note">'+esc(t('helpT'))+'</p><div class="cbtns" data-contacts="light" style="margin-top:10px">'+contactBtns('light')+'</div></section>'+
-   '<p class="foot" style="padding:8px 0 24px"><a href="#" data-legal="cterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="cprivacy">'+esc(t('privacy'))+'</a></p></div>';
+   '<p class="foot" style="padding:8px 0 24px"><a href="#" data-legal="cterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="cprivacy">'+esc(t('privacy'))+'</a><br><span class="ver">'+esc(t('ver'))+' '+CS_VER+'</span></p></div>';
   try{const F=await fb();const own=(await F.get('inv/own/'+ID))||{};IV.list=own;if(VIEW!=='ihome')return;const ks=Object.keys(own).sort((a,b)=>(own[b].at||0)-(own[a].at||0));
     const c=$('[data-ihcnt]');if(c)c.textContent=ks.length===1&&LG!=='km'?t('ihMineT1'):ks.length?t('ihMineT').replace('{n}',N(ks.length)):t('ihMineT0');
     const L=$('[data-ihlast]');if(L&&ks.length){const k=ks[0],o=own[k];L.innerHTML='<section class="hcard ihlast"><h3>'+esc(t('ihLast'))+'</h3><div class="ihrow"><span class="ivic">'+I('inv')+'</span><span class="ihtx"><b>'+esc(o.title||k)+(ivPremOf(k)?' <em class="prem">'+I('star')+esc(t('premTag'))+'</em>':'')+'</b><small>'+esc(o.when?ivFmt(o.when):'')+'</small></span><button class="btn g" type="button" data-ivopen="'+esc(k)+'">'+esc(t('ihCont'))+' ›</button></div></section>'}
@@ -815,7 +815,7 @@ async function invHome(){if(crOn())return invHome2();VIEW='ihome';document.docum
    '<section class="hact two"><button class="hbig" type="button" data-ivnew><span class="ic">'+I('plus')+'</span><span><b>'+esc(t('ihNew'))+'</b><small>'+esc(t('ihNewT'))+'</small></span></button><button class="hbig alt" type="button" data-go="inv"><span class="ic">'+I('inv')+'</span><span><b>'+esc(t('ihMine'))+'</b><small data-ihcnt>…</small></span></button></section>'+
    '<section class="hcard"><h3>'+esc(t('ihHow'))+'</h3><ol class="hq">'+t('ihQ').map((q,i)=>'<li><i>'+N(i+1)+'</i><span><b>'+esc(q[0])+'</b><small>'+esc(q[1])+'</small></span></li>').join('')+'</ol></section>'+
    '<section class="hcard"><h3>'+esc(t('help'))+'</h3><p class="note">'+esc(t('helpT'))+'</p><div class="cbtns" data-contacts="light" style="margin-top:10px">'+contactBtns('light')+'</div></section>'+
-   '<p class="foot" style="padding:8px 0 24px"><a href="#" data-legal="cterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="cprivacy">'+esc(t('privacy'))+'</a></p></div>';
+   '<p class="foot" style="padding:8px 0 24px"><a href="#" data-legal="cterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="cprivacy">'+esc(t('privacy'))+'</a><br><span class="ver">'+esc(t('ver'))+' '+CS_VER+'</span></p></div>';
   try{const F=await fb();const own=(await F.get('inv/own/'+ID))||{};IV.list=own;if(VIEW!=='ihome')return;const ks=Object.keys(own).sort((a,b)=>(own[b].at||0)-(own[a].at||0));
     const c=$('[data-ihcnt]');if(c)c.textContent=ks.length===1&&LG!=='km'?t('ihMineT1'):ks.length?t('ihMineT').replace('{n}',N(ks.length)):t('ihMineT0');
     const L=$('[data-ihlast]');if(L&&ks.length){const k=ks[0],o=own[k];L.innerHTML='<section class="hcard ihlast"><h3>'+esc(t('ihLast'))+'</h3><div class="ihrow"><span class="ivic">'+I('inv')+'</span><span class="ihtx"><b>'+esc(o.title||k)+'</b><small>'+esc(o.when?ivFmt(o.when):'')+'</small></span><button class="btn g" type="button" data-ivopen="'+esc(k)+'">'+esc(t('ihCont'))+' ›</button></div></section>'}}
@@ -1170,7 +1170,7 @@ Object.assign(TX.km,{oLogo:'ឡូហ្គោ',oLogoT:'បញ្ចូលឡូ
 IC.flip='<path d="M12 3v18"/><path d="M8 7L3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/>';IC.ctr='<path d="M12 3v18"/><rect x="6" y="8" width="12" height="8" rx="1"/>';IC.trash='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
 const OCOL=['gold','#a61c24','#5c0f14','#b5843f','#1f1f1f','#ffffff'];
 const OST=[['d3','#a61c24'],['dbig','#a61c24'],['knot','#8c1d24'],['swirl','#d42a20'],['chain','#5c0f14'],['star','gold'],['staro','#c9962f'],['stars3','gold'],['leaf','#b5843f'],['petal4','#b8862b'],['dcross','gold'],['heart','gold'],['plain','gold'],['dots','#a61c24']];
-const CS_VER='2026.12.25 08:34'; /* updated on every change: shows at the bottom so you can see the new version has arrived */
+const CS_VER='2026.12.25 08:36'; /* updated on every change: shows at the bottom so you can see the new version has arrived */
 /* flourish dividers: pictures in fd/, each in gold and grey */
 const FDS=['scroll','frame','thin','dots','damask','swoosh','arrow','fleur'];let FDC='gold';const FDIMG={};
 function fdLoad(V){const O=(V&&V.__obj)||{};return Promise.all(Object.values(O).filter(o=>o&&o.t==='fd').map(o=>{const n=o.k+'-'+(o.c||'gold');if(FDIMG[n])return null;return new Promise(r=>{const im=new Image();im.onload=()=>{FDIMG[n]=im;r()};im.onerror=()=>r();im.src='fd/'+n+'.png'})}))}
