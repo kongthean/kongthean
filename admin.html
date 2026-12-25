@@ -726,6 +726,22 @@ body:not(.editing) .qmov{display:none!important}
 @media(min-width:700px){.dact{max-width:420px!important}}
 @media(min-width:700px){.ditem{grid-template-columns:84px minmax(0,1fr) auto}.dact{grid-column:auto;align-self:center;justify-content:flex-end;max-width:330px}}
 .dempty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.dme{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 4px}.dme small{color:var(--muted);font-size:.75rem;word-break:break-all}.dtopnav{display:grid;gap:4px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.dtopnav button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;position:relative}.dtopnav button.on,.dtopnav button:hover{background:var(--bg2)}.dtopnav .dnb{margin-left:auto}
+.rkchip{display:inline-block;font-style:normal;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--rk) 16%,transparent);color:var(--rk);border:1px solid color-mix(in srgb,var(--rk) 40%,transparent);vertical-align:middle;white-space:nowrap}
+.rqlist{display:grid;gap:12px}.rqcard{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface,#fff);cursor:pointer;display:grid;gap:10px;transition:box-shadow .15s,transform .15s}.rqcard:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-1px)}.rqcard.me{border-color:#e0b04a;box-shadow:0 0 0 2px rgba(224,176,74,.25)}
+.rqhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rqhd b{font-size:1.02rem}.rqkind{font-size:.7rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:3px 9px;border-radius:7px;background:#e7f4ec;color:#1f7a45}.rqkind.big{background:#fde8e0;color:#b5451b}.rqkind.general{background:#ece8ff;color:#5b3fd1}
+.rqpill{margin-left:auto;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.rqby{font-size:.88rem}.rqby small{color:var(--muted)}
+.rqst{display:flex;align-items:flex-start;overflow-x:auto;padding:6px 2px 2px}.rqn{display:grid;justify-items:center;text-align:center;gap:3px;min-width:96px;flex:none}.rqn b{font-size:.78rem}.rqn small{font-size:.7rem;color:var(--muted);max-width:110px}
+.rqc{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.95rem;background:var(--bg2);color:var(--muted);border:2px solid var(--line)}
+.rqn.ok .rqc{background:#1f9d55;border-color:#1f9d55;color:#fff}.rqn.no .rqc{background:#c0392b;border-color:#c0392b;color:#fff}.rqn.skip .rqc{opacity:.45}.rqn.skip{opacity:.6}
+.rqn.cur .rqc{background:#fff;border-color:var(--rk);color:var(--rk);box-shadow:0 0 0 4px color-mix(in srgb,var(--rk) 20%,transparent);animation:rqpulse 1.6s ease-in-out infinite}.rqn.cur b{color:var(--rk)}
+@keyframes rqpulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--rk) 8%,transparent)}}
+.rqln{flex:1;min-width:24px;height:3px;border-radius:3px;background:var(--line);margin-top:16px}.rqln.done{background:#1f9d55}
+.rqcta{font-size:.82rem;font-weight:700;color:#a5740f}.rqdet{display:grid;gap:12px}.rqnote{background:var(--bg2);border-radius:12px;padding:10px 12px;white-space:pre-wrap}.rqkeys{display:flex;flex-wrap:wrap;gap:6px}.rqkeys span{background:var(--bg2);border-radius:99px;padding:3px 10px;font-size:.8rem}.rqhint{margin:0;color:var(--muted);font-size:.88rem}
+.rqhist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rqhist li{border-left:3px solid #1f9d55;padding:4px 10px}.rqhist li.no{border-color:#c0392b}.rqhist p{margin:4px 0 0}.rqhist small{color:var(--muted)}.rqact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rqact span{flex:1}.rqflowmini{font-size:.9rem;margin-bottom:8px}
+.tmlist{display:grid;gap:8px}.tmrow{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface,#fff)}.tmav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--rk);flex:none}.tmi{flex:1;min-width:0;display:grid}.tmi small{color:var(--muted);overflow:hidden;text-overflow:ellipsis}.tmrow select{max-width:180px}
+.rkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.rkcard{border:1px solid var(--line);border-top:4px solid var(--rk);border-radius:12px;padding:10px 12px;background:var(--surface,#fff)}.rkcard b{color:var(--rk)}.rkcard p{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.lglist{display:grid;gap:6px}.lgrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 2px;font-size:.9rem}.lgrow small{color:var(--muted)}.lgem{margin-left:auto}
 .fdbtop{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.fdblist{display:grid;gap:12px}.fdbi{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface,#fff);display:grid;gap:8px}.fdbi.done{opacity:.78}.fdbh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.fdbh small{color:var(--muted)}.fdbst{color:#f0a832;font-size:1.1rem;letter-spacing:1px}.fdbst i{font-style:normal;color:#d6d1c4}.fdbnew,.fdbok{font-style:normal;font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 8px}.fdbnew{background:#fde7c2;color:#8a5a00}.fdbok{background:#d9f0df;color:#1f7a45}.fdbo{display:flex;flex-wrap:wrap;gap:6px}.fdbo span{background:var(--bg2);border-radius:99px;padding:3px 10px;font-size:.82rem}.fdbtx{margin:0;white-space:pre-wrap;border:0;padding:0;background:none}.fdbcts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fdbct{font-weight:600}.fdbr{background:var(--bg2);border-radius:10px;padding:8px 10px;font-size:.9rem}.fdbrep{display:grid;gap:6px}.fdbpol{color:var(--muted)}.fdbrep textarea{width:100%;box-sizing:border-box}.fdbact{display:flex;gap:6px;flex-wrap:wrap}
 .dchips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
 .dchips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:500}
@@ -3834,6 +3850,8 @@ app.addEventListener('click',function(e){
   if(d.kh){e.preventDefault();khAct(d.kh,t);return}
   if(d.pageimg!=null){pickImage(1600,function(x){S.pages[+d.pageimg].img=x;changed()});return}
   if(d.act&&d.act.indexOf('fbcount:')===0){S.fbAuto=S.fbAuto||{};S.fbAuto.count=+d.act.slice(8)||6;S.fbAuto.feed=true;changed();render();return}
+  if(admin&&SECCAP[d.act]&&!secOK(d.act)){toast('Your rank ('+rkName(myRank())+') cannot use this. Ask for it in Requests.');return}
+  if(d.act==='reqsend'){reqSendForm();return}if(d.act==='reqdiscard'){if(confirm('Discard your changes that are not sent?')){S=JSON.parse(JSON.stringify(BASE));dirty=false;try{localStorage.removeItem(DRAFT_KEY)}catch(x){}pubState='live';updatePubUI();render()}return}
   switch(d.act){
     case 'chat':if(window.TheanChat)window.TheanChat.open();return;
     case 'drawer':drawer=!drawer;render();return;
@@ -3924,6 +3942,7 @@ function composeText(f){var k=f.dataset.form,n=(f.querySelector('#c-name-'+k)||{
 /* =================== OWNER EDITOR =================== */
 function enterAdmin(u){
   adminUser=u;admin=true;adminView='dash';editing=false;
+  try{setTimeout(function(){rqStart();rqLog('login');if(window.TheanAdmin.touchAdmin)window.TheanAdmin.touchAdmin();var f=dFirstSec();if(f&&!can(SVC)){SVC=f[0];dashSec=f[1];render()}if(/^#(team|requests|log)$/.test(location.hash)){dashSec=location.hash.slice(1);render()}},300)}catch(e){}
   try{if(window.TheanAdmin&&window.TheanAdmin.onMaint&&!window.__mSub){window.__mSub=1;window.TheanAdmin.onMaint(function(v){MAINT=v||null;if(admin&&adminView==='dash')render()});['card','einv'].forEach(function(ap){if(window.TheanAdmin.onAppMaint)window.TheanAdmin.onAppMaint(ap,function(v){APPM[ap]=v||null;if(admin&&adminView==='dash')render()})});if(window.TheanAdmin.onPostMaint)window.TheanAdmin.onPostMaint(function(v){PMAINT=v||null;if(admin&&adminView==='dash')render()})}}catch(e){}
   try{if(window.TheanAdmin&&window.TheanAdmin.onCallAway&&!window.__aSub){window.__aSub=1;window.TheanAdmin.onCallAway(function(v){CALLAWAY=v||null;if(admin&&adminView==='dash')render()})}}catch(e){}
   try{var d=localStorage.getItem(DRAFT_KEY);if(d){S=mediaName(Object.assign({},EMBED,upgrade(JSON.parse(d))));dirty=true}}catch(e){}
@@ -3951,6 +3970,7 @@ function publish(){
   clearTimeout(pubTimer);
   if(pubBusy){pubTimer=setTimeout(publish,800);return}
   if(!dirty){pubState='live';updatePubUI();return}
+  if(pubNeedsSign()){pubState=canEdit()||myRank()==='content_editor'?'sign':'ro';updatePubUI();return}
   pubBusy=true;pubState='saving';updatePubUI();
   var seq=editSeq,snap=JSON.parse(JSON.stringify(S));
   window.TheanAdmin.publish(snap).then(function(v){pubBusy=false;liveV=v;BASE=snap;pubAt=Date.now();
@@ -3962,6 +3982,8 @@ function pubHtml(){
   if(pubState==='saving')return '<span class="pub saving">⟳ Saving…</span>';
   if(pubState==='pending')return '<span class="pub saving">● Saving in a moment…</span>';
   if(pubState==='error')return '<span class="pub err">Not saved</span> <button class="btn sm" data-act="publish">Try again</button>';
+  if(pubState==='sign')return '<span class="pub saving">Changes need approval</span> <button class="btn sm" data-act="reqsend">Send for approval</button> <button class="btn sm soft" data-act="reqdiscard">Discard</button>';
+  if(pubState==='ro')return '<span class="pub err">Read only: your rank cannot change the website</span> <button class="btn sm soft" data-act="reqdiscard">Undo my changes</button>';
   return '<span class="pub ok">Live on the website'+(pubAt?' · '+new Date(pubAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'')+'</span>';
 }
 function updatePubUI(){
@@ -4209,7 +4231,7 @@ function dChips(key,opts,def){var cur=dashFilter[key]||def;return '<div class="d
 function dField(path,label,area){var v=path.split('.').reduce(function(o,k){return o==null?o:o[k]},S);if(path.indexOf('ui.')===0)v={en:u2(path.slice(3),'en'),km:u2(path.slice(3),'km')};v=v&&typeof v==='object'?v:{en:v||'',km:''};
   return '<div class="dfield"><b>'+esc(label)+'</b><div class="two">'+['en','km'].map(function(l){return '<label class="f">'+(l==='en'?'English':'ខ្មែរ')+(area?'<textarea data-tp="'+path+'" data-l="'+l+'" rows="3">'+esc(v[l]||'')+'</textarea>':'<input data-tp="'+path+'" data-l="'+l+'" value="'+esc(v[l]||'')+'">')+'</label>'}).join('')+'</div></div>'}
 function u2(k,l){var o=S.ui&&S.ui[k];if(o&&o[l])return o[l];return (UI[l]&&UI[l][k])||''}
-function dCard(icon,title,desc,attr){return '<button class="dcard" '+attr+'><span class="dci">'+I(icon)+'</span><span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span></button>'}
+function dCard(icon,title,desc,attr){if(!attrOK(attr))return '';return '<button class="dcard" '+attr+'><span class="dci">'+I(icon)+'</span><span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span></button>'}
 function postLists(){var L=[['news',tr(page('news')&&page('news').label)||'News'],['social',tr(page('social')&&page('social').label)||'Social activity']];S.pages.forEach(function(p){if(p.custom&&p.list)L.push([p.list,tr(p.label)])});return L}
 
 /* ---------- Website: Events & live (admin) ---------- */
@@ -4350,9 +4372,12 @@ var SVCS=[['web','globe','Website','kongthean.com'],['studio','studio','Thean St
 var SNAV={studio:[['s_over','home','Overview','dash'],['pa_pay','money','Payments','act'],['pa_cust','users','Customers','act'],['pa_plans','grid','Plans and prices','act'],['snews','star','News & promotions','act'],['pushstudio','bell','Notifications','act'],['pmaint','gear','Maintenance','act'],['legal','info','Terms and privacy','act']],
   card:[['c_over','home','Overview','dash'],['cardapp','users','Clients','act'],['ccnew','plus','New client','act'],['c_tpl','image','Templates','dash'],['legal','info','Terms and privacy','act']],
   einv:[['e_over','home','Overview','dash'],['einvapp','users','Clients','act'],['einew','plus','New client','act'],['c_inv','invite','Templates','dash'],['e_plans','money','Plans & prices','dash'],['e_icons','lotus','Programme icons','dash']]};
-function svcNav(){var h='<div class="dsvc">'+SVCS.map(function(x){return '<button type="button" class="'+(SVC===x[0]?'on':'')+'" data-svc="'+x[0]+'"><i>'+I(x[1])+'</i><span>'+esc(x[2])+'<small>'+esc(x[3])+'</small></span></button>'}).join('')+'</div>';
-  if(SVC==='web')return h+DSECS.map(function(x){return '<button class="'+(dashSec===x[0]?'on':'')+'" data-dash="'+x[0]+'">'+I(x[1])+'<span>'+esc(x[2])+'</span></button>'}).join('');
-  return h+SNAV[SVC].map(function(x){return '<button class="'+(dashSec===x[0]?'on':'')+'" '+(x[3]==='dash'?'data-dash':'data-act')+'="'+x[0]+'">'+I(x[1])+'<span>'+esc(x[2])+'</span>'+(x[0]==='pa_pay'?'<em class="dnb" data-pabn'+(PA_NEW?'':' hidden')+'>'+(PA_NEW||'')+'</em>':'')+'</button>'}).join('')}
+function dFirstSec(){var L=[['web','overview']].concat(['studio','card','einv'].map(function(s){return [s,s==='studio'?'s_over':s==='card'?'c_over':'e_over']}));for(var i=0;i<L.length;i++)if(can(L[i][0]))return L[i];return null}
+function svcNav(){var rank=myRank(),top='<div class="dme">'+rkChip(rank)+'<small>'+esc((adminUser&&adminUser.email)||'')+'</small></div><div class="dtopnav"><button class="'+(dashSec==='requests'?'on':'')+'" data-dash="requests">'+I('check')+'<span>Requests</span><em class="dnb" data-rqbn hidden></em></button>'+(can('team')?'<button class="'+(dashSec==='team'?'on':'')+'" data-dash="team">'+I('users')+'<span>Team & ranks</span></button>':'')+(can('log')?'<button class="'+(dashSec==='log'?'on':'')+'" data-dash="log">'+I('info')+'<span>Activity log</span></button>':'')+'</div>';
+  setTimeout(rqBadge,0);
+  var h=top+'<div class="dsvc">'+SVCS.filter(function(x){return can(x[0])}).map(function(x){return '<button type="button" class="'+(SVC===x[0]?'on':'')+'" data-svc="'+x[0]+'"><i>'+I(x[1])+'</i><span>'+esc(x[2])+'<small>'+esc(x[3])+'</small></span></button>'}).join('')+'</div>';
+  if(SVC==='web')return h+DSECS.filter(function(x){return secOK(x[0])}).map(function(x){return '<button class="'+(dashSec===x[0]?'on':'')+'" data-dash="'+x[0]+'">'+I(x[1])+'<span>'+esc(x[2])+'</span></button>'}).join('');
+  return h+SNAV[SVC].filter(function(x){return secOK(x[0])}).map(function(x){return '<button class="'+(dashSec===x[0]?'on':'')+'" '+(x[3]==='dash'?'data-dash':'data-act')+'="'+x[0]+'">'+I(x[1])+'<span>'+esc(x[2])+'</span>'+(x[0]==='pa_pay'?'<em class="dnb" data-pabn'+(PA_NEW?'':' hidden')+'>'+(PA_NEW||'')+'</em>':'')+'</button>'}).join('')}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-svc]');if(!b)return;SVC=b.getAttribute('data-svc');try{localStorage.setItem('adm-svc',SVC)}catch(x){}dashSec=SVC==='studio'?'s_over':SVC==='card'?'c_over':SVC==='einv'?'e_over':'overview';render();window.scrollTo(0,0)});
 /* live numbers for the Thean Studio and Card Studio overviews */
 var OV={u:null,p:null,c:null,ph:null,on:false,tpl:null};
@@ -4632,8 +4657,141 @@ document.addEventListener('click',function(e){if(dashSec!=='feedback')return;var
   if(b.hasAttribute('data-fbsend')){var t=row.querySelector('[data-fbtxt]').value.trim();if(!t){toast('Write a note first');return}b.disabled=true;b.textContent='Saving…';window.TheanAdmin.fbNote(id,k,t).then(function(){if(it){it.note=t;it.done=true}toast('Note saved');render()}).catch(function(er){b.disabled=false;b.textContent='Save note';toast('Not saved: '+(er&&(er.code||er.message)))});return}
   if(b.dataset.fbdone!=null){var v=b.dataset.fbdone==='1';window.TheanAdmin.fbDone(id,k,v).then(function(){if(it)it.done=v;render()}).catch(function(er){toast('Not saved: '+(er&&(er.code||er.message)))});return}
   if(b.hasAttribute('data-fbdel')){if(!confirmBox(b,'Tap again to delete'))return;window.TheanAdmin.fbDel(id,k).then(function(){FBD.list=FBD.list.filter(function(x){return x!==it});toast('Deleted');render()}).catch(function(er){toast('Not deleted: '+(er&&(er.code||er.message)))})}});
+/* ===================== Ranks, permissions and the sign flow =====================
+   Rank is kept in agents/<uid>/role. Services, menu items and cards a rank cannot use are hidden.
+   Website changes that a rank may not publish directly become requests that must be signed:
+   content  : Content Manager
+   big      : Content Manager > IT Manager > Verifier Officer > Owner   (steps up to the requester's own rank are skipped)
+   The owner can sign any step. Everything is written to the activity log. */
+var RANKS=[
+ ['owner','Owner','#b8862b','Full control of everything. Final signature on big changes.'],
+ ['it','IT Manager','#1f6fb2','Website design, features and settings, maintenance, team accounts. Signs big changes.'],
+ ['verifier','Verifier Officer','#7b4dff','Checks big changes before the owner. Can look at everything, cannot edit.'],
+ ['content_mgr','Content Manager','#1f9d55','Publishes website content straight away. Signs Content Editor work. Starts big change requests.'],
+ ['content_editor','Content Editor','#2a9d8f','Writes website content. A Content Manager signs it before it goes live.'],
+ ['client_mgr','Client Manager','#d35400','Clients of Thean Studio, Card Studio and E-Invitation.'],
+ ['finance','Finance','#8e5b2b','Payments of Thean Studio. Asks for price changes with a request.'],
+ ['support','Support Agent','#5b6b7a','Inbox and customer feedback only.'],
+ ['viewer','Viewer','#8a8f98','Can look, cannot change anything.']];
+var RK={};RANKS.forEach(function(r,i){RK[r[0]]={name:r[1],color:r[2],desc:r[3],i:i}});
+var CAPS={owner:['*'],
+ it:['web','studio','card','einv','content','publish','design','design_db','events','maint','team','clients','feedback','payments','log'],
+ verifier:['web','studio','card','einv','content','design','feedback','log'],
+ content_mgr:['web','studio','content','publish','events','feedback'],
+ content_editor:['web','content'],
+ client_mgr:['studio','card','einv','clients','feedback'],
+ finance:['studio','payments'],
+ support:['web','feedback'],
+ viewer:['web']};
+var FLOW_BIG=['content_mgr','it','verifier','owner'],FLOW_CONTENT=['content_mgr'];
+var CONTENT_KEYS=['slides','notice','pages','places','festivals','tips','stays','hotels','social','news','videos','message','about','donate','stats','cities','emergency','credits','mapImg','oldImg','rev'];
+/* what each menu item / card needs */
+var SECCAP={overview:'web',home:'content',posts:'content',videos:'content',places:'content',pages:'content',stays:'content',festivals:'content',tips:'content',about:'content',events:'events',feedback:'feedback',texts:'design',settings:'design',
+ s_over:'studio',pa_pay:'payments',pa_cust:'clients',pa_plans:'owner',snews:'publish',pushstudio:'publish',wnews:'publish',pushform:'publish',pmaint:'maint',legal:'owner',
+ c_over:'card',cardapp:'clients',ccnew:'clients',c_tpl:'design_db',e_over:'einv',einvapp:'clients',einew:'clients',c_inv:'design_db',e_plans:'owner',e_icons:'design_db',
+ tilestyle:'design',icons:'design',skinform:'design',tstyle:'design',skins:'design',chattext:'design',maint:'maint',maintedit:'maint',pmoff:'maint',pmlink:'maint',am_card:'maint',am_einv:'maint',amoff_card:'maint',amoff_einv:'maint',amlink_card:'maint',amlink_einv:'maint',callaway:'design',media:'design',mediaform:'design',
+ team:'team',log:'log'};
+function myRank(){var a=adminUser&&adminUser.agent;if(!a)return 'viewer';var r=a.role;if(!r||r==='owner')return 'owner';if(r==='agent')return 'support';return RK[r]?r:'viewer'}
+function rkName(r){return (RK[r]||RK.viewer).name}
+function can(c){if(!c)return true;var L=CAPS[myRank()]||[];if(L.indexOf('*')>=0)return true;if(c==='owner')return false;return L.indexOf(c)>=0}
+function canEdit(){var r=myRank();return r!=='verifier'&&r!=='viewer'&&r!=='support'}
+function secOK(id){return can(SECCAP[id])}
+function attrOK(attr){var m=/data-(?:act|dash)="([^"]+)"/.exec(attr||'');return !m||secOK(m[1])}
+function rkChip(r){var k=RK[r]||RK.viewer;return '<span class="rkchip" style="--rk:'+k.color+'">'+esc(k.name)+'</span>'}
+/* ---------- data ---------- */
+var RQ={list:null,team:null,log:null,f:'me',sub:false};
+function rqStart(){if(RQ.sub||!window.TheanAdmin||!window.TheanAdmin.onReq)return;RQ.sub=true;window.TheanAdmin.onReq(function(v){RQ.list=Object.keys(v||{}).map(function(k){return Object.assign({id:k},v[k])}).sort(function(a,b){return (+b.at||0)-(+a.at||0)});rqBadge();if(admin&&adminView==='dash'&&['requests'].indexOf(dashSec)>=0)render()},function(){RQ.list=[];rqBadge()})}
+function rqMine(q){var r=myRank();var st=rqStep(q);return !!st&&q.status==='pending'&&(r==='owner'||st.rank===r)}
+function rqStep(q){return (q.steps||[]).filter(function(s){return s.status==='wait'})[0]||null}
+function rqBadge(){var n=(RQ.list||[]).filter(rqMine).length;document.querySelectorAll('[data-rqbn]').forEach(function(e){e.hidden=!n;e.textContent=n})}
+function rqLog(t,o){try{window.TheanAdmin.logPush(Object.assign({t:t,uid:adminUser.uid,email:adminUser.email||'',name:(adminUser.agent&&adminUser.agent.name)||'',rank:myRank()},o||{}))}catch(e){}}
+function rqSteps(kind,from){var flow=kind==='content'?FLOW_CONTENT:FLOW_BIG,ix=flow.indexOf(from);return flow.map(function(r,i){return {rank:r,status:i<=ix?'skip':'wait'}})}
+function rqCreate(o){var me=adminUser||{},r=myRank();var q={kind:o.kind,title:o.title,note:o.note||'',keys:o.keys||[],by:{uid:me.uid,name:(me.agent&&me.agent.name)||'',email:me.email||'',rank:r},at:Date.now(),status:'pending',steps:rqSteps(o.kind,r)};
+  if(o.site)q.site=o.site;if(!rqStep(q)){q.status='approved'}
+  return window.TheanAdmin.reqAdd(q).then(function(id){rqLog('request',{req:id,title:q.title,kind:q.kind});return id})}
+/* ---------- publish gate ---------- */
+function changedKeys(){var a=BASE||{},b=S||{},ks={};Object.keys(a).concat(Object.keys(b)).forEach(function(k){if(JSON.stringify(a[k])!==JSON.stringify(b[k]))ks[k]=1});return Object.keys(ks)}
+function pubKind(){var ks=changedKeys();return ks.every(function(k){return CONTENT_KEYS.indexOf(k)>=0})?'content':'big'}
+function pubNeedsSign(){var r=myRank();if(r==='owner'||r==='it')return false;if(r==='content_mgr')return pubKind()!=='content';return true}
+function reqSendForm(){var kind=pubKind(),ks=changedKeys(),r=myRank();if(!canEdit()&&r!=='content_editor'){toast('Your rank ('+rkName(r)+') cannot change the website. Your changes were not sent.');return}
+  var flow=rqSteps(kind,r).filter(function(s){return s.status!=='skip'}).map(function(s){return rkName(s.rank)}).join(' → ');
+  var m=modal('Send for approval','<p style="margin:0 0 10px;color:var(--muted)">Your changes are kept and nothing is public yet. After everyone signs, they go live on the website by themselves.</p>'+
+   '<div class="rqflowmini">'+(kind==='content'?'<b>Content</b>':'<b>Big change</b>')+' · '+esc(flow)+'</div><div class="rqkeys">'+ks.map(function(k){return '<span>'+esc(KEYNAME[k]||k)+'</span>'}).join('')+'</div>'+
+   '<label class="f">Title<input data-rqt value="'+esc((kind==='content'?'Website content':'Website change')+(ks.length?': '+ks.map(function(k){return KEYNAME[k]||k}).slice(0,3).join(', '):''))+'"></label><label class="f">Note for the signers (what and why)<textarea data-rqn rows="3"></textarea></label>'+
+   '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn soft" data-close>Cancel</button><button class="btn" data-rqgo>Send for approval</button></div>');
+  m.querySelector('[data-rqgo]').onclick=function(){var b=this;b.disabled=true;rqCreate({kind:kind,title:m.querySelector('[data-rqt]').value.trim()||'Website change',note:m.querySelector('[data-rqn]').value.trim(),keys:ks,site:JSON.stringify(S)}).then(function(){m.remove();
+      S=JSON.parse(JSON.stringify(BASE));dirty=false;try{localStorage.removeItem(DRAFT_KEY)}catch(e){}pubState='live';updatePubUI();render();toast('Sent for approval. You can follow it in Requests.')})
+    .catch(function(e){b.disabled=false;toast(/permission/i.test(String(e&&(e.code||e.message)))?'No permission to send requests yet: the database rules need the teamreq rule (see Team & ranks → Database rules).':'Not sent: '+(e&&(e.code||e.message)))})}}
+var KEYNAME={slides:'Home slides',notice:'Notice',pages:'Menu pages',places:'Places & temples',festivals:'Festivals',tips:'Travel tips',stays:'Stays',hotels:'Hotels',social:'Social',news:'Posts & news',videos:'Media',message:'Message',about:'About',donate:'Donation',stats:'Numbers',cities:'Cities',emergency:'Emergency',credits:'Credits',links:'Contact links',links4:'Links',brand:'Brand',ui:'Words & theme',chatGreet:'Chat greeting',c2:'Settings',defaultLang:'Language',legal:'Terms & privacy',chatText:'Chat messages',fbAuto:'Facebook feed',rev:'Version'};
+/* ---------- sign ---------- */
+function rqSign(q,ok,note,all){var r=myRank(),me=adminUser||{},now=Date.now(),steps=JSON.parse(JSON.stringify(q.steps||[]));var cur=steps.filter(function(s){return s.status==='wait'});if(!cur.length)return Promise.resolve();
+  var mark=function(s){s.status=ok?'ok':'no';s.by=me.uid;s.name=(me.agent&&me.agent.name)||'';s.email=me.email||'';s.signRank=r;s.at=now;if(note)s.note=note};
+  if(all&&r==='owner'&&ok)cur.forEach(mark);else mark(cur[0]);
+  var left=steps.filter(function(s){return s.status==='wait'}).length,status=!ok?'rejected':left?'pending':'approved';
+  return window.TheanAdmin.reqUpdate(q.id,{steps:steps,status:status,upd:now}).then(function(){rqLog(ok?'signed':'rejected',{req:q.id,title:q.title,step:cur[0].rank,note:note||''});
+    if(status==='approved'&&q.site)return rqApply(Object.assign({},q,{steps:steps,status:status}))})}
+function rqApply(q){var snap;try{snap=JSON.parse(q.site)}catch(e){return Promise.reject(e)}
+  return window.TheanAdmin.publish(snap).then(function(v){liveV=v;BASE=snap;if(!dirty){S=JSON.parse(JSON.stringify(snap))}return window.TheanAdmin.reqUpdate(q.id,{status:'applied',appliedAt:Date.now(),appliedBy:(adminUser.agent&&adminUser.agent.name)||''})}).then(function(){rqLog('applied',{req:q.id,title:q.title});toast('Signed and now live on the website')})}
+/* ---------- pages ---------- */
+function rqStepper(q){var S2=q.steps||[];return '<div class="rqst">'+S2.map(function(s,i){var cur=q.status==='pending'&&s.status==='wait'&&S2.slice(0,i).every(function(x){return x.status!=='wait'}),cls=s.status==='ok'?'ok':s.status==='no'?'no':s.status==='skip'?'skip':cur?'cur':'wait',
+    ic=cls==='ok'?'✓':cls==='no'?'✕':cls==='skip'?'–':cls==='cur'?'●':(i+1);
+    return (i?'<i class="rqln '+(['ok','skip'].indexOf(S2[i-1].status)>=0?'done':'')+'"></i>':'')+'<div class="rqn '+cls+'"><span class="rqc" style="--rk:'+(RK[s.rank]||RK.viewer).color+'">'+ic+'</span><b>'+esc(rkName(s.rank))+'</b><small>'+(cls==='ok'?esc(s.name||'Signed')+(s.at?' · '+fmtD(s.at):''):cls==='no'?'Rejected'+(s.name?' by '+esc(s.name):''):cls==='skip'?'Not needed':cls==='cur'?'Waiting to sign':'Next')+'</small></div>'}).join('')+'</div>'}
+function fmtD(t){return new Date(+t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function rqStatus(q){var m={pending:['Waiting','#b8862b'],approved:['Approved','#1f9d55'],applied:['Live','#1f9d55'],rejected:['Rejected','#c0392b'],cancelled:['Cancelled','#8a8f98'],done:['Done','#1f9d55']}[q.status]||['?','#888'];return '<span class="rqpill" style="--c:'+m[1]+'">'+m[0]+'</span>'}
+function reqPage(){rqStart();var L=RQ.list,r=myRank(),me=adminUser&&adminUser.uid;
+  var h=dHead('Requests & signatures','Changes that need signatures before they go live. <b>Content</b> is signed by a Content Manager. <b>Big changes</b> go Content Manager → IT Manager → Verifier Officer → Owner. You are <b>'+esc(rkName(r))+'</b>.')+
+   '<div class="fdbtop"><button class="btn" data-rqnew>'+I('plus')+' New request</button></div>';
+  if(!L)return h+'<div class="dempty">Loading requests…</div>';
+  var mine=L.filter(rqMine).length;
+  h+='<div class="dstats"><div class="dstat"><b>'+mine+'</b><small>Waiting for me</small></div><div class="dstat"><b>'+L.filter(function(q){return q.status==='pending'}).length+'</b><small>Waiting</small></div><div class="dstat"><b>'+L.filter(function(q){return q.by&&q.by.uid===me}).length+'</b><small>My requests</small></div><div class="dstat"><b>'+L.filter(function(q){return q.status==='applied'||q.status==='approved'||q.status==='done'}).length+'</b><small>Approved</small></div></div>';
+  h+=dChips('rq',[['me','Waiting for me'],['mine','My requests'],['pending','All waiting'],['ok','Approved'],['no','Rejected'],['all','All']],'me');
+  var f=dashFilter.rq||'me',A=L.filter(function(q){return f==='all'?true:f==='me'?rqMine(q):f==='mine'?(q.by&&q.by.uid===me):f==='pending'?q.status==='pending':f==='ok'?['approved','applied','done'].indexOf(q.status)>=0:['rejected','cancelled'].indexOf(q.status)>=0});
+  if(!A.length)return h+'<div class="dempty">'+(f==='me'?'Nothing is waiting for your signature.':'Nothing here.')+'</div>';
+  return h+'<div class="rqlist">'+A.map(function(q){return '<div class="rqcard'+(rqMine(q)?' me':'')+'" data-rqopen="'+esc(q.id)+'"><div class="rqhd"><span class="rqkind '+q.kind+'">'+(q.kind==='content'?'Content':q.kind==='big'?'Big change':'Request')+'</span><b>'+esc(q.title||'Request')+'</b>'+rqStatus(q)+'</div>'+
+     '<div class="rqby">'+esc((q.by&&q.by.name)||'')+' '+rkChip(q.by&&q.by.rank)+' <small>'+esc((q.by&&q.by.email)||'')+' · '+fmtD(q.at)+'</small></div>'+rqStepper(q)+(rqMine(q)?'<div class="rqcta">Your signature is needed</div>':'')+'</div>'}).join('')+'</div>'}
+function reqOpen(id){var q=(RQ.list||[]).find(function(x){return x.id===id});if(!q)return;var r=myRank(),mineNow=rqMine(q),isMe=q.by&&adminUser&&q.by.uid===adminUser.uid;
+  var hist=(q.steps||[]).filter(function(s){return s.status==='ok'||s.status==='no'}).map(function(s){return '<li class="'+s.status+'"><b>'+(s.status==='ok'?'Signed':'Rejected')+'</b> as '+esc(rkName(s.rank))+' by '+esc(s.name||'')+' <small>'+esc(s.email||'')+' · '+fmtD(s.at)+'</small>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+'</li>'}).join('');
+  var m=modal(q.title||'Request','<div class="rqdet"><div class="rqhd"><span class="rqkind '+q.kind+'">'+(q.kind==='content'?'Content':q.kind==='big'?'Big change':'Request')+'</span>'+rqStatus(q)+'</div>'+
+   '<div class="rqby">Asked by <b>'+esc((q.by&&q.by.name)||'')+'</b> '+rkChip(q.by&&q.by.rank)+' <small>'+esc((q.by&&q.by.email)||'')+' · '+fmtD(q.at)+'</small></div>'+rqStepper(q)+
+   (q.note?'<div class="rqnote">'+esc(q.note)+'</div>':'')+(q.keys&&q.keys.length?'<div class="rqkeys">'+q.keys.map(function(k){return '<span>'+esc(KEYNAME[k]||k)+'</span>'}).join('')+'</div>':'')+
+   (q.site?'<p class="rqhint">When the last person signs, these website changes go live by themselves.'+(q.status==='pending'?' <a href="#" data-rqprev="'+esc(q.id)+'">Preview the changes</a>':'')+'</p>':'')+
+   (hist?'<ul class="rqhist">'+hist+'</ul>':'')+
+   (mineNow?'<label class="f">Note (optional, the requester sees it)<textarea data-rqsn rows="2"></textarea></label><div class="rqact"><button class="btn del" data-rqno>Reject</button><span></span>'+(r==='owner'&&(q.steps||[]).filter(function(s){return s.status==='wait'}).length>1?'<button class="btn soft" data-rqall>Sign all as Owner</button>':'')+'<button class="btn" data-rqok>Sign and approve</button></div>':'')+
+   (isMe&&q.status==='pending'?'<div class="rqact"><span></span><button class="btn soft" data-rqcancel>Cancel my request</button></div>':'')+
+   (!q.site&&q.status==='approved'&&(isMe||r==='owner'||r==='it')?'<div class="rqact"><span></span><button class="btn" data-rqdone>Mark as done</button></div>':'')+'</div>');
+  var note=function(){var t=m.querySelector('[data-rqsn]');return t?t.value.trim():''},go=function(p,msg){p.then(function(){m.remove();toast(msg);render()}).catch(function(e){toast('Not saved: '+(e&&(e.code||e.message)))})};
+  m.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b)return;
+    if(b.hasAttribute('data-rqok')){b.disabled=true;go(rqSign(q,true,note()),'Signed')}
+    else if(b.hasAttribute('data-rqall')){b.disabled=true;go(rqSign(q,true,note(),true),'Signed all steps')}
+    else if(b.hasAttribute('data-rqno')){if(!note()){toast('Write the reason in the note first');return}b.disabled=true;go(rqSign(q,false,note()),'Rejected')}
+    else if(b.hasAttribute('data-rqcancel')){go(window.TheanAdmin.reqUpdate(q.id,{status:'cancelled',upd:Date.now()}).then(function(){rqLog('cancelled',{req:q.id,title:q.title})}),'Request cancelled')}
+    else if(b.hasAttribute('data-rqdone')){go(window.TheanAdmin.reqUpdate(q.id,{status:'done',upd:Date.now()}).then(function(){rqLog('done',{req:q.id,title:q.title})}),'Marked as done')}
+    else if(b.dataset.rqprev){e.preventDefault();try{var snap=JSON.parse(q.site);S=Object.assign({},S,snap);dirty=false;m.remove();toast('Preview only. Nothing is saved. Reload to go back.');adminView='page';render()}catch(x){}}})}
+function reqNewForm(){var m=modal('New request','<p style="margin:0 0 10px;color:var(--muted)">Ask for any big or important change, for example new prices, a new feature, deleting a client, or a new team member. It goes Content Manager → IT Manager → Verifier Officer → Owner (the steps up to your own rank are skipped).</p><label class="f">What do you need?<input data-rqt placeholder="For example: change Card Studio price to $15"></label><label class="f">Details and reason<textarea data-rqn rows="4"></textarea></label><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn soft" data-close>Cancel</button><button class="btn" data-rqgo>Send request</button></div>');
+  m.querySelector('[data-rqgo]').onclick=function(){var t=m.querySelector('[data-rqt]').value.trim();if(!t){toast('Write what you need');return}this.disabled=true;var b=this;rqCreate({kind:'big',title:t,note:m.querySelector('[data-rqn]').value.trim()}).then(function(){m.remove();toast('Request sent');render()}).catch(function(e){b.disabled=false;toast(/permission/i.test(String(e&&(e.code||e.message)))?'No permission to send requests yet: the database rules need the teamreq rule.':'Not sent: '+(e&&(e.code||e.message)))})}}
+/* team & ranks */
+function teamPage(){if(!RQ.team){window.TheanAdmin.teamAll().then(function(v){RQ.team=v||{};render()}).catch(function(e){RQ.team={};toast('Could not load the team: '+(e&&(e.code||e.message)))});return dHead('Team & ranks','')+'<div class="dempty">Loading team…</div>'}
+  var r=myRank(),T=RQ.team,ids=Object.keys(T).sort(function(a,b){return ((RK[rnk(T[a])]||{}).i||9)-((RK[rnk(T[b])]||{}).i||9)});
+  var h=dHead('Team & ranks','Each person signs in with their own email. Their rank decides which services and buttons they can see. New members first join from the Inbox invite, then you set their rank here.');
+  h+='<div class="tmlist">'+ids.map(function(id){var a=T[id]||{},cur=rnk(a),canSet=(r==='owner')||(r==='it'&&['owner','it'].indexOf(cur)<0);
+    return '<div class="tmrow"><span class="tmav" style="--rk:'+(RK[cur]||RK.viewer).color+'">'+esc(String(a.name||a.email||'?').charAt(0).toUpperCase())+'</span><div class="tmi"><b>'+esc(a.name||'Team member')+'</b><small>'+esc(a.email||'')+(a.lastAdmin?' · last in Admin '+fmtD(a.lastAdmin):'')+'</small></div>'+
+     (canSet&&id!==(adminUser&&adminUser.uid)?'<select data-tmrank="'+esc(id)+'">'+RANKS.filter(function(x){return r==='owner'||['owner','it'].indexOf(x[0])<0}).map(function(x){return '<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>':rkChip(cur))+'</div>'}).join('')+'</div>';
+  h+='<h3 class="dsub">What each rank can do</h3><div class="rkgrid">'+RANKS.map(function(x){return '<div class="rkcard" style="--rk:'+x[2]+'"><b>'+x[1]+'</b><p>'+esc(x[3])+'</p></div>'}).join('')+'</div>';
+  if(r==='owner')h+='<h3 class="dsub">Database rules</h3><p style="color:var(--muted)">For real safety the Firebase rules must also know the ranks. Ask Claude for the rules text and paste it in Firebase → Realtime Database → Rules.</p>';
+  return h}
+function rnk(a){var x=a&&a.role;return !x||x==='owner'?'owner':x==='agent'?'support':(RK[x]?x:'viewer')}
+document.addEventListener('change',function(e){var s=e.target.closest('[data-tmrank]');if(!s)return;var id=s.dataset.tmrank,v=s.value,a=(RQ.team||{})[id]||{},old=rnk(a);
+  if(v==='owner'&&!confirm('Make '+(a.name||a.email)+' an Owner? Owners have full control.')){s.value=old;return}
+  window.TheanAdmin.setRank(id,v).then(function(){a.role=v;rqLog('rank',{who:a.email||a.name||id,from:old,to:v});toast((a.name||a.email)+' is now '+rkName(v));render()}).catch(function(er){s.value=old;toast(/permission/i.test(String(er&&(er.code||er.message)))?'No permission: only the owner can change this (database rules).':'Not saved: '+(er&&(er.code||er.message)))})});
+function logPage(){if(!RQ.log){window.TheanAdmin.logAll().then(function(v){RQ.log=Object.keys(v||{}).map(function(k){return v[k]}).sort(function(a,b){return (+b.at||0)-(+a.at||0)});render()}).catch(function(){RQ.log=[];render()});return dHead('Activity log','')+'<div class="dempty">Loading…</div>'}
+  var T={login:'Signed in to Admin',request:'Sent a request',signed:'Signed',rejected:'Rejected',applied:'Made live',cancelled:'Cancelled a request',done:'Marked done',rank:'Changed a rank'};
+  return dHead('Activity log','Who did what and when. Every sign-in, request, signature and rank change is kept here.')+(RQ.log.length?'<div class="lglist">'+RQ.log.slice(0,300).map(function(x){return '<div class="lgrow"><small>'+fmtD(x.at)+'</small><b>'+esc(x.name||x.email||'')+'</b>'+rkChip(x.rank)+'<span>'+esc(T[x.t]||x.t)+(x.title?': '+esc(x.title):'')+(x.t==='rank'?': '+esc(x.who||'')+' → '+esc(rkName(x.to)):'')+'</span><small class="lgem">'+esc(x.email||'')+'</small></div>'}).join('')+'</div>':'<div class="dempty">Nothing yet.</div>')}
+document.addEventListener('click',function(e){if(!admin)return;var b=e.target.closest('[data-rqopen],[data-rqnew]');if(!b)return;if(b.hasAttribute('data-rqnew')){reqNewForm();return}reqOpen(b.dataset.rqopen)});
+
 function dashSection(){
   var sec=dashSec,h='';
+  if(sec==='requests')return reqPage();if(sec==='team')return can('team')?teamPage():'<div class="dempty">Your rank cannot open this.</div>';if(sec==='log')return can('log')?logPage():'<div class="dempty">Your rank cannot open this.</div>';
+  if(!can(SVC)||(SECCAP[sec]&&!secOK(sec))){var first=dFirstSec();if(first&&first[1]!==sec){SVC=first[0];dashSec=first[1];sec=dashSec}else return '<div class="dempty">Your rank ('+esc(rkName(myRank()))+') has no pages here. Open <b>Requests</b> to ask for a change.</div>'}
   if(SVC==='studio')return studioOverview();
   if(SVC==='web'&&sec==='events'){setTimeout(evWatchAll,0);return evDash()}
   if(SVC==='web'&&sec==='feedback'){setTimeout(fbLoad,0);return fbPage()}
@@ -4641,7 +4799,7 @@ function dashSection(){
   if(SVC==='einv')return sec==='c_inv'?invStylesPage():sec==='e_plans'?einvPlansPage():sec==='e_icons'?einvIconsPage():einvOverview();
   if(sec==='overview'){
     var mb=JSON.stringify(S).length/1048576;
-    h+='<div class="dwelcome"><h2>Hello'+(adminUser&&adminUser.agent&&adminUser.agent.name?', '+esc(adminUser.agent.name):'')+'</h2><p>Everything you change here <b>saves and goes live automatically</b> within a few seconds. Watch the status at the top: <b>Live on the website</b> means visitors can see it.</p></div>';
+    h+='<div class="dwelcome"><h2>Hello'+(adminUser&&adminUser.agent&&adminUser.agent.name?', '+esc(adminUser.agent.name):'')+'</h2><p>'+(['owner','it','content_mgr'].indexOf(myRank())<0?'Your rank is <b>'+esc(rkName(myRank()))+'</b>. '+(myRank()==='content_editor'?'Your changes are kept as a draft. Tap <b>Send for approval</b> at the top, and they go live after a Content Manager signs.':'You can look, but you cannot change the website.'):'Everything you change here <b>saves and goes live automatically</b> within a few seconds'+(myRank()==='content_mgr'?' (big changes like contact links, words or settings need signatures)':'')+'. Watch the status at the top: <b>Live on the website</b> means visitors can see it.')+'</p></div>';
     var need=photoTargets().length;
     h+='<div class="autobox"><span style="font-size:1.8rem;color:var(--accent)">'+I('image')+'</span><div><b>HD photos & videos</b><small style="color:var(--muted)">'+(need?need+' places, slides or videos have no photo yet. Add free HD photos from Wikimedia Commons in one tap.':'Every place has a photo. You can change any photo with <b>Online photo</b>.')+'</small></div>'+(need?'<button class="btn" data-act="autophotos">'+I('image')+' Add HD photos</button>':'')+'</div>';
     h+='<h3 class="dsub">Quick actions</h3><div class="dcards">'+maintCardWeb()+awayCard()+dCard('star','News & promotions','Banners on the home page under Explore','data-act="wnews"')+dCard('bell','Send notification','A message that pops up on visitors\' phones','data-act="pushform"')+dCard('calendar','Add news','Title, photo, short caption, full story, photos & video','data-add="news:"')+dCard('video','Add a video','Upload from your phone or paste a link','data-add="videos:"')+dCard('pin','Add a place','Destination, temple or culture story','data-add="places:destination"')+dCard('star','Home page','Slideshow, announcement, message of gratitude','data-dash="home"')+dCard('bell','Edit announcement','The red/dark bar under the slideshow','data-dash="texts"')+dCard('image','Pop-up notice',popReady(true)?(S.popup.on===false?'Hidden. Tap to edit or show it.':'Showing once to each visitor. Tap to edit.'):'A picture and message that opens once on the home page','data-act="popedit"')+dCard('menu','Add a menu page','New icon in the menu with its own posts','data-add="pages:custom"')+'</div>';
@@ -5848,6 +6006,14 @@ if(ADMIN_PAGE){
     async evReset(id,code){await loadFb();await fb.update('events/codes/'+id+'/'+code,{s1:null,s2:null})},
     async evCodeDel(id,code){await loadFb();await fb.remove('events/codes/'+id+'/'+code)},
     evChatDel(id,k){return loadFb().then(()=>fb.remove('events/chat/'+id+'/'+k))},
+    async reqAdd(q){await loadFb();const r=await fb.push('teamreq',q);return r.key||r},
+    async reqUpdate(id,patch){await loadFb();await fb.update('teamreq/'+id,patch)},
+    onReq(cb,err){loadFb().then(()=>fb.on('teamreq',cb,err)).catch(err||(()=>{}))},
+    async logPush(o){await loadFb();o.at=TS;await fb.push('teamlog',o)},
+    async logAll(){await loadFb();return await fb.get('teamlog')},
+    async teamAll(){await loadFb();return await fb.get('agents')},
+    async setRank(uid,role){await loadFb();await fb.update('agents/'+uid,{role})},
+    async touchAdmin(){await loadFb();const u=await authUser();if(u&&!u.isAnonymous)await fb.update('agents/'+u.uid,{lastAdmin:TS,email:u.email||''})},
     async current(){const u=await authUser();if(!u||u.isAnonymous)return null;const a=await fb.get('agents/'+u.uid);return a?{uid:u.uid,email:u.email,agent:a}:{uid:u.uid,email:u.email,agent:null}},
     async login(email,pw){await loadFb();await fb.A.signInWithEmailAndPassword(fb.auth,email,pw);return this.current()},
     async version(){await loadFb();return await fb.get('site/version')},
