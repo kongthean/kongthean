@@ -1466,7 +1466,8 @@ $('aGo').onclick=function(){var em=$('aEmail').value.trim(),pw=$('aPass').value,
   .then(function(){msg('m7','','');$('aPass').value=''}).catch(function(e){msg('m7','bad',esc(authErr(e)))}).then(function(){btn.disabled=false})};
 $('aForgot').onclick=function(){var em=$('aEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){msg('m7','bad',esc(t('aeEmailFirst')));return}
   fbLoad().then(function(X){return X.A.sendPasswordResetEmail(X.auth,em)}).then(function(){msg('m7','ok',esc(t('aReset')))}).catch(function(e){msg('m7','bad',esc(authErr(e)))})};
-$('authRetry').onclick=function(){ACC.st='load';drawAll();accStart()};
+$('authRetry').onclick=function(){ACC.st='load';drawAll();try{sessionStorage.removeItem('fb-retry')}catch(e){}location.reload()};
+addEventListener('online',function(){if(ACC.st==='err')location.reload()});
 function clearKeys(){['token','pageId','pageName','igId','igUser','fbLogin','fbPage','tgToken','tgChat','tgTitle'].forEach(function(k){delete C[k]});save();KS='none';drawKey()}
 function signOut(){if(!FBX)return;if(!ACC.team)clearKeys();chStop();FBX.A.signOut(FBX.auth);['me','settings','plans','chat'].forEach(function(id){$(id).hidden=true})}
 
@@ -1492,8 +1493,11 @@ function accStart(){drawAll();
     FBX.d.onValue(R('site/content/legal'),function(s){LEGALX=s.val()||null;try{drawDoc()}catch(e){}},function(){});
     FBX.d.onValue(R('settings/public/postMaint'),function(s){PM=s.val()||null;if(PM&&PM.on&&PMLINKS==null){PMLINKS={};FBX.d.get(R('site/content/links')).then(function(x){PMLINKS=x.val()||{};pmDraw()}).catch(function(){})}pmDraw()},function(){});
     FBX.d.onValue(R('settings/public/postPlans'),function(s){ACC.cfg=s.val()||{};if(ACC.st==='in'&&!ACC.team&&ACC.user)devCheck(ACC.user);drawAll();drawFbBox()},function(){ACC.cfg=ACC.cfg||{}});
+    try{sessionStorage.removeItem('fb-retry')}catch(e){}
     X.A.onAuthStateChanged(X.auth,function(u){ACC.user=u;ACC.seen=false;if(!u){accOff();chStop();ACC.st='out';drawAll();return}accOn(u)})})
-  .catch(function(){ACC.st='err';drawAll()})}
+  .catch(function(){var n=0;try{n=+sessionStorage.getItem('fb-retry')||0}catch(e){}
+    if(n<3){try{sessionStorage.setItem('fb-retry',n+1)}catch(e){}setTimeout(function(){location.reload()},1500*(n+1));return}/* tries again by itself up to 3 times (weak 4G), then shows Try again */
+    ACC.st='err';drawAll()})}
 function toast(s){var el=$('toast');el.textContent=s;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true},4200)}
 
 /* status line above the Post button */
