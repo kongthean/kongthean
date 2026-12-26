@@ -1292,6 +1292,6 @@ function editQuick(){
 function toast(t,onClick){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;if(onClick)d.onclick=()=>{onClick();d.remove()};document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}
 function copy(v){try{navigator.clipboard.writeText(v).then(()=>toast('Copied'),()=>toast(v))}catch(e){toast(v)}}
 </script>
-<script type="module" src="/cob.js?v=2"></script>
+<script type="module" src="/cob.js?v=3"></script>
 </body>
 </html>
