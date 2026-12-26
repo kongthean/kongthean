@@ -571,7 +571,7 @@ A.onAuthStateChanged(auth,async u=>{
   cleanup(); me=u&&!u.isAnonymous?u:null;
   if(!me){if(u&&u.isAnonymous)await A.signOut(auth);return drawLogin()}
   root.innerHTML='<div class="login"><div class="lcard"><p>Loading…</p></div></div>';
-  try{const v=await DB.get('agents/'+me.uid);if(!v)return drawNotAgent();agent=v;start()}
+  try{const v=await DB.get('agents/'+me.uid);if(!v)return drawNotAgent();if(v.suspended)return drawSuspended(v);agent=v;start()}
   catch(e){drawNotAgent(e)}
 });
 function cleanup(){[chatUnsub,msgUnsub,meUnsub,connUnsub,callUnsub].forEach(f=>f&&f());chatUnsub=msgUnsub=meUnsub=connUnsub=callUnsub=null;if(onCall)hangUp(true);if(beat)clearInterval(beat);chats=[];firstSnap=true;sel=null;msgs=[]}
@@ -592,6 +592,7 @@ function drawLogin(msg,mode){
   f.querySelector('#sw').onclick=()=>drawLogin('',create?'':'create');
   const fg=f.querySelector('#fg');if(fg)fg.onclick=async()=>{const em=f.querySelector('#em').value.trim();if(!em){toast('Type your email first');return}try{await A.sendPasswordResetEmail(auth,em);toast('Password reset email sent')}catch(e){toast('Could not send reset email')}};
 }
+function drawSuspended(v){root.innerHTML='<div class="login"><div class="lcard"><h2 style="margin:0 0 8px">Account suspended</h2><p>This team account is suspended'+(v&&v.suspendWhy?' ('+String(v.suspendWhy).replace(/[<>&"]/g,'')+')':'')+'. Please contact your manager or the IT team.</p><button class="btn" id="slo2" type="button">Sign out</button></div></div>';root.querySelector('#slo2').onclick=()=>A.signOut(auth)}
 async function drawNotAgent(e){
   let any=true,inv=null;try{any=!!(await DB.get('agents'))}catch(x){}
   if(any){try{inv=await DB.get('invites/'+ekey(me.email))}catch(x){}}
@@ -615,7 +616,7 @@ function start(){
   setOnline(agent.online!==false,true);
   beat=setInterval(()=>{if(agent&&agent.online)DB.update('agents/'+me.uid,{lastSeen:TS}).catch(()=>{})},60000);
   connUnsub=DB.onConnected(c=>{if(c&&wantOnline){DB.onDisconnect('agents/'+me.uid,{online:false,lastSeen:TS});DB.update('agents/'+me.uid,{online:true,lastSeen:TS}).catch(()=>{})}});
-  meUnsub=DB.on('agents/'+me.uid,v=>{if(v){agent=v;drawTop();applyQuick()}});
+  meUnsub=DB.on('agents/'+me.uid,v=>{if(v&&v.suspended){location.reload();return}if(v){agent=v;drawTop();applyQuick()}});
   DB.get('site/content/chatText').then(applyChatText).catch(()=>{});
   DB.get('site/content/chatForms').then(v=>{if(Array.isArray(v)&&v.length)CHATFORMS=v.filter(x=>x&&x.id).map(x=>({id:x.id,en:x.en||x.km||x.id}))}).catch(()=>{});
   DB.get('settings/public').then(v=>{if(v&&v.waitMin)waitMin=+v.waitMin||10;if(v&&v.autoMin)autoMin=+v.autoMin||30;if(v&&v.replyMin)replyMin=+v.replyMin||20;if(v&&v.lateMin)lateMin=+v.lateMin||30}).catch(()=>{});
@@ -1289,6 +1290,6 @@ function editQuick(){
 function toast(t,onClick){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;if(onClick)d.onclick=()=>{onClick();d.remove()};document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}
 function copy(v){try{navigator.clipboard.writeText(v).then(()=>toast('Copied'),()=>toast(v))}catch(e){toast(v)}}
 </script>
-<script type="module" src="/cob.js?v=1"></script>
+<script type="module" src="/cob.js?v=2"></script>
 </body>
 </html>
