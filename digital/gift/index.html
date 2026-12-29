@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ចំណងដៃឌីជីថល · Thean Digital Gift Book</title>
+<meta name="description" content="កត់ចំណងដៃមង្គលការលើទូរស័ព្ទ បង្ហាញភ្ញៀវលើអេក្រង់ធំ និងទាញយក Excel · Record wedding gifts, show guests live on a big screen, export to Excel.">
+<meta property="og:title" content="ចំណងដៃឌីជីថល · Thean Digital Gift Book">
+<meta property="og:description" content="Record wedding gifts on your phone, show guests live on a big screen, and download Excel.">
+<meta property="og:image" content="https://kongthean.com/logo.png">
+<meta name="theme-color" content="#0f2747">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Koulen&family=Battambang:wght@400;700&family=Dangrek&family=Noto+Serif+Khmer:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/studio/card/chat.css?v=3">
+<style>
+:root{--ink:#0f2747;--gold:#c9a24a;--gold2:#e6cf94;--bg:#faf7f0;--card:#fff;--line:#e7e0cf;--muted:#5b6b82;--soft:#f1ebdc;--ok:#1f6b40;--bad:#a1312b;--body:'Kantumruy Pro',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ink)}
+.hd{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30}
+.hd-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
+.brand img{width:36px;height:36px;border-radius:10px;background:#fff;object-fit:contain}
+.brand b{display:block;font-size:15px;line-height:1.2}.brand small{display:block;font-size:11px;color:var(--gold2)}
+.hd .sp{flex:1}
+.pill{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.pill.g{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(15,39,71,.04)}
+.btn{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;padding:12px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;text-decoration:none}
+.btn.o{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.gold{background:#8a6a1f}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn.del{background:#fff;color:var(--bad);border:1px solid #e3c5c5}
+.btn.xl{width:100%;padding:14px}
+.btn:disabled{opacity:.55;cursor:default}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.inp{border:1px solid #d9d1bd;border-radius:10px;padding:11px 12px;font-size:16px;background:#fffdf8;outline:none;width:100%;min-width:0}
+.inp:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(15,39,71,.1)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:11px;padding:3px;gap:3px}
+.seg button{border:0;border-radius:8px;padding:9px 4px;font-size:13px;font-weight:700;background:transparent;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--gold2)}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+h1,h2,h3{margin:0;line-height:1.35}
+.stack{display:flex;flex-direction:column;gap:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111c2e;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px}.stat small{display:block;font-size:11px;color:#c9d3e3}.stat b{font-size:18px}
+.stat.g b{color:var(--gold2)}
+.ptop{background:var(--ink);color:#fff}
+.ptop-in{max-width:1180px;margin:0 auto;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
+.rec{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.rec{grid-template-columns:360px minmax(0,1fr);align-items:start}.rec .formc{position:sticky;top:76px}}
+.gl{display:flex;flex-direction:column;gap:8px}
+.gi{background:#fff;border:1px solid #eee7d6;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.gi .no{width:32px;height:32px;border-radius:50%;background:#f4ead0;color:#8a6a1f;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.gi .nm{flex:1;min-width:0}.gi .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gi .nm small{display:block;font-size:12px;color:#7a8698;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi .am{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.gi .am b{font-size:14.5px;white-space:nowrap}
+.chip{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.chip.cash{color:#1f6b40;background:#e3f3e8}.chip.bank{color:#1a4f8f;background:#e2ecf8}.chip.both{color:#8a6a1f;background:#f6ecd3}
+.gi .ed{border:0;background:transparent;cursor:pointer;color:#7a8698;padding:6px;border-radius:8px}.gi .ed:hover{background:var(--soft)}
+table.gt{width:100%;border-collapse:collapse;background:#fff}
+.gt th,.gt td{text-align:left;padding:10px 12px;border-bottom:1px solid #eee7d6;font-size:14px;white-space:nowrap}
+.gt th{font-size:12px;color:var(--muted);font-weight:600;background:#fbf8f1;position:sticky;top:0}
+.gt td.r,.gt th.r{text-align:right}
+.tbox{border:1px solid var(--line);border-radius:18px;overflow:auto;max-height:70vh;background:#fff}
+.only-wide{display:none}@media(min-width:900px){.only-wide{display:block}.only-narrow{display:none}}
+.pc{display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px}
+.pc:hover{border-color:var(--ink)}
+.pc .ic{width:46px;height:46px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;color:#8a6a1f}
+.banner{border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.banner.trial{background:#fff6e0;border:1px solid #ecd59a}.banner.ok{background:#e9f6ee;border:1px solid #b9e0c8}.banner.off{background:#fdeceb;border:1px solid #efc3bf}
+.fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fonts button{display:flex;flex-direction:column;align-items:center;border:1px solid #e1d9c5;background:#fffdf8;border-radius:10px;padding:6px 2px;cursor:pointer}
+.fonts button.on{border:2px solid var(--ink)}
+.fonts span{font-size:19px;line-height:1.5}.fonts small{font-size:10px;color:#7a8698}
+.themes{display:flex;gap:10px;flex-wrap:wrap}
+.themes button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.themes button.on{border-color:var(--gold);box-shadow:0 0 0 2px #fff inset}
+.themes i{width:14px;height:14px;border-radius:50%}
+.prev{position:relative;height:150px;border-radius:14px;overflow:hidden;background:#1d3a63}
+.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prev .bl{position:absolute;inset:0}
+.prev b{position:absolute;left:14px;bottom:12px;color:#fff;font-size:22px;font-weight:400}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.sw input{width:22px;height:22px;accent-color:var(--ink)}
+.sid{font-size:30px;font-weight:700;letter-spacing:.2em;text-align:center}
+.scr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.dot{width:9px;height:9px;border-radius:50%;background:#2e9e5b;flex:none}
+.hero{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;align-items:start}}
+.opt{display:flex;flex-direction:column;gap:10px}
+.opt ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#33435c}
+.opt li:before{content:'✓ ';color:#8a6a1f;font-weight:700}
+.price{background:var(--ink);color:var(--gold2);font-size:13px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.foot{text-align:center;font-size:12.5px;color:var(--muted);padding:24px 16px 90px}.foot a{color:var(--muted)}
+.modal-bg{position:fixed;inset:0;background:rgba(5,12,24,.5);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:700px){.modal-bg{align-items:center;padding:20px}}
+.modal{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:18px}
+@media(min-width:700px){.modal{border-radius:20px}}
+.modal h3{margin-bottom:12px}
+.legal h4{margin:14px 0 4px}.legal p{margin:4px 0;line-height:1.6;font-size:14px}.legal ul{margin:4px 0;padding-left:20px;font-size:14px;line-height:1.6}
+#mtov{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#mtov .card{max-width:440px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;border:1.5px dashed var(--line);border-radius:16px;font-size:14px}
+.srch{display:flex;align-items:center;gap:8px;border:1px solid #d9d1bd;border-radius:999px;padding:0 12px;background:#fffdf8}.srch input{border:0;background:transparent;outline:0;padding:9px 0;width:100%;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap muted" style="text-align:center;padding:60px 16px">កំពុងផ្ទុក… · Loading…</div></div>
+<script>
+window.CS_FB={"apiKey":"AIzaSyD9hhjSe53uha7jADGUOiWK-MLHOGoz6Pk","authDomain":"thean-12952.firebaseapp.com","projectId":"thean-12952","storageBucket":"thean-12952.firebasestorage.app","messagingSenderId":"1082546170540","appId":"1:1082546170540:web:71e42aaada4df363588d09","databaseURL":"https://thean-12952-default-rtdb.asia-southeast1.firebasedatabase.app"};
+window.THEAN_FIREBASE=window.CS_FB;
+window.CS_LANG=function(){try{return localStorage.getItem('gift-lang')||'km'}catch(e){return 'km'}};
+window.THEAN_CHAT_PROFILE={
+ w:{en:{title:'Chat with us',bot:'Digital Gift Book assistant · instant answers',intro:'Hello! Welcome to Thean Digital Gift Book. I can help you with:\n• How it works\n• Prices and activating your account\n• Connecting the big screen\n• Booking our team for your party\n\nChoose a topic below, or talk to our team.',
+   opts:[['g_how','How it works'],['g_price','Prices & activation'],['g_screen','Big screen'],['g_team','Book our team'],['contact','Contact']]},
+  km:{title:'ជជែកជាមួយយើង',bot:'ជំនួយការ ចំណងដៃឌីជីថល · ឆ្លើយភ្លាមៗ',intro:'សួស្តី! សូមស្វាគមន៍មកកាន់ ចំណងដៃឌីជីថល របស់ Thean។ ខ្ញុំអាចជួយអ្នកអំពី៖\n• របៀបប្រើប្រាស់\n• តម្លៃ និងការបើកគណនី\n• ការភ្ជាប់អេក្រង់ធំ\n• ការជួលក្រុមការងារយើង\n\nសូមជ្រើសប្រធានបទខាងក្រោម ឬជជែកជាមួយក្រុមការងារ។',
+   opts:[['g_how','របៀបប្រើ'],['g_price','តម្លៃ និងបើកគណនី'],['g_screen','អេក្រង់ធំ'],['g_team','ជួលក្រុមការងារ'],['contact','ទំនាក់ទំនង']]}},
+ caps:{en:'I can help with how it works, prices, the big screen and booking our team. Type your question, or tap «Talk to Live Agent».',km:'ខ្ញុំអាចជួយអំពីរបៀបប្រើ តម្លៃ អេក្រង់ធំ និងការជួលក្រុមការងារ។ សូមវាយសំណួរ ឬចុច «ជជែកជាមួយភ្នាក់ងារ»។'},
+ A:{
+  g_how:{en:'How it works:\n1. Create an account with your email.\n2. Tap «New party» and type the title, date and place.\n3. Record each gift: name, address, USD and/or KHR, and cash or bank.\n4. Open kongthean.com/digital/gift/screen on a TV or laptop and connect it with the Screen ID.\n5. After the party, download Excel in Khmer or English.',
+         km:'របៀបប្រើ៖\n១. បង្កើតគណនីដោយអ៊ីមែល។\n២. ចុច «កម្មវិធីថ្មី» ហើយវាយចំណងជើង កាលបរិច្ឆេទ និងទីកន្លែង។\n៣. កត់ចំណងដៃនីមួយៗ៖ ឈ្មោះ អាសយដ្ឋាន ដុល្លារ និង/ឬ រៀល និងសាច់ប្រាក់ ឬធនាគារ។\n៤. បើក kongthean.com/digital/gift/screen លើទូរទស្សន៍ ឬកុំព្យូទ័រ ហើយភ្ជាប់ដោយលេខអេក្រង់។\n៥. ក្រោយកម្មវិធី ទាញយក Excel ជាភាសាខ្មែរ ឬអង់គ្លេស។'},
+  g_price:{en:'New accounts can try the app with up to 10 guests per party. To use it fully, pay the price shown on the home page and send the receipt to our team in this chat. We activate your account right away.',live:true,
+         km:'គណនីថ្មីអាចសាកល្បងបានរហូតដល់ ១០ ភ្ញៀវក្នុងមួយកម្មវិធី។ ដើម្បីប្រើពេញលេញ សូមបង់តម្លៃដែលបង្ហាញនៅទំព័រដើម ហើយផ្ញើវិក្កយបត្រមកក្រុមការងារក្នុងការជជែកនេះ។ យើងនឹងបើកគណនីភ្លាមៗ។'},
+  g_screen:{en:'Big screen: open kongthean.com/digital/gift/screen on the TV, laptop or tablet. It shows a 6-digit Screen ID. In your party, open «Screen» and type that ID. Names appear live, newest on top. You choose the language, font, colour and photo.',
+         km:'អេក្រង់ធំ៖ បើក kongthean.com/digital/gift/screen លើទូរទស្សន៍ កុំព្យូទ័រ ឬថេប្លេត។ វាបង្ហាញលេខអេក្រង់ ៦ ខ្ទង់។ ក្នុងកម្មវិធីរបស់អ្នក បើក «អេក្រង់» ហើយវាយលេខនោះ។ ឈ្មោះភ្ញៀវនឹងបង្ហាញភ្លាមៗ ថ្មីបំផុតនៅខាងលើ។ អ្នកជ្រើសភាសា ពុម្ពអក្សរ ពណ៌ និងរូបភាពបាន។'},
+  g_team:{en:'Our team can come to your party, record the gifts at the gift table and set up the big screen. Tap «Book our team» on the home page, or tell us the date and place here.',live:true,
+         km:'ក្រុមការងាររបស់យើងអាចមកកម្មវិធីរបស់អ្នក កត់ចំណងដៃនៅតុទទួលភ្ញៀវ និងរៀបចំអេក្រង់ធំ។ ចុច «ជួលក្រុមការងារ» នៅទំព័រដើម ឬប្រាប់យើងពីកាលបរិច្ឆេទ និងទីកន្លែងនៅទីនេះ។'}},
+ KW:[['g_price',['price','cost','how much','pay','activate','trial','តម្លៃ','ថ្លៃ','ប៉ុន្មាន','បង់','សាកល្បង']],['g_screen',['screen','tv','display','id','អេក្រង់','ទូរទស្សន៍']],['g_team',['team','staff','book','hire','ជួល','ក្រុម','បុគ្គលិក']],['g_how',['how','use','start','excel','export','របៀប','ប្រើ','ទាញយក']]],
+ opt(key,lg){const a=this.A[key];return a?{text:a[lg]||a.en,live:!!a.live}:null},
+ bot(text,lg){const t=' '+String(text||'').toLowerCase()+' ';for(const [k,L] of this.KW){if(L.some(w=>w&&t.indexOf(w)>=0))return this.opt(k,lg)}return null},
+ who(){try{return window.GIFT_WHO?window.GIFT_WHO():{}}catch(e){return {}}}};
+</script>
+<script type="module">
+const VER='2026.12.29';
+const BASE='https://www.gstatic.com/firebasejs/10.12.2/';
+const TRIAL=10;
+let A,AU,D,app,auth,db,me=null,acc=null,CFG={},MT=null,MTKH=null,LEGALX=null,isTeam=false;
+let LG=window.CS_LANG();
+let V={view:'home',pid:null,tab:'rec',edit:null,q:''};
+let PARTIES={},P=null,G={},offG=null,offP=null,offAcc=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(+n||0).toLocaleString('en-US');
+const KD=s=>String(s).replace(/\d/g,c=>'០១២៣៤៥៦៧៨៩'[c]);
+const R=p=>D.ref(db,p);
+function toast(t){const o=$('.toast');if(o)o.remove();const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+
+/* ---------- words ---------- */
+const W={
+ app:['Digital Gift Book','ចំណងដៃឌីជីថល'],by:['by Thean','ដោយ Thean'],
+ heroT:['Record gifts. Show guests live. Export to Excel.','កត់ចំណងដៃ ងាយ ស្អាត ច្បាស់'],
+ heroP:['Record every wedding gift on your phone or computer, show guests live on a big screen, and download Excel in Khmer or English when the party ends.','កត់ចំណងដៃមង្គលការលើទូរស័ព្ទ ឬកុំព្យូទ័រ បង្ហាញឈ្មោះភ្ញៀវលើអេក្រង់ធំភ្លាមៗ និងទាញយក Excel ជាភាសាខ្មែរ ឬអង់គ្លេស ពេលកម្មវិធីចប់។'],
+ self:['Use the app yourself','ប្រើកម្មវិធីដោយខ្លួនឯង'],selfL:['Unlimited guests for each party','ភ្ញៀវមិនកំណត់ក្នុងកម្មវិធីនីមួយៗ','Live big screen with a Screen ID','អេក្រង់ធំភ្លាមៗ ដោយលេខអេក្រង់','USD and KHR, cash or bank','ដុល្លារ និងរៀល សាច់ប្រាក់ ឬធនាគារ','Excel in Khmer or English','Excel ជាភាសាខ្មែរ ឬអង់គ្លេស'],
+ team:['Book our team','ជួលក្រុមការងារយើង'],teamL:['Our staff record at your gift table','បុគ្គលិកយើងកត់នៅតុទទួលភ្ញៀវ','We bring and set up the screen','យើងយកអេក្រង់មក ហើយរៀបចំឱ្យ','Excel and printed list after the party','Excel និងបញ្ជីបោះពុម្ពក្រោយកម្មវិធី'],
+ start:['Create account & start','បង្កើតគណនី ហើយចាប់ផ្តើម'],book:['Book a date','កក់ថ្ងៃ'],login:['Log in','ចូលគណនី'],signup:['Create account','បង្កើតគណនី'],logout:['Log out','ចាកចេញ'],
+ email:['Email','អ៊ីមែល'],pass:['Password','ពាក្យសម្ងាត់'],name:['Your name','ឈ្មោះរបស់អ្នក'],phone:['Phone','លេខទូរស័ព្ទ'],forgot:['Forgot password?','ភ្លេចពាក្យសម្ងាត់?'],
+ have:['Already have an account?','មានគណនីរួចហើយ?'],noacc:['New here?','ថ្មីនៅទីនេះ?'],
+ parties:['My parties','កម្មវិធីរបស់ខ្ញុំ'],newp:['New party','កម្មវិធីថ្មី'],nop:['No party yet. Tap «New party» to start.','មិនទាន់មានកម្មវិធីទេ។ ចុច «កម្មវិធីថ្មី» ដើម្បីចាប់ផ្តើម។'],
+ guests:['Guests','ភ្ញៀវ'],usd:['USD','ដុល្លារ'],khr:['KHR','រៀល'],
+ gname:['Guest name *','ឈ្មោះភ្ញៀវ *'],addr:['Address','អាសយដ្ឋាន'],paid:['Paid by','ការបង់'],cash:['Cash','សាច់ប្រាក់'],bank:['Bank','ធនាគារ'],both:['Cash + Bank','ទាំងពីរ'],
+ save:['Save gift','កត់ត្រា'],update:['Save changes','រក្សាទុក'],cancel:['Cancel','បោះបង់'],del:['Delete','លុប'],
+ latest:['Latest','ចុងក្រោយ'],search:['Search name or address','ស្វែងរកឈ្មោះ ឬអាសយដ្ឋាន'],
+ tRec:['Record','កត់ត្រា'],tScreen:['Screen','អេក្រង់'],tDet:['Details','ព័ត៌មាន'],tExp:['Excel','Excel'],
+ title:['Head title','ចំណងជើង'],type:['Type of party','ប្រភេទកម្មវិធី'],date:['Date','កាលបរិច្ឆេទ'],time:['Time','ម៉ោង'],place:['Place','ទីកន្លែង'],hosts:['Hosts','ម្ចាស់កម្មវិធី'],
+ types:['Wedding','មង្គលការ','Birthday','ខួបកំណើត','New house','ឡើងផ្ទះថ្មី','Ceremony','បុណ្យ','Other','ផ្សេងៗ'],
+ connect:['Connect','ភ្ជាប់'],sidL:['Screen ID','លេខអេក្រង់'],sidHelp:['On the TV, laptop or tablet, open kongthean.com/digital/gift/screen. It shows a Screen ID. Type it here.','លើទូរទស្សន៍ កុំព្យូទ័រ ឬថេប្លេត បើក kongthean.com/digital/gift/screen ។ វាបង្ហាញលេខអេក្រង់។ វាយលេខនោះនៅទីនេះ។'],
+ conn:['Connected screens','អេក្រង់ដែលបានភ្ជាប់'],disc:['Disconnect','ផ្តាច់'],noscr:['No screen connected yet.','មិនទាន់មានអេក្រង់ភ្ជាប់ទេ។'],
+ style:['Screen style','រចនាអេក្រង់'],slang:['Screen language','ភាសាអេក្រង់'],font:['Font for names & title','ពុម្ពអក្សរ'],photo:['Photo','រូបភាព'],chg:['Change photo','ប្តូររូប'],rm:['Remove','លុប'],
+ blend:['Blend','លាយពណ៌'],colour:['Screen colour','ពណ៌អេក្រង់'],showAmt:['Show amounts on screen','បង្ហាញចំនួនទឹកប្រាក់លើអេក្រង់'],showAddr:['Show address on screen','បង្ហាញអាសយដ្ឋានលើអេក្រង់'],showCnt:['Show number of guests','បង្ហាញចំនួនភ្ញៀវ'],
+ xKm:['Excel in Khmer','Excel ខ្មែរ'],xEn:['Excel in English','Excel អង់គ្លេស'],xHelp:['No., name, address, USD, KHR, paid by and time, with totals at the bottom.','លេខរៀង ឈ្មោះ អាសយដ្ឋាន ដុល្លារ រៀល ការបង់ និងម៉ោង ព្រមទាំងសរុបនៅខាងក្រោម។'],
+ trialB:['Trial: up to '+TRIAL+' guests per party. Pay to use without limits, then send the receipt in chat and we activate your account.','សាកល្បង៖ រហូតដល់ '+KD(TRIAL)+' ភ្ញៀវក្នុងមួយកម្មវិធី។ បង់ប្រាក់ដើម្បីប្រើមិនកំណត់ ហើយផ្ញើវិក្កយបត្រក្នុងការជជែក យើងនឹងបើកគណនីឱ្យ។'],
+ activeB:['Active','សកម្ម'],until:['until','រហូតដល់'],offB:['This account is turned off. Please contact us.','គណនីនេះត្រូវបានបិទ។ សូមទាក់ទងយើង។'],
+ chat:['Chat with us','ជជែកជាមួយយើង'],limit:['Trial limit reached. Please activate your account to add more guests.','ដល់ដែនកំណត់សាកល្បងហើយ។ សូមបើកគណនីដើម្បីបន្ថែមភ្ញៀវ។'],
+ terms:['Terms of Use','លក្ខខណ្ឌប្រើប្រាស់'],privacy:['Privacy','ឯកជនភាព'],ver:['Version','កំណែ'],
+ need:['Please type the guest name and an amount.','សូមវាយឈ្មោះភ្ញៀវ និងចំនួនទឹកប្រាក់។'],saved:['Saved','បានរក្សាទុក'],
+ back:['My parties','កម្មវិធីរបស់ខ្ញុំ'],delP:['Delete this party','លុបកម្មវិធីនេះ'],
+ bookT:['Book our team','ជួលក្រុមការងារយើង'],bookS:['Send','ផ្ញើ'],guestsN:['About how many guests','ចំនួនភ្ញៀវប្រហែល'],note:['Note','កំណត់ចំណាំ'],bookOk:['Thank you! Our team will contact you soon.','សូមអរគុណ! ក្រុមការងារយើងនឹងទាក់ទងអ្នកឆាប់ៗ។'],
+ privNote:['Your records are private: only you can see them. The Thean team cannot open your guest list.','កំណត់ត្រារបស់អ្នកជាឯកជន៖ មានតែអ្នកទេដែលមើលឃើញ។ ក្រុមការងារ Thean មិនអាចបើកបញ្ជីភ្ញៀវរបស់អ្នកបានទេ។'],
+ openScr:['Open screen page','បើកទំព័រអេក្រង់']
+};
+const t=k=>{const w=W[k];return w?(LG==='km'?w[1]:w[0]):k};
+const tl=k=>{const w=W[k],o=[];for(let i=0;i<w.length;i+=2)o.push(LG==='km'?w[i+1]:w[i]);return o};
+
+/* ---------- start ---------- */
+(function(){try{const q=new URLSearchParams(location.search),k=q.get('team');if(k){sessionStorage.setItem('gmt-key',k.slice(0,64));q.delete('team');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
+  const kk=sessionStorage.getItem('gmt-key');if(kk&&crypto.subtle)crypto.subtle.digest('SHA-256',new TextEncoder().encode(kk)).then(h=>{MTKH=[...new Uint8Array(h)].map(x=>('0'+x.toString(16)).slice(-2)).join('');mtDraw()})}catch(e){}})();
+async function boot(){
+  [A,AU,D]=await Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-auth.js'),import(BASE+'firebase-database.js')]);
+  app=A.initializeApp(window.CS_FB,'gift');auth=AU.getAuth(app);db=D.getDatabase(app,window.CS_FB.databaseURL);
+  D.onValue(R('settings/public/giftCfg'),s=>{CFG=s.val()||{};render()},()=>{});
+  D.onValue(R('settings/public/giftMaint'),s=>{MT=s.val();mtDraw()},()=>{});
+  fetch(window.CS_FB.databaseURL+'/site/content/legal.json').then(r=>r.ok?r.json():null).then(v=>{LEGALX=v||{}}).catch(()=>{});
+  AU.onAuthStateChanged(auth,async u=>{
+    if(offAcc){offAcc();offAcc=null}if(offP){offP();offP=null}stopG();
+    if(!u||u.isAnonymous){me=null;acc=null;isTeam=false;V.view='home';render();return}
+    me=u;
+    try{isTeam=!!(await D.get(R('agents/'+u.uid))).exists()}catch(e){isTeam=false}
+    offAcc=D.onValue(R('gift/acc/'+u.uid),async s=>{acc=s.val();
+      if(!acc){try{await D.set(R('gift/acc/'+u.uid),{email:u.email||'',name:(u.displayName||'').slice(0,60),phone:'',at:D.serverTimestamp(),active:false,until:0})}catch(e){}return}
+      render();mtDraw()},()=>{});
+    offP=D.onValue(R('gift/rec/'+u.uid+'/p'),s=>{PARTIES=s.val()||{};if(V.pid&&PARTIES[V.pid])P=PARTIES[V.pid];if(V.pid&&!PARTIES[V.pid]){V.view='list';V.pid=null;stopG()}render()},e=>{toast('Could not load: '+(e.code||e.message))});
+    if(V.view==='home'||V.view==='auth')V.view='list';render()});
+}
+window.GIFT_WHO=()=>me?{name:(acc&&acc.name)||me.email||'',contact:me.email||''}:{};
+function isActive(){return !!(acc&&acc.active&&(!acc.until||acc.until>Date.now()))}
+function isOff(){return !!(acc&&acc.off)}
+
+/* ---------- maintenance ---------- */
+function mtDraw(){let ov=document.getElementById('mtov');const on=!!(MT&&MT.on)&&!(MTKH&&MT.keyHash&&MTKH===MT.keyHash)&&!(isTeam&&!MT.lockTeam);
+  if(!on){if(ov)ov.remove();return}
+  if(!ov){ov=document.createElement('div');ov.id='mtov';document.body.appendChild(ov)}
+  const km=LG==='km',x=(e,k)=>(km?(k||e):(e||k))||'';
+  const title=x(MT.titleEn,MT.titleKm)||(km?'កំពុងថែទាំប្រព័ន្ធ':'We are improving Digital Gift Book'),msg=x(MT.en,MT.km)||(km?'សូមអភ័យទោស ចំណងដៃឌីជីថល កំពុងធ្វើបច្ចុប្បន្នភាព។ កំណត់ត្រារបស់អ្នកមានសុវត្ថិភាព។ សូមត្រឡប់មកវិញបន្តិចទៀត។':'Sorry, Digital Gift Book is being updated. Your records are safe. Please come back soon.'),back=x(MT.backEn,MT.backKm);
+  ov.innerHTML='<div class="card stack"><img src="/logo.png" alt="" style="width:64px;height:64px;margin:0 auto;border-radius:16px"><h2>'+esc(title)+'</h2><p class="muted" style="margin:0;line-height:1.6;white-space:pre-line">'+esc(msg)+'</p>'+(back?'<p style="margin:0;font-weight:600">'+esc(back)+'</p>':'')+'<button class="btn" type="button" onclick="window.TheanChat&&TheanChat.open()">'+esc(t('chat'))+'</button></div>'}
+
+/* ---------- render ---------- */
+function hdr(){return '<header class="hd"><div class="hd-in"><a class="brand" href="/digital/gift/"><img src="/logo.png" alt=""><span><b>'+esc(t('app'))+'</b><small>'+esc(t('by'))+'</small></span></a><span class="sp"></span>'+
+  '<button class="pill" type="button" data-lang>'+(LG==='km'?'EN':'ខ្មែរ')+'</button>'+(me?'<button class="pill" type="button" data-logout>'+esc(t('logout'))+'</button>':'<button class="pill g" type="button" data-go="auth">'+esc(t('login'))+'</button>')+'</div></header>'}
+function foot(){return '<div class="foot">© '+new Date().getFullYear()+' Thean · <a href="/">kongthean.com</a> · <a href="#" data-legal="gterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="gprivacy">'+esc(t('privacy'))+'</a><br>'+esc(t('ver'))+' '+VER+'</div>'}
+function render(){if(!db&&V.view!=='home')return;const a=$('#app');let h=hdr();
+  if(V.view==='party'&&P)h+=partyView();else if(V.view==='list'&&me)h+=listView();else if(V.view==='auth'&&!me)h+=authView();else h+=homeView();
+  a.innerHTML=h+foot();document.documentElement.lang=LG==='km'?'km':'en';
+  if(V.view==='party'&&V.tab==='rec'){const n=$('#gname');if(n&&V.focus){n.focus();V.focus=false}}}
+const ic=(p,s)=>'<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const IC={gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',left:'<path d="M15 6l-6 6 6 6"/>',dl:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>',tv:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',chat:'<path d="M4 5h16v11H9.5L4 20z"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'};
+function pr(o,def){return o?(LG==='km'?(o.km||o.en):(o.en||o.km))||def:def}
+function homeView(){const sl=tl('selfL'),tm=tl('teamL');
+  return '<main class="wrap"><div class="hero"><div class="stack" style="padding:10px 0"><h1 style="font-size:clamp(26px,5vw,40px)">'+esc(t('heroT'))+'</h1><p class="muted" style="margin:0;font-size:16px;line-height:1.7">'+esc(t('heroP'))+'</p>'+
+   '<p class="small muted" style="margin:0">'+esc(t('privNote'))+'</p></div><div class="stack">'+
+   '<div class="card opt" style="border:1.5px solid var(--ink)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>'+esc(t('self'))+'</h3><span class="price">'+esc(pr(CFG.price,LG==='km'?'សួរតម្លៃ':'Ask for price'))+'</span></div><ul>'+sl.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class="btn xl" type="button" data-go="'+(me?'list':'auth')+'">'+esc(me?t('parties'):t('start'))+'</button></div>'+
+   '<div class="card opt" style="background:#fffaf0;border-color:#e7d7ad"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>'+esc(t('team'))+'</h3><span class="price" style="background:#8a6a1f;color:#fff">'+esc(pr(CFG.team,LG==='km'?'សួរតម្លៃ':'Ask for price'))+'</span></div><ul>'+tm.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class="btn o xl" type="button" data-book>'+esc(t('book'))+'</button></div>'+
+   '</div></div></main>'}
+let AUTHM='login';
+function authView(){const su=AUTHM==='signup';
+  return '<main class="wrap" style="max-width:460px"><form class="card stack" data-auth><h2>'+esc(su?t('signup'):t('login'))+'</h2>'+
+   (su?'<label class="f">'+esc(t('name'))+'<input class="inp" name="nm" autocomplete="name" required maxlength="60"></label><label class="f">'+esc(t('phone'))+'<input class="inp" name="ph" type="tel" autocomplete="tel" maxlength="30"></label>':'')+
+   '<label class="f">'+esc(t('email'))+'<input class="inp" name="em" type="email" autocomplete="email" required></label><label class="f">'+esc(t('pass'))+'<input class="inp" name="pw" type="password" autocomplete="'+(su?'new-password':'current-password')+'" required minlength="6"></label>'+
+   '<button class="btn xl" type="submit">'+esc(su?t('signup'):t('login'))+'</button>'+
+   (su?'<p class="small muted" style="margin:0">'+(LG==='km'?'ដោយបង្កើតគណនី អ្នកយល់ព្រមនឹង ':'By creating an account you agree to the ')+'<a href="#" data-legal="gterms">'+esc(t('terms'))+'</a> · <a href="#" data-legal="gprivacy">'+esc(t('privacy'))+'</a></p>':'<button class="btn o sm" type="button" data-forgot>'+esc(t('forgot'))+'</button>')+
+   '<p class="small" style="margin:0;text-align:center">'+esc(su?t('have'):t('noacc'))+' <a href="#" data-authm="'+(su?'login':'signup')+'">'+esc(su?t('login'):t('signup'))+'</a></p></form></main>'}
+function accBanner(){if(isOff())return '<div class="banner off">'+esc(t('offB'))+'</div>';
+  if(isActive())return '<div class="banner ok"><b>'+esc(t('activeB'))+'</b>'+(acc.until?'<span>'+esc(t('until'))+' '+new Date(acc.until).toLocaleDateString(LG==='km'?'km-KH':'en-GB')+'</span>':'')+'</div>';
+  return '<div class="banner trial"><span style="flex:1">'+esc(t('trialB'))+(CFG.pay?'<br><b>'+esc(pr(CFG.pay,''))+'</b>':'')+'</span><button class="btn sm" type="button" onclick="window.TheanChat&&TheanChat.open()">'+esc(t('chat'))+'</button></div>'}
+function totals(gs){let u=0,k=0,n=0;for(const id in gs){const g=gs[id];u+=+g.u||0;k+=+g.k||0;n++}return {u,k,n}}
+function listView(){const ids=Object.keys(PARTIES).sort((a,b)=>(PARTIES[b].at||0)-(PARTIES[a].at||0));
+  return '<main class="wrap stack"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+esc(t('parties'))+'</h2><button class="btn" type="button" data-newp'+(isOff()?' disabled':'')+'>'+ic(IC.plus,18)+esc(t('newp'))+'</button></div>'+accBanner()+
+   (ids.length?'<div class="stack">'+ids.map(id=>{const p=PARTIES[id];return '<button class="pc" type="button" data-open="'+id+'"><span class="ic">'+ic(IC.gift,24)+'</span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">'+esc(p.title||t('app'))+'</b><small class="muted">'+esc([p.date,p.place].filter(Boolean).join(' · '))+'</small></span><span style="text-align:right"><b>'+fmt(p.n||0)+'</b><small class="muted" style="display:block">'+esc(t('guests'))+'</small></span></button>'}).join('')+'</div>':'<div class="empty">'+esc(t('nop'))+'</div>')+
+   '<p class="small muted" style="margin:0">'+esc(t('privNote'))+'</p></main>'}
+
+/* ---------- party ---------- */
+const PAYK=['cash','bank','both'];
+function rowsSorted(){return Object.keys(G).map(id=>Object.assign({id},G[id])).sort((a,b)=>(b.at||0)-(a.at||0))}
+function amtTxt(g){return [g.u?'$'+fmt(g.u):'',g.k?fmt(g.k)+'៛':''].filter(Boolean).join(' + ')||'—'}
+function tm(ts){return ts?new Date(ts).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''}
+function partyView(){const T=totals(G),p=P||{};
+  let h='<div class="ptop"><div class="ptop-in"><div style="display:flex;align-items:center;gap:10px"><button class="pill" type="button" data-go="list" aria-label="'+esc(t('back'))+'">'+ic(IC.left,16)+'</button><div style="flex:1;min-width:0"><small style="color:var(--gold2);font-size:12px;font-weight:600">'+esc(p.type||'')+(p.date?' · '+esc(p.date):'')+'</small><h1 style="font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.title||'')+'</h1></div>'+
+   (Object.keys(p.screens||{}).length?'<span class="pill" style="border-color:rgba(46,158,91,.6);color:#8fe0b0" data-tab="screen">● '+Object.keys(p.screens).map(s=>s.slice(0,3)+' '+s.slice(3)).join(', ')+'</span>':'')+'</div>'+
+   '<div class="stats"><div class="stat"><small>'+esc(t('guests'))+'</small><b>'+fmt(T.n)+'</b></div><div class="stat g"><small>'+esc(t('usd'))+'</small><b>$'+fmt(T.u)+'</b></div><div class="stat g"><small>'+esc(t('khr'))+'</small><b>'+fmt(T.k)+'៛</b></div></div>'+
+   '<div class="tabs">'+[['rec','tRec'],['screen','tScreen'],['det','tDet'],['exp','tExp']].map(x=>'<button type="button" class="'+(V.tab===x[0]?'on':'')+'" data-tab="'+x[0]+'">'+esc(t(x[1]))+'</button>').join('')+'</div></div></div><main class="wrap">';
+  if(!isActive()&&V.tab==='rec')h+='<div style="margin-bottom:12px">'+accBanner()+'</div>';
+  if(V.tab==='rec')h+=recTab();else if(V.tab==='screen')h+=screenTab();else if(V.tab==='det')h+='<div style="max-width:560px">'+detForm(p,false)+'</div>';else h+=expTab();
+  return h+'</main>'}
+function giftForm(){const e=V.edit?G[V.edit]||{}:{},pay=V.pay||e.pay||'cash';
+  return '<form class="card stack formc" data-gform><label class="f">'+esc(t('gname'))+'<input id="gname" class="inp" name="nm" value="'+esc(e.name||'')+'" maxlength="80" autocomplete="off" enterkeyhint="next"></label>'+
+   '<label class="f">'+esc(t('addr'))+'<input class="inp" name="ad" value="'+esc(e.addr||'')+'" maxlength="120" autocomplete="off" enterkeyhint="next"></label>'+
+   '<div class="row2"><label class="f">'+esc(t('usd'))+' $<input class="inp" name="u" value="'+esc(e.u||'')+'" inputmode="decimal" placeholder="0" autocomplete="off"></label><label class="f">'+esc(t('khr'))+' ៛<input class="inp" name="k" value="'+esc(e.k||'')+'" inputmode="numeric" placeholder="0" autocomplete="off"></label></div>'+
+   '<div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)">'+esc(t('paid'))+'<div class="seg">'+PAYK.map(k=>'<button type="button" class="'+(pay===k?'on':'')+'" data-pay="'+k+'">'+esc(t(k))+'</button>').join('')+'</div></div>'+
+   '<button class="btn xl" type="submit">'+ic(IC.plus,18)+esc(V.edit?t('update'):t('save'))+'</button>'+(V.edit?'<div class="row2"><button class="btn o sm" type="button" data-cancel>'+esc(t('cancel'))+'</button><button class="btn del sm" type="button" data-gdel>'+esc(t('del'))+'</button></div>':'')+'</form>'}
+function recTab(){const L=rowsSorted(),q=V.q.trim().toLowerCase(),F=q?L.filter(g=>(g.name+' '+(g.addr||'')).toLowerCase().indexOf(q)>=0):L,n=L.length;
+  const no=g=>n-L.indexOf(g);
+  const list='<div class="gl only-narrow">'+(F.length?F.map(g=>'<div class="gi"><span class="no">'+no(g)+'</span><div class="nm"><b>'+esc(g.name)+'</b><small>'+esc([g.addr,tm(g.at)].filter(Boolean).join(' · '))+'</small></div><div class="am"><b>'+amtTxt(g)+'</b><span class="chip '+(g.pay||'cash')+'">'+esc(t(g.pay||'cash'))+'</span></div><button class="ed" type="button" data-gedit="'+g.id+'" aria-label="Edit">'+ic(IC.edit,16)+'</button></div>').join(''):'<div class="empty">'+(LG==='km'?'មិនទាន់មានភ្ញៀវ':'No guests yet')+'</div>')+'</div>';
+  const table='<div class="tbox only-wide"><table class="gt"><thead><tr><th>#</th><th>'+esc(t('gname').replace(' *',''))+'</th><th>'+esc(t('addr'))+'</th><th class="r">USD</th><th class="r">KHR</th><th>'+esc(t('paid'))+'</th><th>'+(LG==='km'?'ម៉ោង':'Time')+'</th><th></th></tr></thead><tbody>'+
+   F.map(g=>'<tr><td style="color:#8a6a1f;font-weight:700">'+no(g)+'</td><td style="font-weight:600">'+esc(g.name)+'</td><td class="muted">'+esc(g.addr||'')+'</td><td class="r">'+(g.u?'$'+fmt(g.u):'—')+'</td><td class="r">'+(g.k?fmt(g.k)+'៛':'—')+'</td><td><span class="chip '+(g.pay||'cash')+'">'+esc(t(g.pay||'cash'))+'</span></td><td class="muted">'+tm(g.at)+'</td><td><button class="ed btn o sm" type="button" data-gedit="'+g.id+'">'+ic(IC.edit,14)+'</button></td></tr>').join('')+'</tbody></table>'+(F.length?'':'<div class="empty" style="border:0">'+(LG==='km'?'មិនទាន់មានភ្ញៀវ':'No guests yet')+'</div>')+'</div>';
+  return '<div class="rec">'+giftForm()+'<div class="stack"><div style="display:flex;align-items:center;gap:10px;justify-content:space-between"><b>'+esc(t('latest'))+'</b><label class="srch" style="max-width:280px;flex:1">'+ic(IC.search,16)+'<input data-q value="'+esc(V.q)+'" placeholder="'+esc(t('search'))+'"></label></div>'+list+table+'</div></div>'}
+function detForm(p,isNew){const ty=tl('types');
+  return '<form class="card stack" data-pform="'+(isNew?'new':'edit')+'"><label class="f">'+esc(t('title'))+'<input class="inp" name="title" required maxlength="100" value="'+esc(p.title||'')+'" placeholder="'+(LG==='km'?'ពិធីមង្គលការ សុខា & ចាន់ថា':'Wedding of Sokha & Chantha')+'"></label>'+
+   '<label class="f">'+esc(t('type'))+'<select class="inp" name="type">'+ty.map(x=>'<option'+(p.type===x?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'+
+   '<div class="row2"><label class="f">'+esc(t('date'))+'<input class="inp" name="date" type="date" value="'+esc(p.date||'')+'"></label><label class="f">'+esc(t('time'))+'<input class="inp" name="time" type="time" value="'+esc(p.time||'')+'"></label></div>'+
+   '<label class="f">'+esc(t('place'))+'<input class="inp" name="place" maxlength="120" value="'+esc(p.place||'')+'"></label><label class="f">'+esc(t('hosts'))+'<input class="inp" name="hosts" maxlength="160" value="'+esc(p.hosts||'')+'"></label>'+
+   '<button class="btn xl" type="submit">'+esc(isNew?t('newp'):t('update'))+'</button>'+(isNew?'':'<button class="btn del sm" type="button" data-pdel>'+esc(t('delP'))+'</button>')+'</form>'}
+const FONTS=['Moul','Koulen','Battambang','Dangrek','Noto Serif Khmer','Kantumruy Pro'];
+const THEMES=[['navy','#0b1d36','#e6cf94'],['red','#5a0f17','#f0d48a'],['emerald','#0c3a2e','#e8d59a'],['rose','#4a1c2c','#f3c9a8'],['ivory','#f6efe0','#8a6a1f']];
+function sty(){return Object.assign({lang:'km',font:'Moul',theme:'navy',blend:70,amt:false,addr:true,cnt:true},(P&&P.style)||{})}
+function screenTab(){const s=sty(),scr=Object.keys((P&&P.screens)||{}),th=THEMES.find(x=>x[0]===s.theme)||THEMES[0],ph=P&&P.photo;
+  return '<div class="rec"><div class="stack"><div class="card stack"><b>'+esc(t('sidL'))+'</b><p class="small muted" style="margin:0;line-height:1.6">'+esc(t('sidHelp'))+'</p><form class="stack" data-sform><input class="inp sid" name="sid" inputmode="numeric" maxlength="7" placeholder="000 000" autocomplete="off"><button class="btn xl" type="submit">'+ic(IC.tv,18)+esc(t('connect'))+'</button></form><a class="btn o sm" href="/digital/gift/screen/" target="_blank" rel="noopener">'+esc(t('openScr'))+'</a></div>'+
+   '<div class="card stack"><b>'+esc(t('conn'))+'</b>'+(scr.length?scr.map(id=>'<div class="scr"><span class="dot"></span><b style="flex:1">'+id.slice(0,3)+' '+id.slice(3)+'</b><button class="btn del sm" type="button" data-sdisc="'+id+'">'+esc(t('disc'))+'</button></div>').join(''):'<div class="small muted">'+esc(t('noscr'))+'</div>')+'</div></div>'+
+   '<div class="card stack"><b>'+esc(t('style'))+'</b><div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)">'+esc(t('slang'))+'<div class="seg"><button type="button" class="'+(s.lang==='km'?'on':'')+'" data-st="lang:km">ខ្មែរ</button><button type="button" class="'+(s.lang==='en'?'on':'')+'" data-st="lang:en">English</button></div></div>'+
+   '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted)">'+esc(t('font'))+'<div class="fonts">'+FONTS.map(f=>'<button type="button" class="'+(s.font===f?'on':'')+'" data-st="font:'+f+'"><span style="font-family:\''+f+'\',serif">សុខា Aa</span><small>'+f+'</small></button>').join('')+'</div></div>'+
+   '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted)">'+esc(t('photo'))+'<div class="prev" style="background:'+th[1]+'">'+(ph?'<img src="'+esc(ph)+'" alt="">':'')+'<div class="bl" style="background:linear-gradient(180deg,'+th[1]+'33,'+th[1]+Math.round(s.blend*2.55).toString(16).padStart(2,'0')+')"></div><b style="font-family:\''+esc(s.font)+'\',serif;color:'+(s.theme==='ivory'?'#3a2a10':'#fff')+'">'+esc((P&&P.title)||'')+'</b></div>'+
+   '<div class="row2"><label class="btn o sm" style="cursor:pointer">'+esc(t('chg'))+'<input type="file" accept="image/*" data-photo hidden></label><button class="btn del sm" type="button" data-phrm'+(ph?'':' disabled')+'>'+esc(t('rm'))+'</button></div>'+
+   '<label>'+esc(t('blend'))+' '+s.blend+'%<input type="range" min="0" max="100" step="5" value="'+s.blend+'" data-blend style="width:100%;accent-color:var(--ink)"></label></div>'+
+   '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted)">'+esc(t('colour'))+'<div class="themes">'+THEMES.map(x=>'<button type="button" class="'+(s.theme===x[0]?'on':'')+'" data-st="theme:'+x[0]+'" aria-label="'+x[0]+'" style="background:'+x[1]+'"><i style="background:'+x[2]+'"></i></button>').join('')+'</div></div>'+
+   '<label class="sw">'+esc(t('showCnt'))+'<input type="checkbox" data-stc="cnt"'+(s.cnt?' checked':'')+'></label><label class="sw">'+esc(t('showAddr'))+'<input type="checkbox" data-stc="addr"'+(s.addr?' checked':'')+'></label><label class="sw">'+esc(t('showAmt'))+'<input type="checkbox" data-stc="amt"'+(s.amt?' checked':'')+'></label></div></div>'}
+function expTab(){return '<div class="card stack" style="max-width:560px"><b>'+esc(t('tExp'))+'</b><p class="small muted" style="margin:0">'+esc(t('xHelp'))+'</p><div class="row2"><button class="btn" type="button" data-xls="km" style="background:#1f6b40">'+ic(IC.dl,18)+esc(t('xKm'))+'</button><button class="btn o" type="button" data-xls="en" style="color:#1f6b40;border-color:#1f6b40">'+ic(IC.dl,18)+esc(t('xEn'))+'</button></div></div>'}
+
+/* ---------- data ---------- */
+function stopG(){if(offG){offG();offG=null}G={}}
+function openParty(id){V.view='party';V.pid=id;V.tab='rec';V.edit=null;V.q='';P=PARTIES[id];stopG();
+  offG=D.onValue(R('gift/rec/'+me.uid+'/g/'+id),s=>{G=s.val()||{};const n=Object.keys(G).length;if(P&&P.n!==n)D.update(R('gift/rec/'+me.uid+'/p/'+id),{n}).catch(()=>{});if(!busyTyping())render()},e=>toast(e.code||e.message));render()}
+function busyTyping(){const a=document.activeElement;return a&&a.closest&&a.closest('[data-gform],[data-pform],[data-sform]')&&V.tab==='rec'&&a.value}
+async function saveGift(f){if(isOff())return;const nm=f.nm.value.trim(),ad=f.ad.value.trim(),u=Math.round((parseFloat(String(f.u.value).replace(/[^0-9.]/g,''))||0)*100)/100,k=parseInt(String(f.k.value).replace(/[^0-9]/g,''))||0,pay=V.pay||(V.edit&&G[V.edit]&&G[V.edit].pay)||'cash';
+  if(!nm||(!u&&!k)){toast(t('need'));return}
+  const base='gift/rec/'+me.uid+'/g/'+V.pid;
+  if(!V.edit&&!isActive()&&Object.keys(G).length>=TRIAL){toast(t('limit'));return}
+  const v={name:nm.slice(0,80),addr:ad.slice(0,120),u,k,pay};
+  try{if(V.edit){await D.update(R(base+'/'+V.edit),v)}else{v.at=Date.now();await D.push(R(base),v)}
+    V.edit=null;V.pay=null;V.focus=true;f.reset();toast(t('saved'));setTimeout(syncAll,50)}catch(e){toast('Not saved: '+(e.code||e.message))}}
+async function saveParty(f,isNew){const v={title:f.title.value.trim().slice(0,100),type:f.type.value,date:f.date.value,time:f.time.value,place:f.place.value.trim().slice(0,120),hosts:f.hosts.value.trim().slice(0,160)};if(!v.title)return;
+  try{if(isNew){if(isOff())return;v.at=Date.now();v.n=0;const r=await D.push(R('gift/rec/'+me.uid+'/p'),v);closeModal();PARTIES[r.key]=v;openParty(r.key)}else{await D.update(R('gift/rec/'+me.uid+'/p/'+V.pid),v);toast(t('saved'));setTimeout(syncAll,50)}}catch(e){toast('Not saved: '+(e.code||e.message))}}
+/* live screens */
+function liveData(){const s=sty(),L=rowsSorted(),T=totals(G),p=P||{};
+  const l={};L.slice(0,40).forEach(g=>{const o={n:g.name,t:g.at||0};if(s.addr&&g.addr)o.a=g.addr;if(s.amt){o.u=g.u||0;o.k=g.k||0}l[g.id]=o});
+  return {h:{title:p.title||'',type:p.type||'',date:p.date||'',time:p.time||'',place:p.place||'',hosts:p.hosts||''},s:{lang:s.lang,font:s.font,theme:s.theme,blend:s.blend,amt:!!s.amt,addr:!!s.addr,cnt:!!s.cnt},c:T.n,u:s.amt?T.u:null,k:s.amt?T.k:null,l,at:Date.now()}}
+async function syncAll(withPhoto){if(!P||!P.screens)return;const d=liveData();for(const sid in P.screens){try{await D.update(R('gift/live/'+sid),d);if(withPhoto)await D.set(R('gift/live/'+sid+'/ph'),P.photo||null)}catch(e){}}}
+async function connectScreen(raw){const sid=String(raw||'').replace(/\D/g,'');if(sid.length!==6){toast(LG==='km'?'សូមវាយលេខអេក្រង់ ៦ ខ្ទង់':'Please type the 6-digit Screen ID');return}
+  try{await D.update(R('gift/scr/'+sid),{owner:me.uid,pid:V.pid,cAt:Date.now()});await D.set(R('gift/rec/'+me.uid+'/p/'+V.pid+'/screens/'+sid),true);P.screens=Object.assign({},P.screens,{[sid]:true});await syncAll(true);toast(LG==='km'?'បានភ្ជាប់អេក្រង់ '+sid:'Screen '+sid+' connected')}
+  catch(e){toast(LG==='km'?'រកមិនឃើញអេក្រង់នេះ ឬវាត្រូវបានភ្ជាប់ដោយគណនីផ្សេង':'This screen was not found, or another account is using it')}}
+async function disconnectScreen(sid){try{await D.remove(R('gift/live/'+sid))}catch(e){}try{await D.update(R('gift/scr/'+sid),{owner:null,pid:null})}catch(e){}try{await D.remove(R('gift/rec/'+me.uid+'/p/'+V.pid+'/screens/'+sid))}catch(e){}}
+async function setStyle(k,v){const s=sty();s[k]=v;try{await D.update(R('gift/rec/'+me.uid+'/p/'+V.pid),{style:s});P.style=s;render();syncAll()}catch(e){toast(e.code||e.message)}}
+function resizePhoto(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1280,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>420000&&q>.35){q-=.1;d=c.toDataURL('image/jpeg',q)}res(d)};img.onerror=rej;img.src=u})}
+
+/* ---------- Excel (xlsx built in the browser) ---------- */
+const CRC=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}})();
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  for(const [name,txt] of files){const nb=enc.encode(name),db_=enc.encode(txt),crc=CRC(db_),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint32(14,crc,true);h.setUint32(18,db_.length,true);h.setUint32(22,db_.length,true);h.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(h.buffer),nb,db_);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,db_.length,true);c.setUint32(24,db_.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);cd.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+db_.length}
+  const cdl=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xesc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')}
+function exportXlsx(lg){const km=lg==='km',p=P||{},L=rowsSorted().reverse(),T=totals(G);
+  const H=km?['ល.រ','ឈ្មោះ','អាសយដ្ឋាន','ដុល្លារ ($)','រៀល (៛)','ការបង់','ម៉ោង']:['No.','Name','Address','USD ($)','KHR (៛)','Paid by','Time'];
+  const PN=km?{cash:'សាច់ប្រាក់',bank:'ធនាគារ',both:'សាច់ប្រាក់ + ធនាគារ'}:{cash:'Cash',bank:'Bank',both:'Cash + Bank'};
+  const col=i=>'ABCDEFG'[i];let r=0;const rows=[];
+  const sc=(c,v,s)=>'<c r="'+c+'" t="inlineStr"'+(s?' s="'+s+'"':'')+'><is><t xml:space="preserve">'+xesc(v)+'</t></is></c>';
+  const nc=(c,v,s)=>'<c r="'+c+'"'+(s?' s="'+s+'"':'')+'><v>'+(+v||0)+'</v></c>';
+  const add=cells=>{r++;rows.push('<row r="'+r+'">'+cells.map(x=>x(r)).join('')+'</row>')};
+  add([n=>sc('A'+n,p.title||'',2)]);
+  [[km?'ប្រភេទ':'Type',p.type],[km?'កាលបរិច្ឆេទ':'Date',[p.date,p.time].filter(Boolean).join(' ')],[km?'ទីកន្លែង':'Place',p.place],[km?'ម្ចាស់កម្មវិធី':'Hosts',p.hosts]].forEach(x=>{if(x[1])add([n=>sc('A'+n,x[0],1),n=>sc('B'+n,x[1])])});
+  add([]);add(H.map((h,i)=>n=>sc(col(i)+n,h,3)));
+  L.forEach((g,i)=>add([n=>nc('A'+n,i+1),n=>sc('B'+n,g.name),n=>sc('C'+n,g.addr||''),n=>nc('D'+n,g.u||0,4),n=>nc('E'+n,g.k||0,5),n=>sc('F'+n,PN[g.pay||'cash']),n=>sc('G'+n,g.at?new Date(g.at).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'')]));
+  add([n=>sc('B'+n,(km?'សរុប ':'Total ')+L.length+(km?' នាក់':' guests'),1),n=>sc('C'+n,''),n=>nc('D'+n,T.u,6),n=>nc('E'+n,T.k,7)]);
+  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="7" customWidth="1"/><col min="2" max="2" width="34" customWidth="1"/><col min="3" max="3" width="26" customWidth="1"/><col min="4" max="5" width="14" customWidth="1"/><col min="6" max="6" width="18" customWidth="1"/><col min="7" max="7" width="18" customWidth="1"/></cols><sheetData>'+rows.join('')+'</sheetData></worksheet>';
+  const font=km?'Khmer OS Battambang':'Calibri';
+  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00"/><numFmt numFmtId="165" formatCode="#,##0&quot; ៛&quot;"/></numFmts><fonts count="3"><font><sz val="11"/><name val="'+font+'"/></font><font><b/><sz val="11"/><name val="'+font+'"/></font><font><b/><sz val="15"/><name val="'+font+'"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF1EBDC"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="8"><xf xfId="0"/><xf fontId="1" applyFont="1"/><xf fontId="2" applyFont="1"/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf numFmtId="165" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" applyNumberFormat="1" applyFont="1"/><xf numFmtId="165" fontId="1" applyNumberFormat="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const blob=zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+(km?'ចំណងដៃ':'Gifts')+'" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/worksheets/sheet1.xml',sheet],['xl/styles.xml',styles]]);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=((p.title||'gifts').replace(/[\\/:*?"<>|]/g,'').slice(0,60)||'gifts')+(km?' - ខ្មែរ':' - English')+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+window.__giftXlsx=(p,g,lg)=>{P=p;G=g;exportXlsx(lg)};
+
+/* ---------- modals ---------- */
+function modal(title,body){closeModal();const d=document.createElement('div');d.className='modal-bg';d.innerHTML='<div class="modal" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 style="margin:0">'+esc(title)+'</h3><button class="btn o sm" type="button" data-mclose aria-label="Close">✕</button></div>'+body+'</div>';d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-mclose]'))closeModal()});document.body.appendChild(d);return d}
+function closeModal(){const m=$('.modal-bg');if(m)m.remove()}
+function bookForm(){const m=modal(t('bookT'),'<form class="stack" data-bform><label class="f">'+esc(t('name'))+'<input class="inp" name="nm" required maxlength="60" value="'+esc((acc&&acc.name)||'')+'"></label><label class="f">'+esc(t('phone'))+'<input class="inp" name="ph" type="tel" required maxlength="30"></label><div class="row2"><label class="f">'+esc(t('date'))+'<input class="inp" name="dt" type="date" required></label><label class="f">'+esc(t('guestsN'))+'<input class="inp" name="gn" inputmode="numeric" maxlength="6"></label></div><label class="f">'+esc(t('place'))+'<input class="inp" name="pl" maxlength="120"></label><label class="f">'+esc(t('note'))+'<textarea class="inp" name="nt" rows="3" maxlength="500"></textarea></label><button class="btn xl" type="submit">'+esc(t('bookS'))+'</button></form>');
+  m.querySelector('form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit]');b.disabled=true;
+    try{if(!auth.currentUser)await AU.signInAnonymously(auth);await D.push(R('gift/book'),{name:f.nm.value.trim().slice(0,60),phone:f.ph.value.trim().slice(0,30),date:f.dt.value,guests:f.gn.value.replace(/\D/g,'').slice(0,6),place:f.pl.value.trim().slice(0,120),note:f.nt.value.trim().slice(0,500),lang:LG,at:Date.now(),uid:auth.currentUser.uid,email:(me&&me.email)||''});closeModal();toast(t('bookOk'))}
+    catch(er){b.disabled=false;toast('Not sent: '+(er.code||er.message))}}}
+const LEGAL_DEF={
+ gterms:{en:{title:'Terms of Use · Thean Digital Gift Book',intro:'These terms apply to Thean Digital Gift Book (kongthean.com/digital/gift), provided by the Thean team. By creating an account or using the service, you agree to them.',sections:[
+  ['1. The service',['Digital Gift Book helps you record gifts at a party, show guest names on a screen, and export the list to Excel.','Our team can also record gifts at your party when you book us.']],
+  ['2. Your account',['Keep your email and password safe. You are responsible for everything recorded with your account.','New accounts can try the service with a limited number of guests. Full use starts after payment, for the period or parties agreed with us.']],
+  ['3. Payment',['Prices are shown in the app or given by our team. Payment is made by cash or bank transfer, and we activate your account after we receive it.','Payments are not refundable once a party has been recorded, unless we agree otherwise.']],
+  ['4. Your records',['You own the records you make. Check names and amounts before you rely on them, and export your list after each party.','You can delete a party at any time. Deleted records cannot be brought back.']],
+  ['5. Fair use',['Do not use the service for anything unlawful, to collect data about people without their agreement, or to disturb the service.','We may turn off an account that breaks these terms.']],
+  ['6. Limits',['We work hard to keep the service running, but we cannot promise it will never stop. Keep your own export of important records.','We are not responsible for losses caused by a wrong entry, a lost phone, or a problem with the internet.']],
+  ['7. Changes and contact',['We may update these terms. The new version applies from the date shown in the app.','Questions? Use the chat in the app or contact us at kongthean.com.']]]},
+  km:{title:'លក្ខខណ្ឌប្រើប្រាស់ · ចំណងដៃឌីជីថល Thean',intro:'លក្ខខណ្ឌទាំងនេះអនុវត្តចំពោះ ចំណងដៃឌីជីថល (kongthean.com/digital/gift) ដែលផ្តល់ដោយក្រុមការងារ Thean។ ដោយបង្កើតគណនី ឬប្រើសេវាកម្ម អ្នកយល់ព្រមនឹងលក្ខខណ្ឌទាំងនេះ។',sections:[
+  ['១. សេវាកម្ម',['ចំណងដៃឌីជីថល ជួយអ្នកកត់ចំណងដៃក្នុងកម្មវិធី បង្ហាញឈ្មោះភ្ញៀវលើអេក្រង់ និងទាញយកបញ្ជីជា Excel។','ក្រុមការងាររបស់យើងក៏អាចមកកត់ចំណងដៃនៅកម្មវិធីរបស់អ្នក ពេលអ្នកជួលយើង។']],
+  ['២. គណនីរបស់អ្នក',['សូមរក្សាអ៊ីមែល និងពាក្យសម្ងាត់ឱ្យមានសុវត្ថិភាព។ អ្នកទទួលខុសត្រូវលើអ្វីៗដែលកត់ដោយគណនីរបស់អ្នក។','គណនីថ្មីអាចសាកល្បងដោយចំនួនភ្ញៀវកំណត់។ ការប្រើពេញលេញចាប់ផ្តើមក្រោយការបង់ប្រាក់ តាមរយៈពេល ឬចំនួនកម្មវិធីដែលបានព្រមព្រៀង។']],
+  ['៣. ការបង់ប្រាក់',['តម្លៃបង្ហាញក្នុងកម្មវិធី ឬផ្តល់ដោយក្រុមការងាររបស់យើង។ ការបង់ប្រាក់ធ្វើដោយសាច់ប្រាក់ ឬផ្ទេរតាមធនាគារ ហើយយើងបើកគណនីក្រោយទទួលបាន។','ការបង់ប្រាក់មិនអាចដកវិញបានទេ ពេលកម្មវិធីត្រូវបានកត់រួច លើកលែងតែយើងព្រមព្រៀងផ្សេង។']],
+  ['៤. កំណត់ត្រារបស់អ្នក',['កំណត់ត្រាដែលអ្នកកត់ជាកម្មសិទ្ធិរបស់អ្នក។ សូមពិនិត្យឈ្មោះ និងចំនួនទឹកប្រាក់ ហើយទាញយកបញ្ជីក្រោយកម្មវិធីនីមួយៗ។','អ្នកអាចលុបកម្មវិធីបានគ្រប់ពេល។ កំណត់ត្រាដែលបានលុប មិនអាចយកមកវិញបានទេ។']],
+  ['៥. ការប្រើប្រាស់ត្រឹមត្រូវ',['កុំប្រើសេវាកម្មសម្រាប់អ្វីដែលខុសច្បាប់ ប្រមូលព័ត៌មានមនុស្សដោយគ្មានការយល់ព្រម ឬរំខានដល់សេវាកម្ម។','យើងអាចបិទគណនីដែលរំលោភលក្ខខណ្ឌទាំងនេះ។']],
+  ['៦. ដែនកំណត់',['យើងខិតខំរក្សាសេវាកម្មឱ្យដំណើរការ ប៉ុន្តែមិនអាចសន្យាថាវានឹងមិនឈប់ទាល់តែសោះ។ សូមរក្សាឯកសារ Excel ផ្ទាល់ខ្លួនសម្រាប់កំណត់ត្រាសំខាន់ៗ។','យើងមិនទទួលខុសត្រូវចំពោះការខាតបង់ដោយសារការកត់ខុស ការបាត់ទូរស័ព្ទ ឬបញ្ហាអ៊ីនធឺណិតទេ។']],
+  ['៧. ការផ្លាស់ប្តូរ និងទំនាក់ទំនង',['យើងអាចធ្វើបច្ចុប្បន្នភាពលក្ខខណ្ឌទាំងនេះ។ កំណែថ្មីអនុវត្តចាប់ពីកាលបរិច្ឆេទដែលបង្ហាញក្នុងកម្មវិធី។','មានសំណួរ? សូមប្រើការជជែកក្នុងកម្មវិធី ឬទាក់ទងយើងតាម kongthean.com។']]]}},
+ gprivacy:{en:{title:'Privacy Policy · Thean Digital Gift Book',intro:'This policy explains what Thean Digital Gift Book keeps about you and your guests, and how we protect it.',sections:[
+  ['1. What we keep',['Your account: email, name and phone, plan and status.','Your parties: title, date, place and hosts.','Your guest list: names, addresses, amounts, payment type and time, exactly as you type them.']],
+  ['2. Who can see your guest list',['Only you, when you are logged in with your account.','The Thean team cannot open your guest list. Our admin system shows only account details (email, name, phone, plan and status), not your records.','A screen shows only what you send to it: names, and address or amounts only if you switch them on.']],
+  ['3. Screens',['A screen connects only with its Screen ID, which changes each time the screen page opens. Disconnect a screen when the party ends.']],
+  ['4. How long we keep it',['We keep your records until you delete the party or your account. Ask us in the chat to delete your account.']],
+  ['5. Your guests',['You decide what you record about your guests. Please record only what you need for the party.']],
+  ['6. Security',['Records are stored in Google Firebase and protected by database rules that allow only your account to read them.']],
+  ['7. Contact',['Questions about privacy? Use the chat in the app or contact us at kongthean.com.']]]},
+  km:{title:'គោលការណ៍ឯកជនភាព · ចំណងដៃឌីជីថល Thean',intro:'គោលការណ៍នេះពន្យល់ពីអ្វីដែល ចំណងដៃឌីជីថល រក្សាទុកអំពីអ្នក និងភ្ញៀវរបស់អ្នក និងរបៀបដែលយើងការពារវា។',sections:[
+  ['១. អ្វីដែលយើងរក្សាទុក',['គណនីរបស់អ្នក៖ អ៊ីមែល ឈ្មោះ លេខទូរស័ព្ទ គម្រោង និងស្ថានភាព។','កម្មវិធីរបស់អ្នក៖ ចំណងជើង កាលបរិច្ឆេទ ទីកន្លែង និងម្ចាស់កម្មវិធី។','បញ្ជីភ្ញៀវ៖ ឈ្មោះ អាសយដ្ឋាន ចំនួនទឹកប្រាក់ ប្រភេទការបង់ និងម៉ោង ដូចដែលអ្នកវាយ។']],
+  ['២. អ្នកណាអាចមើលបញ្ជីភ្ញៀវ',['មានតែអ្នក ពេលអ្នកចូលគណនីរបស់អ្នក។','ក្រុមការងារ Thean មិនអាចបើកបញ្ជីភ្ញៀវរបស់អ្នកបានទេ។ ប្រព័ន្ធគ្រប់គ្រងរបស់យើងបង្ហាញតែព័ត៌មានគណនី (អ៊ីមែល ឈ្មោះ ទូរស័ព្ទ គម្រោង និងស្ថានភាព) មិនមែនកំណត់ត្រារបស់អ្នកទេ។','អេក្រង់បង្ហាញតែអ្វីដែលអ្នកផ្ញើទៅ៖ ឈ្មោះ និងអាសយដ្ឋាន ឬចំនួនទឹកប្រាក់ លុះត្រាតែអ្នកបើក។']],
+  ['៣. អេក្រង់',['អេក្រង់ភ្ជាប់បានតែដោយលេខអេក្រង់ ដែលប្តូររាល់ពេលបើកទំព័រអេក្រង់។ សូមផ្តាច់អេក្រង់ពេលកម្មវិធីចប់។']],
+  ['៤. រយៈពេលរក្សាទុក',['យើងរក្សាកំណត់ត្រារហូតដល់អ្នកលុបកម្មវិធី ឬគណនី។ សូមប្រាប់យើងក្នុងការជជែក ដើម្បីលុបគណនី។']],
+  ['៥. ភ្ញៀវរបស់អ្នក',['អ្នកសម្រេចថាត្រូវកត់អ្វីខ្លះអំពីភ្ញៀវ។ សូមកត់តែអ្វីដែលចាំបាច់សម្រាប់កម្មវិធី។']],
+  ['៦. សុវត្ថិភាព',['កំណត់ត្រាត្រូវបានរក្សាទុកក្នុង Google Firebase និងការពារដោយច្បាប់មូលដ្ឋានទិន្នន័យ ដែលអនុញ្ញាតតែគណនីរបស់អ្នកឱ្យអាន។']],
+  ['៧. ទំនាក់ទំនង',['មានសំណួរអំពីឯកជនភាព? សូមប្រើការជជែកក្នុងកម្មវិធី ឬទាក់ទងយើងតាម kongthean.com។']]]}}};
+function showLegal(k){const src=(LEGALX&&LEGALX[k])||LEGAL_DEF[k];if(!src)return;const d=src[LG]||src.en||src.km;
+  const sec=(d.sections||[]).map(s=>'<h4>'+esc(s[0])+'</h4>'+(s[1]||[]).map(b=>Array.isArray(b)?'<ul>'+b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>'+esc(b)+'</p>').join('')).join('');
+  modal(d.title||'',(d.up?'<p class="small muted">'+esc(d.up)+'</p>':'')+'<div class="legal"><p>'+esc(d.intro||'')+'</p>'+sec+'</div>')}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const ds=b.dataset;
+  if('legal' in ds){e.preventDefault();showLegal(ds.legal);return}
+  if('lang' in ds){LG=LG==='km'?'en':'km';try{localStorage.setItem('gift-lang',LG)}catch(x){}render();mtDraw();return}
+  if('logout' in ds){await AU.signOut(auth);V={view:'home',pid:null,tab:'rec',edit:null,q:''};return}
+  if(ds.go){if(ds.go==='list'){stopG();V.pid=null;V.edit=null}V.view=ds.go;render();scrollTo(0,0);return}
+  if('authm' in ds){e.preventDefault();AUTHM=ds.authm;render();return}
+  if('forgot' in ds){const em=($('[name=em]')||{}).value;if(!em){toast(LG==='km'?'សូមវាយអ៊ីមែលជាមុន':'Type your email first');return}try{await AU.sendPasswordResetEmail(auth,em.trim());toast(LG==='km'?'បានផ្ញើតំណប្តូរពាក្យសម្ងាត់ទៅអ៊ីមែលរបស់អ្នក':'We sent a reset link to your email')}catch(x){toast(x.code||x.message)}return}
+  if('book' in ds){bookForm();return}
+  if('newp' in ds){const m=modal(t('newp'),detForm({type:tl('types')[0]},true));return}
+  if(ds.open){openParty(ds.open);scrollTo(0,0);return}
+  if(ds.tab){V.tab=ds.tab;V.edit=null;render();return}
+  if(ds.pay){V.pay=ds.pay;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(ds.gedit){V.edit=ds.gedit;V.pay=null;render();const n=$('#gname');if(n){n.focus();n.scrollIntoView({block:'center'})}return}
+  if('cancel' in ds){V.edit=null;V.pay=null;render();return}
+  if('gdel' in ds){if(!confirm(LG==='km'?'លុបភ្ញៀវនេះ?':'Delete this guest?'))return;try{await D.remove(R('gift/rec/'+me.uid+'/g/'+V.pid+'/'+V.edit));V.edit=null;render();setTimeout(syncAll,50)}catch(x){toast(x.code||x.message)}return}
+  if('pdel' in ds){if(!confirm(LG==='km'?'លុបកម្មវិធីនេះ និងភ្ញៀវទាំងអស់? មិនអាចយកមកវិញបានទេ។':'Delete this party and all its guests? This cannot be undone.'))return;const id=V.pid;for(const sid in (P&&P.screens)||{})await disconnectScreen(sid);stopG();V.view='list';V.pid=null;
+    try{await D.remove(R('gift/rec/'+me.uid+'/g/'+id));await D.remove(R('gift/rec/'+me.uid+'/p/'+id))}catch(x){toast(x.code||x.message)}render();return}
+  if(ds.sdisc){await disconnectScreen(ds.sdisc);return}
+  if(ds.st){const i=ds.st.indexOf(':');setStyle(ds.st.slice(0,i),ds.st.slice(i+1));return}
+  if('phrm' in ds){try{await D.update(R('gift/rec/'+me.uid+'/p/'+V.pid),{photo:null});P.photo=null;render();syncAll(true)}catch(x){toast(x.code||x.message)}return}
+  if(ds.xls){exportXlsx(ds.xls);return}
+});
+document.addEventListener('change',async e=>{const el=e.target;
+  if(el.matches('[data-stc]')){setStyle(el.dataset.stc,el.checked);return}
+  if(el.matches('[data-blend]')){setStyle('blend',+el.value);return}
+  if(el.matches('[data-photo]')&&el.files[0]){try{const d=await resizePhoto(el.files[0]);await D.update(R('gift/rec/'+me.uid+'/p/'+V.pid),{photo:d});P.photo=d;render();syncAll(true)}catch(x){toast(x.code||x.message||'Photo problem')}}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-q]')){V.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('[data-q]');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}}});
+document.addEventListener('submit',async e=>{const f=e.target;
+  if(f.matches('[data-auth]')){e.preventDefault();const b=f.querySelector('[type=submit]');b.disabled=true;
+    try{if(AUTHM==='signup'){const c=await AU.createUserWithEmailAndPassword(auth,f.em.value.trim(),f.pw.value);await D.set(R('gift/acc/'+c.user.uid),{email:c.user.email||'',name:f.nm.value.trim().slice(0,60),phone:f.ph.value.trim().slice(0,30),at:D.serverTimestamp(),active:false,until:0})}
+      else await AU.signInWithEmailAndPassword(auth,f.em.value.trim(),f.pw.value)}
+    catch(x){b.disabled=false;const c=x.code||'';toast(/invalid|wrong|not-found|credential/.test(c)?(LG==='km'?'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ':'Wrong email or password'):/in-use/.test(c)?(LG==='km'?'អ៊ីមែលនេះមានគណនីរួចហើយ':'This email already has an account'):/weak/.test(c)?(LG==='km'?'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួ':'Password needs at least 6 characters'):(c||x.message))}return}
+  if(f.matches('[data-gform]')){e.preventDefault();saveGift(f);return}
+  if(f.matches('[data-pform]')){e.preventDefault();saveParty(f,f.dataset.pform==='new');return}
+  if(f.matches('[data-sform]')){e.preventDefault();connectScreen(f.sid.value);return}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-gform] input')&&e.target.name!=='k'){const f=e.target.form,order=['nm','ad','u','k'],i=order.indexOf(e.target.name);if(i>=0&&i<3){e.preventDefault();f[order[i+1]].focus()}}});
+render();
+boot().catch(e=>{$('#app').innerHTML=hdr()+'<main class="wrap"><div class="card stack" style="text-align:center"><p>'+(LG==='km'?'មិនអាចភ្ជាប់បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។':'Could not connect. Please check your internet and try again.')+'</p><button class="btn" onclick="location.reload()">'+(LG==='km'?'ព្យាយាមម្តងទៀត':'Try again')+'</button></div></main>'});
+</script>
+<script type="module" src="/studio/card/chat.js?v=4"></script>
+</body>
+</html>
