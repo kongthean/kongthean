@@ -140,7 +140,7 @@ window.THEAN_CHAT_PROFILE={
  who(){try{return window.GIFT_WHO?window.GIFT_WHO():{}}catch(e){return {}}}};
 </script>
 <script type="module">
-const VER='2026.12.29 b';
+const VER='2026.12.29 c';
 const BASE='https://www.gstatic.com/firebasejs/10.12.2/';
 const TRIAL=10;
 let A,AU,D,app,auth,db,me=null,acc=null,CFG={},MT=null,MTKH=null,LEGALX=null,isTeam=false;
@@ -175,7 +175,7 @@ const W={
  connect:['Connect','ភ្ជាប់'],sidL:['Screen ID','លេខអេក្រង់'],sidHelp:['On the TV, laptop or tablet, open kongthean.com/digital/gift/screen. It shows a Screen ID. Type it here.','លើទូរទស្សន៍ កុំព្យូទ័រ ឬថេប្លេត បើក kongthean.com/digital/gift/screen ។ វាបង្ហាញលេខអេក្រង់។ វាយលេខនោះនៅទីនេះ។'],
  conn:['Connected screens','អេក្រង់ដែលបានភ្ជាប់'],disc:['Disconnect','ផ្តាច់'],noscr:['No screen connected yet.','មិនទាន់មានអេក្រង់ភ្ជាប់ទេ។'],
  style:['Screen style','រចនាអេក្រង់'],slang:['Screen language','ភាសាអេក្រង់'],font:['Font for names & title','ពុម្ពអក្សរ'],photo:['Photo','រូបភាព'],chg:['Change photo','ប្តូររូប'],rm:['Remove','លុប'],
- blend:['Blend','លាយពណ៌'],colour:['Screen colour','ពណ៌អេក្រង់'],showAmt:['Show amounts on screen','បង្ហាញចំនួនទឹកប្រាក់លើអេក្រង់'],showAddr:['Show address on screen','បង្ហាញអាសយដ្ឋានលើអេក្រង់'],showCnt:['Show number of guests','បង្ហាញចំនួនភ្ញៀវ'],
+ blend:['Blend','លាយពណ៌'],colour:['Screen colour','ពណ៌អេក្រង់'],showAmt:['Show each guest’s amount (totals are never shown)','បង្ហាញចំនួនប្រាក់ភ្ញៀវម្នាក់ៗ (សរុបមិនបង្ហាញទេ)'],showAddr:['Show address on screen','បង្ហាញអាសយដ្ឋានលើអេក្រង់'],showCnt:['Show number of guests','បង្ហាញចំនួនភ្ញៀវ'],
  xKm:['Excel in Khmer','Excel ខ្មែរ'],xEn:['Excel in English','Excel អង់គ្លេស'],xHelp:['No., name, address, USD, KHR, paid by and time, with totals at the bottom.','លេខរៀង ឈ្មោះ អាសយដ្ឋាន ដុល្លារ រៀល ការបង់ និងម៉ោង ព្រមទាំងសរុបនៅខាងក្រោម។'],
  trialB:['Trial: up to '+TRIAL+' guests per party. Pay to use without limits, then send the receipt in chat and we activate your account.','សាកល្បង៖ រហូតដល់ '+KD(TRIAL)+' ភ្ញៀវក្នុងមួយកម្មវិធី។ បង់ប្រាក់ដើម្បីប្រើមិនកំណត់ ហើយផ្ញើវិក្កយបត្រក្នុងការជជែក យើងនឹងបើកគណនីឱ្យ។'],
  activeB:['Active','សកម្ម'],until:['until','រហូតដល់'],offB:['This account is turned off. Please contact us.','គណនីនេះត្រូវបានបិទ។ សូមទាក់ទងយើង។'],
@@ -186,7 +186,7 @@ const W={
  bookT:['Book our team','ជួលក្រុមការងារយើង'],bookS:['Send','ផ្ញើ'],guestsN:['About how many guests','ចំនួនភ្ញៀវប្រហែល'],note:['Note','កំណត់ចំណាំ'],bookOk:['Thank you! Our team will contact you soon.','សូមអរគុណ! ក្រុមការងារយើងនឹងទាក់ទងអ្នកឆាប់ៗ។'],
  privNote:['Your records are private: only you can see them. The Thean team cannot open your guest list.','កំណត់ត្រារបស់អ្នកជាឯកជន៖ មានតែអ្នកទេដែលមើលឃើញ។ ក្រុមការងារ Thean មិនអាចបើកបញ្ជីភ្ញៀវរបស់អ្នកបានទេ។'],
  openScr:['Open screen page','បើកទំព័រអេក្រង់'],
- pmode:['Photo on screen','រូបភាពលើអេក្រង់'],pSide:['Beside names','ក្បែរឈ្មោះ'],pFull:['Whole background','ផ្ទៃខាងក្រោយទាំងមូល'],pNone:['No photo','គ្មានរូប'],
+ pmode:['Photo on screen','រូបភាពលើអេក្រង់'],cardN:['Card','កាត'],ck_clock:['Time now','ម៉ោងឥឡូវ'],ck_date:['Party date','កាលបរិច្ឆេទកម្មវិធី'],ck_hosts:['Hosts','ម្ចាស់កម្មវិធី'],ck_place:['Place','ទីកន្លែង'],ck_text:['Your own text','អត្ថបទផ្ទាល់ខ្លួន'],ck_none:['Hide this card','លាក់កាតនេះ'],cTitle:['Small title','ចំណងជើងតូច'],cText2:['Text','អត្ថបទ'],pSide:['Beside names','ក្បែរឈ្មោះ'],pFull:['Whole background','ផ្ទៃខាងក្រោយទាំងមូល'],pNone:['No photo','គ្មានរូប'],
  blendH:['0% = clear photo','0% = រូបច្បាស់'],cBg:['Background','ផ្ទៃខាងក្រោយ'],cText:['Text','អក្សរ'],cAcc:['Highlight','ពណ៌លេចធ្លោ'],reset:['Back to default style','ត្រឡប់ទៅលំនាំដើម']
 };
 const t=k=>{const w=W[k];return w?(LG==='km'?w[1]:w[0]):k};
@@ -291,7 +291,8 @@ function detForm(p,isNew){const ty=tl('types');
    '<button class="btn xl" type="submit">'+esc(isNew?t('newp'):t('update'))+'</button>'+(isNew?'':'<button class="btn del sm" type="button" data-pdel>'+esc(t('delP'))+'</button>')+'</form>'}
 const FONTS=['Moul','Koulen','Battambang','Dangrek','Noto Serif Khmer','Kantumruy Pro'];
 const THEMES=[['navy','#0b1d36','#e6cf94','#ffffff'],['red','#5a0f17','#f0d48a','#ffffff'],['emerald','#0c3a2e','#e8d59a','#ffffff'],['rose','#4a1c2c','#f3c9a8','#ffffff'],['ivory','#f6efe0','#8a6a1f','#2a1e0a'],['black','#111111','#d4af37','#ffffff'],['white','#ffffff','#b8862b','#1a1a1a'],['purple','#2b1a4a','#e6c6ff','#ffffff']];
-const STY0={lang:'km',font:'Moul',theme:'navy',bgc:'#0b1d36',ac:'#e6cf94',tc:'#ffffff',blend:70,pmode:'side',amt:false,addr:true,cnt:true};
+const CARDK=['clock','date','hosts','place','text','none'];
+const STY0={lang:'km',font:'Moul',theme:'navy',bgc:'#0b1d36',ac:'#e6cf94',tc:'#ffffff',blend:70,pmode:'side',amt:false,addr:true,cnt:true,c1:'clock',c2:'hosts',c1l:'',c1t:'',c2l:'',c2t:''};
 function sty(){const o=Object.assign({},STY0,(P&&P.style)||{});if(!(P&&P.style&&P.style.bgc)){const th=THEMES.find(x=>x[0]===o.theme)||THEMES[0];o.bgc=th[1];o.ac=th[2];o.tc=th[3]}return o}
 function screenTab(){const s=sty(),scr=Object.keys((P&&P.screens)||{}),th=THEMES.find(x=>x[0]===s.theme)||THEMES[0],ph=P&&P.photo;
   return '<div class="rec"><div class="stack"><div class="card stack"><b>'+esc(t('sidL'))+'</b><p class="small muted" style="margin:0;line-height:1.6">'+esc(t('sidHelp'))+'</p><form class="stack" data-sform><input class="inp sid" name="sid" inputmode="numeric" maxlength="7" placeholder="000 000" autocomplete="off"><button class="btn xl" type="submit">'+ic(IC.tv,18)+esc(t('connect'))+'</button></form><a class="btn o sm" href="/digital/gift/screen/" target="_blank" rel="noopener">'+esc(t('openScr'))+'</a></div>'+
@@ -302,7 +303,7 @@ function screenTab(){const s=sty(),scr=Object.keys((P&&P.screens)||{}),th=THEMES
    '<div class="row2"><label class="btn o sm" style="cursor:pointer">'+esc(t('chg'))+'<input type="file" accept="image/*" data-photo hidden></label><button class="btn del sm" type="button" data-phrm'+(ph?'':' disabled')+'>'+esc(t('rm'))+'</button></div>'+
    '<label>'+esc(t('blend'))+' '+s.blend+'% <span class="small muted" style="font-weight:400">· '+esc(t('blendH'))+'</span><input type="range" min="0" max="100" step="5" value="'+s.blend+'" data-blend style="width:100%;accent-color:var(--ink)"></label></div>'+
    '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted)">'+esc(t('colour'))+'<div class="themes">'+THEMES.map(x=>'<button type="button" class="'+(s.theme===x[0]&&s.bgc===x[1]&&s.ac===x[2]&&s.tc===x[3]?'on':'')+'" data-theme="'+x[0]+'" aria-label="'+x[0]+'" style="background:'+x[1]+';outline:1px solid #e1d9c5"><i style="background:'+x[2]+'"></i></button>').join('')+'</div>'+'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'+[['bgc','cBg'],['tc','cText'],['ac','cAcc']].map(x=>'<label class="f" style="align-items:center;text-align:center">'+esc(t(x[1]))+'<input type="color" data-col="'+x[0]+'" value="'+esc(s[x[0]])+'" style="width:100%;height:44px;border:1px solid #d9d1bd;border-radius:10px;background:#fff;padding:3px;cursor:pointer"></label>').join('')+'</div></div>'+
-   '<label class="sw">'+esc(t('showCnt'))+'<input type="checkbox" data-stc="cnt"'+(s.cnt?' checked':'')+'></label><label class="sw">'+esc(t('showAddr'))+'<input type="checkbox" data-stc="addr"'+(s.addr?' checked':'')+'></label><label class="sw">'+esc(t('showAmt'))+'<input type="checkbox" data-stc="amt"'+(s.amt?' checked':'')+'></label><button class="btn o sm" type="button" data-streset>'+esc(t('reset'))+'</button></div></div>'}
+   '<label class="sw">'+esc(t('showCnt'))+'<input type="checkbox" data-stc="cnt"'+(s.cnt?' checked':'')+'></label>'+[1,2].map(n=>{const k=s['c'+n];return '<div class="stack" style="gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px"><label class="f">'+esc(t('cardN'))+' '+n+'<select class="inp" data-cardk="'+n+'">'+CARDK.map(x=>'<option value="'+x+'"'+(k===x?' selected':'')+'>'+esc(t('ck_'+x))+'</option>').join('')+'</select></label>'+(k==='text'?'<div class="row2"><input class="inp" data-cardl="'+n+'" maxlength="30" placeholder="'+esc(t('cTitle'))+'" value="'+esc(s['c'+n+'l']||'')+'"><input class="inp" data-cardt="'+n+'" maxlength="60" placeholder="'+esc(t('cText2'))+'" value="'+esc(s['c'+n+'t']||'')+'"></div>':'')+'</div>'}).join('')+'<label class="sw">'+esc(t('showAddr'))+'<input type="checkbox" data-stc="addr"'+(s.addr?' checked':'')+'></label><label class="sw">'+esc(t('showAmt'))+'<input type="checkbox" data-stc="amt"'+(s.amt?' checked':'')+'></label><button class="btn o sm" type="button" data-streset>'+esc(t('reset'))+'</button></div></div>'}
 function expTab(){return '<div class="card stack" style="max-width:560px"><b>'+esc(t('tExp'))+'</b><p class="small muted" style="margin:0">'+esc(t('xHelp'))+'</p><div class="row2"><button class="btn" type="button" data-xls="km" style="background:#1f6b40">'+ic(IC.dl,18)+esc(t('xKm'))+'</button><button class="btn o" type="button" data-xls="en" style="color:#1f6b40;border-color:#1f6b40">'+ic(IC.dl,18)+esc(t('xEn'))+'</button></div></div>'}
 
 /* ---------- data ---------- */
@@ -322,7 +323,7 @@ async function saveParty(f,isNew){const v={title:f.title.value.trim().slice(0,10
 /* live screens */
 function liveData(){const s=sty(),L=rowsSorted(),T=totals(G),p=P||{};
   const l={};L.slice(0,40).forEach(g=>{const o={n:g.name,t:g.at||0};if(s.addr&&g.addr)o.a=g.addr;if(s.amt){o.u=g.u||0;o.k=g.k||0}l[g.id]=o});
-  return {h:{title:p.title||'',type:p.type||'',date:p.date||'',time:p.time||'',place:p.place||'',hosts:p.hosts||''},s:{lang:s.lang,font:s.font,theme:s.theme,bgc:s.bgc,ac:s.ac,tc:s.tc,pmode:s.pmode,blend:s.blend,amt:!!s.amt,addr:!!s.addr,cnt:!!s.cnt},c:T.n,u:s.amt?T.u:null,k:s.amt?T.k:null,l,at:Date.now()}}
+  return {h:{title:p.title||'',type:p.type||'',date:p.date||'',time:p.time||'',place:p.place||'',hosts:p.hosts||''},s:{lang:s.lang,font:s.font,theme:s.theme,bgc:s.bgc,ac:s.ac,tc:s.tc,pmode:s.pmode,blend:s.blend,amt:!!s.amt,addr:!!s.addr,cnt:!!s.cnt,c1:s.c1,c2:s.c2,c1l:s.c1l||'',c1t:s.c1t||'',c2l:s.c2l||'',c2t:s.c2t||''},c:T.n,u:null,k:null,l,at:Date.now()}}
 async function syncAll(withPhoto){if(!P||!P.screens)return;const d=liveData();for(const sid in P.screens){try{await D.update(R('gift/live/'+sid),d);if(withPhoto)await D.set(R('gift/live/'+sid+'/ph'),P.photo||null)}catch(e){}}}
 async function connectScreen(raw){const sid=String(raw||'').replace(/\D/g,'');if(sid.length!==6){toast(LG==='km'?'សូមវាយលេខអេក្រង់ ៦ ខ្ទង់':'Please type the 6-digit Screen ID');return}
   try{await D.update(R('gift/scr/'+sid),{owner:me.uid,pid:V.pid,cAt:Date.now()});await D.set(R('gift/rec/'+me.uid+'/p/'+V.pid+'/screens/'+sid),true);P.screens=Object.assign({},P.screens,{[sid]:true});await syncAll(true);toast(LG==='km'?'បានភ្ជាប់អេក្រង់ '+sid:'Screen '+sid+' connected')}
@@ -437,6 +438,9 @@ document.addEventListener('change',async e=>{const el=e.target;
   if(el.matches('[data-stc]')){setStyle(el.dataset.stc,el.checked);return}
   if(el.matches('[data-blend]')){setStyle('blend',+el.value);return}
   if(el.matches('[data-col]')){setStyle(el.dataset.col,el.value);return}
+  if(el.matches('[data-cardk]')){setStyle('c'+el.dataset.cardk,el.value);return}
+  if(el.matches('[data-cardl]')){setStyle('c'+el.dataset.cardl+'l',el.value.trim().slice(0,30));return}
+  if(el.matches('[data-cardt]')){setStyle('c'+el.dataset.cardt+'t',el.value.trim().slice(0,60));return}
   if(el.matches('[data-photo]')&&el.files[0]){try{const d=await resizePhoto(el.files[0]);await D.update(R('gift/rec/'+me.uid+'/p/'+V.pid),{photo:d});P.photo=d;render();syncAll(true)}catch(x){toast(x.code||x.message||'Photo problem')}}});
 document.addEventListener('input',e=>{if(e.target.matches('[data-q]')){V.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('[data-q]');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}}});
 document.addEventListener('submit',async e=>{const f=e.target;

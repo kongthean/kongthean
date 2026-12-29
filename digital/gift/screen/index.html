@@ -34,6 +34,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .meta{font-size:clamp(13px,2vmin,21px);color:var(--sub);line-height:1.6}
 .cnt{margin-top:1vh;background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--acc);border-radius:18px;padding:1.8vmin 2.4vmin;display:flex;align-items:center;gap:2vmin;align-self:flex-start}
 .cnt b{font-size:clamp(34px,7.5vmin,88px);color:var(--acc);line-height:1}.cnt span{font-size:clamp(13px,2vmin,21px);color:var(--ink);line-height:1.35}
+.cards{display:flex;flex-wrap:wrap;gap:1.4vmin;margin-top:1vh;align-items:stretch}.cards .cnt{margin-top:0}
+.cnt.cd span{display:flex;flex-direction:column;gap:.4vh}.cnt.cd small{font-size:clamp(11px,1.6vmin,17px);color:var(--sub)}.cnt.cd b{font-size:clamp(15px,2.6vmin,30px);color:var(--ink);line-height:1.3;max-width:28vmax;overflow:hidden;text-overflow:ellipsis}
 .tot{font-size:clamp(13px,2vmin,20px);color:var(--acc);font-weight:600}
 .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.3vh;padding:5vmin 4.5vmin 5vmin 3vmin}
 .mh{display:flex;justify-content:space-between;align-items:center}
@@ -89,6 +91,13 @@ function listenLive(){offLive=D.onValue(R('gift/live/'+sid),s=>{const v=s.val();
   offPh=D.onValue(R('gift/live/'+sid+'/ph'),s=>{PH=s.val()||null;if(LIVE)drawLive()},()=>{})}
 function drawWait(connected){document.body.className='';document.documentElement.style.cssText='';
   $('#v').innerHTML='<div class="wait"><button class="fs" type="button" data-fs>⛶ Full screen</button><button class="newid" type="button" data-new>New ID</button><h1>ចំណងដៃឌីជីថល</h1><p>'+(connected?'បានភ្ជាប់ហើយ · កំពុងរង់ចាំភ្ញៀវដំបូង · Connected, waiting for the first guest':'វាយលេខនេះក្នុងកម្មវិធីកត់ចំណងដៃ · Type this Screen ID in the recorder app')+'</p><div class="digits">'+[...(sid||'------')].map(d=>'<span>'+d+'</span>').join('')+'</div><div class="st"><i></i>'+(connected?'Connected':'រង់ចាំការភ្ជាប់… · Waiting for the recorder')+'</div><div class="url">kongthean.com/digital/gift/screen</div></div>'}
+function card(s,h,n,km,ds){const k=s['c'+n]||(n===1?'clock':'hosts');let l='',v='';
+  if(k==='clock'){l=km?'ម៉ោងឥឡូវ':'Time now';v=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});if(km)v=KD(v)}
+  else if(k==='date'){l=km?'កាលបរិច្ឆេទ':'Date';v=ds+(h.time?' · '+(km?KD(h.time):h.time):'')}
+  else if(k==='hosts'){l=km?'ម្ចាស់កម្មវិធី':'Hosts';v=h.hosts||''}
+  else if(k==='place'){l=km?'ទីកន្លែង':'Place';v=h.place||''}
+  else if(k==='text'){l=s['c'+n+'l']||'';v=s['c'+n+'t']||''}
+  if(k==='none'||!v)return '';return '<div class="cnt cd"><span><small>'+esc(l)+'</small><b>'+esc(v)+'</b></span></div>'}
 function drawLive(){const v=LIVE,s=v.s||{},h=v.h||{},km=s.lang!=='en',t0=THEMES[s.theme]||THEMES.navy,th=[s.bgc||t0[0],s.ac||t0[1],s.tc||t0[2]],b=(s.blend==null?70:s.blend)/100,pm=s.pmode||'side',ph=pm!=='none'?PH:null;
   const root=document.documentElement;root.style.setProperty('--bg',th[0]);root.style.setProperty('--acc',th[1]);root.style.setProperty('--ink',th[2]);root.style.setProperty('--tf',"'"+(s.font||'Moul')+"',serif");const tr=rgbOf(th[2]).join(','),rgb=rgbOf(th[0]).join(','),dark=lum(th[2])>.5;
   root.style.setProperty('--sub','rgba('+tr+',.72)');root.style.setProperty('--row','rgba('+rgb+','+(pm==='full'&&ph?.55:.0)+')');root.style.setProperty('--rowb','rgba('+tr+',.14)');document.body.className=(pm==='full'&&ph?'full ':'')+(ph?'hasph ':'')+(dark?'lt':'dk');
@@ -102,8 +111,8 @@ function drawLive(){const v=LIVE,s=v.s||{},h=v.h||{},km=s.lang!=='en',t0=THEMES[
   const full=pm==='full'&&ph,ov='linear-gradient(180deg,rgba('+rgb+','+(b*.3)+') 0%,rgba('+rgb+','+b+') 62%,rgba('+rgb+','+Math.min(1,b+.2)+') 100%)';
   $('#v').innerHTML='<div class="live">'+(full?'<img class="fullph" src="'+esc(ph)+'" alt=""><div class="fullbl" style="background:rgba('+rgb+','+b+')"></div>':'')+'<div class="side">'+(ph&&!full?'<img src="'+esc(ph)+'" alt=""><div class="bl" style="background:'+ov+'"></div>':'')+
     '<div class="wel">'+(km?'សូមស្វាគមន៍':'WELCOME')+'</div><h1 class="ttl">'+esc(h.title||'')+'</h1><div class="meta">'+esc([h.type,ds,h.time].filter(Boolean).join(' · '))+(h.place?'<br>'+esc(h.place):'')+'</div>'+
-    (s.cnt!==false?'<div class="cnt"><b>'+num(c)+'</b><span>'+(km?'ភ្ញៀវបានចូលរួម':'guests have joined')+'</span></div>':'')+
-    (s.amt&&(v.u||v.k)?'<div class="tot">'+[v.u?'$'+fmt(v.u):'',v.k?fmt(v.k)+'៛':''].filter(Boolean).join(' · ')+'</div>':'')+
+    '<div class="cards">'+(s.cnt!==false?'<div class="cnt"><b>'+num(c)+'</b><span>'+(km?'ភ្ញៀវបានចូលរួម':'guests have joined')+'</span></div>':'')+[1,2].map(n=>card(s,h,n,km,ds)).join('')+'</div>'+
+
     '<div class="meta" style="font-size:clamp(12px,1.7vmin,18px)">'+(km?'សូមអរគុណចំពោះការចូលរួម':'Thank you for coming')+'</div></div>'+
     '<div class="main"><div class="mh"><b>'+(km?'ភ្ញៀវកិត្តិយស':'Honoured guests')+'</b><span class="lv"><i></i>LIVE</span></div><div class="list">'+
     (L.length?L.map((g,i)=>'<div class="r'+(i===0?' new':'')+'"'+(i===0&&!(isNew&&prevTop!==null)?' style="animation:none"':'')+'><span class="n">'+num(c-i)+'</span><div class="nm"><b>'+esc(g.n)+'</b>'+(s.addr&&g.a?'<small>'+esc(g.a)+'</small>':'')+'</div>'+(am(g)?'<span class="am">'+esc(am(g))+'</span>':'')+'<span class="tm">'+tm(g.t)+'</span></div>').join(''):'<div class="empty">'+(km?'កំពុងរង់ចាំភ្ញៀវដំបូង…':'Waiting for the first guest…')+'</div>')+
@@ -115,6 +124,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   const app=A.initializeApp(CFG,'giftscreen'),auth=AU.getAuth(app);db=D.getDatabase(app,CFG.databaseURL);
   AU.onAuthStateChanged(auth,async u=>{if(!u){try{await AU.signInAnonymously(auth)}catch(e){$('#v').innerHTML='<div class="wait"><p>Could not connect. Please reload.</p></div>'}return}uid=u.uid;try{await start(false)}catch(e){$('#v').innerHTML='<div class="wait"><p>Could not create a Screen ID. Please reload.<br><small>'+esc(e.code||e.message)+'</small></p></div>'}})}
   catch(e){$('#v').innerHTML='<div class="wait"><p>មិនអាចភ្ជាប់បានទេ · Could not connect. Please check the internet and reload.</p></div>'}})();
+setInterval(()=>{if(LIVE&&LIVE.s&&(LIVE.s.c1==='clock'||LIVE.s.c2==='clock'||!LIVE.s.c1))drawLive()},30000);
 window.__giftScreenDemo=(v,ph)=>{sid='482913';LIVE=v;PH=ph||null;drawLive()};
 window.__giftScreenWait=id=>{sid=id;drawWait()};
 </script>
