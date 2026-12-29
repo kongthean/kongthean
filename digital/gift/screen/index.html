@@ -100,6 +100,7 @@ function card(s,h,n,km,ds){const k=s['c'+n]||(n===1?'clock':'hosts');let l='',v=
   else if(k==='hosts'){l=km?'ម្ចាស់កម្មវិធី':'Hosts';v=h.hosts||''}
   else if(k==='place'){l=km?'ទីកន្លែង':'Place';v=h.place||''}
   else if(k==='text'){l=s['c'+n+'l']||'';v=s['c'+n+'t']||''}
+  else if(k==='wifi'){const w=s['c'+n+'l']||'',pw=s['c'+n+'t']||'';if(!w)return '';return '<div class="cnt cd"><span><small>Wi-Fi</small><b>'+esc(w)+'</b>'+(pw?'<small>'+(km?'លេខសម្ងាត់':'Password')+'</small><b>'+esc(pw)+'</b>':'')+'</span></div>'}
   if(k==='none'||!v)return '';return '<div class="cnt cd"><span><small>'+esc(l)+'</small><b>'+esc(v)+'</b></span></div>'}
 function drawLive(){const v=LIVE,s=v.s||{},h=v.h||{},km=s.lang!=='en',t0=THEMES[s.theme]||THEMES.navy,th=[s.bgc||t0[0],s.ac||t0[1],s.tc||t0[2]],b=(s.blend==null?70:s.blend)/100,pm=s.pmode||'side',ph=pm!=='none'?PH:null;
   const root=document.documentElement;root.style.setProperty('--bg',th[0]);root.style.setProperty('--acc',th[1]);root.style.setProperty('--ink',th[2]);root.style.setProperty('--ts',(s.tsize||100)/100);root.style.setProperty('--hs',(s.hsize||100)/100);document.documentElement.dataset.al=s.align||'left';root.style.setProperty('--tf',"'"+(s.font||'Moul')+"',serif");const tr=rgbOf(th[2]).join(','),rgb=rgbOf(th[0]).join(','),dark=lum(th[2])>.5;
