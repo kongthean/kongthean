@@ -181,6 +181,13 @@ html[lang="km"] .nav a{padding:8px 9px;font-size:.86rem}
 .notice span{flex:1;min-width:14rem}
 .notice a{font-weight:600;text-underline-offset:3px}
 
+.notice .nmore{white-space:nowrap}
+.notice.nalert .wrap>span:not(.nl){font-weight:700}
+.notice .nx{background:none;border:0;color:inherit;font-size:1.5rem;line-height:1;padding:0 4px;cursor:pointer;opacity:.85;margin-left:auto}
+.notice .nx:hover{opacity:1}
+.notice.nalert,[data-skin] .notice.nalert{background:#a8322a!important;color:#fff!important}
+.notice.nalert a,[data-skin] .notice.nalert a{color:#ffe08a!important;text-decoration:underline}
+@media(max-width:899px){.notice .wrap{grid-template-columns:auto minmax(0,1fr) auto}.notice .nx{grid-row:1;grid-column:3}}
 /* ===== Sections ===== */
 section{padding-block:56px 8px}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -2261,6 +2268,11 @@ function render(){
   try{document.dispatchEvent(new Event('thean:render'))}catch(e){}
 }
 /* one-time pop-up notice on the home page */
+/* announcement bar: optional "read more" link, alert colour and a close button */
+function noticeMore(){var o=S.noticeLink||{},u=String(o.url||'').trim();if(!/^https?:\/\/[^\s"'<>]+$/i.test(u))return null;return {url:u,label:tr(o.label)||(lang==='km'?'អានបន្ថែម':'Read more')}}
+function noticeSig(){var t=JSON.stringify([S.notice||'',(S.noticeLink||{}).url||'']),h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return 'n'+h}
+function noticeGone(){if(!S.noticeClose||admin)return false;try{return localStorage.getItem('thean_nx')===noticeSig()}catch(e){return false}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.notice .nx');if(!b)return;try{localStorage.setItem('thean_nx',noticeSig())}catch(_){}var n=b.closest('.notice');if(n)n.remove()});
 var popDone=false;
 function popReady(any){var p=S.popup;return !!(p&&(any||p.on!==false)&&(p.img||tr(p.title)||tr(p.text)))}
 function popKey(){var p=S.popup||{},t=JSON.stringify([p.img||'',p.title||'',p.text||'',p.btn||'',p.link||'']),h=0;for(var i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))|0}return 'p'+(h>>>0).toString(36)}
@@ -2430,7 +2442,7 @@ function renderHome(){
   h+='</div>';
   /* notice */
   var L=S.links;
-  if(!S.noticeOff)h+='<div class="notice"><div class="wrap">'+I('bell')+'<span'+E('notice')+'>'+esc(tr(S.notice))+'</span>'+'<span class="nl">'+noticeKeys().filter(function(k){return L[k]}).map(function(k){return '<a target="_blank" rel="noopener" href="'+esc(linkOf(k,L[k]))+'">'+NOTICE_PL[k]+'</a>'}).join('')+'</span></div></div>';
+  if(!S.noticeOff&&!noticeGone()){var NLk=noticeMore(),nAl=S.noticeStyle==='alert';h+='<div class="notice'+(nAl?' nalert':'')+'"><div class="wrap">'+I(nAl?'info':'bell')+'<span'+E('notice')+'>'+esc(tr(S.notice))+'</span>'+'<span class="nl">'+(NLk?'<a class="nmore" target="_blank" rel="noopener" href="'+esc(NLk.url)+'">'+esc(NLk.label)+' '+I('arrow')+'</a>':'')+noticeKeys().filter(function(k){return L[k]}).map(function(k){return '<a target="_blank" rel="noopener" href="'+esc(linkOf(k,L[k]))+'">'+NOTICE_PL[k]+'</a>'}).join('')+'</span>'+(S.noticeClose?'<button type="button" class="nx" aria-label="'+(lang==='km'?'បិទ':'Close')+'">&times;</button>':'')+'</div></div>'}
   h+='<div class="wrap">'+evHomeCard();
   if(skinNow()==='water'){var kmW=lang==='km',fw=(S.festivals||[]).filter(function(f){return /water|អុំទូក/i.test((f.title&&f.title.en||'')+(f.title&&f.title.km||''))})[0];h+='<section class="wvsec"><a class="wvhero" href="'+(fw?'#/k/festivals/'+esc(fw.id):'#/p/culture/festivals')+'"><div class="wvtxt"><div class="kick">'+(kmW?'ព្រះរាជពិធីបុណ្យអុំទូក':'Water & Moon Festival')+'</div><h2 class="emb wvt-day">'+(kmW?'បុណ្យអុំទូក':'Racing on the river')+'</h2><h2 class="emb wvt-night">'+(kmW?'បណ្ដែតប្រទីប អកអំបុក និងសំពះព្រះខែ':'Lights on the water')+'</h2><p class="wvt-day">'+(kmW?'ទូកងរាប់រយគ្រឿងមកពីគ្រប់ខេត្ត ប្រកួតប្រជែងគ្នានៅលើទន្លេ មុខព្រះបរមរាជវាំង។':'Hundreds of long boats from every province race on the river in front of the Royal Palace.')+'</p><p class="wvt-night">'+(kmW?'ពេលយប់ ទូកភ្លើងបណ្ដែតលើទន្លេ កាំជ្រួចបាញ់ពេញមេឃ ហើយគ្រួសារសំពះព្រះខែ និងញ៉ាំអំបុក។':'At night, illuminated floats glide on the river, fireworks fill the sky, and families salute the moon and share ambok.')+'</p><span class="btn sm">'+(kmW?'អានបន្ថែម':'Read about the festival')+I('arrow')+'</span></div><div class="wvart">'+wvScene('day')+wvScene('night')+'</div></a></section>'}
   if(skinNow()==='pchum'){var kmP=lang==='km';h+='<section class="pbsec"><a class="pbhero" href="#/k/festivals/f3"><div class="pbtxt"><div class="kick">'+(kmP?'ពិធីបុណ្យភ្ជុំបិណ្ឌ':'Pchum Ben Festival')+'</div><h2 class="emb pbt-day">'+(kmP?'ឧទ្ទិសកុសលដល់ដូនតា':'Honouring our ancestors')+'</h2><h2 class="emb pbt-night">'+(kmP?'មុនថ្ងៃរះនៅវត្ត':'Before dawn at the pagoda')+'</h2><p class="pbt-day">'+(kmP?'គ្រួសារខ្មែរធ្វើនំអន្សម ទៅលេងឪពុកម្ដាយ និងនាំចង្ហាន់ទៅប្រគេនព្រះសង្ឃនៅវត្ត។':'Families make num ansom, visit their parents and bring food to the monks at the pagoda.')+'</p><p class="pbt-night">'+(kmP?'មុនថ្ងៃរះ អ្នកស្រុកដើរជុំវិញវិហារជាមួយទៀន ហើយបោះបាយបិណ្ឌ ឧទ្ទិសដល់វិញ្ញាណក្ខន្ធដូនតា។':'Before sunrise, people walk around the vihara with candles and scatter rice balls (bay ben) for the spirits of their ancestors.')+'</p><span class="btn sm">'+(kmP?'អានបន្ថែម':'Read about Pchum Ben')+I('arrow')+'</span></div><div class="pbart">'+pbScene('day')+pbScene('night')+'</div></a></section>'}
