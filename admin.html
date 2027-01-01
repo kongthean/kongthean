@@ -3979,6 +3979,7 @@ app.addEventListener('click',function(e){
     case 'maint':maintToggle();return;
     case 'callaway':awayToggle();return;
     case 'maintedit':maintEdit();return;
+    case 'mall':mallEdit();return;case 'malloff':mallOff();return;case 'malllink':mallTeamLinks();return;
     case 'pmaint':maintEdit('post');return;
     case 'pmoff':pmaintSet(Object.assign({},PMAINT||{},{on:false,at:Date.now()}),'Thean Studio maintenance is OFF. The team link no longer works.');return;
     case 'pmlink':pmTeamLink();return;
@@ -4879,7 +4880,7 @@ var SECCAP={overview:'web',home:'content',posts:'content',videos:'content',place
  s_over:'studio',pa_pay:'payments',pa_cust:'clients',pa_plans:'owner',snews:'publish',pushstudio:'publish',wnews:'publish',pushform:'publish',pmaint:'maint',legal:'owner',
  g_over:'gift',giftacc:'clients',giftbook:'clients',giftcfg:'owner',am_gift:'maint',amoff_gift:'maint',amlink_gift:'maint',
  c_over:'card',cardapp:'clients',ccnew:'clients',c_tpl:'design_db',e_over:'einv',einvapp:'clients',einew:'clients',c_inv:'design_db',e_plans:'owner',e_icons:'design_db',
- tilestyle:'design',icons:'design',skinform:'design',tstyle:'design',skins:'design',chattext:'design',maint:'maint',maintedit:'maint',pmoff:'maint',pmlink:'maint',am_card:'maint',am_einv:'maint',amoff_card:'maint',amoff_einv:'maint',amlink_card:'maint',amlink_einv:'maint',am_map:'maint',amoff_map:'maint',amlink_map:'maint',am_pay:'maint',amoff_pay:'maint',amlink_pay:'maint',callaway:'design',media:'design',mediaform:'design',
+ tilestyle:'design',icons:'design',skinform:'design',tstyle:'design',skins:'design',chattext:'design',maint:'maint',mall:'maint',malloff:'maint',malllink:'maint',maintedit:'maint',pmoff:'maint',pmlink:'maint',am_card:'maint',am_einv:'maint',amoff_card:'maint',amoff_einv:'maint',amlink_card:'maint',amlink_einv:'maint',am_map:'maint',amoff_map:'maint',amlink_map:'maint',am_pay:'maint',amoff_pay:'maint',amlink_pay:'maint',callaway:'design',media:'design',mediaform:'design',
  team:'team',log:'log'};
 function myRank(){var a=adminUser&&adminUser.agent;if(!a)return 'viewer';var r=a.role;if(!r||r==='owner')return 'owner';if(r==='agent')return 'support';return RK[r]?r:'viewer'}
 function rkName(r){return (RK[r]||RK.viewer).name}
@@ -5061,7 +5062,7 @@ document.addEventListener('change',function(e){var s=e.target.closest('[data-tmr
   if(v==='owner'&&!confirm('Make '+(a.name||a.email)+' a Founder & CEO? The Founder & CEO has full control.')){s.value=old;return}
   window.TheanAdmin.setRank(id,v).then(function(){a.role=v;rqLog('rank',{who:a.email||a.name||id,from:old,to:v});toast((a.name||a.email)+' is now '+rkName(v));render()}).catch(function(er){s.value=old;toast(/permission/i.test(String(er&&(er.code||er.message)))?'No permission: only the Founder & CEO can change this (database rules).':'Not saved: '+(er&&(er.code||er.message)))})});
 function logPage(){if(!RQ.log){window.TheanAdmin.logAll().then(function(v){RQ.log=Object.keys(v||{}).map(function(k){return v[k]}).sort(function(a,b){return (+b.at||0)-(+a.at||0)});render()}).catch(function(){RQ.log=[];render()});return dHead('Activity log','')+'<div class="dempty">Loading…</div>'}
-  var T={login:'Signed in to Admin',request:'Sent a request',signed:'Signed',rejected:'Rejected',applied:'Made live',cancelled:'Cancelled a request',done:'Marked done',rank:'Changed a rank',invite:'Invited',help:'Started live help with',help_ok:'Accepted live help from',help_no:'Rejected live help from',help_end:'Ended live help',suspend:'Suspended',restore:'Restored',gift_acc:'Digital Gift account',gift_cfg:'Changed Digital Gift prices',deleg:'Let someone sign on their behalf',undeleg:'Removed sign on behalf'};
+  var T={login:'Signed in to Admin',request:'Sent a request',signed:'Signed',rejected:'Rejected',applied:'Made live',cancelled:'Cancelled a request',done:'Marked done',rank:'Changed a rank',invite:'Invited',help:'Started live help with',help_ok:'Accepted live help from',help_no:'Rejected live help from',help_end:'Ended live help',suspend:'Suspended',restore:'Restored',gift_acc:'Digital Gift account',gift_cfg:'Changed Digital Gift prices',deleg:'Let someone sign on their behalf',undeleg:'Removed sign on behalf',maint_all:'Changed maintenance for all services'};
   return dHead('Activity log','Who did what and when. Every sign-in, request, signature and rank change is kept here.')+(RQ.log.length?'<div class="lglist">'+RQ.log.slice(0,300).map(function(x){return '<div class="lgrow"><small>'+fmtD(x.at)+'</small><b>'+esc(x.name||x.email||'')+'</b>'+rkChip(x.rank)+'<span>'+esc(T[x.t]||x.t)+(x.title?': '+esc(x.title):'')+(x.t==='rank'?': '+esc(x.who||'')+' → '+esc(rkName(x.to)):'')+(x.t==='invite'?': '+esc(x.who||'')+' as '+esc(rkName(x.to)):'')+(/^help/.test(x.t)&&x.who?' '+esc(x.who):'')+(x.t==='gift_acc'?': '+esc(x.who||'')+(x.title?' ('+esc(x.title)+')':''):'')+((x.t==='suspend'||x.t==='restore'||x.t==='deleg'||x.t==='undeleg')?': '+esc(x.who||'')+(x.title&&x.t==='deleg'?' ('+esc(x.title)+')':''):'')+'</span><small class="lgem">'+esc(x.email||'')+'</small></div>'}).join('')+'</div>':'<div class="dempty">Nothing yet.</div>')}
 document.addEventListener('click',function(e){if(!admin)return;var b=e.target.closest('[data-rqopen],[data-rqnew]');if(!b)return;if(b.hasAttribute('data-rqnew')){reqNewForm();return}reqOpen(b.dataset.rqopen)});
 
@@ -5151,7 +5152,7 @@ function textRows(q){q=String(q||'').toLowerCase();var keys=Object.keys(UI.en).f
 function renderDash(){
   return '<div class="dash"><header class="dtop"><img class="dlogo" alt="" src="/icons/admin-favicon-96.png"><div class="dttl"><b>Website editor</b><small>'+esc((adminUser&&adminUser.agent&&adminUser.agent.name)||'')+'</small></div><span class="dpub" data-pubst>'+pubHtml()+'</span>'+
     '<div class="dtools"><a class="btn sm soft" target="_blank" href="./'+(MAINT&&MAINT.on?'?preview=1':'')+'">'+I('globe')+(MAINT&&MAINT.on?' Preview website':' View website')+'</a><a class="btn sm soft" target="_blank" href="./#check">'+I('info')+' Check website</a><button class="btn sm soft" data-act="pagemode">'+I('edit')+' Edit on page</button><a class="btn sm soft" href="agent">'+I('chat')+' Inbox</a><button class="btn sm soft" data-act="exit">Sign out</button></div></header>'+
-    '<div class="derr" data-puberr hidden></div>'+(MAINT&&MAINT.on?'<div class="dmaint">'+I('gear')+'<span><b>Website maintenance is ON.</b> Visitors see the maintenance screen'+(MAINT.chat===false?' and cannot chat.':' and can only use the chat.')+'</span><button class="btn sm soft" data-act="maintedit">Edit message</button><button class="btn sm" data-act="maint">Turn off</button></div>':'')+
+    '<div class="derr" data-puberr hidden></div>'+mallBar()+(MAINT&&MAINT.on?'<div class="dmaint">'+I('gear')+'<span><b>Website maintenance is ON.</b> Visitors see the maintenance screen'+(MAINT.chat===false?' and cannot chat.':' and can only use the chat.')+'</span><button class="btn sm soft" data-act="maintedit">Edit message</button><button class="btn sm" data-act="maint">Turn off</button></div>':'')+
     Object.keys(AMN).map(function(ap){var v=APPM[ap];return v&&v.on?'<div class="dmaint">'+I('gear')+'<span><b>'+AMN[ap]+' maintenance is ON.</b> Customers see the maintenance screen'+(v.chat===false?'.':', but can still chat with us.')+'</span><button class="btn sm soft" data-act="amlink_'+ap+'">Team link</button><button class="btn sm soft" data-act="am_'+ap+'">Edit message</button><button class="btn sm" data-act="amoff_'+ap+'">Turn off</button></div>':''}).join('')+
     (PMAINT&&PMAINT.on?'<div class="dmaint">'+I('gear')+'<span><b>Thean Studio maintenance is ON'+(PMAINT.lockTeam?' for everyone, team and Admin too':'')+'.</b> Customers see the maintenance screen and cannot post'+(PMAINT.chat===false?'.':', but can still chat with us.')+'</span><button class="btn sm soft" data-act="pmlink">Team link</button><button class="btn sm soft" data-act="pmaint">Edit message</button><button class="btn sm" data-act="pmoff">Turn off</button></div>':'')+
     '<div class="dbody"><nav class="dnav">'+svcNav()+'</nav><main class="dmain"><div class="dpanel">'+dashSection()+'</div></main></div></div>';
@@ -5386,7 +5387,7 @@ function awaySet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setCallAway){t
   window.TheanAdmin.setCallAway(v).then(function(){CALLAWAY=v;if(msg)toast(msg);render()}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change the phone line':'Not saved: '+(e&&(e.code||e.message)))})}
 function awayToggle(){var a=Object.assign({},CALLAWAY||{});a.on=!a.on;a.at=Date.now();awaySet(a,a.on?'Away is ON. Callers hear the closed message.':'Away is OFF. Calls ring normally'+(a.sched?' during your opening hours.':'.'))}
 function maintCardWeb(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')}
-function maintCard(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')+pmaintCard()+amaintCard('card')+amaintCard('einv')+amaintCard('gift')+amaintCard('map')+amaintCard('pay')}
+function maintCard(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')+mallCard()+pmaintCard()+amaintCard('card')+amaintCard('einv')+amaintCard('gift')+amaintCard('map')+amaintCard('pay')}
 function maintSet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setMaint){toast('Not connected yet, try again in a moment');return}
   window.TheanAdmin.setMaint(v).then(function(){toast(msg)}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change maintenance mode':'Not saved: '+(e&&(e.code||e.message)))})}
 function maintToggle(){var cur=Object.assign({},MAINT||{});cur.on=!cur.on;cur.at=Date.now();maintSet(cur,cur.on?'Maintenance mode is ON. Visitors now see the maintenance screen.':'Maintenance mode is OFF. The website is open again.')}
@@ -5423,6 +5424,57 @@ function pmaintSet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setPostMaint
   var wasOn=!!(PMAINT&&PMAINT.on&&PMAINT.keyHash),T=window.TheanAdmin;
   var keyP=v.on?(wasOn?Promise.resolve(PMAINT.keyHash):(function(){var k=pmNewKey();return T.setPMKey(k).then(function(){return pmHash(k)})})()):T.setPMKey(null).then(function(){return null},function(){return null});
   keyP.then(function(h){v.keyHash=h||null;return T.setPostMaint(v)}).then(function(){PMAINT=v;toast(msg+(v.on&&!wasOn?' Tap "Team link" in the red bar to let your team sign in.':''));if(admin&&adminView==='dash')render()}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change maintenance mode':'Not saved: '+(e&&(e.code||e.message)))})}
+/* ===== All services at once: one message, one switch, one team link ===== */
+var MALL_LIST=[['site','Website'],['post','Thean Studio']];
+function mallItems(){return MALL_LIST.concat(Object.keys(AMN).map(function(k){return [k,AMN[k]]}))}
+function mallState(id){return id==='site'?MAINT:id==='post'?PMAINT:APPM[id]}
+function mallOnCount(){return mallItems().filter(function(r){var v=mallState(r[0]);return v&&v.on}).length}
+function mallCard(){var n=mallOnCount(),t=mallItems().length;return dCard('gear','All services at once',n?n+' of '+t+' services are in maintenance. Tap to change the message or turn everything off.':'One message and one switch for the website and every app.','data-act="mall"')}
+function mallBar(){var n=mallOnCount();return n>1?'<div class="dmaint">'+I('gear')+'<span><b>'+n+' services are in maintenance.</b> Manage them together here.</span><button class="btn sm soft" data-act="malllink">Team links</button><button class="btn sm soft" data-act="mall">Edit all</button><button class="btn sm" data-act="malloff">Turn all off</button></div>':''}
+function mallEdit(){var items=mallItems(),c={};
+  items.some(function(r){var v=mallState(r[0]);if(v&&v.on&&(v.titleEn||v.titleKm||v.en||v.km)){c=v;return true}return false});
+  var chk=function(k,on,lbl){return '<label class="f" style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-'+k+' style="width:auto"'+(on?' checked':'')+'> '+lbl+'</label>'};
+  var m=modal('Maintenance for all services','<p style="margin:0 0 8px;color:var(--muted)">Write the message once. Every service you tick shows the same screen and the same text. One Team link opens all of them for your team. Leave a box empty to use the standard text.</p>'+
+    fieldHtml(['ttl','Big title','bi'],{en:c.titleEn||'',km:c.titleKm||''})+
+    fieldHtml(['msg','Small text below the title','biarea'],{en:c.en||'',km:c.km||''})+
+    fieldHtml(['back','Expected back (optional, e.g. "Back at 6 PM")','bi'],{en:c.backEn||'',km:c.backKm||''})+
+    chk('mchatok',c.chat!==false,'Let customers chat with us (where the service has a chat)')+
+    chk('mcontacts',c.contacts!==false,'Show our contact details (phone, Telegram, Messenger, email)')+
+    '<b style="display:block;margin:10px 0 4px">Services</b><div class="mallpick" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px">'+
+    items.map(function(r){var v=mallState(r[0]);return '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-ms="'+r[0]+'" style="width:auto" checked> '+esc(r[1])+(v&&v.on?' <small style="color:#b3362f">(ON)</small>':'')+'</label>'}).join('')+'</div>'+
+    '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px"><button class="btn soft" type="button" data-close>Cancel</button><button class="btn soft" type="button" data-malloff>Turn all OFF</button><button class="btn" type="button" data-mallon style="background:#b3362f;border-color:#b3362f">Turn ON for ticked</button></div>');
+  var g=function(k,l){return m.querySelector('[data-k="'+k+'"][data-l="'+l+'"]').value.trim()},q=function(k){return m.querySelector('[data-'+k+']').checked};
+  m.querySelector('[data-malloff]').onclick=function(){m.remove();mallOff()};
+  m.querySelector('[data-mallon]').onclick=function(){var ids=[].map.call(m.querySelectorAll('[data-ms]:checked'),function(x){return x.getAttribute('data-ms')});if(!ids.length){toast('Tick at least one service');return}
+    var v={on:true,titleEn:g('ttl','en'),titleKm:g('ttl','km'),en:g('msg','en'),km:g('msg','km'),backEn:g('back','en'),backKm:g('back','km'),chat:q('mchatok'),contacts:q('mcontacts'),at:Date.now()};m.remove();mallOn(ids,v)}}
+function mallOn(ids,v){var T=window.TheanAdmin;if(!T||!T.setAppMaint||!T.setMaint||!T.setPostMaint){toast('Not connected yet, try again in a moment');return}
+  toast('Turning maintenance on…');var k=pmNewKey();
+  pmHash(k).then(function(h){var jobs=ids.map(function(id){var x=Object.assign({},v);
+      if(id==='site')return T.setMaint(x).then(function(){MAINT=x});
+      x.keyHash=h;
+      if(id==='post'){x.lockTeam=false;return T.setPMKey(k).then(function(){return T.setPostMaint(x)}).then(function(){PMAINT=x})}
+      return T.setAppMKey(id,k).then(function(){return T.setAppMaint(id,x)}).then(function(){APPM[id]=x})});
+    return Promise.all(jobs)}).then(function(){try{rqLog('maint_all',{on:true,n:ids.length})}catch(e){}if(admin&&adminView==='dash')render();mallLinks(k,ids)}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner or IT can change maintenance mode':'Not all saved: '+(e&&(e.code||e.message)))})}
+function mallOff(){var T=window.TheanAdmin;if(!T||!T.setAppMaint){toast('Not connected yet, try again in a moment');return}
+  var jobs=mallItems().filter(function(r){var v=mallState(r[0]);return v&&v.on}).map(function(r){var id=r[0],x=Object.assign({},mallState(id),{on:false,keyHash:null,at:Date.now()});
+    if(id==='site')return T.setMaint(x).then(function(){MAINT=x});
+    if(id==='post')return T.setPMKey(null).catch(function(){}).then(function(){return T.setPostMaint(x)}).then(function(){PMAINT=x});
+    return T.setAppMKey(id,null).catch(function(){}).then(function(){return T.setAppMaint(id,x)}).then(function(){APPM[id]=x})});
+  if(!jobs.length){toast('Nothing is in maintenance.');return}
+  Promise.all(jobs).then(function(){try{rqLog('maint_all',{on:false})}catch(e){}toast('All services are open again. Team links no longer work.');if(admin&&adminView==='dash')render()}).catch(function(e){toast('Not all saved: '+(e&&(e.code||e.message)))})}
+function mallLinks(k,ids){var o=location.origin.replace(/\/$/,''),rows=[];
+  (ids||[]).forEach(function(id){if(id==='site')return;if(id==='post')rows.push(['Thean Studio',o+'/publish?team='+k]);else{rows.push([AMN[id],o+(AMURL[id]||'/')+'?team='+k]);if(id==='gift')rows.push(['Digital Gift screen',o+'/digital/gift/screen/?team='+k])}});
+  var all=rows.map(function(r){return r[0]+': '+r[1]}).join('\n');
+  var m=modal('Maintenance is ON','<p style="margin:0 0 8px;color:var(--muted)">Customers now see the same maintenance screen everywhere you ticked.'+(ids.indexOf('site')>=0?' On the website, you and your team keep using Admin and the Inbox as normal.':'')+' Send these links only to your team. They open each service during maintenance and stop working when you turn maintenance off.</p>'+
+    (rows.length?rows.map(function(r){return '<label class="f">'+esc(r[0])+'<input readonly value="'+esc(r[1])+'" onclick="this.select()" style="font-size:.88rem"></label>'}).join(''):'<p>No team links are needed.</p>')+
+    '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn soft" type="button" data-close>Close</button>'+(rows.length?'<button class="btn" type="button" data-mallcopy>Copy all links</button>':'')+'</div>');
+  var b=m.querySelector('[data-mallcopy]');if(b)b.onclick=function(){try{navigator.clipboard.writeText(all).then(function(){toast('All team links copied')})}catch(e){toast('Copy not available')}}}
+function mallTeamLinks(){var T=window.TheanAdmin;var on=mallItems().filter(function(r){var v=mallState(r[0]);return v&&v.on}).map(function(r){return r[0]}),need=on.filter(function(id){return id!=='site'});
+  if(!need.length){toast('Only the website is in maintenance. You and your team can use Admin as normal.');return}
+  var first=need[0];(first==='post'?T.getPMKey():T.getAppMKey(first)).then(function(k){
+    var same=need.every(function(id){var v=mallState(id);return v&&v.keyHash});
+    if(k&&same){pmHash(k).then(function(h){if(need.every(function(id){return mallState(id).keyHash===h}))mallLinks(k,on);else toast('These services were turned on one by one, so each has its own Team link. Use the Team link button in each red bar.')})}
+    else toast('Use the Team link button in each red bar.')}).catch(function(e){toast('Problem: '+(e&&(e.code||e.message)))})}
 var APPM={card:null,einv:null,gift:null,map:null,pay:null},AMN={card:'Card Studio',einv:'E-Invitation',gift:'Digital Gift Book',map:'THEAN MAP',pay:'Payment'},AMURL={card:'/studio/card/',einv:'/e-invitation/',gift:'/digital/gift/',map:'/map/',pay:'/payment/'};
 function amaintCard(ap){var on=APPM[ap]&&APPM[ap].on;return dCard('gear',AMN[ap]+' maintenance',on?'ON: customers see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show customers of '+AMN[ap]+' a maintenance screen.','data-act="am_'+ap+'"')}
 function amaintSet(ap,v,msg){var T=window.TheanAdmin;if(!T||!T.setAppMaint){toast('Not connected yet, try again in a moment');return}var cur=APPM[ap],wasOn=!!(cur&&cur.on&&cur.keyHash);
