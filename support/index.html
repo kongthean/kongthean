@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ជជែកជាមួយធាន · Chat with Thean</title>
+<meta name="description" content="ជជែកជាមួយក្រុមការងារធាន អំពីសេវាកម្មទាំងអស់ · Chat with the Thean team about all our services">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kongthean.com/support">
+<meta property="og:title" content="ជជែកជាមួយធាន · Chat with Thean">
+<meta property="og:description" content="សួរយើងអំពីសេវាកម្មទាំងអស់របស់ធាន · Ask us about any Thean service">
+<meta property="og:image" content="https://kongthean.com/support/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#163023">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/studio/card/chat.css?v=3">
+<style>
+:root{--bg:#f4f1ea;--bg2:#ece7dc;--surface:#fff;--ink:#1c2021;--muted:#5f6767;--line:#d9d3c5;--stone:#8a8472;--stone-d:#5c5748;--char:#163023;--char-ink:#fff;
+  --accent:#163023;--accent-soft:#e7efe9;--ok:#2f9e5f;--danger:#b3362f;--gold2:#f3b11c;--shadow:0 10px 30px rgba(0,0,0,.12);--body:'Kantumruy Pro',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f2118;font-family:var(--body);-webkit-text-size-adjust:100%}
+body{background:radial-gradient(circle at 50% 30%,#1f3e2e,#0c1d15 75%)}
+.sp-load{position:fixed;inset:0;display:grid;place-items:center;color:#f7e9cc;text-align:center;font-size:15px}
+.sp-load img{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 12px}
+/* chat fills the screen: no floating button, no close button */
+#tc{position:fixed!important;inset:0!important;right:auto!important;bottom:auto!important;z-index:10}
+#tc .tc-fab,#tc .tc-peek,#tc .tc-x{display:none!important}
+#tc .tc-panel{position:fixed!important;top:0!important;bottom:0!important;left:50%!important;right:auto!important;transform:translateX(-50%);
+  width:min(760px,100%)!important;height:100dvh!important;max-height:none!important;border-radius:0!important;border:0!important;animation:none!important;box-shadow:0 0 60px rgba(0,0,0,.35)!important}
+@media(min-width:800px){#tc .tc-panel{top:16px!important;bottom:16px!important;height:calc(100dvh - 32px)!important;border-radius:22px!important}}
+</style>
+</head>
+<body>
+<div class="sp-load" id="spload"><div><img src="/logo.png" alt="">កំពុងបើកការជជែក… · Opening chat…</div></div>
+<script>
+window.CS_FB={"apiKey":"AIzaSyD9hhjSe53uha7jADGUOiWK-MLHOGoz6Pk","authDomain":"thean-12952.firebaseapp.com","projectId":"thean-12952","storageBucket":"thean-12952.firebasestorage.app","messagingSenderId":"1082546170540","appId":"1:1082546170540:web:71e42aaada4df363588d09","databaseURL":"https://thean-12952-default-rtdb.asia-southeast1.firebasedatabase.app"};
+window.THEAN_FIREBASE=window.CS_FB;
+window.CS_LANG=function(){try{return localStorage.getItem('cs-lang')||'km'}catch(e){return 'km'}};
+(function(){
+  /* the services customers can choose (optional); the choice is shown to the team as the chat's topic */
+  var SV={s_web:['Website & travel','គេហទំព័រ និងការធ្វើដំណើរ','site'],s_studio:['Thean Studio','Thean Studio','post'],s_card:['Card Studio','Card Studio','card'],
+    s_einv:['E-Invitation','សំបុត្រអញ្ជើញអនឡាញ','einv'],s_gift:['Digital Gift Book','ចំណងដៃឌីជីថល','gift'],s_map:['THEAN MAP','THEAN MAP','map'],s_pay:['Payment','ការទូទាត់ប្រាក់','pay'],s_other:['Something else','ផ្សេងៗ','']};
+  var keys=Object.keys(SV);
+  function opts(km){return keys.map(function(k){return [k,SV[k][km?1:0]]}).concat([['contact',km?'ទំនាក់ទំនង':'Contact']])}
+  window.THEAN_CHAT_PROFILE={
+    w:{en:{title:'Chat with Thean',bot:'Thean support · all services',
+        intro:'Hello! Welcome to Thean support. We can help you with all our services:\n• Website and travel in Cambodia\n• Thean Studio\n• Card Studio\n• E-Invitation\n• Digital Gift Book\n• THEAN MAP\n• Payment\n\nChoose what your question is about below, or just type your question.',
+        opts:opts(false)},
+      km:{title:'ជជែកជាមួយធាន',bot:'ជំនួយធាន · សេវាកម្មទាំងអស់',
+        intro:'សួស្តី! សូមស្វាគមន៍មកកាន់ផ្នែកជំនួយរបស់ធាន។ យើងអាចជួយអ្នកអំពីសេវាកម្មទាំងអស់របស់យើង៖\n• គេហទំព័រ និងការធ្វើដំណើរនៅកម្ពុជា\n• Thean Studio\n• Card Studio\n• សំបុត្រអញ្ជើញអនឡាញ\n• ចំណងដៃឌីជីថល\n• THEAN MAP\n• ការទូទាត់ប្រាក់\n\nសូមជ្រើសរើសប្រធានបទខាងក្រោម ឬវាយសំណួររបស់អ្នកតែម្តង។',
+        opts:opts(true)}},
+    caps:{en:'I can help with every Thean service and with travel in Cambodia. Type your question, or tap «Talk to Live Agent» to talk to our team.',
+      km:'ខ្ញុំអាចជួយអំពីសេវាកម្មទាំងអស់របស់ធាន និងការធ្វើដំណើរនៅកម្ពុជា។ សូមវាយសំណួរ ឬចុច «ជជែកជាមួយភ្នាក់ងារ» ដើម្បីជជែកជាមួយក្រុមការងារ។'},
+    opt:function(key,lg){var s=SV[key];if(!s)return null;var km=lg==='km',name=s[km?1:0],txt;
+      var st=window.TheanMaintBot&&window.TheanMaintBot.state()[s[2]];
+      if(key==='s_other')txt=km?'បាទ/ចាស សូមវាយសំណួររបស់អ្នក ខ្ញុំនឹងព្យាយាមជួយ ឬចុច «ជជែកជាមួយភ្នាក់ងារ» ដើម្បីជជែកជាមួយក្រុមការងាររបស់យើង។':'Sure. Type your question and I will try to help, or tap «Talk to Live Agent» to talk to our team.';
+      else txt=(km?'អរគុណ! សំណួររបស់អ្នកគឺអំពី '+name+'។ សូមវាយសំណួររបស់អ្នក ខ្ញុំនឹងជួយ ឬចុច «ជជែកជាមួយភ្នាក់ងារ» ដើម្បីជជែកជាមួយក្រុមការងាររបស់យើង។':'Thank you! Your question is about '+name+'. Type your question and I will help, or tap «Talk to Live Agent» to talk to our team.');
+      if(st&&st.on){var back=String((km?st.backKm:st.backEn)||st.backEn||st.backKm||'').trim();
+        txt+='\n\n'+(km?name+' កំពុងធ្វើការថែទាំនៅពេលនេះ។':name+' is under maintenance right now.')+(back?' '+(/^(back|we will be back|ត្រឡប់|នឹងត្រឡប់)/i.test(back)?back:(km?'រំពឹងថានឹងត្រឡប់មកវិញ៖ ':'Expected back: ')+back):'')}
+      return {text:txt,live:true,topic:s[0]}}
+  };
+})();
+</script>
+<script src="/maintbot.js?v=1"></script>
+<script type="module" src="/studio/card/chat.js?v=5"></script>
+<script>
+/* open the chat as soon as it is ready and keep it open (this page is the chat) */
+(function(){var n=0,t=setInterval(function(){n++;
+  if(window.TheanChat){var p=document.querySelector('#tc .tc-panel');if(!p)window.TheanChat.open();else{var l=document.getElementById('spload');if(l)l.remove()}}
+  if(n>600)clearInterval(t)},250)})();
+</script>
+</body>
+</html>

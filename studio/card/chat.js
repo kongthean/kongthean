@@ -92,6 +92,7 @@ async function makeDB(cfg,name){
   };
 }
 
+if(!window.TheanMaintBot&&!document.querySelector('script[src^="/maintbot.js"]')){const _s=document.createElement('script');_s.src='/maintbot.js?v=1';document.head.appendChild(_s)}
 const FB_CONFIG = window.THEAN_FIREBASE;
 const ADMIN_PAGE = !!window.THEAN_ADMIN_PAGE;
 const T = window.TheanSite;
@@ -194,7 +195,7 @@ async function ensureChat(lang){
   await ensureUser();
   if(!chat){
     const ex=await fb.get(CP());
-    if(!ex){await fb.set(CP(),{visitorUid:user.uid,status:'bot',lang:lang||L(),name:(PROF&&PROF.who&&PROF.who().name)||'',contact:(PROF&&PROF.who&&PROF.who().contact)||'',page:(location.pathname+location.hash),createdAt:TS,updatedAt:TS,lastMsg:'',lastFrom:'',unreadAgent:0,unreadVisitor:0,ua:navigator.userAgent.slice(0,160)})}
+    if(!ex){await fb.set(CP(),{visitorUid:user.uid,status:'bot',lang:lang||L(),name:(PROF&&PROF.who&&PROF.who().name)||'',contact:(PROF&&PROF.who&&PROF.who().contact)||'',page:(location.pathname+location.hash),topic:window.__tcTopic||'',createdAt:TS,updatedAt:TS,lastMsg:'',lastFrom:'',unreadAgent:0,unreadVisitor:0,ua:navigator.userAgent.slice(0,160)})}
     else chat=ex;
     if(PROF&&PROF.who){const wh=PROF.who();if(wh.name){fb.update(CP(),{name:wh.name,contact:wh.contact||'',page:location.pathname}).catch(()=>{})}}
     try{localStorage.setItem(STARTED,'1')}catch(e){}
@@ -290,7 +291,7 @@ async function more(label){
   await say({from:'bot',text:w('more',lg),btns:w('opts',lg).map(o=>({l:o[1],a:'opt:'+o[0]}))});
 }
 function optAnswer(key,lg){
-  if(PROF&&PROF.opt){const r=PROF.opt(key,lg);if(r)return r}
+  if(PROF&&PROF.opt){const r=PROF.opt(key,lg);if(r){if(r.topic){window.__tcTopic=r.topic;if(fb&&user&&chat&&!offline)fb.update(CP(),{topic:r.topic}).catch(()=>{})}return r}}
   const S=T.S,km=lg==='km';
   if(key==='dest')return listAnswer((S.places||[]).filter(x=>x.featured),lg,km?'កន្លែងដែលយើងចូលចិត្តបំផុត៖':'Our favourite places right now:',[km?'គោលដៅទាំងអស់':'All destinations','#/p/destinations']);
   if(key==='plan')return bot(km?'ជួយរៀបចំដំណើរ':'plan my trip');
@@ -511,6 +512,7 @@ function buildPlan(n,I,mon,lg){
   return {text:txt.slice(0,1990),links,live:true,plan:true}}
 let PLAN=null;
 function bot(text){
+  if(window.TheanMaintBot){const _m=window.TheanMaintBot.answer(text,hasKm(text)?'km':L());if(_m)return _m}
   if(PROF&&PROF.bot){const r=PROF.bot(text,hasKm(text)?'km':L());if(r)return r}
   const lg=hasKm(text)?'km':L(),km=lg==='km',t=' '+norm(text)+' ',S=T.S||{};
   /* Angkor Pass */

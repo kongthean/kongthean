@@ -25,6 +25,7 @@
     '#thmt img{width:64px;height:64px;border-radius:16px;margin:0 auto 10px;display:block}#thmt h1{font-size:1.35rem;margin:6px 0 8px;line-height:1.5}' +
     '#thmt p{margin:0 0 10px;color:#555;line-height:1.7;white-space:pre-line}#thmt .b{font-weight:700;color:#1c1c1c}' +
     '#thmt .l{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#thmt a{display:inline-block;padding:9px 16px;border-radius:999px;background:#163023;color:#fff;text-decoration:none;font-weight:600;font-size:.92rem}' +
+    '#thmt a.ch{background:#f3b11c;color:#163023;font-size:1rem;padding:11px 22px}' +
     '#thmt .g{display:flex;gap:6px;justify-content:center;margin-top:14px}#thmt button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;cursor:pointer}#thmt button.on{background:#163023;color:#fff;border-color:#163023}';
   function draw() {
     var ov = document.getElementById('thmt');
@@ -43,6 +44,7 @@
     var back = x(MT.backEn, MT.backKm), L = LINKS || {};
     var C = MT.contacts === false ? [] : [['phone', km ? 'ហៅទូរស័ព្ទ' : 'Call'], ['telegram', 'Telegram'], ['messenger', 'Messenger'], ['email', km ? 'អ៊ីមែល' : 'Email']].filter(function (r) { return L[r[0]]; });
     ov.innerHTML = '<div class="c"><img src="/logo.png" alt=""><h1>' + esc(title) + '</h1><p>' + esc(msg) + '</p>' + (back ? '<p class="b">' + esc(back) + '</p>' : '') +
+      (MT.chat !== false ? '<div class="l"><a class="ch" href="/support">' + (km ? 'ជជែកជាមួយយើង' : 'Chat with us') + '</a></div>' : '') +
       (C.length ? '<div class="l">' + C.map(function (r) { return '<a target="_blank" rel="noopener" href="' + esc(link(r[0], L[r[0]])) + '">' + esc(r[1]) + '</a>'; }).join('') + '</div>' : '') +
       '<div class="g"><button type="button" data-l="km" class="' + (km ? 'on' : '') + '">ខ្មែរ</button><button type="button" data-l="en" class="' + (km ? '' : 'on') + '">EN</button></div></div>';
     ov.onclick = function (e) { var b = e.target.closest && e.target.closest('[data-l]'); if (b) { LG = b.getAttribute('data-l'); draw(); } };

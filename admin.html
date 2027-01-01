@@ -2087,6 +2087,7 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 .evrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.evctl .evprev{margin-top:10px}
 </style>
 <style>.pgr{display:flex;justify-content:center;gap:8px;margin:12px 0 4px;flex-wrap:wrap;grid-column:1/-1}.pgr button{min-width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.pgr button.on{background:var(--accent);border-color:var(--accent);color:#fff}</style>
+<script src="/maintbot.js?v=1" defer></script>
 </head>
 <body>
 <div id="app"></div>
@@ -3979,6 +3980,7 @@ app.addEventListener('click',function(e){
     case 'maint':maintToggle();return;
     case 'callaway':awayToggle();return;
     case 'maintedit':maintEdit();return;
+    case 'supportlink':(function(){var u='https://kongthean.com/support';try{navigator.clipboard.writeText(u).then(function(){toast('Copied: '+u+'. Paste it on Facebook.')},function(){modal('Support chat link','<input readonly value="'+u+'" onclick="this.select()" style="width:100%">')})}catch(e){modal('Support chat link','<input readonly value="'+u+'" onclick="this.select()" style="width:100%">')}})();return;
     case 'mall':mallEdit();return;case 'malloff':mallOff();return;case 'malllink':mallTeamLinks();return;
     case 'pmaint':maintEdit('post');return;
     case 'pmoff':pmaintSet(Object.assign({},PMAINT||{},{on:false,at:Date.now()}),'Thean Studio maintenance is OFF. The team link no longer works.');return;
@@ -4880,7 +4882,7 @@ var SECCAP={overview:'web',home:'content',posts:'content',videos:'content',place
  s_over:'studio',pa_pay:'payments',pa_cust:'clients',pa_plans:'owner',snews:'publish',pushstudio:'publish',wnews:'publish',pushform:'publish',pmaint:'maint',legal:'owner',
  g_over:'gift',giftacc:'clients',giftbook:'clients',giftcfg:'owner',am_gift:'maint',amoff_gift:'maint',amlink_gift:'maint',
  c_over:'card',cardapp:'clients',ccnew:'clients',c_tpl:'design_db',e_over:'einv',einvapp:'clients',einew:'clients',c_inv:'design_db',e_plans:'owner',e_icons:'design_db',
- tilestyle:'design',icons:'design',skinform:'design',tstyle:'design',skins:'design',chattext:'design',maint:'maint',mall:'maint',malloff:'maint',malllink:'maint',maintedit:'maint',pmoff:'maint',pmlink:'maint',am_card:'maint',am_einv:'maint',amoff_card:'maint',amoff_einv:'maint',amlink_card:'maint',amlink_einv:'maint',am_map:'maint',amoff_map:'maint',amlink_map:'maint',am_pay:'maint',amoff_pay:'maint',amlink_pay:'maint',callaway:'design',media:'design',mediaform:'design',
+ tilestyle:'design',icons:'design',skinform:'design',tstyle:'design',skins:'design',chattext:'design',maint:'maint',supportlink:'maint',mall:'maint',malloff:'maint',malllink:'maint',maintedit:'maint',pmoff:'maint',pmlink:'maint',am_card:'maint',am_einv:'maint',amoff_card:'maint',amoff_einv:'maint',amlink_card:'maint',amlink_einv:'maint',am_map:'maint',amoff_map:'maint',amlink_map:'maint',am_pay:'maint',amoff_pay:'maint',amlink_pay:'maint',callaway:'design',media:'design',mediaform:'design',
  team:'team',log:'log'};
 function myRank(){var a=adminUser&&adminUser.agent;if(!a)return 'viewer';var r=a.role;if(!r||r==='owner')return 'owner';if(r==='agent')return 'support';return RK[r]?r:'viewer'}
 function rkName(r){return (RK[r]||RK.viewer).name}
@@ -5387,7 +5389,7 @@ function awaySet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setCallAway){t
   window.TheanAdmin.setCallAway(v).then(function(){CALLAWAY=v;if(msg)toast(msg);render()}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change the phone line':'Not saved: '+(e&&(e.code||e.message)))})}
 function awayToggle(){var a=Object.assign({},CALLAWAY||{});a.on=!a.on;a.at=Date.now();awaySet(a,a.on?'Away is ON. Callers hear the closed message.':'Away is OFF. Calls ring normally'+(a.sched?' during your opening hours.':'.'))}
 function maintCardWeb(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')}
-function maintCard(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')+mallCard()+pmaintCard()+amaintCard('card')+amaintCard('einv')+amaintCard('gift')+amaintCard('map')+amaintCard('pay')}
+function maintCard(){var on=MAINT&&MAINT.on;return dCard('gear','Website maintenance',on?'ON: visitors see the maintenance screen. Tap to edit or turn off.':'Off. Tap to show visitors a maintenance screen.','data-act="maintedit"')+mallCard()+dCard('chat','Support chat link','kongthean.com/support · a chat-only page that stays open during maintenance. Tap to copy it for Facebook.','data-act="supportlink"')+pmaintCard()+amaintCard('card')+amaintCard('einv')+amaintCard('gift')+amaintCard('map')+amaintCard('pay')}
 function maintSet(v,msg){if(!window.TheanAdmin||!window.TheanAdmin.setMaint){toast('Not connected yet, try again in a moment');return}
   window.TheanAdmin.setMaint(v).then(function(){toast(msg)}).catch(function(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?'Only the owner can change maintenance mode':'Not saved: '+(e&&(e.code||e.message)))})}
 function maintToggle(){var cur=Object.assign({},MAINT||{});cur.on=!cur.on;cur.at=Date.now();maintSet(cur,cur.on?'Maintenance mode is ON. Visitors now see the maintenance screen.':'Maintenance mode is OFF. The website is open again.')}
@@ -5467,7 +5469,7 @@ function mallLinks(k,ids){var o=location.origin.replace(/\/$/,''),rows=[];
   var all=rows.map(function(r){return r[0]+': '+r[1]}).join('\n');
   var m=modal('Maintenance is ON','<p style="margin:0 0 8px;color:var(--muted)">Customers now see the same maintenance screen everywhere you ticked.'+(ids.indexOf('site')>=0?' On the website, you and your team keep using Admin and the Inbox as normal.':'')+' Send these links only to your team. They open each service during maintenance and stop working when you turn maintenance off.</p>'+
     (rows.length?rows.map(function(r){return '<label class="f">'+esc(r[0])+'<input readonly value="'+esc(r[1])+'" onclick="this.select()" style="font-size:.88rem"></label>'}).join(''):'<p>No team links are needed.</p>')+
-    '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn soft" type="button" data-close>Close</button>'+(rows.length?'<button class="btn" type="button" data-mallcopy>Copy all links</button>':'')+'</div>');
+    '<label class="f" style="margin-top:10px">Chat link for customers (put it on Facebook)<input readonly value="https://kongthean.com/support" onclick="this.select()" style="font-size:.88rem"></label>'+'<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn soft" type="button" data-close>Close</button>'+(rows.length?'<button class="btn" type="button" data-mallcopy>Copy all links</button>':'')+'</div>');
   var b=m.querySelector('[data-mallcopy]');if(b)b.onclick=function(){try{navigator.clipboard.writeText(all).then(function(){toast('All team links copied')})}catch(e){toast('Copy not available')}}}
 function mallTeamLinks(){var T=window.TheanAdmin;var on=mallItems().filter(function(r){var v=mallState(r[0]);return v&&v.on}).map(function(r){return r[0]}),need=on.filter(function(id){return id!=='site'});
   if(!need.length){toast('Only the website is in maintenance. You and your team can use Admin as normal.');return}
@@ -6067,6 +6069,7 @@ function buildPlan(n,I,mon,lg){
   return {text:txt.slice(0,1990),links,live:true,plan:true}}
 let PLAN=null;
 function bot(text){
+  if(window.TheanMaintBot){const _m=window.TheanMaintBot.answer(text,hasKm(text)?'km':L());if(_m)return _m}
   const lg=hasKm(text)?'km':L(),km=lg==='km',t=' '+norm(text)+' ',S=T.S||{};
   /* Angkor Pass */
   if((has(t,['angkor pass','angkor ticket','entrance fee','entry fee','admission','សំបុត្រ','ticket','pass '])&&has(t,['angkor','angor','temple','ប្រាសាទ','អង្គរ','pass']))||has(t,['angkor pass'])){

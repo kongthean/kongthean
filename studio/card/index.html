@@ -1247,7 +1247,7 @@ Object.assign(TX.km,{oLogo:'ឡូហ្គោ',oLogoT:'បញ្ចូលឡូ
 IC.flip='<path d="M12 3v18"/><path d="M8 7L3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/>';IC.ctr='<path d="M12 3v18"/><rect x="6" y="8" width="12" height="8" rx="1"/>';IC.trash='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
 const OCOL=['gold','#a61c24','#5c0f14','#b5843f','#1f1f1f','#ffffff'];
 const OST=[['d3','#a61c24'],['dbig','#a61c24'],['knot','#8c1d24'],['swirl','#d42a20'],['chain','#5c0f14'],['star','gold'],['staro','#c9962f'],['stars3','gold'],['leaf','#b5843f'],['petal4','#b8862b'],['dcross','gold'],['heart','gold'],['plain','gold'],['dots','#a61c24']];
-const CS_VER='2026.12.25 19:40'; /* updated on every change: shows at the bottom so you can see the new version has arrived */
+const CS_VER='2027.01.01 13:48'; /* updated on every change: shows at the bottom so you can see the new version has arrived */
 /* flourish dividers: pictures in fd/, each in gold and grey */
 const FDS=['scroll','frame','thin','dots','damask','swoosh','arrow','fleur'];let FDC='gold';const FDIMG={};
 function fdLoad(V){const O=(V&&V.__obj)||{};return Promise.all(Object.values(O).filter(o=>o&&o.t==='fd').map(o=>{const n=o.k+'-'+(o.c||'gold');if(FDIMG[n])return null;return new Promise(r=>{const im=new Image();im.onload=()=>{FDIMG[n]=im;r()};im.onerror=()=>r();im.src='fd/'+n+'.png'})}))}
@@ -1479,6 +1479,7 @@ function mtDraw(){let ov=document.getElementById('mtov');const on=!!(MT&&MT.on)&
   const title=x(MT.titleEn,MT.titleKm)||(km?'កំពុងថែទាំប្រព័ន្ធ':'We are improving '+name),msg=x(MT.en,MT.km)||(km?'សូមអភ័យទោស '+name+' កំពុងធ្វើបច្ចុប្បន្នភាព។ សូមត្រឡប់មកវិញបន្តិចទៀត។':'Sorry, '+name+' is being updated. Please come back soon.'),back=x(MT.backEn,MT.backKm);
   const L=MTLINKS||{},C=MT.contacts===false?[]:[['phone',km?'ហៅទូរស័ព្ទ':'Call'],['telegram','Telegram'],['messenger','Messenger'],['email',km?'អ៊ីមែល':'Email']].filter(r=>L[r[0]]);
   ov.innerHTML='<div class="mtbox"><img src="'+(APP==='inv'?'/e-invitation/logo.png':'/logo.png')+'" alt="" class="mtlogo" onerror="this.remove()"><h1>'+esc(title)+'</h1><p>'+esc(msg)+'</p>'+(back?'<p class="mtback">'+esc(back)+'</p>':'')+
+    (MT.chat!==false?'<div class="mtc"><a class="btn" href="/support">'+(km?'ជជែកជាមួយយើង':'Chat with us')+'</a></div>':'')+
     (C.length?'<div class="mtc">'+C.map(r=>'<a class="btn s" target="_blank" rel="noopener" href="'+esc(mtLink(r[0],L[r[0]]))+'">'+esc(r[1])+'</a>').join('')+'</div>':'')+
     '<div class="mtlang"><button type="button" data-mtl="km" class="'+(km?'on':'')+'">ខ្មែរ</button><button type="button" data-mtl="en" class="'+(km?'':'on')+'">EN</button></div></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mtl]');if(!b)return;LG=b.dataset.mtl;try{localStorage.setItem('cs-lang',LG)}catch(x){}mtDraw()});
@@ -1531,7 +1532,7 @@ window.CS_LANG=()=>LG;
 window.CS_WHO=()=>CL&&ID?{name:(CL.name||'Client')+(APP==='inv'?' · E-Invitation ':' · Card ')+ccId(ID),contact:'@'+(CL.username||'')}:{};
 start();
 </script>
-<script type="module" src="chat.js?v=4"></script>
+<script type="module" src="chat.js?v=5"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
 </body>
 </html>

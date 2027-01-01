@@ -1881,6 +1881,7 @@ footer .copy .flegal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4
 @media(max-width:999px){body.evlive-on .tc-fab{display:none}}
 .evrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.evctl .evprev{margin-top:10px}
 </style>
+<script src="/maintbot.js?v=1" defer></script>
 </head>
 <body>
 <div id="app"></div>
@@ -4620,6 +4621,7 @@ function buildPlan(n,I,mon,lg){
   return {text:txt.slice(0,1990),links,live:true,plan:true}}
 let PLAN=null;
 function bot(text){
+  if(window.TheanMaintBot){const _m=window.TheanMaintBot.answer(text,hasKm(text)?'km':L());if(_m)return _m}
   const lg=hasKm(text)?'km':L(),km=lg==='km',t=' '+norm(text)+' ',S=T.S||{};
   /* Angkor Pass */
   if((has(t,['angkor pass','angkor ticket','entrance fee','entry fee','admission','សំបុត្រ','ticket','pass '])&&has(t,['angkor','angor','temple','ប្រាសាទ','អង្គរ','pass']))||has(t,['angkor pass'])){
