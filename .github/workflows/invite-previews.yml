@@ -94,6 +94,11 @@ jobs:
               a = g(d, 'names', 'a', 'km') or g(d, 'names', 'a', 'en')
               b = g(d, 'names', 'b', 'km') or g(d, 'names', 'b', 'en')
               title = (og.get('t') or '').strip() if isinstance(og.get('t'), str) else ''
+              if not title and a and d.get('type') == 'birthday':
+                  ag = g(d, 'age', 'km') or g(d, 'age', 'en')
+                  title = 'ខួបកំណើត ' + a + (' · ' + ag if ag else '')
+              if not title and a and d.get('type') == 'ceremony':
+                  title = 'សូមគោរពអញ្ជើញចូលរួម ' + a
               if not title:
                   title = 'សិរីមង្គលអាពាហ៍ពិពាហ៍ ' + a + (' ❤️ ' + b if b else '') if (a or b) else 'សំបុត្រអញ្ជើញ · You are invited'
               desc = (og.get('d') or '').strip() if isinstance(og.get('d'), str) else ''

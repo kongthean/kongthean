@@ -216,3 +216,6 @@ canvas.pt.back{z-index:0}
 .host{margin-top:18px}
 .host b{display:block;font-size:12px;letter-spacing:.04em;color:var(--soft);font-weight:400}
 .host div{white-space:pre-line;font-size:clamp(16px,4.6vw,19px);color:var(--acc);line-height:1.9;margin-top:4px}
+
+/* birthday (ខួបកំណើត) template: age under the name */
+.cva{margin-top:6px;font-size:clamp(15px,4.6vw,20px);font-weight:700;color:var(--acc);letter-spacing:.02em}

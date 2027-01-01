@@ -295,5 +295,61 @@
   "glow": "/i/styles/ceremony/glow.png",
   "noFall": true,
   "gn": 6
+ },
+ "birthday": {
+  "name": {
+   "km": "ខួបកំណើត",
+   "en": "Birthday · ខួបកំណើត"
+  },
+  "kind": "birthday",
+  "open": "cer",
+  "col": {
+   "bg": "#c3cbd3",
+   "cov": "#2b2350",
+   "op": "#2b2350",
+   "ink": "#2b2350",
+   "soft": "#5b5a7a",
+   "acc": "#a8862c",
+   "btn": "#0cc0df",
+   "btnInk": "#ffffff",
+   "cardHex": "#ffffff",
+   "cardA": 0.92,
+   "card": "rgba(255,255,255,.92)",
+   "line": "rgba(201,162,63,.45)"
+  },
+  "font": {
+   "t": "moul",
+   "b": "bt",
+   "e": "playfair"
+  },
+  "dim": 0,
+  "fn": 0.18,
+  "fs": 1.0,
+  "bn": 0,
+  "bg": "/i/styles/birthday/bg.jpg",
+  "top": "/i/styles/birthday/top.png",
+  "bottom": "/i/styles/birthday/bottom.png",
+  "frame": "/i/styles/birthday/frame.png",
+  "win": {
+   "x": 17.6,
+   "y": 24.0,
+   "w": 60.3,
+   "h": 51.8,
+   "r": 0
+  },
+  "nameFrame": "/i/styles/birthday/title.png",
+  "nfIn": "42% 24% 16% 30%",
+  "corner": "/i/styles/birthday/corner.png",
+  "divider": "/i/styles/birthday/divider.png",
+  "flowers": [
+   "/i/styles/birthday/fly1.png"
+  ],
+  "butterflies": [],
+  "heroCard": false,
+  "plate": "",
+  "doorSeal": false,
+  "nav": true,
+  "fxBack": true,
+  "gn": 0
  }
 }
