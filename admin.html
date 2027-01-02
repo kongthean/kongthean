@@ -4017,7 +4017,7 @@ app.addEventListener('click',function(e){
     case 'dash':adminView='dash';editing=false;render();window.scrollTo(0,0);return;
     case 'pagemode':adminView='page';editing=true;render();window.scrollTo(0,0);toast('Tap any text with a dashed outline to change it. Changes save automatically.');return;
     case 'notice':dashSec='texts';render();return;
-    case 'noticelink':{var nk=d.k,cur=noticeKeys().slice(),ix=cur.indexOf(nk);if(!S.links[nk]&&ix<0){toast('Add the '+NOTICE_PL[nk]+' link in Contact & settings first');return}if(ix>=0)cur.splice(ix,1);else{cur.push(nk);var od=Object.keys(NOTICE_PL);cur.sort(function(a,b){return od.indexOf(a)-od.indexOf(b)})}S.noticeLinks=cur;changed();render();return}
+    case 'noticelink':{var nk=d.k,cur=noticeKeys().slice(),ix=cur.indexOf(nk);if(!S.links[nk]&&ix<0){toast('Add the '+NOTICE_PL[nk]+' link in Contact & settings first');return}if(ix>=0)cur.splice(ix,1);else{cur.push(nk);var od=Object.keys(NOTICE_PL);cur.sort(function(a,b){return od.indexOf(a)-od.indexOf(b)})}S.noticeLinks=cur.length?cur:['none'];changed();render();return}
     case 'chattext':chatTextForm();return;
     case 'chatforms':chatFormsList();return;
     case 'noticestyle':S.noticeStyle=d.k||'';changed();render();return;
